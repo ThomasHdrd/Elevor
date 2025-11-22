@@ -1,0 +1,727 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+    <meta charset="UTF-8">
+    <title>BodyAtlas – Musculation</title>
+    <meta name="viewport" content="width=device-width, initial-scale=1">
+
+    <style>
+        :root {
+            --bg: #05060a;
+            --bg-alt: #0c0f16;
+            --card: #111827;
+            --accent: #38bdf8;
+            --accent-soft: rgba(56, 189, 248, 0.08);
+            --text: #f9fafb;
+            --muted: #9ca3af;
+            --radius-lg: 18px;
+            --radius-xl: 26px;
+            --shadow-soft: 0 18px 45px rgba(0, 0, 0, 0.45);
+        }
+
+        * {
+            box-sizing: border-box;
+        }
+
+        body {
+            margin: 0;
+            font-family: system-ui, -apple-system, BlinkMacSystemFont, "SF Pro Text",
+                         "Segoe UI", sans-serif;
+            background: radial-gradient(circle at top, #111827 0, #020617 55%, #000 100%);
+            color: var(--text);
+            line-height: 1.6;
+        }
+
+        a {
+            text-decoration: none;
+            color: inherit;
+        }
+
+        .page {
+            max-width: 1200px;
+            margin: 0 auto;
+            padding: 32px 16px 64px;
+        }
+
+        header.page-header {
+            text-align: center;
+            margin-bottom: 40px;
+        }
+
+        .eyebrow {
+            display: inline-flex;
+            align-items: center;
+            gap: 8px;
+            font-size: 12px;
+            letter-spacing: 0.18em;
+            text-transform: uppercase;
+            color: var(--muted);
+            padding: 6px 14px;
+            border-radius: 999px;
+            background: rgba(15, 23, 42, 0.9);
+            border: 1px solid rgba(148, 163, 184, 0.16);
+        }
+
+        .eyebrow-dot {
+            width: 7px;
+            height: 7px;
+            border-radius: 50%;
+            background: radial-gradient(circle, var(--accent) 0, transparent 60%);
+        }
+
+        header.page-header h1 {
+            font-size: clamp(2.3rem, 3vw, 2.9rem);
+            margin: 16px 0 12px;
+            letter-spacing: 0.03em;
+        }
+
+        header.page-header p {
+            margin: 0;
+            max-width: 640px;
+            margin-inline: auto;
+            color: var(--muted);
+            font-size: 15px;
+        }
+
+        .sections-wrapper {
+            display: grid;
+            grid-template-columns: minmax(0, 1.1fr) minmax(0, 1fr);
+            gap: 32px;
+            margin-top: 40px;
+        }
+
+        @media (max-width: 900px) {
+            .sections-wrapper {
+                grid-template-columns: minmax(0, 1fr);
+            }
+        }
+
+        section.block {
+            background: radial-gradient(circle at top left, rgba(56,189,248,0.15) 0, transparent 55%),
+                        radial-gradient(circle at bottom right, rgba(56,189,248,0.08) 0, transparent 50%),
+                        var(--bg-alt);
+            border-radius: var(--radius-xl);
+            padding: 22px 20px 20px;
+            border: 1px solid rgba(148, 163, 184, 0.35);
+            box-shadow: var(--shadow-soft);
+            position: relative;
+            overflow: hidden;
+        }
+
+        section.block::before {
+            content: "";
+            position: absolute;
+            inset: 0;
+            background: radial-gradient(circle at top, rgba(15,23,42,0.85) 0, transparent 60%);
+            opacity: 0.75;
+            pointer-events: none;
+        }
+
+        .block-inner {
+            position: relative;
+            z-index: 1;
+        }
+
+        .block-header {
+            display: flex;
+            align-items: baseline;
+            justify-content: space-between;
+            gap: 16px;
+            margin-bottom: 20px;
+        }
+
+        .block-title {
+            font-size: 1.2rem;
+            font-weight: 600;
+            display: flex;
+            align-items: center;
+            gap: 10px;
+        }
+
+        .block-title span.pill {
+            font-size: 11px;
+            text-transform: uppercase;
+            letter-spacing: 0.16em;
+            padding: 3px 10px;
+            border-radius: 999px;
+            background: rgba(15, 23, 42, 0.85);
+            border: 1px solid rgba(148, 163, 184, 0.45);
+            color: var(--muted);
+        }
+
+        .block-subtitle {
+            font-size: 13px;
+            color: var(--muted);
+            max-width: 260px;
+        }
+
+        .grid-cards {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(160px, 1fr));
+            gap: 14px;
+        }
+
+        .card {
+            background: linear-gradient(145deg, rgba(15,23,42,0.96), rgba(15,23,42,0.88));
+            border-radius: var(--radius-lg);
+            border: 1px solid rgba(148, 163, 184, 0.3);
+            overflow: hidden;
+            display: flex;
+            flex-direction: column;
+            min-height: 190px;
+            position: relative;
+            transition: transform 0.18s ease, box-shadow 0.18s ease, border-color 0.18s ease, background 0.18s ease;
+        }
+
+        .card::before {
+            content: "";
+            position: absolute;
+            inset: 0;
+            background: radial-gradient(circle at top center, rgba(56, 189, 248, 0.16), transparent 60%);
+            opacity: 0;
+            transition: opacity 0.2s ease;
+            pointer-events: none;
+        }
+
+        .card:hover {
+            transform: translateY(-4px);
+            border-color: rgba(56,189,248,0.65);
+            box-shadow: 0 18px 48px rgba(15, 23, 42, 0.9);
+            background: linear-gradient(145deg, rgba(15,23,42,0.98), rgba(15,23,42,0.94));
+        }
+
+        .card:hover::before {
+            opacity: 1;
+        }
+
+        .card-visual {
+            position: relative;
+            padding: 10px 10px 0;
+        }
+
+        .card-visual figure {
+            margin: 0;
+            border-radius: 14px;
+            overflow: hidden;
+            border: 1px solid rgba(30, 64, 175, 0.7);
+            background: radial-gradient(circle at center, rgba(15,23,42,1) 0, rgba(15,23,42,0.85) 60%, rgba(15,23,42,0.9) 100%);
+            aspect-ratio: 16 / 10;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            position: relative;
+        }
+
+        .card-visual img {
+            width: 100%;
+            height: 100%;
+            object-fit: cover;
+            mix-blend-mode: lighten;
+            opacity: 0.85;
+        }
+
+        .card-visual .badge {
+            position: absolute;
+            left: 12px;
+            bottom: 10px;
+            font-size: 11px;
+            padding: 3px 9px;
+            border-radius: 999px;
+            background: rgba(15, 23, 42, 0.9);
+            border: 1px solid rgba(148, 163, 184, 0.6);
+            color: var(--muted);
+            display: inline-flex;
+            align-items: center;
+            gap: 5px;
+        }
+
+        .badge-dot {
+            width: 6px;
+            height: 6px;
+            border-radius: 50%;
+            background: var(--accent);
+        }
+
+        .card-body {
+            padding: 10px 12px 12px;
+            display: flex;
+            flex-direction: column;
+            gap: 4px;
+            flex: 1;
+        }
+
+        .card-title {
+            font-size: 0.95rem;
+            font-weight: 600;
+        }
+
+        .card-text {
+            font-size: 13px;
+            color: var(--muted);
+            flex: 1;
+        }
+
+        .card-footer {
+            display: flex;
+            justify-content: flex-end;
+            padding: 0 12px 12px;
+        }
+
+        .btn-cta {
+            display: inline-flex;
+            align-items: center;
+            gap: 6px;
+            font-size: 12px;
+            text-transform: uppercase;
+            letter-spacing: 0.16em;
+            padding: 7px 14px;
+            border-radius: 999px;
+            border: 1px solid rgba(56, 189, 248, 0.7);
+            background: linear-gradient(135deg, rgba(56,189,248,0.16), rgba(8,47,73,0.4));
+            color: var(--accent);
+            cursor: pointer;
+            transition: background 0.18s ease, transform 0.12s ease, box-shadow 0.18s ease;
+        }
+
+        .btn-cta span.icon {
+            font-size: 14px;
+            transform: translateY(1px);
+        }
+
+        .btn-cta:hover {
+            background: linear-gradient(135deg, rgba(56,189,248,0.23), rgba(8,47,73,0.7));
+            transform: translateY(-1px);
+            box-shadow: 0 8px 22px rgba(15, 23, 42, 0.9);
+        }
+
+        .btn-cta:active {
+            transform: translateY(0);
+            box-shadow: none;
+        }
+
+        /* Petite légende en bas de page */
+        .legend {
+            margin-top: 26px;
+            font-size: 12px;
+            color: var(--muted);
+            text-align: center;
+            opacity: 0.85;
+        }
+    </style>
+</head>
+<body>
+
+<div class="page">
+
+    <header class="page-header">
+        <div class="eyebrow">
+            <span class="eyebrow-dot"></span>
+            BODYBUILDING LIBRARY
+        </div>
+        <h1>Musculation – Explorer les exercices</h1>
+        <p>
+            Choisis ton point de départ&nbsp;: par <strong>groupe musculaire</strong> pour cibler une zone précise,
+            ou par <strong>équipement</strong> pour t’adapter au matériel dont tu disposes.
+        </p>
+    </header>
+
+    <div class="sections-wrapper">
+
+        <!-- ================= PAR MUSCLE ================= -->
+        <section class="block" aria-labelledby="par-muscle-title">
+            <div class="block-inner">
+                <div class="block-header">
+                    <div class="block-title">
+                        <span id="par-muscle-title">Par muscle</span>
+                        <span class="pill">Focus anatomique</span>
+                    </div>
+                    <p class="block-subtitle">
+                        Idéal pour construire un programme précis, renforcer un point faible ou équilibrer ta silhouette.
+                    </p>
+                </div>
+
+                <div class="grid-cards">
+
+                    <!-- Pectoraux -->
+                    <article class="card">
+                        <div class="card-visual">
+                            <figure>
+                                <!-- Remplace la source par ton image -->
+                                <img src="images/muscles/pectoraux.jpg" alt="Illustration des pectoraux">
+                            </figure>
+                            <div class="badge">
+                                <span class="badge-dot"></span>
+                                Pectoraux
+                            </div>
+                        </div>
+                        <div class="card-body">
+                            <h2 class="card-title">Pectoraux</h2>
+                            <p class="card-text">
+                                Développés couchés, incliné, écartés, dips… Tous les exercices pour construire un torse puissant.
+                            </p>
+                        </div>
+                        <div class="card-footer">
+                            <a class="btn-cta" href="pectoraux.html">
+                                VOIR LES EXERCICES
+                                <span class="icon">➜</span>
+                            </a>
+                        </div>
+                    </article>
+
+                    <!-- Dos -->
+                    <article class="card">
+                        <div class="card-visual">
+                            <figure>
+                                <img src="images/muscles/dos.jpg" alt="Illustration du dos">
+                            </figure>
+                            <div class="badge">
+                                <span class="badge-dot"></span>
+                                Dos
+                            </div>
+                        </div>
+                        <div class="card-body">
+                            <h2 class="card-title">Dos</h2>
+                            <p class="card-text">
+                                Tractions, rowings, tirages… Développe un dos large et épais pour une posture solide.
+                            </p>
+                        </div>
+                        <div class="card-footer">
+                            <a class="btn-cta" href="dos.html">
+                                VOIR LES EXERCICES
+                                <span class="icon">➜</span>
+                            </a>
+                        </div>
+                    </article>
+
+                    <!-- Jambes -->
+                    <article class="card">
+                        <div class="card-visual">
+                            <figure>
+                                <img src="images/muscles/jambes.jpg" alt="Illustration des jambes">
+                            </figure>
+                            <div class="badge">
+                                <span class="badge-dot"></span>
+                                Jambes
+                            </div>
+                        </div>
+                        <div class="card-body">
+                            <h2 class="card-title">Jambes</h2>
+                            <p class="card-text">
+                                Squat, fentes, presse, soulevés de terre… Tout pour des quadriceps, ischios et mollets solides.
+                            </p>
+                        </div>
+                        <div class="card-footer">
+                            <a class="btn-cta" href="jambes.html">
+                                VOIR LES EXERCICES
+                                <span class="icon">➜</span>
+                            </a>
+                        </div>
+                    </article>
+
+                    <!-- Épaules -->
+                    <article class="card">
+                        <div class="card-visual">
+                            <figure>
+                                <img src="images/muscles/epaules.jpg" alt="Illustration des épaules">
+                            </figure>
+                            <div class="badge">
+                                <span class="badge-dot"></span>
+                                Épaules
+                            </div>
+                        </div>
+                        <div class="card-body">
+                            <h2 class="card-title">Épaules</h2>
+                            <p class="card-text">
+                                Développés, élévations latérales, oiseau… Renforce les deltoïdes sous tous les angles.
+                            </p>
+                        </div>
+                        <div class="card-footer">
+                            <a class="btn-cta" href="epaules.html">
+                                VOIR LES EXERCICES
+                                <span class="icon">➜</span>
+                            </a>
+                        </div>
+                    </article>
+
+                    <!-- Bras (Biceps / Triceps) -->
+                    <article class="card">
+                        <div class="card-visual">
+                            <figure>
+                                <img src="images/muscles/bras.jpg" alt="Illustration des bras">
+                            </figure>
+                            <div class="badge">
+                                <span class="badge-dot"></span>
+                                Biceps / Triceps
+                            </div>
+                        </div>
+                        <div class="card-body">
+                            <h2 class="card-title">Bras</h2>
+                            <p class="card-text">
+                                Curl, barre au front, extensions, dips… Les meilleurs mouvements pour des bras pleins et puissants.
+                            </p>
+                        </div>
+                        <div class="card-footer">
+                            <a class="btn-cta" href="bras.html">
+                                VOIR LES EXERCICES
+                                <span class="icon">➜</span>
+                            </a>
+                        </div>
+                    </article>
+
+                    <!-- Abdominaux -->
+                    <article class="card">
+                        <div class="card-visual">
+                            <figure>
+                                <img src="images/muscles/abdos.jpg" alt="Illustration des abdominaux">
+                            </figure>
+                            <div class="badge">
+                                <span class="badge-dot"></span>
+                                Abdos
+                            </div>
+                        </div>
+                        <div class="card-body">
+                            <h2 class="card-title">Abdominaux</h2>
+                            <p class="card-text">
+                                Gainage, crunch, relevés de jambes… Renforce ta sangle abdominale et stabilise tout ton corps.
+                            </p>
+                        </div>
+                        <div class="card-footer">
+                            <a class="btn-cta" href="abdos.html">
+                                VOIR LES EXERCICES
+                                <span class="icon">➜</span>
+                            </a>
+                        </div>
+                    </article>
+
+                    <!-- Fessiers -->
+                    <article class="card">
+                        <div class="card-visual">
+                            <figure>
+                                <img src="images/muscles/fessiers.jpg" alt="Illustration des fessiers">
+                            </figure>
+                            <div class="badge">
+                                <span class="badge-dot"></span>
+                                Fessiers
+                            </div>
+                        </div>
+                        <div class="card-body">
+                            <h2 class="card-title">Fessiers</h2>
+                            <p class="card-text">
+                                Hip thrust, pont, fentes, kickback… Cible les fessiers pour la puissance et la stabilité.
+                            </p>
+                        </div>
+                        <div class="card-footer">
+                            <a class="btn-cta" href="fessiers.html">
+                                VOIR LES EXERCICES
+                                <span class="icon">➜</span>
+                            </a>
+                        </div>
+                    </article>
+
+                </div>
+            </div>
+        </section>
+
+        <!-- ================= PAR ÉQUIPEMENT ================= -->
+        <section class="block" aria-labelledby="par-equipement-title">
+            <div class="block-inner">
+                <div class="block-header">
+                    <div class="block-title">
+                        <span id="par-equipement-title">Par équipement</span>
+                        <span class="pill">Adapté à ton contexte</span>
+                    </div>
+                    <p class="block-subtitle">
+                        En salle, à la maison ou en voyage&nbsp;: trouve les exercices compatibles avec ton matériel.
+                    </p>
+                </div>
+
+                <div class="grid-cards">
+
+                    <!-- Poids du corps -->
+                    <article class="card">
+                        <div class="card-visual">
+                            <figure>
+                                <img src="images/equipement/poids-du-corps.jpg" alt="Exercices au poids du corps">
+                            </figure>
+                            <div class="badge">
+                                <span class="badge-dot"></span>
+                                Poids du corps
+                            </div>
+                        </div>
+                        <div class="card-body">
+                            <h2 class="card-title">Poids du corps</h2>
+                            <p class="card-text">
+                                Idéal à la maison ou en extérieur&nbsp;: pompes, tractions, dips, squats, gainage…
+                            </p>
+                        </div>
+                        <div class="card-footer">
+                            <a class="btn-cta" href="poids-du-corps.html">
+                                VOIR LES EXERCICES
+                                <span class="icon">➜</span>
+                            </a>
+                        </div>
+                    </article>
+
+                    <!-- Haltères -->
+                    <article class="card">
+                        <div class="card-visual">
+                            <figure>
+                                <img src="images/equipement/halteres.jpg" alt="Exercices avec haltères">
+                            </figure>
+                            <div class="badge">
+                                <span class="badge-dot"></span>
+                                Haltères
+                            </div>
+                        </div>
+                        <div class="card-body">
+                            <h2 class="card-title">Haltères</h2>
+                            <p class="card-text">
+                                Un classique polyvalent pour tout le corps&nbsp;: épaules, bras, pectoraux, dos et jambes.
+                            </p>
+                        </div>
+                        <div class="card-footer">
+                            <a class="btn-cta" href="halteres.html">
+                                VOIR LES EXERCICES
+                                <span class="icon">➜</span>
+                            </a>
+                        </div>
+                    </article>
+
+                    <!-- Barre -->
+                    <article class="card">
+                        <div class="card-visual">
+                            <figure>
+                                <img src="images/equipement/barre.jpg" alt="Exercices avec barre">
+                            </figure>
+                            <div class="badge">
+                                <span class="badge-dot"></span>
+                                Barre
+                            </div>
+                        </div>
+                        <div class="card-body">
+                            <h2 class="card-title">Barre</h2>
+                            <p class="card-text">
+                                Squat, développé couché, soulevé de terre… Les fondamentaux de la force et de la masse.
+                            </p>
+                        </div>
+                        <div class="card-footer">
+                            <a class="btn-cta" href="barre.html">
+                                VOIR LES EXERCICES
+                                <span class="icon">➜</span>
+                            </a>
+                        </div>
+                    </article>
+
+                    <!-- Machines guidées -->
+                    <article class="card">
+                        <div class="card-visual">
+                            <figure>
+                                <img src="images/equipement/machines.jpg" alt="Exercices sur machines guidées">
+                            </figure>
+                            <div class="badge">
+                                <span class="badge-dot"></span>
+                                Machines guidées
+                            </div>
+                        </div>
+                        <div class="card-body">
+                            <h2 class="card-title">Machines guidées</h2>
+                            <p class="card-text">
+                                Sécurité, isolation et progression linéaire pour tous les niveaux en salle.
+                            </p>
+                        </div>
+                        <div class="card-footer">
+                            <a class="btn-cta" href="machines.html">
+                                VOIR LES EXERCICES
+                                <span class="icon">➜</span>
+                            </a>
+                        </div>
+                    </article>
+
+                    <!-- Poulies / Câbles -->
+                    <article class="card">
+                        <div class="card-visual">
+                            <figure>
+                                <img src="images/equipement/poulies.jpg" alt="Exercices à la poulie">
+                            </figure>
+                            <div class="badge">
+                                <span class="badge-dot"></span>
+                                Poulies
+                            </div>
+                        </div>
+                        <div class="card-body">
+                            <h2 class="card-title">Poulies & câbles</h2>
+                            <p class="card-text">
+                                Tension continue et contrôle précis&nbsp;: idéal pour l’isolation et les finitions.
+                            </p>
+                        </div>
+                        <div class="card-footer">
+                            <a class="btn-cta" href="poulies.html">
+                                VOIR LES EXERCICES
+                                <span class="icon">➜</span>
+                            </a>
+                        </div>
+                    </article>
+
+                    <!-- Élastiques -->
+                    <article class="card">
+                        <div class="card-visual">
+                            <figure>
+                                <img src="images/equipement/elastiques.jpg" alt="Exercices avec élastiques">
+                            </figure>
+                            <div class="badge">
+                                <span class="badge-dot"></span>
+                                Élastiques
+                            </div>
+                        </div>
+                        <div class="card-body">
+                            <h2 class="card-title">Élastiques</h2>
+                            <p class="card-text">
+                                Parfait pour la maison, l’échauffement ou la rééducation, avec une tension progressive.
+                            </p>
+                        </div>
+                        <div class="card-footer">
+                            <a class="btn-cta" href="elastiques.html">
+                                VOIR LES EXERCICES
+                                <span class="icon">➜</span>
+                            </a>
+                        </div>
+                    </article>
+
+                    <!-- Kettlebells -->
+                    <article class="card">
+                        <div class="card-visual">
+                            <figure>
+                                <img src="images/equipement/kettlebells.jpg" alt="Exercices avec kettlebells">
+                            </figure>
+                            <div class="badge">
+                                <span class="badge-dot"></span>
+                                Kettlebells
+                            </div>
+                        </div>
+                        <div class="card-body">
+                            <h2 class="card-title">Kettlebells</h2>
+                            <p class="card-text">
+                                Swings, goblet squat, tirages… Un mix de force, puissance et explosivité.
+                            </p>
+                        </div>
+                        <div class="card-footer">
+                            <a class="btn-cta" href="kettlebells.html">
+                                VOIR LES EXERCICES
+                                <span class="icon">➜</span>
+                            </a>
+                        </div>
+                    </article>
+
+                </div>
+            </div>
+        </section>
+    </div>
+
+    <div class="legend">
+        Chaque vignette contient une image illustrative suivie d’un bouton d’appel à l’action menant vers la page détaillée des exercices.
+    </div>
+
+</div>
+
+</body>
+</html>

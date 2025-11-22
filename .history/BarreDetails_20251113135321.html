@@ -1,0 +1,498 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width,initial-scale=1" />
+    <title>Exercices à la barre — BodyAtlas</title>
+
+    <!-- Important: conservez votre CSS global pour garder la DA, polices et couleurs -->
+    <!-- Remplacez le chemin ci-dessous par la feuille de style partagée de votre site -->
+    <link rel="stylesheet" href="/assets/css/site.css" />
+
+    <style>
+        /* Fallback léger uniquement si des variables ne sont pas présentes dans votre thème */
+        :root {
+            --ba-bg: var(--color-bg, #0b0b0b);
+            --ba-surface: var(--color-surface, #141414);
+            --ba-text: var(--color-text, #f3f3f3);
+            --ba-muted: var(--color-muted, #9aa0a6);
+            --ba-primary: var(--color-primary, #5dd39e);
+            --ba-border: var(--color-border, #272727);
+            --ba-radius: var(--radius, 12px);
+            --ba-gap: var(--space, 16px);
+        }
+        body { background: var(--ba-bg); color: var(--ba-text); }
+        .container { max-width: 1200px; margin: 0 auto; padding: clamp(16px, 2vw, 32px); }
+        .page-title { margin: 0 0 8px; font-size: clamp(24px, 2.4vw, 36px); line-height: 1.15; }
+        .page-sub { margin: 0 0 24px; color: var(--ba-muted); }
+
+        .toolbar {
+            display: grid;
+            gap: 12px;
+            grid-template-columns: 1fr;
+            background: var(--ba-surface);
+            border: 1px solid var(--ba-border);
+            padding: 12px;
+            border-radius: var(--ba-radius);
+        }
+        .toolbar-row {
+            display: grid;
+            gap: 12px;
+            grid-template-columns: 1fr;
+        }
+        .toolbar-row.cols-3 { grid-template-columns: 1fr 1fr 1fr; }
+        .toolbar-row.cols-2 { grid-template-columns: 2fr 1fr; }
+        @media (max-width: 860px) {
+            .toolbar-row.cols-3, .toolbar-row.cols-2 { grid-template-columns: 1fr; }
+        }
+
+        .field { display: grid; gap: 6px; }
+        .field label { font-size: 12px; color: var(--ba-muted); }
+        .select, .input {
+            appearance: none;
+            background: #00000026;
+            color: var(--ba-text);
+            border: 1px solid var(--ba-border);
+            border-radius: 10px;
+            padding: 10px 12px;
+            outline: none;
+        }
+        .chips {
+            display: flex; flex-wrap: wrap; gap: 8px;
+        }
+        .chip {
+            cursor: pointer;
+            user-select: none;
+            display: inline-flex; align-items: center; gap: 8px;
+            padding: 8px 10px;
+            border-radius: 999px;
+            border: 1px solid var(--ba-border);
+            background: #00000026;
+            color: var(--ba-text);
+            font-size: 13px;
+        }
+        .chip.active {
+            background: color-mix(in oklab, var(--ba-primary) 22%, #000);
+            border-color: var(--ba-primary);
+            box-shadow: inset 0 0 0 1px color-mix(in oklab, var(--ba-primary) 65%, #fff0);
+        }
+
+        .results-head {
+            display: flex; align-items: center; justify-content: space-between;
+            gap: 12px; margin: 18px 0 10px;
+        }
+        .results-count { color: var(--ba-muted); font-size: 14px; }
+
+        .grid {
+            display: grid;
+            gap: 14px;
+            grid-template-columns: repeat( auto-fill, minmax(220px, 1fr) );
+        }
+        .card {
+            display: grid; gap: 10px;
+            background: var(--ba-surface);
+            border: 1px solid var(--ba-border);
+            border-radius: var(--ba-radius);
+            overflow: hidden;
+        }
+        .thumb {
+            aspect-ratio: 16/10;
+            background: #0f0f0f;
+            border-bottom: 1px solid var(--ba-border);
+            display: grid; place-items: center;
+            color: var(--ba-muted);
+            font-size: 12px;
+        }
+        .thumb img { width: 100%; height: 100%; object-fit: cover; display: block; }
+        .card-body { padding: 10px 12px 12px; display: grid; gap: 8px; }
+        .card h3 {
+            margin: 0; font-size: 16px; line-height: 1.25; font-weight: 600;
+        }
+        .meta { display: flex; flex-wrap: wrap; gap: 6px 10px; color: var(--ba-muted); font-size: 12px; }
+        .badges { display: flex; gap: 6px; flex-wrap: wrap; }
+        .badge {
+            font-size: 11px; padding: 4px 8px; border-radius: 999px;
+            background: #00000026; border: 1px solid var(--ba-border); color: var(--ba-text);
+        }
+        .card a {
+            text-decoration: none; color: inherit;
+        }
+        .empty {
+            border: 1px dashed var(--ba-border);
+            border-radius: var(--ba-radius);
+            padding: 18px;
+            color: var(--ba-muted);
+            text-align: center;
+        }
+        noscript {
+            display: block; margin: 16px 0; color: var(--ba-muted); font-size: 14px;
+        }
+    </style>
+</head>
+<body>
+    <main class="container" id="app">
+        <header>
+            <h1 class="page-title">Exercices à la barre</h1>
+            <p class="page-sub">Tous les mouvements réalisés avec une barre (barre fixe, barre olympique). Filtrez par muscle, difficulté et type.</p>
+        </header>
+
+        <!-- Recommandation: par défaut, filtre par groupe musculaire et tri A→Z.
+                 L'utilisateur peut changer le tri si besoin (muscle, difficulté, etc.). -->
+        <section class="toolbar" aria-label="Filtres">
+            <div class="toolbar-row cols-2">
+                <div class="field">
+                    <label for="search">Rechercher un exercice</label>
+                    <input class="input" id="search" type="search" placeholder="Ex: tractions, rowing, développé couché…" autocomplete="off" />
+                </div>
+                <div class="field">
+                    <label for="sort">Trier par</label>
+                    <select class="select" id="sort">
+                        <option value="name">Nom (A → Z)</option>
+                        <option value="muscle">Groupe musculaire</option>
+                        <option value="difficulty">Difficulté</option>
+                    </select>
+                </div>
+            </div>
+
+            <div class="toolbar-row">
+                <div class="field">
+                    <label>Muscles ciblés</label>
+                    <div class="chips" id="muscleChips" role="listbox" aria-label="Muscles">
+                        <!-- généré par JS -->
+                    </div>
+                </div>
+            </div>
+
+            <div class="toolbar-row cols-3">
+                <div class="field">
+                    <label for="difficulty">Difficulté</label>
+                    <select class="select" id="difficulty">
+                        <option value="">Toutes</option>
+                        <option>Débutant</option>
+                        <option>Intermédiaire</option>
+                        <option>Avancé</option>
+                    </select>
+                </div>
+                <div class="field">
+                    <label for="type">Type de barre</label>
+                    <select class="select" id="type">
+                        <option value="">Toutes</option>
+                        <option>Barre fixe</option>
+                        <option>Barre olympique</option>
+                    </select>
+                </div>
+                <div class="field">
+                    <label for="grip">Prise / variante</label>
+                    <select class="select" id="grip">
+                        <option value="">Toutes</option>
+                        <option value="pronation">Pronation</option>
+                        <option value="supination">Supination</option>
+                        <option value="neutre">Neutre</option>
+                        <option value="large">Prise large</option>
+                        <option value="serrée">Prise serrée</option>
+                        <option value="haltéro">Haltéro / power</option>
+                    </select>
+                </div>
+            </div>
+        </section>
+
+        <noscript>Astuce: activez JavaScript pour filtrer et trier les exercices.</noscript>
+
+        <div class="results-head">
+            <div class="results-count" id="count">0 exercice</div>
+        </div>
+
+        <section class="grid" id="grid" aria-live="polite">
+            <!-- cartes générées par JS -->
+        </section>
+
+        <div class="empty" id="empty" hidden>Aucun exercice ne correspond à vos filtres.</div>
+    </main>
+
+    <script>
+        // Données de base (exemples). Remplacez/complétez avec votre source de données.
+        const exercises = [
+            {
+                id: "tractions-pronation",
+                name: "Tractions — pronation",
+                muscles: ["dos", "biceps"],
+                prime: "dos",
+                difficulty: "Intermédiaire",
+                type: "Barre fixe",
+                grip: ["pronation","large"],
+                url: "#",
+                img: "",
+            },
+            {
+                id: "tractions-supination",
+                name: "Tractions — supination (chin-up)",
+                muscles: ["dos", "biceps"],
+                prime: "biceps",
+                difficulty: "Débutant",
+                type: "Barre fixe",
+                grip: ["supination","serrée"],
+                url: "#",
+                img: "",
+            },
+            {
+                id: "rowing-barre",
+                name: "Rowing à la barre",
+                muscles: ["dos","arrière d'épaule","biceps"],
+                prime: "dos",
+                difficulty: "Intermédiaire",
+                type: "Barre olympique",
+                grip: ["pronation","neutre"],
+                url: "#",
+                img: "",
+            },
+            {
+                id: "developpe-couche-barre",
+                name: "Développé couché (barre)",
+                muscles: ["pectoraux","triceps","épaules"],
+                prime: "pectoraux",
+                difficulty: "Intermédiaire",
+                type: "Barre olympique",
+                grip: ["large","haltéro"],
+                url: "#",
+                img: "",
+            },
+            {
+                id: "souleve-de-terre",
+                name: "Soulevé de terre (barre)",
+                muscles: ["ischios","dos","fessiers","avant-bras"],
+                prime: "ischios",
+                difficulty: "Avancé",
+                type: "Barre olympique",
+                grip: ["haltéro","neutre"],
+                url: "#",
+                img: "",
+            },
+            {
+                id: "squat-barre-arriere",
+                name: "Back squat (barre arrière)",
+                muscles: ["quadriceps","fessiers","ischios"],
+                prime: "quadriceps",
+                difficulty: "Intermédiaire",
+                type: "Barre olympique",
+                grip: ["haltéro"],
+                url: "#",
+                img: "",
+            },
+            {
+                id: "overhead-press",
+                name: "Développé militaire (barre)",
+                muscles: ["épaules","triceps","haut du dos"],
+                prime: "épaules",
+                difficulty: "Intermédiaire",
+                type: "Barre olympique",
+                grip: ["neutre","haltéro"],
+                url: "#",
+                img: "",
+            },
+            {
+                id: "hip-thrust-barre",
+                name: "Hip Thrust (barre)",
+                muscles: ["fessiers","ischios","quadriceps"],
+                prime: "fessiers",
+                difficulty: "Débutant",
+                type: "Barre olympique",
+                grip: [],
+                url: "#",
+                img: "",
+            }
+        ];
+
+        // Utils
+        const $ = (s, r=document) => r.querySelector(s);
+        const $$ = (s, r=document) => Array.from(r.querySelectorAll(s));
+        const slug = s => s.toLowerCase().normalize("NFD").replace(/[\u0300-\u036f]/g,"").replace(/[^a-z0-9]+/g,"-").replace(/(^-|-$)/g,"");
+
+        // UI elements
+        const gridEl = $("#grid");
+        const emptyEl = $("#empty");
+        const countEl = $("#count");
+        const sortEl = $("#sort");
+        const diffEl = $("#difficulty");
+        const typeEl = $("#type");
+        const gripEl = $("#grip");
+        const searchEl = $("#search");
+        const muscleChipsEl = $("#muscleChips");
+
+        // Build muscle chips from data
+        const allMuscles = Array.from(new Set(exercises.flatMap(e => e.muscles.map(m => slug(m)))));
+        const muscleMap = Object.fromEntries(
+            exercises.flatMap(e => e.muscles.map(m => [slug(m), m]))
+        );
+        const muscleOrder = [
+            "pectoraux","dos","epaules","biceps","triceps","abdominaux",
+            "quadriceps","ischios","fessiers","mollets","avant-bras","haut-du-dos","arriere-depaule"
+        ];
+        const sortedMuscles = allMuscles.sort((a,b) => {
+            const ia = muscleOrder.indexOf(a), ib = muscleOrder.indexOf(b);
+            if (ia !== -1 && ib !== -1) return ia - ib;
+            if (ia !== -1) return -1;
+            if (ib !== -1) return 1;
+            return (muscleMap[a] || a).localeCompare(muscleMap[b] || b, "fr");
+        });
+
+        function renderMuscleChips(active) {
+            muscleChipsEl.innerHTML = "";
+            const makeChip = (id, label, isActive) => {
+                const btn = document.createElement("button");
+                btn.type = "button";
+                btn.className = "chip" + (isActive ? " active" : "");
+                btn.dataset.muscle = id;
+                btn.setAttribute("role", "option");
+                btn.setAttribute("aria-pressed", String(isActive));
+                btn.textContent = label;
+                btn.addEventListener("click", () => {
+                    const currently = getState().muscle;
+                    const next = (currently === id) ? "" : id;
+                    setState({ muscle: next }, true);
+                });
+                return btn;
+            };
+            muscleChipsEl.appendChild(makeChip("", "Tous", !active));
+            for (const m of sortedMuscles) {
+                muscleChipsEl.appendChild(makeChip(m, muscleMap[m] || m, active === m));
+            }
+        }
+
+        // State in URL
+        function getState() {
+            const p = new URLSearchParams(location.search);
+            return {
+                q: p.get("q") || "",
+                sort: p.get("sort") || "name",
+                muscle: p.get("muscle") || "",
+                difficulty: p.get("difficulty") || "",
+                type: p.get("type") || "",
+                grip: p.get("grip") || "",
+            };
+        }
+        function setState(next, push=false) {
+            const st = { ...getState(), ...next };
+            const p = new URLSearchParams();
+            if (st.q) p.set("q", st.q);
+            if (st.sort && st.sort !== "name") p.set("sort", st.sort);
+            if (st.muscle) p.set("muscle", st.muscle);
+            if (st.difficulty) p.set("difficulty", st.difficulty);
+            if (st.type) p.set("type", st.type);
+            if (st.grip) p.set("grip", st.grip);
+            const url = `${location.pathname}${p.toString() ? "?" + p.toString() : ""}`;
+            if (push) history.pushState(st, "", url); else history.replaceState(st, "", url);
+            applyState(st);
+        }
+
+        function applyState(st) {
+            // Inputs -> UI
+            sortEl.value = st.sort;
+            diffEl.value = st.difficulty;
+            typeEl.value = st.type;
+            gripEl.value = st.grip;
+            searchEl.value = st.q;
+            renderMuscleChips(st.muscle);
+            // Data -> render
+            render();
+        }
+
+        // Filtering and sorting
+        function matches(e, st) {
+            if (st.muscle && !e.muscles.map(slug).includes(st.muscle)) return false;
+            if (st.difficulty && e.difficulty !== st.difficulty) return false;
+            if (st.type && e.type !== st.type) return false;
+            if (st.grip && !(e.grip || []).includes(st.grip)) return false;
+            if (st.q) {
+                const q = st.q.trim().toLowerCase();
+                const hay = [
+                    e.name, e.type, e.difficulty, e.prime,
+                    ...(e.muscles || []), ...(e.grip || [])
+                ].join(" ").toLowerCase();
+                if (!hay.includes(q)) return false;
+            }
+            return true;
+        }
+
+        function sortBy(list, key) {
+            const byName = (a,b) => a.name.localeCompare(b.name, "fr", { sensitivity:"base" });
+            if (key === "name") return list.sort(byName);
+            if (key === "muscle") {
+                return list.sort((a,b) => {
+                    const pa = slug(a.prime || a.muscles?.[0] || "");
+                    const pb = slug(b.prime || b.muscles?.[0] || "");
+                    const ia = muscleOrder.indexOf(pa), ib = muscleOrder.indexOf(pb);
+                    if (ia !== -1 || ib !== -1) {
+                        if (ia !== -1 && ib !== -1) return ia - ib;
+                        return ia !== -1 ? -1 : 1;
+                    }
+                    if (pa !== pb) return (pa || "").localeCompare(pb || "", "fr");
+                    return byName(a,b);
+                });
+            }
+            if (key === "difficulty") {
+                const order = { "Débutant": 0, "Intermédiaire": 1, "Avancé": 2 };
+                return list.sort((a,b) => (order[a.difficulty] ?? 9) - (order[b.difficulty] ?? 9) || byName(a,b));
+            }
+            return list.sort(byName);
+        }
+
+        // Rendering
+        function cardTemplate(e) {
+            const muscles = (e.muscles || []).join(", ");
+            const grips = (e.grip || []).join(" · ");
+            const img = e.img ? `<img src="${e.img}" alt="${e.name}" loading="lazy">` : `<span>Image</span>`;
+            return `
+                <article class="card" data-id="${e.id}">
+                    <a href="${e.url || '#'}" aria-label="${e.name}">
+                        <div class="thumb">${img}</div>
+                        <div class="card-body">
+                            <h3>${e.name}</h3>
+                            <div class="meta">
+                                <span>${e.type}</span>
+                                <span>•</span>
+                                <span>${e.difficulty}</span>
+                            </div>
+                            <div class="badges">
+                                <span class="badge">${e.prime || (e.muscles?.[0] || "")}</span>
+                                <span class="badge">${muscles}</span>
+                                ${grips ? `<span class="badge">${grips}</span>` : ""}
+                            </div>
+                        </div>
+                    </a>
+                </article>
+            `;
+        }
+
+        function render() {
+            const st = getState();
+            const filtered = exercises.filter(e => matches(e, st));
+            sortBy(filtered, st.sort);
+            gridEl.innerHTML = filtered.map(cardTemplate).join("");
+            countEl.textContent = `${filtered.length} ${filtered.length > 1 ? "exercices" : "exercice"}`;
+            emptyEl.hidden = filtered.length > 0;
+        }
+
+        // Events
+        sortEl.addEventListener("change", () => setState({ sort: sortEl.value }, true));
+        diffEl.addEventListener("change", () => setState({ difficulty: diffEl.value }, true));
+        typeEl.addEventListener("change", () => setState({ type: typeEl.value }, true));
+        gripEl.addEventListener("change", () => setState({ grip: gripEl.value }, true));
+
+        let searchT;
+        searchEl.addEventListener("input", () => {
+            clearTimeout(searchT);
+            searchT = setTimeout(() => setState({ q: searchEl.value }, false), 200);
+        });
+
+        window.addEventListener("popstate", () => applyState(getState()));
+
+        // Init
+        (function init() {
+            // If first load has no params, set defaults (tri par nom)
+            const st = getState();
+            renderMuscleChips(st.muscle);
+            applyState(st);
+        })();
+    </script>
+</body>
+</html>

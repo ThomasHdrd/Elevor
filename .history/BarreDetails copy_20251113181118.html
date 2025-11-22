@@ -1,0 +1,236 @@
+<style>
+
+/* =============== THEME BODYATLAS =============== */
+:root {
+    --orange: #ff9900;
+    --blue-night: #0A1A2F;
+    --anthracite: #1C1C1C;
+    --white: #ffffff;
+    --radius: 10px;
+    --text-light: #e8e8e8;
+}
+
+/* GLOBAL --------------------------------------- */
+body {
+    background: var(--blue-night);
+    color: var(--text-light);
+    margin: 0;
+    font-family: "Inter", sans-serif;
+    line-height: 1.5;
+}
+
+h1, h2, h3 {
+    color: var(--orange);
+    margin-top: 20px;
+}
+
+/* NAVBAR ---------------------------------------- */
+nav {
+    background: var(--anthracite);
+    padding: 10px 0;
+    border-bottom: 2px solid var(--orange);
+}
+
+.navbar img {
+    height: 55px;
+}
+
+.navbar ul {
+    list-style: none;
+    display: flex;
+    gap: 25px;
+}
+
+.navbar a {
+    color: var(--white);
+    text-decoration: none;
+    font-weight: 600;
+}
+
+.navbar .active span {
+    color: var(--orange);
+}
+
+/* SEPARATEUR ----------------------------------- */
+.header-separator {
+    border: none;
+    height: 2px;
+    background: var(--orange);
+    margin-top: 5px;
+}
+
+/* PRESENTATION --------------------------------- */
+.chest-presentation {
+    background: var(--anthracite);
+    padding: 25px;
+    margin: 25px;
+    border-radius: var(--radius);
+    box-shadow: 0 0 10px #0006;
+}
+
+.chest-presentation ul li {
+    margin-bottom: 10px;
+}
+
+/* ZONES IMAGES --------------------------------- */
+.zone-epaules-container {
+    text-align: center;
+    margin: 50px auto;
+}
+
+.zone-epaules-container img {
+    width: 280px;
+    max-width: 90%;
+    border-radius: var(--radius);
+    filter: drop-shadow(0 0 10px #000);
+}
+
+.zone-epaules-container p {
+    color: var(--white);
+    margin-top: 10px;
+}
+
+/* PASTILLES ------------------------------------ */
+.pastilles-epaules {
+    display: flex;
+    justify-content: center;
+    gap: 15px;
+    flex-wrap: wrap;
+    margin: 20px 0 40px 0;
+}
+
+.pastille {
+    background: var(--anthracite);
+    border: 2px solid var(--orange);
+    color: var(--white);
+    padding: 10px 15px;
+    border-radius: var(--radius);
+    cursor: pointer;
+    font-weight: 600;
+    transition: 0.2s;
+}
+
+.pastille:hover {
+    background: var(--orange);
+    color: #000;
+}
+
+.pastille.active {
+    background: var(--orange);
+    color: #000;
+}
+
+/* CONTENEURS DE ZONE ---------------------------- */
+.contenu-zone {
+    background: var(--anthracite);
+    margin: 25px;
+    padding: 25px;
+    border-radius: var(--radius);
+    box-shadow: 0 0 12px #0006;
+}
+
+/* LISTES / TEXTES ------------------------------ */
+.contenu-zone ul li {
+    margin-bottom: 8px;
+}
+
+/* FILTRES -------------------------------------- */
+.filtre-exo-haut {
+    display: flex;
+    align-items: center;
+    gap: 15px;
+    margin-bottom: 20px;
+}
+
+.btn-filtre-haut {
+    background: var(--anthracite);
+    border: 1px solid var(--orange);
+    color: var(--text-light);
+    padding: 8px 14px;
+    border-radius: var(--radius);
+    cursor: pointer;
+    transition: 0.2s;
+}
+
+.btn-filtre-haut.active,
+.btn-filtre-haut:hover {
+    background: var(--orange);
+    color: #000;
+}
+
+/* CARTES D'EXERCICE ---------------------------- */
+.grille-exo-haut {
+    display: grid;
+    grid-template-columns: repeat(auto-fit,minmax(250px,1fr));
+    gap: 25px;
+}
+
+.carte-exo-haut {
+    background: var(--anthracite);
+    border: 1px solid #333;
+    padding: 15px;
+    border-radius: var(--radius);
+    text-align: center;
+    transition: 0.25s;
+}
+
+.carte-exo-haut:hover {
+    transform: translateY(-5px);
+    border-color: var(--orange);
+}
+
+/* IMAGE EXO */
+.carte-exo-haut img {
+    width: 100%;
+    border-radius: var(--radius);
+    margin: 10px 0;
+}
+
+/* BADGES DIFFICULTÉ ----------------------------- */
+.badge-diff {
+    display: inline-block;
+    padding: 5px 10px;
+    border-radius: var(--radius);
+    font-size: 0.8rem;
+    font-weight: 700;
+    margin-bottom: 10px;
+}
+
+.diff-facile { background: #22c55e; }
+.diff-inter { background: #3b82f6; }
+.diff-avance { background: #ef4444; }
+
+/* BOUTON ACCES EXO ------------------------------ */
+.btn-acceder-exo {
+    margin-top: 10px;
+    background: var(--orange);
+    border: none;
+    padding: 10px;
+    border-radius: var(--radius);
+    cursor: pointer;
+    font-weight: 700;
+}
+
+.btn-acceder-exo:hover {
+    background: #ffb84d;
+}
+
+/* FOOTER --------------------------------------- */
+footer {
+    margin-top: 40px;
+    background: #000;
+    text-align: center;
+    padding: 25px;
+    border-top: 2px solid var(--orange);
+}
+
+.footer-logo {
+    width: 70px;
+}
+
+footer p {
+    color: var(--text-light);
+    font-size: 0.9rem;
+}
+
+</style>

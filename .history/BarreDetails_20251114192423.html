@@ -1,0 +1,822 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0"/>
+    <title>EXERCICES À LA BARRE</title>
+    <link rel="stylesheet" href="style.css"/>
+    <script src="script.js" defer></script>
+</head>
+
+<body>
+    <!-- NAV BAR -->
+    <div>
+        <nav>
+            <div class="navbar">
+                <img src="../../img/logo_white.png" alt="Logo">
+                <ul>
+                    <li><a href="../../index.html"><span>Accueil</span></a></li>
+                    <li><a href="../../musculation.html" class="active"><span>Musculation</span></a></li>
+                    <li><a href="../../programme.html"><span>Programme</span></a></li>
+                    <li><a href="../../favoris.html"><span>Favoris</span></a></li>
+                </ul>
+            </div>
+        </nav>
+        <hr class="header-separator">
+    </div>
+
+    <!-- Mobile hamburger menu -->
+    <button class="hamburger" aria-label="Ouvrir le menu" aria-controls="main-menu" aria-expanded="false">
+        <span></span><span></span><span></span>
+    </button>
+    <div class="menu-backdrop" hidden></div>
+
+    <!-- PRESENTATION -->
+    <div class="chest-presentation">
+        <h2>EXERCICES À LA BARRE</h2>
+        <p>
+            Retrouvez ici la plupart des exercices réalisables avec une barre (barre droite, EZ, guidée).
+            Utilisez la barre de recherche, les filtres par difficulté et groupe musculaire,
+            puis triez les résultats selon vos préférences.
+        </p>
+    </div>
+
+    <!-- EXERCICES BARRE -->
+    <section id="exercices-barre" class="exercices-recommandes">
+        <h2>TOUS LES EXERCICES À LA BARRE</h2>       
+
+        <div id="filtres-barre" class="exo-toolbar">
+    <!-- Ligne 1 : recherche -->
+    <div class="exo-toolbar-row exo-toolbar-row-top">
+        <div class="exo-toolbar-group exo-toolbar-group-full">
+            <input
+                type="search"
+                id="search-exo"
+                placeholder="Rechercher un exercice (nom, groupe)..."
+                aria-label="Rechercher un exercice"
+            />
+        </div>
+    </div>
+
+    <!-- Ligne 2 : groupe / difficulté / tri / reset -->
+    <div class="exo-toolbar-row exo-toolbar-row-main">
+                <!-- Difficulté (boutons) -->
+        <div class="exo-toolbar-group">
+            <label>Difficulté</label>
+            <div class="exo-diff-pills">
+                <button type="button" data-filtre="tous" class="btn-filtre-haut active">Toutes</button>
+                <button type="button" data-filtre="facile" class="btn-filtre-haut">Facile</button>
+                <button type="button" data-filtre="intermediaire" class="btn-filtre-haut">Intermédiaire</button>
+                <button type="button" data-filtre="avance" class="btn-filtre-haut">Avancé</button>
+            </div>
+        </div>
+
+        <!-- Groupe musculaire -->
+        <div class="exo-toolbar-group">
+            <label for="filtre-groupe">Groupe musculaire</label>
+            <select id="filtre-groupe" aria-label="Filtrer par groupe musculaire">
+                <option value="tous">Tous</option>
+                <option value="pectoraux">Pectoraux</option>
+                <option value="dos">Dos</option>
+                <option value="epaules">Épaules</option>
+                <option value="biceps">Biceps</option>
+                <option value="triceps">Triceps</option>
+                <option value="quadriceps">Quadriceps</option>
+                <option value="ischios">Ischios</option>
+                <option value="fessiers">Fessiers</option>
+                <option value="mollets">Mollets</option>
+                <option value="abdominaux">Abdominaux</option>
+                <option value="lombaires">Lombaires</option>
+                <option value="trapezes">Trapèzes</option>
+                <option value="avant-bras">Avant-bras</option>
+            </select>
+        </div>
+
+        <!-- Tri -->
+        <div class="exo-toolbar-group">
+            <label for="tri-select">Tri</label>
+            <select id="tri-select" aria-label="Trier les exercices">
+                <option value="az">A → Z</option>
+                <option value="za">Z → A</option>
+                <option value="groupe">Groupe musculaire</option>
+            </select>
+        </div>
+
+        <!-- Reset -->
+        <div class="exo-toolbar-group exo-toolbar-reset">
+            <label>&nbsp;</label>
+            <button type="button" id="btn-reset-filtres" class="reset-btn-orange">Réinitialiser</button>
+        </div>
+    </div>
+
+    <!-- Ligne 3 : compteur -->
+    <div class="exo-toolbar-meta">
+        <span id="exo-count">0 exercice</span>
+    </div>
+</div>
+
+        <!-- Grille des exercices -->
+        <div id="grille-barre" class="grille-exo-haut">
+            <!-- PECTORaux -->
+            <article class="carte-exo-haut" data-difficulte="intermediaire" data-groupe="pectoraux" data-nom="Développé couché barre">
+            <span class="titre-exo-haut">Développé couché (barre)</span>
+            <img src="img/gif/pectoraux/dev-couche-barre.gif" alt="développé couché barre">
+            <div>
+                <span class="badge-cible">Pectoraux</span>
+                <span class="badge-diff diff-inter">Intermédiaire</span>
+            </div>
+            <button type="button" class="btn-acceder-exo" onclick="location.href='barre/Pectoraux/DevCoucheBarre.html'">accéder a l'exercice</button>
+            </article>
+
+            <article class="carte-exo-haut" data-difficulte="intermediaire" data-groupe="pectoraux" data-nom="Développé incliné barre">
+            <span class="titre-exo-haut">Développé incliné (barre)</span>
+            <img src="img/gif/pectoraux/dev-incline-barre.gif" alt="développé incliné barre">
+            <div>
+                <span class="badge-muscle muscle-pectoraux">Pectoraux</span>
+                <span class="badge-diff diff-inter">Intermédiaire</span><span class="badge-cible">Pectoraux</span>
+            </div>
+            <button type="button" class="btn-acceder-exo" onclick="location.href='barre/Pectoraux/DevInclineBarre.html'">accéder a l'exercice</button>
+            </article>
+
+            <article class="carte-exo-haut" data-difficulte="intermediaire" data-groupe="pectoraux" data-nom="Développé décliné barre">
+            <span class="titre-exo-haut">Développé décliné (barre)</span>
+                <div>
+                    <span class="badge-cible">Pectoraux</span>
+                    <span class="badge-diff diff-inter">Intermédiaire</span>
+                </div>
+                <button type="button" class="btn-acceder-exo" onclick="location.href='barre/Pectoraux/DevDeclineBarre.html'">accéder a l'exercice</button>
+            </article>
+
+            <article class="carte-exo-haut" data-difficulte="facile" data-groupe="pectoraux" data-nom="Pullover barre">
+                <span class="titre-exo-haut">Pullover (barre)</span>
+                <img src="img/gif/pectoraux/pullover-barre.gif" alt="pullover barre">
+                <div>
+                    <span class="badge-cible">Pectoraux</span>
+                    <span class="badge-diff diff-facile">Facile</span>
+                </div>
+                <button type="button" class="btn-acceder-exo" onclick="location.href='barre/Pectoraux/PulloverBarre.html'">accéder a l'exercice</button>
+            </article>
+
+            <!-- DOS -->
+            <article class="carte-exo-haut" data-difficulte="intermediaire" data-groupe="dos" data-nom="Rowing barre">
+                <span class="titre-exo-haut">Rowing barre (pronation)</span>
+                <img src="img/gif/dos/rowing-barre.gif" alt="rowing barre pronation">
+                <div>
+                    <span class="badge-cible">Dos</span>
+                    <span class="badge-diff diff-inter">Intermédiaire</span>
+                </div>
+                <button type="button" class="btn-acceder-exo" onclick="location.href='barre/Dos/RowingBarrePronation.html'">accéder a l'exercice</button>
+            </article>
+
+            <article class="carte-exo-haut" data-difficulte="intermediaire" data-groupe="dos" data-nom="Rowing Yates barre">
+                <span class="titre-exo-haut">Rowing Yates (supination)</span>
+                <img src="img/gif/dos/rowing-yates.gif" alt="rowing yates barre">
+                <div>
+                    <span class="badge-cible">Dos</span>
+                    <span class="badge-diff diff-inter">Intermédiaire</span>
+                </div>
+                <button type="button" class="btn-acceder-exo" onclick="location.href='barre/Dos/RowingYates.html'">accéder a l'exercice</button>
+            </article>
+
+            <article class="carte-exo-haut" data-difficulte="avance" data-groupe="dos" data-nom="Pendlay row">
+                <span class="titre-exo-haut">Pendlay row (barre)</span>
+                <img src="img/gif/dos/pendlay-row.gif" alt="pendlay row barre">
+                <div>
+                    <span class="badge-cible">Dos</span>
+                    <span class="badge-diff diff-avance">Avancé</span>
+                </div>
+                <button type="button" class="btn-acceder-exo" onclick="location.href='barre/Dos/PendlayRow.html'">accéder a l'exercice</button>
+            </article>
+
+            <article class="carte-exo-haut" data-difficulte="avance" data-groupe="dos" data-nom="Soulevé de terre">
+                <span class="titre-exo-haut">Soulevé de terre (classique)</span>
+                <img src="img/gif/dos/souleve-de-terre.gif" alt="soulevé de terre barre">
+                <div>
+                    <span class="badge-cible">Dos</span>
+                    <span class="badge-diff diff-avance">Avancé</span>
+                </div>
+                <button type="button" class="btn-acceder-exo" onclick="location.href='barre/Dos/SouleveDeTerreClassique.html'">accéder a l'exercice</button>
+            </article>
+
+            <!-- EPAULES -->
+            <article class="carte-exo-haut" data-difficulte="intermediaire" data-groupe="epaules" data-nom="Développé militaire barre">
+                <span class="titre-exo-haut">Développé militaire (barre)</span>
+                <img src="img/gif/epaules/dev-militaire-barre.gif" alt="développé militaire barre">
+                <div>
+                    <span class="badge-cible">Épaules</span>
+                    <span class="badge-diff diff-inter">Intermédiaire</span>
+                </div>
+                <button type="button" class="btn-acceder-exo" onclick="location.href='barre/Epaules/DevMilitaireBarre.html'">accéder a l'exercice</button>
+            </article>
+
+            <article class="carte-exo-haut" data-difficulte="intermediaire" data-groupe="epaules" data-nom="Rowing menton barre">
+                <span class="titre-exo-haut">Rowing menton (barre)</span>
+                <img src="img/gif/epaules/rowing-menton-barre.gif" alt="rowing menton barre">
+                <div>
+                    <span class="badge-cible">Épaules</span>
+                    <span class="badge-diff diff-inter">Intermédiaire</span>
+                </div>
+                <button type="button" class="btn-acceder-exo" onclick="location.href='barre/Epaules/RowingMentonBarre.html'">accéder a l'exercice</button>
+            </article>
+
+            <!-- BICEPS -->
+            <article class="carte-exo-haut" data-difficulte="facile" data-groupe="biceps" data-nom="Curl barre droite">
+                <span class="titre-exo-haut">Curl (barre droite)</span>
+                <img src="img/gif/biceps/curl-barre-droite.gif" alt="curl barre droite">
+                <div>
+                    <span class="badge-cible">Biceps</span>
+                    <span class="badge-diff diff-facile">Facile</span>
+                </div>
+                <button type="button" class="btn-acceder-exo" onclick="location.href='barre/Biceps/CurlBarreDroite.html'">accéder a l'exercice</button>
+            </article>
+
+            <article class="carte-exo-haut" data-difficulte="facile" data-groupe="biceps" data-nom="Curl barre EZ">
+                <span class="titre-exo-haut">Curl (barre EZ)</span>
+                <img src="img/gif/biceps/curl-ez.gif" alt="curl barre EZ">
+                <div>
+                    <span class="badge-cible">Biceps</span>
+                    <span class="badge-diff diff-facile">Facile</span>
+                </div>
+                <button type="button" class="btn-acceder-exo" onclick="location.href='barre/Biceps/CurlBarreEZ.html'">accéder a l'exercice</button>
+            </article>
+
+            <article class="carte-exo-haut" data-difficulte="intermediaire" data-groupe="biceps" data-nom="Drag curl barre">
+                <span class="titre-exo-haut">Drag curl (barre)</span>
+                <img src="img/gif/biceps/drag-curl.gif" alt="drag curl barre">
+                <div>
+                    <span class="badge-cible">Biceps</span>
+                    <span class="badge-diff diff-inter">Intermédiaire</span>
+                </div>
+                <button type="button" class="btn-acceder-exo" onclick="location.href='barre/Biceps/DragCurlBarre.html'">accéder a l'exercice</button>
+            </article>
+
+            <!-- TRICEPS -->
+            <article class="carte-exo-haut" data-difficulte="intermediaire" data-groupe="triceps" data-nom="Barre au front">
+                <span class="titre-exo-haut">Barre au front (EZ)</span>
+                <img src="img/gif/triceps/barre-au-front.gif" alt="barre au front EZ">
+                <div>
+                    <span class="badge-cible">Triceps</span>
+                    <span class="badge-diff diff-inter">Intermédiaire</span>
+                </div>
+                <button type="button" class="btn-acceder-exo" onclick="location.href='barre/Triceps/BarreAuFrontEZ.html'">accéder a l'exercice</button>
+            </article>
+
+            <article class="carte-exo-haut" data-difficulte="intermediaire" data-groupe="triceps" data-nom="Développé couché prise serrée">
+                <span class="titre-exo-haut">Développé couché (prise serrée)</span>
+                <img src="img/gif/triceps/dev-couche-prise-serree.gif" alt="développé couché prise serrée">
+                <div>
+                    <span class="badge-cible">Triceps</span>
+                    <span class="badge-diff diff-inter">Intermédiaire</span>
+                </div>
+                <button type="button" class="btn-acceder-exo" onclick="location.href='barre/Triceps/DevCouchePriseSerree.html'">accéder a l'exercice</button>
+            </article>
+
+            <article class="carte-exo-haut" data-difficulte="avance" data-groupe="triceps" data-nom="Press français barre">
+                <span class="titre-exo-haut">Press français (barre)</span>
+                <img src="img/gif/triceps/press-francais-barre.gif" alt="press français barre">
+                <div>
+                    <span class="badge-cible">Triceps</span>
+                    <span class="badge-diff diff-avance">Avancé</span>
+                </div>
+                <button type="button" class="btn-acceder-exo" onclick="location.href='barre/Triceps/PressFrancaisBarre.html'">accéder a l'exercice</button>
+            </article>
+
+            <!-- JAMBES / QUADRICEPS -->
+            <article class="carte-exo-haut" data-difficulte="intermediaire" data-groupe="quadriceps" data-nom="Squat arrière barre">
+                <span class="titre-exo-haut">Squat arrière (barre)</span>
+                <img src="img/gif/jambes/squat-back-barre.gif" alt="squat arrière barre">
+                <div>
+                    <span class="badge-cible">Quadriceps</span>
+                    <span class="badge-diff diff-inter">Intermédiaire</span>
+                </div>
+                <button type="button" class="btn-acceder-exo" onclick="location.href='barre/Jambes/SquatBackBarre.html'">accéder a l'exercice</button>
+            </article>
+
+            <article class="carte-exo-haut" data-difficulte="avance" data-groupe="quadriceps" data-nom="Front squat barre">
+                <span class="titre-exo-haut">Front squat (barre)</span>
+                <img src="img/gif/jambes/front-squat-barre.gif" alt="front squat barre">
+                <div>
+                    <span class="badge-cible">Quadriceps</span>
+                    <span class="badge-diff diff-avance">Avancé</span>
+                </div>
+                <button type="button" class="btn-acceder-exo" onclick="location.href='barre/Jambes/FrontSquatBarre.html'">accéder a l'exercice</button>
+            </article>
+
+            <article class="carte-exo-haut" data-difficulte="intermediaire" data-groupe="quadriceps" data-nom="Fentes avant barre">
+                <span class="titre-exo-haut">Fentes avant (barre)</span>
+                <img src="img/gif/jambes/fentes-avant-barre.gif" alt="fentes avant barre">
+                <div>
+                    <span class="badge-cible">Quadriceps</span>
+                    <span class="badge-diff diff-inter">Intermédiaire</span>
+                </div>
+                <button type="button" class="btn-acceder-exo" onclick="location.href='barre/Jambes/FentesAvantBarre.html'">accéder a l'exercice</button>
+            </article>
+
+            <!-- ISCHIOS / FESSIERS / LOMBAIRES -->
+            <article class="carte-exo-haut" data-difficulte="intermediaire" data-groupe="ischios" data-nom="Soulevé de terre jambes tendues">
+                <span class="titre-exo-haut">Soulevé de terre jambes tendues</span>
+                <img src="img/gif/jambes/sdt-jambes-tendues.gif" alt="soulevé de terre jambes tendues">
+                <div>
+                    <span class="badge-cible">Ischios</span>
+                    <span class="badge-diff diff-inter">Intermédiaire</span>
+                </div>
+                <button type="button" class="btn-acceder-exo" onclick="location.href='barre/Jambes/SouleveJambesTendues.html'">accéder a l'exercice</button>
+            </article>
+
+            <article class="carte-exo-haut" data-difficulte="intermediaire" data-groupe="fessiers" data-nom="Hip thrust barre">
+                <span class="titre-exo-haut">Hip thrust (barre)</span>
+                <img src="img/gif/jambes/hip-thrust-barre.gif" alt="hip thrust barre">
+                <div>
+                    <span class="badge-cible">Fessiers</span>
+                    <span class="badge-diff diff-inter">Intermédiaire</span>
+                </div>
+                <button type="button" class="btn-acceder-exo" onclick="location.href='barre/Jambes/HipThrustBarre.html'">accéder a l'exercice</button>
+            </article>
+
+            <article class="carte-exo-haut" data-difficulte="intermediaire" data-groupe="lombaires" data-nom="Good morning barre">
+                <span class="titre-exo-haut">Good morning (barre)</span>
+                <img src="img/gif/dos/good-morning-barre.gif" alt="good morning barre">
+                <div>
+                    <span class="badge-cible">Lombaires</span>
+                    <span class="badge-diff diff-inter">Intermédiaire</span>
+                </div>
+                <button type="button" class="btn-acceder-exo" onclick="location.href='barre/Lombaires/GoodMorningBarre.html'">accéder a l'exercice</button>
+            </article>
+
+            <!-- MOLLETS -->
+            <article class="carte-exo-haut" data-difficulte="facile" data-groupe="mollets" data-nom="Mollets debout barre">
+                <span class="titre-exo-haut">Mollets debout (barre)</span>
+                <img src="img/gif/mollets/mollets-debout-barre.gif" alt="mollets debout barre">
+                <div>
+                    <span class="badge-cible">Mollets</span>
+                    <span class="badge-diff diff-facile">Facile</span>
+                </div>
+                <button type="button" class="btn-acceder-exo" onclick="location.href='barre/Mollets/MolletsDeboutBarre.html'">accéder a l'exercice</button>
+            </article>
+
+            <!-- ABDOS -->
+            <article class="carte-exo-haut" data-difficulte="avance" data-groupe="abdominaux" data-nom="Barbell roll-out">
+                <span class="titre-exo-haut">Barbell roll-out</span>
+                <img src="img/gif/abdominaux/barbell-rollout.gif" alt="barbell roll-out">
+                <div>
+                    <span class="badge-cible">Abdominaux</span>
+                    <span class="badge-diff diff-avance">Avancé</span> 
+                </div>
+                <button type="button" class="btn-acceder-exo" onclick="location.href='barre/Abdominaux/BarbellRollout.html'">accéder a l'exercice</button>
+            </article>
+
+            <!-- TRAPEZES -->
+            <article class="carte-exo-haut" data-difficulte="facile" data-groupe="trapezes" data-nom="Shrug barre">
+                <span class="titre-exo-haut">Shrugs (barre)</span>
+                <img src="img/gif/trapezes/shrug-barre.gif" alt="shrugs barre">
+                <div>
+                    <span class="badge-cible">Trapèzes</span>
+                    <span class="badge-diff diff-facile">Facile</span>
+                </div>
+                <button type="button" class="btn-acceder-exo" onclick="location.href='barre/Trapezes/ShrugsBarre.html'">accéder a l'exercice</button>
+            </article>
+
+            <!-- AVANT-BRAS -->
+            <article class="carte-exo-haut" data-difficulte="facile" data-groupe="avant-bras" data-nom="Wrist curl barre">
+                <span class="titre-exo-haut">Wrist curl (barre)</span>
+                <img src="img/gif/avant-bras/wrist-curl-barre.gif" alt="wrist curl barre">
+                <div>
+                    <span class="badge-cible">Avant-bras</span>
+                    <span class="badge-diff diff-facile">Facile</span>
+                </div>
+                <button type="button" class="btn-acceder-exo" onclick="location.href='barre/AvantBras/WristCurlBarre.html'">accéder a l'exercice</button>
+            </article>
+            <article class="carte-exo-haut" data-difficulte="facile" data-groupe="avant-bras" data-nom="Reverse wrist curl barre">
+                <span class="titre-exo-haut">Reverse wrist curl (barre)</span>
+                <img src="img/gif/avant-bras/reverse-wrist-curl-barre.gif" alt="reverse wrist curl barre">
+                <div>
+                    <span class="badge-cible">Avant-bras</span>
+                    <span class="badge-diff diff-facile">Facile</span>
+                </div>
+                <button type="button" class="btn-acceder-exo" onclick="location.href='barre/AvantBras/ReverseWristCurlBarre.html'">accéder a l'exercice</button>
+            </article>
+
+            <style>
+            .badge-cible{
+                display:inline-block;
+                background:#141414;
+                color:#e0e8f5;
+                padding:4px 10px;
+                margin: 10px 2px;
+                border-radius:15px;
+                font-size:12px;
+                vertical-align:middle;
+                border: 1px solid var(--ba-border-strong);
+                text-transform: uppercase;
+            }
+            </style>
+        </div>
+    </section>
+
+
+
+    <footer>
+        <div class="footer-content">
+            <img src="img/logo_white.png" alt="BodyAtlas logo" class="footer-logo">
+        </div>
+        <p>&copy; 2025 BodyAtlas. Tout droit réservés.</p>
+    </footer>
+</body>
+</html>
+
+
+
+
+<style>
+/* ============================ */
+/*        PALETTE & TOKENS      */
+/* ============================ */
+
+:root {
+    --ba-bg: #ffffff;
+    --ba-border-strong: rgba(0, 0, 0, 0.14);
+    --ba-text: #0f172a;
+    --ba-muted: #6b7280;
+
+    --ba-accent: #6366f1; /* Tous */
+    --ba-green: #16a34a;  /* Facile */
+    --ba-amber: #f59e0b;  /* Intermédiaire */
+    --ba-red: #ef4444;    /* Avancé */
+
+    --ctrl-h: 44px;
+    --radius: 14px;
+    --radius-pill: 999px;
+    --gap: 12px;
+}
+
+@media (prefers-color-scheme: dark) {
+    :root {
+        --ba-bg: #0b0f1a;
+        --ba-border-strong: rgba(255, 255, 255, 0.16);
+        --ba-text: #e5e7eb;
+        --ba-muted: #a1a1aa;
+    }
+}
+
+/* ============================ */
+/*   BARRE DE FILTRES BARRE    */
+/* ============================ */
+
+.exo-toolbar {
+    background: #111826;
+    border-radius: 16px;
+    border: 1px solid #1f2937;
+    padding: 18px 20px 12px;
+    display: flex;
+    flex-direction: column;
+    gap: 10px;
+    margin-bottom: 20px;
+}
+
+/* Panel spécifique à cette page */
+#filtres-barre {
+    position: sticky;
+    top: 0.5rem;
+    z-index: 8;
+    margin: 18px auto 22px;
+    padding: 16px clamp(12px, 2vw, 18px);
+    backdrop-filter: blur(8px);
+    -webkit-backdrop-filter: blur(8px);
+    max-width: 90%;
+}
+
+/* Layout lignes / groupes */
+
+.exo-toolbar-row {
+    display: flex;
+    flex-wrap: nowrap;
+    gap: 20px;
+    align-items: center;
+}
+
+.exo-toolbar-row-main .exo-toolbar-group {
+    flex: 1 1 0;
+}
+
+.exo-toolbar-row-main .exo-toolbar-reset {
+    flex: 0 0 auto;
+}
+
+.exo-toolbar-row-top {
+    margin-bottom: 4px;
+}
+
+.exo-toolbar-group {
+    display: flex;
+    flex-direction: column;
+    gap: 4px;
+    min-width: 170px;
+}
+
+.exo-toolbar-group-full {
+    flex: 1 1 100%;
+}
+
+.exo-toolbar-reset {
+    align-items: flex-end;
+}
+
+/* Label */
+
+.exo-toolbar-group label {
+    font-size: 13px;
+    color: #9ca3af;
+    text-align: left;
+    font-weight: 600;
+    padding-left: 5px;
+}
+
+/* ============================ */
+/*         CONTROLES            */
+/* ============================ */
+
+/* Base controls (search + select + reset) */
+
+#filtres-barre input[type="search"],
+#filtres-barre select,
+#btn-reset-filtres {
+    height: var(--ctrl-h);
+    border-radius: var(--radius);
+    border: 1px solid var(--ba-border-strong);
+    background: var(--ba-bg);
+    color: var(--ba-text);
+    padding: 0 14px;
+    font-size: 0.95rem;
+    line-height: 1;
+    transition:
+        border-color 0.2s ease,
+        box-shadow 0.2s ease,
+        background 0.2s ease,
+        transform 0.06s ease;
+    box-shadow: 0 1px 0 rgba(0, 0, 0, 0.02);
+}
+
+#filtres-barre input[type="search"]:hover,
+#filtres-barre select:hover {
+    border-color: #f59e0b;
+}
+
+#filtres-barre input[type="search"]:focus-visible,
+#filtres-barre select:focus-visible,
+#btn-reset-filtres:focus-visible,
+#filtres-barre .btn-filtre-haut:focus-visible {
+    outline: none;
+    box-shadow: 0 0 0 3px color-mix(in srgb, var(--ba-accent) 25%, transparent);
+    border-color: #f59e0b;
+}
+
+/* Recherche */
+
+#search-exo {
+    width: 100%;
+    min-width: 240px;
+    border-radius: 10px;
+    padding-left: 42px;
+    background:
+        url("data:image/svg+xml,%3Csvg width='20' height='20' viewBox='0 0 24 24' fill='none' xmlns='http://www.w3.org/2000/svg'%3E%3Ccircle cx='11' cy='11' r='7' stroke='%236b7280' stroke-width='2'/%3E%3Cpath d='M20 20L17 17' stroke='%236b7280' stroke-width='2' stroke-linecap='round'/%3E%3C/svg%3E")
+        no-repeat 14px center / 18px 18px,
+        var(--ba-bg);
+    font-size: 14px;
+}
+
+#search-exo::placeholder {
+    color: #4b5563;
+}
+
+#search-exo:focus {
+    outline: none;
+    border-color: #f59e0b;
+}
+
+/* Selects (groupe + tri) avec flèche custom */
+
+#filtre-groupe,
+#tri-select {
+    appearance: none;
+    -webkit-appearance: none;
+    -moz-appearance: none;
+
+    padding: 8px 40px 8px 12px;
+    border-radius: 10px;
+    border: 1px solid #1f2933;
+    background-color: #020617;
+    color: #65728d;
+    font-size: 14px;
+    min-width: 170px;
+
+    background-image: url("data:image/svg+xml,%3Csvg width='22' height='22' viewBox='0 0 24 24' xmlns='http://www.w3.org/2000/svg'%3E%3Cpath d='M7 10l5 5 5-5' fill='none' stroke='%236b7280' stroke-width='2' stroke-linecap='round'/%3E%3C/svg%3E");
+    background-repeat: no-repeat;
+    background-position: right 22px center;
+    background-size: 22px 22px;
+}
+
+#filtre-groupe:focus,
+#tri-select:focus {
+    outline: none;
+    border-color: #f59e0b;
+}
+
+/* ============================ */
+/*     DIFFICULTÉ (PILLS)      */
+/* ============================ */
+
+.exo-diff-pills {
+    display: inline-flex;
+    gap: 6px;
+    padding: 2px;
+}
+
+.btn-filtre-haut {
+    border: none;
+    background: transparent;
+    color: #e5e7eb;
+    padding: 6px 10px;
+    border-radius: 999px;
+    font-size: 13px;
+    cursor: pointer;
+    transition: background 0.15s, color 0.15s;
+}
+
+/* Version avancée dans la toolbar */
+
+#filtres-barre .btn-filtre-haut {
+    --btn-color: var(--ba-accent);
+    appearance: none;
+    border: 1px solid color-mix(in srgb, var(--btn-color) 45%, var(--ba-border-strong));
+    background: color-mix(in srgb, var(--btn-color) 10%, var(--ba-bg));
+    color: color-mix(in srgb, var(--btn-color) 70%, var(--ba-text));
+    border-radius: var(--radius-pill);
+    padding: 0 16px;
+    height: var(--ctrl-h);
+    display: inline-flex;
+    align-items: center;
+    gap: 8px;
+    font-weight: 700;
+    letter-spacing: 0.2px;
+    cursor: pointer;
+    transition:
+        background 0.2s ease,
+        color 0.2s ease,
+        border-color 0.2s ease,
+        transform 0.06s ease,
+        box-shadow 0.2s ease;
+    position: relative;
+    isolation: isolate;
+}
+
+#filtres-barre .btn-filtre-haut:hover {
+    background: color-mix(in srgb, var(--btn-color) 16%, var(--ba-bg));
+    border-color: color-mix(in srgb, var(--btn-color) 65%, var(--ba-border-strong));
+}
+
+#filtres-barre .btn-filtre-haut:active {
+    transform: translateY(1px);
+}
+
+/* Pastille colorée */
+
+#filtres-barre .btn-filtre-haut::before {
+    content: "";
+    width: 8px;
+    height: 8px;
+    border-radius: 999px;
+    background: var(--btn-color);
+    box-shadow: 0 0 0 3px color-mix(in srgb, var(--btn-color) 25%, transparent);
+}
+
+/* États actifs */
+
+.btn-filtre-haut:hover {
+    background: #f59e0b;
+}
+
+.btn-filtre-haut.active {
+    background: #f59e0b;
+    color: #111827;
+}
+
+#filtres-barre .btn-filtre-haut.active {
+    color: #fff;
+    background: var(--btn-color);
+    border-color: transparent;
+    box-shadow: 0 6px 16px color-mix(in srgb, var(--btn-color) 35%, transparent);
+}
+
+#filtres-barre .btn-filtre-haut.active::before {
+    background: #fff;
+    box-shadow: 0 0 0 3px color-mix(in srgb, #ffffff 30%, transparent);
+}
+
+/* Couleurs selon la difficulté */
+
+#filtres-barre .btn-filtre-haut[data-filtre="tous"]          { --btn-color: var(--ba-accent); }
+#filtres-barre .btn-filtre-haut[data-filtre="facile"]        { --btn-color: var(--ba-green); }
+#filtres-barre .btn-filtre-haut[data-filtre="intermediaire"] { --btn-color: var(--ba-amber); }
+#filtres-barre .btn-filtre-haut[data-filtre="avance"]        { --btn-color: var(--ba-red); }
+
+/* ============================ */
+/*         BOUTON RESET         */
+/* ============================ */
+
+.reset-btn-orange,
+#btn-reset-filtres.reset-btn-orange {
+    padding: 8px 14px;
+    border-radius: 999px;
+    border: 1px solid #f59e0b;
+    background: transparent;
+    color: #f59e0b;
+    font-size: 13px;
+    cursor: pointer;
+    white-space: nowrap;
+    transition: background 0.15s, color 0.15s, border-color 0.15s;
+}
+
+.reset-btn-orange:hover {
+    background: #f59e0b;
+    color: #111827;
+}
+
+#btn-reset-filtres {
+    background: linear-gradient(180deg, var(--ba-bg), color-mix(in srgb, var(--ba-bg) 80%, transparent));
+    color: var(--ba-muted);
+    font-weight: 600;
+    border-style: dashed;
+    border-color: var(--ba-border-strong);
+    cursor: pointer;
+    padding-inline: 16px;
+}
+
+#btn-reset-filtres:hover {
+    color: #0b0f1a;
+    background-color: #f59e0b;
+}
+
+#btn-reset-filtres:active {
+    transform: translateY(1px);
+}
+
+/* ============================ */
+/*      LIGNE MÉTA / BADGES    */
+/* ============================ */
+
+.exo-toolbar-meta {
+    margin-top: 4px;
+    font-size: 13px;
+    color: #9ca3af;
+}
+
+.badge-cible {
+    display: inline-block;
+    background: #141414;
+    color: #e0e8f5;
+    padding: 4px 10px;
+    margin: 10px 2px;
+    border-radius: 15px;
+    font-size: 12px;
+    vertical-align: middle;
+    border: 1px solid var(--ba-border-strong);
+    text-transform: uppercase;
+}
+
+/* ============================ */
+/*          RESPONSIVE          */
+/* ============================ */
+
+@media (max-width: 900px) {
+    .exo-toolbar-row-main {
+        flex-direction: column;
+        align-items: stretch;
+        gap: 12px;
+    }
+
+    .exo-toolbar-group,
+    #filtre-groupe,
+    #tri-select {
+        width: 100%;
+    }
+
+    .exo-diff-pills {
+        width: 100%;
+    }
+
+    .exo-toolbar-reset {
+        align-items: flex-start;
+    }
+}
+
+@media (max-width: 520px) {
+    :root { --ctrl-h: 40px; }
+    #filtres-barre { padding: 12px; }
+    #filtres-barre input[type="search"] { flex-basis: 100%; }
+    #filtre-groupe,
+    #tri-select {
+        min-width: 0;
+        flex: 1 1 180px;
+    }
+}
+</style>

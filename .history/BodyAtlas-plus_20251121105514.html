@@ -1,0 +1,255 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+  <meta charset="UTF-8" />
+  <title>BodyAtlas+ – Programmes premium personnalisés</title>
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <link rel="stylesheet" href="style.css" />
+</head>
+<body>
+
+<!-- HEADER -->
+<header>
+  <div class="header-inner">
+    <a href="index.html" class="logo">
+      <div class="logo-mark"><span>BA</span></div>
+      <div class="logo-text">BodyAtlas</div>
+    </a>
+
+    <nav id="main-nav">
+      <ul>
+        <li><a href="index.html">Accueil</a></li>
+        <li><a href="musculation.html">Musculation</a></li>
+        <li><a href="running.html">Running</a></li>
+        <li><a href="programmes.html" class="active">Programmes</a></li>
+      </ul>
+    </nav>
+
+    <button class="menu-toggle" id="menu-toggle" aria-label="Ouvrir le menu">
+      <span class="menu-bar"></span>
+      <span class="menu-bar"></span>
+      <span class="menu-bar"></span>
+    </button>
+
+    <div class="header-cta">
+      <button class="btn-small">Se connecter</button>
+      <button class="btn-small">Créer un compte</button>
+    </div>
+  </div>
+</header>
+
+<main>
+  <div class="shell">
+
+    <!-- HERO -->
+    <section class="hero">
+      <div>
+        <div class="hero-kicker">BodyAtlas+</div>
+        <h1>
+          Le niveau <span class="hero-highlight">premium</span>  
+          de tes programmes d'entraînement.
+        </h1>
+        <p class="hero-sub">
+          Profite de programmes intelligents, personnalisés et mis à jour automatiquement
+          selon ta progression, ta fatigue et ton objectif.  
+          BodyAtlas+ transforme ton entraînement en une expérience simple, efficace et durable.
+        </p>
+
+        <div class="hero-tags">
+          <span class="chip">Programmes personnalisés</span>
+          <span class="chip">Suivi intelligent</span>
+          <span class="chip">Muscu + Running</span>
+        </div>
+
+        <div style="display:flex;gap:10px;margin-top:16px;">
+          <button class="btn-cta"
+            onclick="document.getElementById('offres').scrollIntoView({behavior:'smooth'})">
+            <span>Voir les offres</span>
+            <span class="icon">→</span>
+          </button>
+          <button class="btn-cta btn-cta-secondary"
+            onclick="document.getElementById('features').scrollIntoView({behavior:'smooth'})">
+            <span>Ce que tu débloques</span>
+          </button>
+        </div>
+      </div>
+
+      <article class="hero-card">
+        <div class="hero-card-label">BodyAtlas+</div>
+        <div class="hero-card-main">
+          <div>
+            <h2>Une évolution de ta performance</h2>
+            <p class="hero-metric">
+              Plans ajustés automatiquement, gestion de la fatigue,
+              alternance muscu + running, et suivi intelligent.
+            </p>
+            <div class="hero-badge">
+              <span class="hero-badge-dot"></span> 100% personnalisé
+            </div>
+          </div>
+          <div class="hero-illustration"><span>+</span></div>
+        </div>
+        <div class="hero-card-footer">
+          <span>Optimisé pour ta progression • Adapté à ton temps • Ajusté en direct</span>
+          <div class="hero-progress"><span></span></div>
+        </div>
+      </article>
+    </section>
+
+    <!-- LES AVANTAGES -->
+    <section id="features" style="margin-top:48px;">
+      <h2 class="section-title">Pourquoi passer à BodyAtlas+ ?</h2>
+      <p class="section-caption">
+        Le niveau supérieur : un coaching intelligent, des mises à jour automatiques,
+        et un rendu professionnel sans prise de tête.
+      </p>
+
+      <div class="info-grid">
+        <div class="info-card">
+          <h3>Programmes personnalisés</h3>
+          <p>
+            Choisis ton matériel, ton niveau et ton objectif.  
+            Le programme s’adapte automatiquement.
+          </p>
+        </div>
+
+        <div class="info-card">
+          <h3>Suivi intelligent & ajustements</h3>
+          <p>
+            En retard ? Fatigué ? Progression rapide ?  
+            BodyAtlas ajuste la semaine suivante pour toi.
+          </p>
+        </div>
+
+        <div class="info-card">
+          <h3>Musculation + Running combinés</h3>
+          <p>
+            Plans hybrides uniques permettant de progresser en force, physique et cardio
+            sans surcharge.
+          </p>
+        </div>
+
+        <div class="info-card">
+          <h3>Accès aux programmes avancés</h3>
+          <p>
+            Cycles de force avancés, running performance,  
+            préparations spécifiques (semi, marathon, tests sportifs).
+          </p>
+        </div>
+      </div>
+    </section>
+
+    <!-- OFFRES -->
+    <section id="offres" style="margin-top:48px;">
+      <h2 class="section-title">Offres BodyAtlas+</h2>
+      <p class="section-caption">
+        Abonnement mensuel. Sans engagement. Résiliable en 2 clics.
+      </p>
+
+      <div class="grid">
+
+        <!-- OFFER 1 -->
+        <article class="card pricing-card">
+          <div class="card-body">
+            <h3 class="card-title">Starter</h3>
+            <p class="card-meta">
+              Le meilleur point de départ si tu veux une version améliorée des programmes classiques.
+            </p>
+            <div class="price-box">
+              <span class="price">9,99€</span>
+              <span class="price-period">/ mois</span>
+            </div>
+            <ul class="bullets-list">
+              <li>Plans musculation enrichis</li>
+              <li>Plans running enrichis</li>
+              <li>Conseils personnalisés</li>
+              <li>Suivi basique</li>
+            </ul>
+            <button class="btn-cta btn-pay">Choisir Starter</button>
+          </div>
+        </article>
+
+        <!-- OFFER 2 -->
+        <article class="card pricing-card">
+          <div class="card-body">
+            <h3 class="card-title">Pro</h3>
+            <p class="card-meta">
+              Idéal si tu veux progresser plus vite, avec des ajustements intelligents.
+            </p>
+            <div class="price-box">
+              <span class="price">19,99€</span>
+              <span class="price-period">/ mois</span>
+            </div>
+            <ul class="bullets-list">
+              <li>Tout dans Starter</li>
+              <li>Programmes personnalisés</li>
+              <li>Suivi intelligent (RPE + fatigue)</li>
+              <li>Mises à jour automatiques</li>
+              <li>Accès programmes avancés</li>
+            </ul>
+            <button class="btn-cta btn-pay">Choisir Pro</button>
+          </div>
+        </article>
+
+        <!-- OFFER 3 -->
+        <article class="card pricing-card highlight">
+          <div class="card-body">
+            <h3 class="card-title">Ultimate</h3>
+            <p class="card-meta">
+              Ton coach numérique complet.  
+              Pour ceux qui veulent le meilleur de BodyAtlas.
+            </p>
+            <div class="price-box">
+              <span class="price">29,99€</span>
+              <span class="price-period">/ mois</span>
+            </div>
+            <ul class="bullets-list">
+              <li>Toutes les fonctionnalités Pro</li>
+              <li>Plans hybrides muscu + running</li>
+              <li>Optimisation automatique du volume</li>
+              <li>Préparation d’objectifs spécifiques</li>
+              <li>Priorité support & nouveautés</li>
+            </ul>
+            <button class="btn-cta btn-pay">Choisir Ultimate</button>
+          </div>
+        </article>
+
+      </div>
+    </section>
+
+    <!-- CTA FINAL -->
+    <section style="margin-top:48px;margin-bottom:32px;text-align:center;">
+      <a href="programmes.html" class="btn-cta-full">
+        ← Retour aux programmes
+      </a>
+    </section>
+
+  </div>
+</main>
+
+<!-- FOOTER -->
+<footer>
+  <div class="footer-inner">
+    <div class="footer-logo">BodyAtlas – Learn · Move · Evolve.</div>
+    <div class="footer-meta">© <span id="year"></span> BodyAtlas. Tous droits réservés.</div>
+  </div>
+</footer>
+
+<script>
+  // année auto
+  document.getElementById('year').textContent = new Date().getFullYear();
+
+  // menu mobile
+  const toggle = document.getElementById('menu-toggle');
+  const nav = document.getElementById('main-nav');
+
+  if (toggle && nav) {
+    toggle.addEventListener('click', () => {
+      toggle.classList.toggle('is-open');
+      nav.classList.toggle('is-open');
+    });
+  }
+</script>
+
+</body>
+</html>

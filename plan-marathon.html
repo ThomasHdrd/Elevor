@@ -1,0 +1,244 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+  <meta charset="UTF-8" />
+  <title>BodyAtlas – Plan Marathon</title>
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <link rel="stylesheet" href="style.css" />
+</head>
+<body>
+<header>
+  <div class="header-inner">
+    <a href="index.html" class="logo">
+      <div class="logo-mark"><span>BA</span></div>
+      <div class="logo-text">BodyAtlas</div>
+    </a>
+    <nav id="main-nav">
+      <ul>
+        <li><a href="index.html">Accueil</a></li>
+        <li><a href="musculation.html">Musculation</a></li>
+        <li><a href="running.html" class="active">Running</a></li>
+        <li><a href="programmes.html">Programmes</a></li>
+      </ul>
+    </nav>
+    <button class="menu-toggle" id="menu-toggle" aria-label="Ouvrir le menu">
+      <span class="menu-bar"></span>
+      <span class="menu-bar"></span>
+      <span class="menu-bar"></span>
+    </button>
+    <div class="header-cta">
+      <button class="btn-small">Se connecter</button>
+      <button class="btn-small">Créer un compte</button>
+    </div>
+  </div>
+</header>
+
+<main>
+  <div class="shell">
+    <!-- HERO -->
+    <section class="hero">
+      <div>
+        <div class="hero-kicker">Plan running · Marathon</div>
+        <h1>
+          Préparer ton <span class="hero-highlight">marathon</span>  
+          sans transformer ta vie en plan d’entraînement militaire.
+        </h1>
+        <p class="hero-sub">
+          Plan sur 14–16 semaines, 4 sorties par semaine.  
+          Objectif : arriver sur la ligne de départ en forme, solide mentalement 
+          et prêt à gérer 42,195 km sans exploser au 30ᵉ.
+        </p>
+
+        <div class="hero-tags">
+          <span class="chip">Objectif : Marathon</span>
+          <span class="chip">14–16 semaines</span>
+          <span class="chip">4 sorties / semaine</span>
+        </div>
+      </div>
+
+      <!-- <article class="hero-card">
+        <div class="hero-card-label">Objectif principal</div>
+        <div class="hero-card-main">
+          <div>
+            <h2>Passer la ligne en maîtrisant ton effort</h2>
+            <p class="hero-metric">
+              Construire le volume, les sorties longues et la gestion d’allure
+              nécessaires pour finir ton marathon debout, pas en survie.
+            </p>
+            <div class="hero-badge">
+              <span class="hero-badge-dot"></span>
+              Sorties longues progressives & gestion de l’énergie
+            </div>
+          </div>
+          <div class="hero-illustration"><span>42K</span></div>
+        </div>
+        <div class="hero-card-footer">
+          <span>Volume hebdo : <strong>45–65 km</strong> selon les semaines.</span>
+          <div class="hero-progress"><span></span></div>
+        </div>
+      </article> -->
+    </section>
+
+    <!-- STRUCTURE -->
+    <section>
+      <h2 class="section-title">Structure des séances</h2>
+      <p class="section-caption">
+        Chaque semaine se construit autour de 4 blocs :  
+        footing facile, travail d’allure, fractionné/tempo et sortie longue.
+      </p>
+
+      <div class="info-grid">
+        <div class="info-card">
+          <h3>Footing facile</h3>
+          <p>
+            45–60 min en endurance fondamentale.  
+            Sert à accumuler des kilomètres “peu coûteux”.
+          </p>
+        </div>
+        <div class="info-card">
+          <h3>Travail d’allure marathon</h3>
+          <p>
+            Blocs de 20–40 min (ou fractionnés longs) à ton allure cible marathon.
+          </p>
+        </div>
+        <div class="info-card">
+          <h3>Fractionné / tempo</h3>
+          <p>
+            Intervalles plus rapides que l’allure marathon pour développer VO2max 
+            et rendre l’allure cible plus confortable.
+          </p>
+        </div>
+        <div class="info-card">
+          <h3>Sortie longue</h3>
+          <p>
+            90–150 min, avec du travail spécifique dans la seconde moitié du plan.
+          </p>
+        </div>
+      </div>
+    </section>
+
+    <!-- BLOCS DE SEMAINES -->
+    <section style="margin-top: 32px;">
+      <h2 class="section-title">Déroulé du plan par blocs</h2>
+
+      <div class="grid">
+        <!-- Semaines 1-4 -->
+        <article class="card">
+          <div class="card-body">
+            <h3 class="card-title">Semaines 1–4 · Base & volume</h3>
+            <p class="card-meta">
+              Tu poses les fondations : régularité & endurance.
+            </p>
+            <ul class="bullets-list">
+              <li><strong>Séance 1 :</strong> 45–50 min footing facile.</li>
+              <li><strong>Séance 2 :</strong> 8 × 400 m ou 10 × 1 min (RPE 7–8).</li>
+              <li><strong>Séance 3 :</strong> 45–60 min avec 10–15 min allure marathon.</li>
+              <li><strong>Séance 4 :</strong> Sortie longue 75–90 min.</li>
+            </ul>
+          </div>
+        </article>
+
+        <!-- Semaines 5-8 -->
+        <article class="card">
+          <div class="card-body">
+            <h3 class="card-title">Semaines 5–8 · Construction spécifique</h3>
+            <p class="card-meta">
+              Le volume long augmente et l’allure marathon s’installe.
+            </p>
+            <ul class="bullets-list">
+              <li><strong>Séance 1 :</strong> 50–60 min footing.</li>
+              <li><strong>Séance 2 :</strong> 5–6 × 1000 m (RPE 8) ou 4 × 2000 m tempo.</li>
+              <li><strong>Séance 3 :</strong> 2 × 20 min allure marathon (RPE 7–8).</li>
+              <li><strong>Séance 4 :</strong> Sortie longue 90–120 min.</li>
+            </ul>
+          </div>
+        </article>
+
+        <!-- Semaines 9-12 -->
+        <article class="card">
+          <div class="card-body">
+            <h3 class="card-title">Semaines 9–12 · Bloc clé marathon</h3>
+            <p class="card-meta">
+              Les plus grosses sorties longues et les plus gros blocs à allure cible.
+            </p>
+            <ul class="bullets-list">
+              <li><strong>Séance 1 :</strong> 60 min footing.</li>
+              <li><strong>Séance 2 :</strong> 6 × 1000 m ou 3 × 3000 m tempo.</li>
+              <li><strong>Séance 3 :</strong> 30–40 min allure marathon (d’un bloc ou en 2 × 20 min).</li>
+              <li><strong>Séance 4 :</strong> Sortie longue 120–150 min (certaines avec 30–40 min allure marathon en fin).</li>
+            </ul>
+          </div>
+        </article>
+
+        <!-- Semaines 13-16 -->
+        <article class="card">
+          <div class="card-body">
+            <h3 class="card-title">Semaines 13–16 · Affûtage & course</h3>
+            <p class="card-meta">
+              Tu réduis progressivement le volume pour arriver frais le jour J.
+            </p>
+            <ul class="bullets-list">
+              <li><strong>Séance 1 :</strong> 45–50 min footing.</li>
+              <li><strong>Séance 2 :</strong> rappels type 6 × 400 m (RPE 7–8).</li>
+              <li><strong>Séance 3 :</strong> 20–30 min allure marathon.</li>
+              <li><strong>Séance 4 :</strong> Sortie longue 90 min (J-14), puis 60–75 min (J-7).</li>
+            </ul>
+          </div>
+        </article>
+      </div>
+    </section>
+
+    <!-- CONSEILS -->
+    <section style="margin-top: 32px;">
+      <h2 class="section-title">Conseils spécifiques marathon</h2>
+      <div class="info-grid">
+        <div class="info-card">
+          <h3>Nutrition & hydratation</h3>
+          <p>
+            Teste gels, barres, eau et boisson iso durant les longues sorties.  
+            En course : commence à boire tôt, avant d’avoir soif.
+          </p>
+        </div>
+        <div class="info-card">
+          <h3>Gérer le mental après 30 km</h3>
+          <p>
+            Fractionne mentalement la fin en petits blocs (1 km, 5 min, un ravito à la fois).  
+            Rappelle-toi tes plus grosses séances réussies.
+          </p>
+        </div>
+        <div class="info-card">
+          <h3>Musculation & prévention</h3>
+          <p>
+            1 séance renfo full body + 1 courte séance gainage/jambes par semaine  
+            peuvent suffire pour limiter les blessures et tenir la distance.
+          </p>
+        </div>
+      </div>
+    </section>
+
+    <section style="margin-top: 32px;">
+      <a href="running.html" class="btn-cta-full">← Retour à la section running</a>
+    </section>
+  </div>
+</main>
+
+<footer>
+  <div class="footer-inner">
+    <div class="footer-logo">BodyAtlas – Learn · Move · Evolve.</div>
+    <div class="footer-meta">© <span id="year"></span> BodyAtlas. Tous droits réservés.</div>
+  </div>
+</footer>
+
+<script>
+  document.getElementById('year').textContent = new Date().getFullYear();
+  const toggle = document.getElementById('menu-toggle');
+  const nav = document.getElementById('main-nav');
+  if (toggle && nav) {
+    toggle.addEventListener('click', () => {
+      toggle.classList.toggle('is-open');
+      nav.classList.toggle('is-open');
+    });
+  }
+</script>
+</body>
+</html>

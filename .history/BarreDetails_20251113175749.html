@@ -1,0 +1,64 @@
+<div class="filter-bar">
+    
+    <div class="filter-group">
+        <label>Recherche</label>
+        <input type="text" id="searchInput" placeholder="Ex.: squat, dos, développé...">
+    </div>
+
+    <div class="filter-group">
+        <label>Groupe musculaire principal</label>
+        <div class="select-pill" id="filter-muscle">Tous</div>
+        <div class="pill-options" data-for="filter-muscle">
+            <button data-value="tous">Tous</button>
+            <button data-value="pectoraux">Pectoraux</button>
+            <button data-value="dos">Dos</button>
+            <button data-value="epaules">Épaules</button>
+            <button data-value="biceps">Biceps</button>
+            <button data-value="triceps">Triceps</button>
+            <button data-value="quadriceps">Quadriceps</button>
+            <button data-value="ischios">Ischios</button>
+            <button data-value="fessiers">Fessiers</button>
+            <button data-value="mollets">Mollets</button>
+        </div>
+    </div>
+
+    <div class="filter-group">
+        <label>Difficulté</label>
+        <div class="select-pill" id="filter-difficulty">Tous niveaux</div>
+        <div class="pill-options" data-for="filter-difficulty">
+            <button data-value="tous">Tous niveaux</button>
+            <button data-value="facile">Facile</button>
+            <button data-value="intermediaire">Intermédiaire</button>
+            <button data-value="avance">Avancé</button>
+        </div>
+    </div>
+
+    <div class="filter-group">
+        <label>Objectif</label>
+        <div class="select-pill" id="filter-goal">Tous</div>
+        <div class="pill-options" data-for="filter-goal">
+            <button data-value="tous">Tous</button>
+            <button data-value="force">Force</button>
+            <button data-value="hypertrophie">Hypertrophie</button>
+            <button data-value="endurance">Endurance</button>
+        </div>
+    </div>
+
+    <div class="filter-group">
+        <label>Tri</label>
+        <div class="select-pill" id="filter-sort">Pertinence</div>
+        <div class="pill-options" data-for="filter-sort">
+            <button data-value="pertinence">Pertinence</button>
+            <button data-value="a-z">A → Z</button>
+            <button data-value="z-a">Z → A</button>
+            <button data-value="diff-asc">Facile → Difficile</button>
+            <button data-value="diff-desc">Difficile → Facile</button>
+        </div>
+    </div>
+
+    <div class="filter-group">
+        <label>&nbsp;</label>
+        <button id="resetFilters" class="reset-btn">Réinitialiser</button>
+    </div>
+
+</div>

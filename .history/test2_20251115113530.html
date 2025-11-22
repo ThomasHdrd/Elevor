@@ -1,0 +1,1105 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+  <meta charset="UTF-8" />
+  <title>BodyAtlas – Musculation</title>
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+
+  <style>
+    /* =========
+       COLOR SYSTEM (Orange #FF7A00 based)
+       Inspiré d'associations type Wada : orange vif + bleu nuit + gris chaud
+       ========= */
+    :root {
+      --color-accent: #FF7A00;    /* Orange énergie */
+      --color-accent-soft: #FFB566;
+      --color-primary: #111827;   /* Bleu nuit/gris très foncé */
+      --color-primary-soft: #1F2937;
+      --color-bg: #050816;        /* Fond global */
+      --color-surface: #0B1120;   /* Cartes / panneaux */
+      --color-neutral-light: #F9FAFB;
+      --color-text: #E5E7EB;
+
+      --radius-lg: 18px;
+      --radius-md: 12px;
+      --shadow-soft: 0 14px 40px rgba(0, 0, 0, 0.45);
+      --transition-fast: 0.18s ease-out;
+    }
+
+    * {
+      box-sizing: border-box;
+      margin: 0;
+      padding: 0;
+    }
+
+    body {
+      font-family: system-ui, -apple-system, BlinkMacSystemFont, "Segoe UI", sans-serif;
+      background: radial-gradient(circle at top left, #111827 0, var(--color-bg) 55%);
+      color: var(--color-text);
+      min-height: 100vh;
+      display: flex;
+      flex-direction: column;
+    }
+
+    a {
+      color: inherit;
+      text-decoration: none;
+    }
+
+    img {
+      max-width: 100%;
+      display: block;
+    }
+
+    /* =========
+       HEADER
+       ========= */
+    header {
+      position: sticky;
+      top: 0;
+      z-index: 20;
+      backdrop-filter: blur(16px);
+      background: linear-gradient(to bottom, rgba(5, 8, 22, 0.98), rgba(5, 8, 22, 0.9));
+      border-bottom: 1px solid rgba(255, 255, 255, 0.04);
+    }
+
+    .header-inner {
+      max-width: 1360px;
+      margin: 0 auto;
+      padding: 14px 16px;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 20px;
+    }
+
+    .logo {
+      display: flex;
+      align-items: center;
+      gap: 10px;
+    }
+
+    .logo-mark {
+      width: 34px;
+      height: 34px;
+      border-radius: 999px;
+      background: conic-gradient(from 180deg at 50% 50%, var(--color-accent), var(--color-accent-soft), #FFE7C2, var(--color-accent));
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      box-shadow: 0 0 0 3px rgba(255, 122, 0, 0.35);
+    }
+
+    .logo-mark span {
+      font-weight: 800;
+      font-size: 18px;
+      color: #020617;
+    }
+
+    .logo-text {
+      font-weight: 700;
+      letter-spacing: 0.08em;
+      font-size: 14px;
+      text-transform: uppercase;
+    }
+
+    nav ul {
+      list-style: none;
+      display: flex;
+      gap: 14px;
+      font-size: 14px;
+    }
+
+    nav a {
+      padding: 6px 10px;
+      border-radius: 999px;
+      color: #e5e7eb;
+      transition: background var(--transition-fast), color var(--transition-fast);
+    }
+
+    nav a:hover {
+      background: rgba(249, 250, 251, 0.04);
+      color: #fff;
+    }
+
+    nav a.active {
+      background: rgba(255, 122, 0, 0.16);
+      color: var(--color-accent-soft);
+    }
+
+    .header-cta {
+      display: flex;
+      gap: 10px;
+    }
+
+    .btn-small {
+      padding: 7px 14px;
+      border-radius: 999px;
+      border: 1px solid rgba(156, 163, 175, 0.7);
+      font-size: 12px;
+      text-transform: uppercase;
+      letter-spacing: 0.08em;
+      background: rgba(15, 23, 42, 0.95);
+      cursor: pointer;
+      color: #f9fafb;
+      transition: background var(--transition-fast), border-color var(--transition-fast), transform var(--transition-fast);
+    }
+
+    .btn-small:hover {
+      background: #0f172a;
+      border-color: rgba(249, 250, 251, 0.7);
+      transform: translateY(-1px);
+    }
+
+    /* =========
+       LAYOUT
+       ========= */
+    main {
+      flex: 1;
+    }
+
+    .shell {
+      max-width: 1360px;         /* plus large qu'avant */
+      margin: 0 auto;
+      padding: 24px 16px 40px;   /* padding latéral réduit */
+    }
+
+    /* HERO */
+    .hero {
+      display: grid;
+      gap: 26px;
+      align-items: center;
+      margin-bottom: 32px;
+    }
+
+    .hero-kicker {
+      font-size: 12px;
+      text-transform: uppercase;
+      letter-spacing: 0.22em;
+      color: #f97316;
+      margin-bottom: 10px;
+    }
+
+    h1 {
+      font-size: clamp(28px, 5vw, 36px);
+      line-height: 1.15;
+      margin-bottom: 10px;
+    }
+
+    .hero-highlight {
+      color: var(--color-accent);
+    }
+
+    .hero-sub {
+      font-size: 14px;
+      color: #cbd5f5;
+      max-width: 520px;
+      margin-bottom: 18px;
+    }
+
+    .hero-tags {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 8px;
+    }
+
+    .chip {
+      font-size: 11px;
+      text-transform: uppercase;
+      letter-spacing: 0.14em;
+      padding: 6px 10px;
+      border-radius: 999px;
+      background: rgba(15, 23, 42, 0.92);
+      border: 1px solid rgba(156, 163, 175, 0.7);
+      color: #f9fafb;
+    }
+
+    .hero-card {
+      border-radius: var(--radius-lg);
+      background: radial-gradient(circle at top right, rgba(255, 181, 102, 0.32), var(--color-surface));
+      padding: 18px 18px 16px;
+      box-shadow: var(--shadow-soft);
+      position: relative;
+      overflow: hidden;
+    }
+
+    .hero-card::before {
+      content: "";
+      position: absolute;
+      inset: 0;
+      background: linear-gradient(120deg, rgba(255, 122, 0, 0.08), transparent 45%);
+      pointer-events: none;
+    }
+
+    .hero-card-label {
+      font-size: 11px;
+      text-transform: uppercase;
+      letter-spacing: 0.2em;
+      opacity: 0.86;
+      margin-bottom: 8px;
+      color: #fec89a;
+    }
+
+    .hero-card-main {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 16px;
+    }
+
+    .hero-card-main h2 {
+      font-size: 20px;
+      margin-bottom: 4px;
+    }
+
+    .hero-metric {
+      font-size: 11px;
+      opacity: 0.85;
+    }
+
+    .hero-badge {
+      font-size: 11px;
+      padding: 5px 9px;
+      border-radius: 999px;
+      border: 1px solid rgba(15, 23, 42, 0.7);
+      background: rgba(15, 23, 42, 0.96);
+      display: inline-flex;
+      align-items: center;
+      gap: 6px;
+      margin-top: 4px;
+    }
+
+    .hero-badge-dot {
+      width: 7px;
+      height: 7px;
+      border-radius: 999px;
+      background: var(--color-accent);
+      box-shadow: 0 0 0 4px rgba(255, 122, 0, 0.35);
+    }
+
+    .hero-illustration {
+      width: 120px;
+      height: 120px;
+      border-radius: 999px;
+      background: conic-gradient(from 200deg, var(--color-accent), var(--color-accent-soft), #ffe7c2, var(--color-accent));
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      position: relative;
+      isolation: isolate;
+    }
+
+    .hero-illustration::after {
+      content: "";
+      position: absolute;
+      inset: 20%;
+      border-radius: inherit;
+      background: radial-gradient(circle at 30% 20%, rgba(248, 250, 252, 0.8), rgba(15, 23, 42, 0.88));
+    }
+
+    .hero-illustration span {
+      position: relative;
+      font-size: 40px;
+      font-weight: 800;
+      color: #111827;
+      letter-spacing: 0.08em;
+    }
+
+    .hero-card-footer {
+      margin-top: 10px;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      font-size: 11px;
+      color: #e5e7eb;
+      gap: 10px;
+    }
+
+    .hero-progress {
+      flex: 1;
+      height: 5px;
+      border-radius: 999px;
+      background: rgba(15, 23, 42, 0.7);
+      overflow: hidden;
+    }
+
+    .hero-progress span {
+      display: block;
+      width: 72%;
+      height: 100%;
+      border-radius: inherit;
+      background: linear-gradient(to right, var(--color-accent), var(--color-accent-soft));
+    }
+
+    /* =========
+       FILTERS / TABS
+       ========= */
+    .toolbar {
+      margin-top: 10px;
+      margin-bottom: 18px;
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      justify-content: space-between;
+      gap: 12px;
+    }
+
+    .tab-group {
+      display: inline-flex;
+      background: rgba(15, 23, 42, 0.96);
+      border-radius: 999px;
+      padding: 4px;
+      border: 1px solid rgba(75, 85, 99, 0.8);
+    }
+
+    .tab {
+      border-radius: 999px;
+      padding: 7px 16px;
+      font-size: 12px;
+      text-transform: uppercase;
+      letter-spacing: 0.12em;
+      background: transparent;
+      border: none;
+      color: #e5e7eb;
+      cursor: pointer;
+      transition: background var(--transition-fast), color var(--transition-fast), transform var(--transition-fast);
+    }
+
+    .tab--active {
+      background: linear-gradient(135deg, var(--color-accent), var(--color-accent-soft));
+      color: #111827;
+      transform: translateY(-1px);
+    }
+
+    .search {
+      position: relative;
+      max-width: 260px;
+      flex: 1;
+      margin-left: auto;
+    }
+
+    .search input {
+      width: 100%;
+      padding: 9px 10px 9px 30px;
+      border-radius: 999px;
+      border: 1px solid rgba(75, 85, 99, 0.9);
+      background: rgba(15, 23, 42, 0.95);
+      color: #f9fafb;
+      font-size: 13px;
+      outline: none;
+      transition: border-color var(--transition-fast), box-shadow var(--transition-fast);
+    }
+
+    .search input::placeholder {
+      color: #9ca3af;
+    }
+
+    .search input:focus {
+      border-color: var(--color-accent);
+      box-shadow: 0 0 0 1px rgba(255, 122, 0, 0.6);
+    }
+
+    .search-icon {
+      position: absolute;
+      left: 10px;
+      top: 50%;
+      transform: translateY(-50%);
+      font-size: 13px;
+      opacity: 0.8;
+    }
+
+    /* =========
+       GRID / CARDS
+       ========= */
+    .section-title {
+      font-size: 18px;
+      margin-bottom: 8px;
+      margin-top: 6px;
+    }
+
+    .section-caption {
+      font-size: 13px;
+      color: #cbd5f5;
+      margin-bottom: 14px;
+    }
+
+    .grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fill, minmax(210px, 1fr));
+      gap: 16px;
+    }
+
+    .card {
+      background: radial-gradient(circle at top left, rgba(255, 122, 0, 0.16), var(--color-surface));
+      border-radius: var(--radius-md);
+      overflow: hidden;
+      box-shadow: 0 12px 30px rgba(1, 4, 12, 0.75);
+      border: 1px solid rgba(55, 65, 81, 0.9);
+      display: flex;
+      flex-direction: column;
+      min-height: 230px;
+      transition: transform var(--transition-fast), box-shadow var(--transition-fast), border-color var(--transition-fast);
+    }
+
+    .card:hover {
+      transform: translateY(-4px) translateZ(0);
+      box-shadow: 0 16px 42px rgba(0, 0, 0, 0.95);
+      border-color: rgba(255, 122, 0, 0.7);
+    }
+
+    .card-image {
+      position: relative;
+      overflow: hidden;
+      background: radial-gradient(circle at top, rgba(255, 181, 102, 0.3), #020617);
+    }
+
+    .card-image img {
+      width: 100%;
+      height: 130px;
+      object-fit: cover;
+      mix-blend-mode: screen;
+      opacity: 0.96;
+    }
+
+    .card-tag {
+      position: absolute;
+      left: 10px;
+      bottom: 10px;
+      padding: 4px 9px;
+      border-radius: 999px;
+      font-size: 10px;
+      text-transform: uppercase;
+      letter-spacing: 0.16em;
+      background: rgba(15, 23, 42, 0.96);
+      border: 1px solid rgba(249, 250, 251, 0.35);
+      color: #f9fafb;
+    }
+
+    .card-body {
+      padding: 12px 12px 12px;
+      display: flex;
+      flex-direction: column;
+      gap: 6px;
+      flex: 1;
+    }
+
+    .card-title {
+      font-size: 15px;
+      font-weight: 600;
+    }
+
+    .card-meta {
+      font-size: 12px;
+      color: #d1d5db;
+    }
+
+    .card-footer {
+      margin-top: auto;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 8px;
+      font-size: 11px;
+      color: #e5e7eb;
+    }
+
+    .btn-cta {
+      padding: 8px 12px;
+      border-radius: 999px;
+      border: none;
+      font-size: 11px;
+      text-transform: uppercase;
+      letter-spacing: 0.16em;
+      cursor: pointer;
+      background: linear-gradient(135deg, var(--color-accent), var(--color-accent-soft));
+      color: #111827;
+      display: inline-flex;
+      align-items: center;
+      gap: 6px;
+      white-space: nowrap;
+      transition: transform var(--transition-fast), box-shadow var(--transition-fast), filter var(--transition-fast);
+    }
+
+    .btn-cta:hover {
+      transform: translateY(-2px);
+      box-shadow: 0 10px 25px rgba(255, 122, 0, 0.55);
+      filter: brightness(1.05);
+    }
+
+    .btn-cta span.icon {
+      font-size: 14px;
+    }
+
+    .card-stats {
+      display: flex;
+      gap: 6px;
+      opacity: 0.9;
+    }
+
+    .pill {
+      padding: 4px 7px;
+      border-radius: 999px;
+      background: rgba(15, 23, 42, 0.96);
+      border: 1px solid rgba(75, 85, 99, 0.9);
+    }
+
+    /* =========
+       FOOTER
+       ========= */
+    footer {
+      border-top: 1px solid rgba(55, 65, 81, 0.8);
+      background: #020617;
+      margin-top: auto;
+    }
+
+    .footer-inner {
+      max-width: 1360px;
+      margin: 0 auto;
+      padding: 18px 16px 22px;
+      display: grid;
+      grid-template-columns: minmax(0, 2fr) minmax(0, 1.5fr);
+      gap: 18px;
+      font-size: 13px;
+      color: #9ca3af;
+    }
+
+    .footer-logo {
+      font-size: 13px;
+      margin-bottom: 6px;
+    }
+
+    .footer-links {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 12px;
+    }
+
+    .footer-links a {
+      color: #e5e7eb;
+      font-size: 13px;
+    }
+
+    .footer-meta {
+      text-align: right;
+      align-self: center;
+      font-size: 12px;
+      color: #6b7280;
+    }
+
+    /* =========
+       RESPONSIVE
+       ========= */
+    @media (max-width: 860px) {
+      .hero {
+        grid-template-columns: minmax(0, 1fr);
+      }
+      .hero-card {
+        order: -1;
+      }
+      nav ul {
+        display: none;
+      }
+    }
+
+    @media (max-width: 640px) {
+      .toolbar {
+        flex-direction: column;
+        align-items: stretch;
+      }
+      .search {
+        max-width: 100%;
+        margin-left: 0;
+      }
+
+      .footer-inner {
+        grid-template-columns: 1fr;
+        text-align: left;
+      }
+      .footer-meta {
+        text-align: left;
+      }
+    }
+  </style>
+</head>
+
+<body>
+  <!-- ===== HEADER ===== -->
+  <header>
+    <div class="header-inner">
+      <div class="logo">
+        <div class="logo-mark"><span>BA</span></div>
+        <div class="logo-text">BodyAtlas</div>
+      </div>
+
+      <nav aria-label="Navigation principale">
+        <ul>
+          <li><a href="#" aria-label="Accueil">Accueil</a></li>
+          <li><a href="#" aria-label="Programmes">Programmes</a></li>
+          <li><a href="musculation.html" class="active" aria-current="page">Musculation</a></li>
+          <li><a href="#" aria-label="Running">Running</a></li>
+          <li><a href="#" aria-label="À propos">À propos</a></li>
+        </ul>
+      </nav>
+
+      <div class="header-cta">
+        <button class="btn-small" type="button">Se connecter</button>
+        <button class="btn-small" type="button">Essai gratuit</button>
+      </div>
+    </div>
+  </header>
+
+  <!-- ===== MAIN ===== -->
+  <main>
+    <div class="shell">
+
+      <!-- HERO -->
+      <section class="hero">
+        <div>
+          <div class="hero-kicker">Atlas de la musculation</div>
+          <h1>
+            Tous les exercices, <span class="hero-highlight">par muscle</span> et
+            <span class="hero-highlight">par équipement</span>.
+          </h1>
+          <p class="hero-sub">
+            Explore les mouvements clés, visualise les muscles ciblés et accède à la fiche détaillée de chaque exercice.
+            Conçu pour t’aider à construire des séances efficaces et intelligentes.
+          </p>
+
+          <div class="hero-tags">
+            <span class="chip">Pectoraux</span>
+            <span class="chip">Dos</span>
+            <span class="chip">Épaules</span>
+            <span class="chip">Jambes</span>
+            <span class="chip">Triceps &amp; biceps</span>
+            <span class="chip">Abdominaux</span>
+          </div>
+        </div>
+
+        <!-- <aside class="hero-card" aria-label="Aperçu de progression">
+          <div class="hero-card-label">BodyAtlas • Musculation</div>
+          <div class="hero-card-main">
+            <div>
+              <h2>Plan musculaire complet</h2>
+              <p class="hero-metric">
+                Classe les exercices par groupe musculaire, niveau et matériel disponible.
+              </p>
+              <div class="hero-badge">
+                <span class="hero-badge-dot"></span>
+                <span>Progression guidée</span>
+              </div>
+            </div>
+
+            <div class="hero-illustration" aria-hidden="true">
+              <span>3D</span>
+            </div>
+          </div>
+          <div class="hero-card-footer">
+            <span>Atlas d’exercices complété</span>
+            <div class="hero-progress"><span></span></div>
+            <span>72%</span>
+          </div>
+        </aside> -->
+      </section>
+
+      <!-- TOOLBAR -->
+      <section class="toolbar" aria-label="Options d’affichage">
+        <div class="tab-group" role="tablist">
+          <button class="tab tab--active" role="tab" aria-selected="true" data-target="by-muscle">
+            Par muscle
+          </button>
+          <button class="tab" role="tab" aria-selected="false" data-target="by-equipment">
+            Par équipement
+          </button>
+        </div>
+
+        <div class="search" role="search">
+          <span class="search-icon">🔍</span>
+          <input
+            type="search"
+            id="search-input"
+            placeholder="Rechercher un exercice (ex : développé couché)"
+            aria-label="Rechercher un exercice" />
+        </div>
+      </section>
+
+      <!-- ===== VIEW: BY MUSCLE ===== -->
+      <section id="by-muscle" class="view view--active" aria-label="Exercices par muscle">
+        <h2 class="section-title">Muscles principaux</h2>
+        <p class="section-caption">
+          Choisis un groupe musculaire pour accéder à tous ses exercices et variantes :
+          barres, haltères, machines, poids du corps, et plus.
+        </p>
+
+        <div class="grid" id="grid-muscle">
+          <!-- PECTORAUX -->
+          <article class="card" data-tags="pectoraux pecs poitrine developpe couche machine incline barre halteres">
+            <div class="card-image">
+              <img src="https://images.pexels.com/photos/3837781/pexels-photo-3837781.jpeg?auto=compress&cs=tinysrgb&w=1000"
+                   alt="Illustration d’un exercice de pectoraux en salle de musculation" />
+              <span class="card-tag">Pectoraux</span>
+            </div>
+            <div class="card-body">
+              <h3 class="card-title">Pectoraux – Milieu &amp; haut de poitrine</h3>
+              <p class="card-meta">
+                Développé couché, incliné, écartés, variations haltères, guidées et poids du corps.
+              </p>
+              <div class="card-footer">
+                <div class="card-stats">
+                  <span class="pill">12+ exercices</span>
+                  <span class="pill">Débutant → avancé</span>
+                </div>
+                <a href="pectoraux.html" class="btn-cta">
+                  <span class="icon">⟶</span> Voir la fiche
+                </a>
+              </div>
+            </div>
+          </article>
+
+          <!-- DOS -->
+          <article class="card" data-tags="dos large tractions row rowing tirage barre poulie lombaires">
+            <div class="card-image">
+              <img src="https://images.pexels.com/photos/1552249/pexels-photo-1552249.jpeg?auto=compress&cs=tinysrgb&w=1000"
+                   alt="Illustration d’un exercice de dos avec barre" />
+              <span class="card-tag">Dos</span>
+            </div>
+            <div class="card-body">
+              <h3 class="card-title">Dos – Largeur &amp; épaisseur</h3>
+              <p class="card-meta">
+                Tractions, tirages poulie, rowings, extensions lombaires pour un dos complet.
+              </p>
+              <div class="card-footer">
+                <div class="card-stats">
+                  <span class="pill">15+ exercices</span>
+                  <span class="pill">Barre &amp; poulie</span>
+                </div>
+                <a href="dos.html" class="btn-cta">
+                  <span class="icon">⟶</span> Voir la fiche
+                </a>
+              </div>
+            </div>
+          </article>
+
+          <!-- EPAULES -->
+          <article class="card" data-tags="epaules deltoides lateral militaire overhead presse elevation oiseau">
+            <div class="card-image">
+              <img src="https://images.pexels.com/photos/1552104/pexels-photo-1552104.jpeg?auto=compress&cs=tinysrgb&w=1000"
+                   alt="Illustration d’un exercice pour les épaules" />
+              <span class="card-tag">Épaules</span>
+            </div>
+            <div class="card-body">
+              <h3 class="card-title">Épaules – Deltoïdes complets</h3>
+              <p class="card-meta">
+                Presses verticales, élévations latérales, oiseau, travail des trois faisceaux.
+              </p>
+              <div class="card-footer">
+                <div class="card-stats">
+                  <span class="pill">10+ exercices</span>
+                  <span class="pill">Prévention blessures</span>
+                </div>
+                <a href="epaules.html" class="btn-cta">
+                  <span class="icon">⟶</span> Voir la fiche
+                </a>
+              </div>
+            </div>
+          </article>
+
+          <!-- JAMBES -->
+          <article class="card" data-tags="jambes cuisses quadriceps ischios fessiers squat presse fente hack squat mollets">
+            <div class="card-image">
+              <img src="https://images.pexels.com/photos/1552242/pexels-photo-1552242.jpeg?auto=compress&cs=tinysrgb&w=1000"
+                   alt="Illustration d’un exercice de jambes à la presse" />
+              <span class="card-tag">Jambes</span>
+            </div>
+            <div class="card-body">
+              <h3 class="card-title">Jambes – Quadriceps, ischios, fessiers</h3>
+              <p class="card-meta">
+                Squat, presse, fentes, hip thrust et mollets debout/assise pour un bas du corps complet.
+              </p>
+              <div class="card-footer">
+                <div class="card-stats">
+                  <span class="pill">18+ exercices</span>
+                  <span class="pill">Force &amp; volume</span>
+                </div>
+                <a href="jambes.html" class="btn-cta">
+                  <span class="icon">⟶</span> Voir la fiche
+                </a>
+              </div>
+            </div>
+          </article>
+
+          <!-- BRAS -->
+          <article class="card" data-tags="bras biceps triceps curl barre haltere extension poulie dips">
+            <div class="card-image">
+              <img src="https://images.pexels.com/photos/2261477/pexels-photo-2261477.jpeg?auto=compress&cs=tinysrgb&w=1000"
+                   alt="Illustration d’un exercice pour les bras" />
+              <span class="card-tag">Bras</span>
+            </div>
+            <div class="card-body">
+              <h3 class="card-title">Bras – Biceps &amp; triceps</h3>
+              <p class="card-meta">
+                Curls, extensions poulie, dips et variantes pour cibler chaque chef musculaire.
+              </p>
+              <div class="card-footer">
+                <div class="card-stats">
+                  <span class="pill">14+ exercices</span>
+                  <span class="pill">Isolation ciblée</span>
+                </div>
+                <a href="bras.html" class="btn-cta">
+                  <span class="icon">⟶</span> Voir la fiche
+                </a>
+              </div>
+            </div>
+          </article>
+
+          <!-- ABDOMINAUX -->
+          <article class="card" data-tags="abdominaux abdos gainage core planche crunch relevé de jambes">
+            <div class="card-image">
+              <img src="https://images.pexels.com/photos/6456231/pexels-photo-6456231.jpeg?auto=compress&cs=tinysrgb&w=1000"
+                   alt="Illustration d’un exercice de gainage pour les abdominaux" />
+              <span class="card-tag">Abdominaux</span>
+            </div>
+            <div class="card-body">
+              <h3 class="card-title">Abdos &amp; core</h3>
+              <p class="card-meta">
+                Gainage, crunchs, relevés de jambes et rotations pour construire un tronc solide.
+              </p>
+              <div class="card-footer">
+                <div class="card-stats">
+                  <span class="pill">10+ exercices</span>
+                  <span class="pill">Poids du corps</span>
+                </div>
+                <a href="abdos.html" class="btn-cta">
+                  <span class="icon">⟶</span> Voir la fiche
+                </a>
+              </div>
+            </div>
+          </article>
+        </div>
+      </section>
+
+      <!-- ===== VIEW: BY EQUIPMENT ===== -->
+      <section id="by-equipment" class="view" aria-label="Exercices par équipement" hidden>
+        <h2 class="section-title">Équipement disponible</h2>
+        <p class="section-caption">
+          Commence par ce que tu as sous la main : barre, haltères, machines guidées ou simple poids du corps.
+          BodyAtlas te propose les meilleurs exercices pour chaque configuration.
+        </p>
+
+        <div class="grid" id="grid-equipment">
+          <!-- BARRE LIBRE -->
+          <article class="card" data-tags="barre libre developpe couche squat rowing soulevé terre">
+            <div class="card-image">
+              <img src="https://images.pexels.com/photos/1552103/pexels-photo-1552103.jpeg?auto=compress&cs=tinysrgb&w=1000"
+                   alt="Barre de musculation chargée sur un rack" />
+              <span class="card-tag">Barre libre</span>
+            </div>
+            <div class="card-body">
+              <h3 class="card-title">Barre libre</h3>
+              <p class="card-meta">
+                Exercices polyarticulaires lourds : développé couché, squat, rowing, soulevé de terre, overhead press.
+              </p>
+              <div class="card-footer">
+                <div class="card-stats">
+                  <span class="pill">Force maximale</span>
+                </div>
+                <a href="equipement-barre.html" class="btn-cta">
+                  <span class="icon">⟶</span> Voir les exercices
+                </a>
+              </div>
+            </div>
+          </article>
+
+          <!-- HALTÈRES -->
+          <article class="card" data-tags="halteres haltere unilatéral dumbbell flye curl press fente">
+            <div class="card-image">
+              <img src="https://images.pexels.com/photos/6695778/pexels-photo-6695778.jpeg?auto=compress&cs=tinysrgb&w=1000"
+                   alt="Rangée d’haltères dans une salle de sport" />
+              <span class="card-tag">Haltères</span>
+            </div>
+            <div class="card-body">
+              <h3 class="card-title">Haltères</h3>
+              <p class="card-meta">
+                Travail unilatéral, amplitude optimisée et corrections des déséquilibres musculaires.
+              </p>
+              <div class="card-footer">
+                <div class="card-stats">
+                  <span class="pill">Polyvalence maximale</span>
+                </div>
+                <a href="equipement-haltere.html" class="btn-cta">
+                  <span class="icon">⟶</span> Voir les exercices
+                </a>
+              </div>
+            </div>
+          </article>
+
+          <!-- MACHINES GUIDÉES -->
+          <article class="card" data-tags="machine guidée presse tirage poulie leg extension pec deck">
+            <div class="card-image">
+              <img src="https://images.pexels.com/photos/949132/pexels-photo-949132.jpeg?auto=compress&cs=tinysrgb&w=1000"
+                   alt="Machines guidées dans une salle de musculation" />
+              <span class="card-tag">Machines guidées</span>
+            </div>
+            <div class="card-body">
+              <h3 class="card-title">Machines guidées</h3>
+              <p class="card-meta">
+                Idéal pour les débutants, la sécurité et l’isolation précise d’un muscle sans gérer l’équilibre.
+              </p>
+              <div class="card-footer">
+                <div class="card-stats">
+                  <span class="pill">Contrôle &amp; sécurité</span>
+                </div>
+                <a href="equipement-machines.html" class="btn-cta">
+                  <span class="icon">⟶</span> Voir les exercices
+                </a>
+              </div>
+            </div>
+          </article>
+
+          <!-- POIDS DU CORPS -->
+          <article class="card" data-tags="poids du corps maison street workout pompe traction squat fente">
+            <div class="card-image">
+              <img src="https://images.pexels.com/photos/4397830/pexels-photo-4397830.jpeg?auto=compress&cs=tinysrgb&w=1000"
+                   alt="Athlète réalisant des exercices au poids du corps" />
+              <span class="card-tag">Poids du corps</span>
+            </div>
+            <div class="card-body">
+              <h3 class="card-title">Poids du corps</h3>
+              <p class="card-meta">
+                Pompes, tractions, dips, squats, gainage… entraînement minimaliste mais ultra efficace, en salle ou à la maison.
+              </p>
+              <div class="card-footer">
+                <div class="card-stats">
+                  <span class="pill">Sans matériel</span>
+                </div>
+                <a href="equipement-poids-du-corps.html" class="btn-cta">
+                  <span class="icon">⟶</span> Voir les exercices
+                </a>
+              </div>
+            </div>
+          </article>
+
+          <!-- KETTLEBELLS -->
+          <article class="card" data-tags="kettlebell swing goblet snatch clean">
+            <div class="card-image">
+              <img src="https://images.pexels.com/photos/3927387/pexels-photo-3927387.jpeg?auto=compress&cs=tinysrgb&w=1000"
+                   alt="Kettlebell posée au sol dans une salle d’entraînement" />
+              <span class="card-tag">Kettlebells</span>
+            </div>
+            <div class="card-body">
+              <h3 class="card-title">Kettlebells</h3>
+              <p class="card-meta">
+                Swings, goblet squat, snatch et clean pour le développement de la puissance et du cardio.
+              </p>
+              <div class="card-footer">
+                <div class="card-stats">
+                  <span class="pill">Puissance &amp; explosivité</span>
+                </div>
+                <a href="equipement-kettlebell.html" class="btn-cta">
+                  <span class="icon">⟶</span> Voir les exercices
+                </a>
+              </div>
+            </div>
+          </article>
+
+          <!-- CABLE / POULIE -->
+          <article class="card" data-tags="poulie cable tirage extension triceps cross over">
+            <div class="card-image">
+              <img src="https://images.pexels.com/photos/4164761/pexels-photo-4164761.jpeg?auto=compress&cs=tinysrgb&w=1000"
+                   alt="Station à poulies dans une salle de sport" />
+              <span class="card-tag">Poulies &amp; câbles</span>
+            </div>
+            <div class="card-body">
+              <h3 class="card-title">Stations à poulies</h3>
+              <p class="card-meta">
+                Tension continue idéale pour les finitions : cross-over, tirage triceps, biceps, deltoïdes postérieurs.
+              </p>
+              <div class="card-footer">
+                <div class="card-stats">
+                  <span class="pill">Tension continue</span>
+                </div>
+                <a href="equipement-poulies.html" class="btn-cta">
+                  <span class="icon">⟶</span> Voir les exercices
+                </a>
+              </div>
+            </div>
+          </article>
+        </div>
+      </section>
+    </div>
+  </main>
+
+  <!-- ===== FOOTER ===== -->
+  <footer>
+    <div class="footer-inner">
+      <div>
+        <div class="footer-logo">BodyAtlas · Atlas visuel de la musculation</div>
+        <p>Comprends comment chaque mouvement sollicite ton corps, et construis des séances adaptées à ton niveau.</p>
+        <div class="footer-links" aria-label="Liens secondaires">
+          <a href="#">Centre d’aide</a>
+          <a href="#">Contact</a>
+          <a href="#">Mentions légales</a>
+          <a href="#">Confidentialité</a>
+        </div>
+      </div>
+      <div class="footer-meta">
+        <div>© <span id="year"></span> BodyAtlas. Tous droits réservés.</div>
+        <div>Palette inspirée du “Dictionary of Color Combinations”.</div>
+      </div>
+    </div>
+  </footer>
+
+  <!-- ===== JAVASCRIPT ===== -->
+  <script>
+    // Utilitaires DOM
+    const $ = (selector, scope = document) => scope.querySelector(selector);
+    const $$ = (selector, scope = document) => Array.from(scope.querySelectorAll(selector));
+
+    // Année dynamique dans le footer
+    $('#year').textContent = new Date().getFullYear();
+
+    // Gestion des onglets (Par muscle / Par équipement)
+    const tabs = $$('.tab');
+    const views = $$('.view');
+
+    tabs.forEach(tab => {
+      tab.addEventListener('click', () => {
+        const targetId = tab.dataset.target;
+
+        tabs.forEach(t => t.classList.remove('tab--active'));
+        tab.classList.add('tab--active');
+
+        views.forEach(view => {
+          const isTarget = view.id === targetId;
+          view.hidden = !isTarget;
+          view.classList.toggle('view--active', isTarget);
+        });
+      });
+    });
+
+    // Recherche filtrante sur toutes les cartes visibles
+    const searchInput = $('#search-input');
+
+    const filterCards = () => {
+      const query = searchInput.value.trim().toLowerCase();
+      const activeView = $('.view--active') || $('#by-muscle');
+      const cards = $$('.card', activeView);
+
+      cards.forEach(card => {
+        const tags = (card.dataset.tags || '').toLowerCase();
+        const title = $('.card-title', card).textContent.toLowerCase();
+        const match = !query || tags.includes(query) || title.includes(query);
+        card.style.display = match ? '' : 'none';
+      });
+    };
+
+    searchInput.addEventListener('input', filterCards);
+
+    // Au changement d’onglet on relance le filtre pour la nouvelle vue
+    tabs.forEach(tab => {
+      tab.addEventListener('click', () => {
+        setTimeout(filterCards, 0);
+      });
+    });
+  </script>
+</body>
+</html>

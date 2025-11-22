@@ -1,0 +1,142 @@
+<html>
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>BodyAtlas</title>
+    <link rel="stylesheet" href="style.css">
+    <script src="../../script.js" defer></script>
+
+<body>
+    <!-- NAV BAR -->
+     <div>
+        <nav>
+            <div class="navbar">
+                <img src="img/logo_white.png" alt="Logo">
+                <ul>
+                    <li><a href="index.html" class="active"><span>Accueil</span></a></li>
+                    <li><a href="musculation.html"><span>Musculation</span></a></li>
+                    <li><a href="programme.html"><span>Programme</span></a></li>
+                    <li><a href="favoris.html"><span>Favoris</span></a></li>
+                </ul>
+            </div>
+        </nav>
+        <hr class="header-separator">
+    </div>
+
+    <!-- Mobile hamburger menu -->
+    <button class="hamburger" aria-label="Ouvrir le menu" aria-controls="main-menu" aria-expanded="false">
+        <span></span><span></span><span></span>
+    </button>
+    <div class="menu-backdrop" hidden></div>
+
+
+    <!-- PRESENTATION -->
+    <div class="presentation">
+        <img src="img/background.png" alt="BodyAtlas image" class="image-bg">
+
+        <div class="presentation-content">
+            <h1>
+                <span class="titre">BIENVENUE SUR</span> <span class="titre-orange">BODYATLAS</span>
+            </h1>
+            <p class="texte">VOTRE CORPS, VOS OBJECTIFS, VOTRE GUIDE</p>
+            <div class="orange-box">LANCEZ VOUS DÈS AUJOURD’HUI ET ATTEIGNEZ VOTRE OBJECTIF</div>
+        </div>
+    </div>
+
+
+    <!-- GRILLE -->
+     <div>
+        <p class="presentation-text">
+            BodyAtlas est né d’une passion : celle du corps en mouvement. Nous croyons que chaque personne mérite un outil clair, 
+            intelligent et motivant pour progresser à son rythme, dans le respect de son anatomie et de ses objectifs.</p>
+            <br>
+
+            <ul class="presentation-mission">Mission : 
+                <li>Offrir une plateforme complète multisport</li>
+                <li>Rendre le savoir anatomique accessible</li>
+                <li>Créer une vraie communauté de progression</li>
+            </ul>
+        
+    </div>
+
+     <div class="muscle-grid">
+
+        <div class="chest-card">
+            <img src="img/Muscle/pec.png" alt="chest">
+            <h3>PECTORAUX</h3>
+            <button class="explorer-btn" onclick="location.href='PectorauxDetails.html'">
+                <span class="arrow">►</span>
+                <span class="text">EXPLORER</span>
+                <span class="arrow">◄</span>
+            </button>
+        </div>
+
+        <div class="back-card">
+            <img src="img/Muscle/dos.png" alt="dos">
+            <h3>DOS</h3>
+            <button class="explorer-btn" onclick="location.href='DosDetails.html'">
+                <span class="arrow">►</span>
+                <span class="text">EXPLORER</span>
+                <span class="arrow">◄</span>
+            </button>
+        </div>
+
+        <div class="legs-card">
+            <img src="img/Muscle/jambes.png" alt="jambes">
+            <h3>JAMBES</h3>
+            <button class="explorer-btn" onclick="location.href='JambesDetails.html'">
+                <span class="arrow">►</span>
+                <span class="text">EXPLORER</span>
+                <span class="arrow">◄</span>
+            </button>
+        </div>
+
+        <div class="biceps-card">
+            <img src="img/Muscle/biceps.png" alt="biceps">
+            <h3>BICEPS</h3>
+            <button class="explorer-btn" onclick="location.href='BicepsDetails.html'">
+                <span class="arrow">►</span>
+                <span class="text">EXPLORER</span>
+                <span class="arrow">◄</span>
+            </button>
+        </div>
+
+        <div class="triceps-card">
+            <img src="img/Muscle/triceps.png" alt="triceps">
+            <h3>TRICEPS</h3>
+            <button class="explorer-btn" onclick="location.href='TricepsDetails.html'">
+                <span class="arrow">►</span>
+                <span class="text">EXPLORER</span>
+                <span class="arrow">◄</span>
+            </button>
+        </div>
+
+        <div class="shoulders-card">
+            <img src="img/Muscle/epaules.png" alt="epaules">
+            <h3>ÉPAULES</h3>
+            <button class="explorer-btn" onclick="location.href='EpaulesDetails.html'">
+                <span class="arrow">►</span>
+                <span class="text">EXPLORER</span>
+                <span class="arrow">◄</span>
+            </button>
+        </div>
+
+        <div class="abs-card">
+            <img src="img/Muscle/abdos.png" alt="abdos">
+            <h3>ABDOS</h3>
+            <button class="explorer-btn" onclick="location.href='AbdosDetails.html'">
+                <span class="arrow">►</span>
+                <span class="text">EXPLORER</span>
+                <span class="arrow">◄</span>
+            </button>
+        </div>
+    </div>
+
+    <footer>
+        <div class="footer-content">
+            <img src="img/logo_white.png" alt="BodyAtlas logo" class="footer-logo">
+        </div>
+        <p>&copy; 2025 BodyAtlas. Tout droit réservés.</p>
+    </footer>
+</body>
+</html>

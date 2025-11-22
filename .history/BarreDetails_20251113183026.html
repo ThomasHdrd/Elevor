@@ -1,0 +1,499 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <title>BodyAtlas — Barre · Détails</title>
+    <style>
+        :root{
+            --bleu-nuit:#0A1A2F;
+            --anthracite:#1C1C1C;
+            --orange:#ff9900;
+            --txt:#E8EDF5;
+            --muted:#A7B0BF;
+            --radius:10px;
+        }
+        *{box-sizing:border-box}
+        html,body{margin:0;padding:0;background:var(--bleu-nuit);color:var(--txt);font:15px/1.5 system-ui,-apple-system,Segoe UI,Roboto,Ubuntu,"Helvetica Neue","Noto Sans",Arial}
+        a{color:var(--orange);text-decoration:none}
+        .container{max-width:1200px;margin:0 auto;padding:24px}
+        header h1{margin:0 0 6px;font-size:28px;letter-spacing:.3px}
+        header p{margin:0;color:var(--muted)}
+        .panel{
+            background:var(--anthracite);
+            border:1px solid rgba(255,255,255,.06);
+            border-radius:var(--radius);
+            padding:16px;
+            margin:18px 0;
+        }
+        .panel h3{margin:0 0 8px;font-size:16px;color:var(--orange);font-weight:700}
+        .tips{display:grid;gap:8px}
+        .tips li{color:#c9d3e3}
+        .controls{display:grid;gap:14px}
+        .controls .row{display:flex;flex-wrap:wrap;gap:10px;align-items:center}
+        .label{color:var(--muted);font-weight:600;margin-right:8px}
+        .chipset{display:flex;flex-wrap:wrap;gap:8px}
+        .chip{
+            position:relative;
+            display:inline-flex;align-items:center;gap:8px;
+            background:#0f223d; /* bleu nuit + */
+            border:1px solid rgba(255,255,255,.08);
+            color:#dbe6f7;
+            padding:8px 12px;border-radius:var(--radius);
+            cursor:pointer;user-select:none;transition:.2s ease;
+        }
+        .chip:hover{border-color:rgba(255,255,255,.18);transform:translateY(-1px)}
+        .chip input{position:absolute;inset:0;opacity:0;cursor:pointer}
+        .chip input:checked + .dot{background:var(--orange);box-shadow:0 0 0 3px rgba(255,153,0,.12)}
+        .dot{width:10px;height:10px;border-radius:50%;background:#334a6a;transition:.2s}
+        select,button.reset{
+            background:#0f223d;color:#dbe6f7;border:1px solid rgba(255,255,255,.08);
+            border-radius:var(--radius);padding:10px 12px;outline:none
+        }
+        select:hover,button.reset:hover{border-color:rgba(255,255,255,.18)}
+        button.reset{cursor:pointer}
+        .meta{display:flex;justify-content:space-between;align-items:center;margin-top:8px;color:var(--muted)}
+        .grid{
+            display:grid;
+            grid-template-columns:repeat(auto-fit,minmax(240px,1fr));
+            gap:14px;margin:18px 0 40px;
+        }
+        .card{
+            background:var(--anthracite);
+            border:1px solid rgba(255,255,255,.06);
+            border-radius:var(--radius);
+            padding:14px;
+            transition:.2s ease;
+        }
+        .card:hover{transform:translateY(-3px);box-shadow:0 8px 24px rgba(0,0,0,.25);border-color:rgba(255,255,255,.12)}
+        .card h4{margin:0 0 6px;font-size:17px;letter-spacing:.2px}
+        .subtitle{margin:0 0 10px;color:#b9c6da;font-size:13px}
+        .tags{display:flex;flex-wrap:wrap;gap:6px;margin-bottom:10px}
+        .tag{
+            font-size:11px;padding:4px 8px;border-radius:999px;
+            border:1px solid rgba(255,255,255,.1);color:#dbe6f7;background:#0f223d
+        }
+        .tag.orange{border-color:rgba(255,153,0,.45);color:#ffd9a6;background:rgba(255,153,0,.08)}
+        .card ul{margin:10px 0 0 16px;padding:0}
+        .card li{color:#c9d3e3;margin:4px 0}
+        .footer-note{color:var(--muted);font-size:13px}
+        /* difficulty color hint */
+        .diff-facile{background:rgba(92,214,92,.08);border-color:rgba(92,214,92,.35);color:#c8f3c8}
+        .diff-intermediaire{background:rgba(255,153,0,.08);border-color:rgba(255,153,0,.45);color:#ffd9a6}
+        .diff-avance{background:rgba(255,77,77,.08);border-color:rgba(255,77,77,.35);color:#ffc1c1}
+    </style>
+</head>
+<body>
+    <div class="container">
+        <header>
+            <h1><span style="color:#ff9900">Barre</span> — Détails des exercices</h1>
+            <p>Tous les exercices réalisables avec une barre. Filtrez par difficulté et groupe musculaire, triez selon vos besoins.</p>
+        </header>
+
+        <section class="panel">
+            <h3>Conseils généraux à la barre</h3>
+            <ul class="tips">
+                <li>Prise adaptée au ciblage: supination/serrée pour les biceps, pronation/large pour le dos et pectoraux, neutre quand possible pour l’avant-bras et la stabilité.</li>
+                <li>Épaule “emballée”, cage stable; poignets alignés, trajectoire contrôlée proche du corps quand c’est pertinent (row, deadlift).</li>
+                <li>Amplitude maîtrisée, tempo régulier; évitez l’élan et respectez votre mobilité.</li>
+                <li>Charge adaptée au schéma moteur; sécurisez avec serre-colliers et crochets/spotter selon l’exercice.</li>
+            </ul>
+        </section>
+
+        <section class="panel controls" aria-label="Filtres et tri">
+            <div class="row">
+                <span class="label">Difficulté:</span>
+                <div class="chipset" id="diffChips">
+                    <label class="chip">
+                        <input type="checkbox" value="facile" />
+                        <span class="dot"></span><span>Facile</span>
+                    </label>
+                    <label class="chip">
+                        <input type="checkbox" value="intermediaire" />
+                        <span class="dot"></span><span>Intermédiaire</span>
+                    </label>
+                    <label class="chip">
+                        <input type="checkbox" value="avance" />
+                        <span class="dot"></span><span>Avancé</span>
+                    </label>
+                </div>
+            </div>
+            <div class="row">
+                <span class="label">Groupe musculaire:</span>
+                <div class="chipset" id="groupChips">
+                    <label class="chip">
+                        <input type="checkbox" value="pectoraux" />
+                        <span class="dot"></span><span>Pectoraux</span>
+                    </label>
+                    <label class="chip">
+                        <input type="checkbox" value="dos" />
+                        <span class="dot"></span><span>Dos</span>
+                    </label>
+                    <label class="chip">
+                        <input type="checkbox" value="jambes" />
+                        <span class="dot"></span><span>Jambes</span>
+                    </label>
+                    <label class="chip">
+                        <input type="checkbox" value="epaules" />
+                        <span class="dot"></span><span>Épaules</span>
+                    </label>
+                    <label class="chip">
+                        <input type="checkbox" value="bras" />
+                        <span class="dot"></span><span>Bras</span>
+                    </label>
+                    <label class="chip">
+                        <input type="checkbox" value="fessiers" />
+                        <span class="dot"></span><span>Fessiers</span>
+                    </label>
+                    <label class="chip">
+                        <input type="checkbox" value="abdominaux" />
+                        <span class="dot"></span><span>Abdominaux</span>
+                    </label>
+                    <label class="chip">
+                        <input type="checkbox" value="trapezes" />
+                        <span class="dot"></span><span>Trapèzes</span>
+                    </label>
+                </div>
+            </div>
+            <div class="row">
+                <span class="label">Tri:</span>
+                <select id="sortSelect" aria-label="Tri">
+                    <option value="alpha-asc">Alphabétique (A → Z)</option>
+                    <option value="alpha-desc">Alphabétique (Z → A)</option>
+                    <option value="diff-asc">Difficulté (facile → avancé)</option>
+                    <option value="diff-desc">Difficulté (avancé → facile)</option>
+                </select>
+                <button class="reset" id="resetBtn" type="button">Réinitialiser</button>
+            </div>
+            <div class="meta">
+                <div id="count"></div>
+                <div>Style: premium • clean • sportif</div>
+            </div>
+        </section>
+
+        <section class="grid" id="exerciseGrid" aria-live="polite">
+            <!-- Pectoraux -->
+            <article class="card" data-name="Développé couché barre" data-difficulty="intermediaire" data-groups="pectoraux,epaules,bras">
+                <h4>Développé couché barre</h4>
+                <p class="subtitle">Pectoraux • Intermédiaire</p>
+                <div class="tags">
+                    <span class="tag orange diff-intermediaire">Intermédiaire</span>
+                    <span class="tag">Prise: moyenne / pronation</span>
+                </div>
+                <ul>
+                    <li>Scapulas serrées, pieds ancrés, trajectoire en légère courbe.</li>
+                    <li>Avant-bras verticaux au milieu du mouvement.</li>
+                    <li>Toucher-poitrine contrôlé, sans rebond.</li>
+                </ul>
+            </article>
+
+            <article class="card" data-name="Développé incliné barre" data-difficulty="intermediaire" data-groups="pectoraux,epaules,bras">
+                <h4>Développé incliné barre</h4>
+                <p class="subtitle">Pectoraux (haut) • Intermédiaire</p>
+                <div class="tags">
+                    <span class="tag orange diff-intermediaire">Intermédiaire</span>
+                    <span class="tag">Inclinaison: 15–30°</span>
+                </div>
+                <ul>
+                    <li>Angle modéré pour cibler le haut des pectoraux.</li>
+                    <li>Poignets neutres, barre sous le menton/haut poitrine.</li>
+                </ul>
+            </article>
+
+            <!-- Dos -->
+            <article class="card" data-name="Rowing barre buste penché" data-difficulty="intermediaire" data-groups="dos,epaules,bras">
+                <h4>Rowing barre buste penché</h4>
+                <p class="subtitle">Dos • Intermédiaire</p>
+                <div class="tags">
+                    <span class="tag orange diff-intermediaire">Intermédiaire</span>
+                    <span class="tag">Prise: pronation/medium</span>
+                </div>
+                <ul>
+                    <li>Charnière de hanches, dos neutre, gainage fort.</li>
+                    <li>Tirez les coudes vers les hanches, barre proche du corps.</li>
+                </ul>
+            </article>
+
+            <article class="card" data-name="Rowing Yates" data-difficulty="intermediaire" data-groups="dos,bras">
+                <h4>Rowing Yates</h4>
+                <p class="subtitle">Dos (bas/épaisseur) • Intermédiaire</p>
+                <div class="tags">
+                    <span class="tag orange diff-intermediaire">Intermédiaire</span>
+                    <span class="tag">Prise: supination/serrée</span>
+                </div>
+                <ul>
+                    <li>Buste plus relevé, traction vers le nombril.</li>
+                    <li>Gardez la courbure lombaire naturelle.</li>
+                </ul>
+            </article>
+
+            <article class="card" data-name="Tirage menton barre" data-difficulty="intermediaire" data-groups="epaules,trapezes,bras">
+                <h4>Tirage menton à la barre</h4>
+                <p class="subtitle">Épaules/Trapèzes • Intermédiaire</p>
+                <div class="tags">
+                    <span class="tag orange diff-intermediaire">Intermédiaire</span>
+                    <span class="tag">Prise: serrée à moyenne</span>
+                </div>
+                <ul>
+                    <li>Élevez les coudes haut, barre proche du corps.</li>
+                    <li>Amplitude sans douleur à l’épaule, contrôle en bas.</li>
+                </ul>
+            </article>
+
+            <!-- Jambes / Fessiers / Dos lourds -->
+            <article class="card" data-name="Soulevé de terre classique" data-difficulty="avance" data-groups="jambes,dos,fessiers">
+                <h4>Soulevé de terre classique</h4>
+                <p class="subtitle">Jambes/Dos/Fessiers • Avancé</p>
+                <div class="tags">
+                    <span class="tag orange diff-avance">Avancé</span>
+                    <span class="tag">Prise: mixte/over-under ou hook</span>
+                </div>
+                <ul>
+                    <li>Barre collée aux tibias; poussez le sol, ne “tirez” pas.</li>
+                    <li>Colonne neutre, coudes tendus, verrouillage hanches en fin.</li>
+                </ul>
+            </article>
+
+            <article class="card" data-name="Soulevé de terre sumo" data-difficulty="avance" data-groups="jambes,fessiers,dos">
+                <h4>Soulevé de terre sumo</h4>
+                <p class="subtitle">Jambes/Fessiers • Avancé</p>
+                <div class="tags">
+                    <span class="tag orange diff-avance">Avancé</span>
+                    <span class="tag">Pieds larges, mains serrées</span>
+                </div>
+                <ul>
+                    <li>Genoux ouverts, buste plus vertical.</li>
+                    <li>Gardez la barre au-dessus du milieu du pied.</li>
+                </ul>
+            </article>
+
+            <article class="card" data-name="Back squat" data-difficulty="avance" data-groups="jambes,fessiers">
+                <h4>Squat arrière (Back squat)</h4>
+                <p class="subtitle">Jambes/Fessiers • Avancé</p>
+                <div class="tags">
+                    <span class="tag orange diff-avance">Avancé</span>
+                    <span class="tag">Barre: high bar / low bar</span>
+                </div>
+                <ul>
+                    <li>Tronc gainé, genoux suivent les orteils.</li>
+                    <li>Profondeur contrôlée, trajectoire verticale de la barre.</li>
+                </ul>
+            </article>
+
+            <article class="card" data-name="Front squat" data-difficulty="avance" data-groups="jambes,fessiers,abdominaux">
+                <h4>Front squat</h4>
+                <p class="subtitle">Jambes/Fessiers • Avancé</p>
+                <div class="tags">
+                    <span class="tag orange diff-avance">Avancé</span>
+                    <span class="tag">Rack clean/croisé</span>
+                </div>
+                <ul>
+                    <li>Coudes hauts, buste vertical, appui milieu du pied.</li>
+                    <li>Gardez la barre “posée” sur les deltoïdes.</li>
+                </ul>
+            </article>
+
+            <article class="card" data-name="Good morning barre" data-difficulty="avance" data-groups="jambes,dos,fessiers">
+                <h4>Good morning barre</h4>
+                <p class="subtitle">Ischios/Lombaires • Avancé</p>
+                <div class="tags">
+                    <span class="tag orange diff-avance">Avancé</span>
+                    <span class="tag">Charnière de hanches</span>
+                </div>
+                <ul>
+                    <li>Léger fléchi de genoux, colonne neutre.</li>
+                    <li>Remontez en poussant les hanches vers l’avant.</li>
+                </ul>
+            </article>
+
+            <article class="card" data-name="Fentes marche barre" data-difficulty="intermediaire" data-groups="jambes,fessiers">
+                <h4>Fentes marchées à la barre</h4>
+                <p class="subtitle">Jambes/Fessiers • Intermédiaire</p>
+                <div class="tags">
+                    <span class="tag orange diff-intermediaire">Intermédiaire</span>
+                    <span class="tag">Grand pas, tronc gainé</span>
+                </div>
+                <ul>
+                    <li>Genou avant suit l’axe du pied.</li>
+                    <li>Descente contrôlée, poussée à travers le talon.</li>
+                </ul>
+            </article>
+
+            <article class="card" data-name="Hip thrust barre" data-difficulty="intermediaire" data-groups="fessiers,jambes">
+                <h4>Hip thrust barre</h4>
+                <p class="subtitle">Fessiers • Intermédiaire</p>
+                <div class="tags">
+                    <span class="tag orange diff-intermediaire">Intermédiaire</span>
+                    <span class="tag">Pad de protection conseillé</span>
+                </div>
+                <ul>
+                    <li>Pieds à 90° au lockout, bassin en rétroversion en haut.</li>
+                    <li>Pause marquée en contraction maximale.</li>
+                </ul>
+            </article>
+
+            <!-- Épaules -->
+            <article class="card" data-name="Développé militaire" data-difficulty="intermediaire" data-groups="epaules,bras,abdominaux">
+                <h4>Développé militaire (overhead press)</h4>
+                <p class="subtitle">Épaules • Intermédiaire</p>
+                <div class="tags">
+                    <span class="tag orange diff-intermediaire">Intermédiaire</span>
+                    <span class="tag">Debout ou assis</span>
+                </div>
+                <ul>
+                    <li>Fesses et abdos serrés, chemin de barre rectiligne.</li>
+                    <li>Rentre la tête sous la barre en haut.</li>
+                </ul>
+            </article>
+
+            <!-- Bras -->
+            <article class="card" data-name="Curl barre droite" data-difficulty="facile" data-groups="bras,avant-bras">
+                <h4>Curl à la barre droite</h4>
+                <p class="subtitle">Biceps • Facile</p>
+                <div class="tags">
+                    <span class="tag diff-facile">Facile</span>
+                    <span class="tag">Prise: supination</span>
+                </div>
+                <ul>
+                    <li>Coudes fixes, supination active en haut.</li>
+                    <li>Évitez l’élan, cadence régulière.</li>
+                </ul>
+            </article>
+
+            <article class="card" data-name="Curl inversé barre EZ" data-difficulty="intermediaire" data-groups="bras,avant-bras">
+                <h4>Curl inversé à la barre EZ</h4>
+                <p class="subtitle">Brachial/Long supinateur • Intermédiaire</p>
+                <div class="tags">
+                    <span class="tag orange diff-intermediaire">Intermédiaire</span>
+                    <span class="tag">Prise: pronation</span>
+                </div>
+                <ul>
+                    <li>Poignets neutres, montée contrôlée.</li>
+                    <li>Cible l’avant-bras et le brachial.</li>
+                </ul>
+            </article>
+
+            <article class="card" data-name="Barre au front" data-difficulty="intermediaire" data-groups="bras">
+                <h4>Barre au front (skull crushers)</h4>
+                <p class="subtitle">Triceps • Intermédiaire</p>
+                <div class="tags">
+                    <span class="tag orange diff-intermediaire">Intermédiaire</span>
+                    <span class="tag">Allongé, barre EZ conseillée</span>
+                </div>
+                <ul>
+                    <li>Coudes serrés, bras fixes, étirement contrôlé.</li>
+                    <li>Extension complète sans hypermobilité.</li>
+                </ul>
+            </article>
+
+            <!-- Trapèzes -->
+            <article class="card" data-name="Shrugs barre" data-difficulty="facile" data-groups="trapezes,dos,epaules">
+                <h4>Shrugs à la barre</h4>
+                <p class="subtitle">Trapèzes • Facile</p>
+                <div class="tags">
+                    <span class="tag diff-facile">Facile</span>
+                    <span class="tag">Prise: largeur épaules</span>
+                </div>
+                <ul>
+                    <li>Haussez les épaules vers les oreilles, sans rouler.</li>
+                    <li>Pause en haut, descente lente.</li>
+                </ul>
+            </article>
+
+            <!-- Abdominaux -->
+            <article class="card" data-name="Barbell roll-out" data-difficulty="avance" data-groups="abdominaux,epaules">
+                <h4>Roll-out à la barre</h4>
+                <p class="subtitle">Abdominaux • Avancé</p>
+                <div class="tags">
+                    <span class="tag orange diff-avance">Avancé</span>
+                    <span class="tag">Barre + disques comme roue</span>
+                </div>
+                <ul>
+                    <li>Gainage fort, bassin en rétroversion.</li>
+                    <li>N’allez pas au-delà de votre contrôle.</li>
+                </ul>
+            </article>
+        </section>
+
+        <p class="footer-note">Astuce: combinez le tri par difficulté et un groupe spécifique pour planifier rapidement une séance adaptée.</p>
+    </div>
+
+    <script>
+        (function(){
+            const grid = document.getElementById('exerciseGrid');
+            const cards = Array.from(grid.querySelectorAll('.card'));
+            const diffChips = Array.from(document.querySelectorAll('#diffChips input[type="checkbox"]'));
+            const groupChips = Array.from(document.querySelectorAll('#groupChips input[type="checkbox"]'));
+            const sortSelect = document.getElementById('sortSelect');
+            const resetBtn = document.getElementById('resetBtn');
+            const countEl = document.getElementById('count');
+
+            const diffOrder = {facile:1, intermediaire:2, avance:3};
+
+            function getSelected(values){
+                return new Set(values.filter(i=>i.checked).map(i=>i.value));
+            }
+
+            function passesFilter(card, selDiff, selGroups){
+                const cDiff = card.dataset.difficulty;
+                const cGroups = (card.dataset.groups||'').split(',').map(s=>s.trim());
+                const diffOK = selDiff.size ? selDiff.has(cDiff) : true;
+                const groupOK = selGroups.size ? cGroups.some(g=>selGroups.has(g)) : true;
+                return diffOK && groupOK;
+            }
+
+            function sortCards(list, mode){
+                switch(mode){
+                    case 'alpha-asc':
+                        return list.sort((a,b)=>a.dataset.name.localeCompare(b.dataset.name,'fr',{sensitivity:'base'}));
+                    case 'alpha-desc':
+                        return list.sort((a,b)=>b.dataset.name.localeCompare(a.dataset.name,'fr',{sensitivity:'base'}));
+                    case 'diff-asc':
+                        return list.sort((a,b)=>diffOrder[a.dataset.difficulty]-diffOrder[b.dataset.difficulty] || a.dataset.name.localeCompare(b.dataset.name,'fr',{sensitivity:'base'}));
+                    case 'diff-desc':
+                        return list.sort((a,b)=>diffOrder[b.dataset.difficulty]-diffOrder[a.dataset.difficulty] || a.dataset.name.localeCompare(b.dataset.name,'fr',{sensitivity:'base'}));
+                    default:
+                        return list;
+                }
+            }
+
+            function updateCount(n){
+                countEl.textContent = n + ' exercice' + (n>1?'s':'') + ' affiché' + (n>1?'s':'');
+            }
+
+            function filterAndSort(){
+                const selDiff = getSelected(diffChips);
+                const selGroups = getSelected(groupChips);
+                const mode = sortSelect.value;
+
+                const visible = cards.filter(c=>passesFilter(c, selDiff, selGroups));
+                const hidden = cards.filter(c=>!visible.includes(c));
+
+                // Update visibility
+                visible.forEach(c=>c.style.display='');
+                hidden.forEach(c=>c.style.display='none');
+
+                // Sort visible and reorder in DOM
+                const ordered = sortCards([...visible], mode);
+                ordered.forEach(c=>grid.appendChild(c));
+                // Append hidden at end to keep DOM consistent
+                hidden.forEach(c=>grid.appendChild(c));
+
+                updateCount(visible.length);
+            }
+
+            // Events
+            [...diffChips, ...groupChips].forEach(cb=>cb.addEventListener('change', filterAndSort));
+            sortSelect.addEventListener('change', filterAndSort);
+            resetBtn.addEventListener('click', ()=>{
+                [...diffChips, ...groupChips].forEach(cb=>cb.checked=false);
+                sortSelect.value='alpha-asc';
+                filterAndSort();
+            });
+
+            // Initial
+            filterAndSort();
+        })();
+    </script>
+</body>
+</html></div></article></div></article></div></article></label></div></label></ul>

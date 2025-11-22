@@ -1,0 +1,238 @@
+<html>
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>BICEPS</title>
+    <link rel="stylesheet" href="style.css">
+    <script src="../../script.js" defer></script>
+</head>
+
+<script>
+(() => {
+  const IMG_ID = 'img-biceps';
+  const MAP_NAME = 'bicepsmap';
+  const BASE = 'img/Muscle/Faisceau/biceps';
+
+  // fichiers attendus pour les différentes portions
+  const ZONES = {
+    'longue-portion':       `${BASE}/longue_portion.png`,
+    'courte-portion':       `${BASE}/courte_portion.png`,
+    'brachial-radial':      `${BASE}/brachial_radial.png`,
+    'brachial-anterieur':   `${BASE}/brachial_anterieur.png`,
+  };
+
+  // --- Précharge les images ---
+  Object.values(ZONES).forEach(src => { const i = new Image(); i.src = src; });
+
+  function scaleMap(img, map) {
+    const natW = img.naturalWidth || 600;
+    const natH = img.naturalHeight || 600;
+    const curW = img.clientWidth;
+    const curH = img.clientHeight;
+    const sx = curW / natW, sy = curH / natH;
+
+    map.querySelectorAll('area').forEach(area => {
+      if (!area.dataset.origCoords) area.dataset.origCoords = area.coords;
+      const orig = area.dataset.origCoords.split(',').map(Number);
+      area.coords = orig.map((v, i) => Math.round(v * (i % 2 ? sy : sx))).join(',');
+    });
+  }
+
+  function initResponsiveMap() {
+    const img = document.getElementById(IMG_ID);
+    const map = document.querySelector(`map[name="${MAP_NAME}"]`);
+    if (!img || !map) return;
+
+    const doScale = () => scaleMap(img, map);
+    if (img.complete) doScale(); else img.addEventListener('load', doScale, { once: true });
+    window.addEventListener('resize', doScale);
+
+    const obs = new MutationObserver(() => {
+      if (img.complete) doScale();
+      else img.addEventListener('load', doScale, { once: true });
+    });
+    obs.observe(img, { attributes: true, attributeFilter: ['src'] });
+  }
+
+  // --- Switch de zone ---
+  window.showZoneBiceps = function showZoneBiceps(zone) {
+    const img = document.getElementById(IMG_ID);
+    if (ZONES[zone]) img.src = ZONES[zone];
+
+    document.querySelectorAll('.contenu-zone').forEach(el => el.style.display = 'none');
+    document.querySelectorAll('.pastilles-biceps .pastille').forEach(el => {
+      el.classList.remove('active');
+      el.setAttribute('aria-pressed', 'false');
+    });
+
+    const panel = document.getElementById(`contenu-${zone}`);
+    if (panel) panel.style.display = 'block';
+    const chip = document.getElementById(`pastille-${zone}`);
+    if (chip) {
+      chip.classList.add('active');
+      chip.setAttribute('aria-pressed', 'true');
+      chip.focus({ preventScroll: true });
+    }
+  };
+
+  document.addEventListener('DOMContentLoaded', () => {
+    document.querySelectorAll('.pastilles-biceps .pastille').forEach(btn => {
+      btn.addEventListener('touchstart', e => { e.preventDefault(); btn.click(); }, { passive: false });
+      btn.addEventListener('keydown', e => { if (e.key === 'Enter' || e.key === ' ') { e.preventDefault(); btn.click(); } });
+    });
+
+    initResponsiveMap();
+  });
+})();
+</script>
+
+
+<body>
+    <!-- NAV BAR -->
+     <div>
+        <nav>
+            <div class="navbar">
+                <img src="../../img/logo_white.png" alt="Logo">
+                <ul>
+                    <li><a href="../../index.html"><span>Accueil</span></a></li>
+                    <li><a href="../../musculation.html" class="active"><span>Musculation</span></a></li>
+                    <li><a href="../../programme.html"><span>Programme</span></a></li>
+                    <li><a href="../../favoris.html"><span>Favoris</span></a></li>
+                </ul>
+            </div>
+        </nav>
+        <hr class="header-separator">
+    </div>
+
+    <button class="hamburger" aria-label="Ouvrir le menu" aria-controls="main-menu" aria-expanded="false">
+        <span></span><span></span><span></span>
+    </button>
+    <div class="menu-backdrop" hidden></div>
+
+    <!-- PRESENTATION -->
+    <div class="chest-presentation">
+        <h2>LE BICEPS</h2>
+        <p>Le biceps brachial est un muscle du bras visible à l’avant. Il plie le coude et participe à la supination de l’avant-bras. Il possède plusieurs portions que l’on peut cibler par la variation des prises et des trajectoires.</p>
+    
+        <h3><span style="color: #1e90ff;">Anatomie — portions</span></h3>
+        <ul class="key-list">
+            <li><strong style="color: #1e90ff;">Longue portion :</strong> partie externe, souvent responsable de la hauteur du biceps (longue_portion).</li>
+            <li><strong style="color: #ff0000;">Courte portion :</strong> partie interne, contribue à l’épaisseur du muscle (courte_portion).</li>
+            <li><strong style="color: #00a86b;">Brachial radial :</strong> muscle profond/intermédiaire aidant à la flexion (brachial_radial).</li>
+            <li><strong style="color: #ffd700;">Brachial antérieur :</strong> partie basse/avant du bras qui assiste la flexion (brachial_anterieur).</li>
+        </ul>
+      
+        <h3><span style="color: #1e90ff;">Fonction en mouvement</span></h3>
+        <p>Le biceps fléchit le coude et participe à la supination. Les curls avec prise supination favorisent l’activation du biceps, tandis qu’une prise marteau engage davantage le brachial.</p>
+   
+        <h3><span style="color: #1e90ff;">En musculation</span></h3>
+        <p>
+            Variez la prise (supination, pronation, neutre), l’angle et l’appareil :
+            <strong>curl barre</strong> pour la charge, <strong>curl incliné</strong> pour l’étirement, <strong>curl marteau</strong> pour le brachial.
+        </p>
+        <ul>
+            <li>Amplitude contrôlée, contraction maximale en haut, descente lente.</li>
+            <li>Éviter d’arnaquer le haut du corps : limiter l’inertie.</li>
+            <li>Travail en symétrie et attention aux déséquilibres gauche/droite.</li>
+        </ul>
+    </div>
+
+   <!-- ZONES BICEPS -->
+    <div class="zone-dos-container">
+    <img id="img-biceps" src="img/Muscle/Faisceau/biceps/biceps.png" usemap="#bicepsmap" alt="Zones du biceps">
+
+    <p>cliquez sur une zone pour en savoir plus</p>
+
+    <map name="bicepsmap">
+        <!-- réutilisation approximative des coordonnées ; adapter visuellement si besoin -->
+        <area shape="poly" coords="129,52,150,58,161,64,167,70,170,79,172,101,177,124,183,151,190,172,206,201" onclick="showZoneBiceps('longue-portion')" alt="Longue portion">
+        <area shape="poly" coords="186,160,193,176,202,193,212,215,202,228,192,239,178,247,166,253" onclick="showZoneBiceps('courte-portion')" alt="Courte portion">
+        <area shape="poly" coords="171,75,150,79,127,87,109,96,91,107" onclick="showZoneBiceps('brachial-radial')" alt="Brachial radial">
+        <area shape="poly" coords="212,214,227,214,243,214,250,226,258,234" onclick="showZoneBiceps('brachial-anterieur')" alt="Brachial antérieur">
+    </map>
+    </div>
+
+    <!-- PASTILLES -->
+    <div class="pastilles pastilles-biceps">
+    <div id="pastille-longue-portion" class="pastille" onclick="showZoneBiceps('longue-portion')">🟦 LONGUE PORTION</div>
+    <div id="pastille-courte-portion" class="pastille" onclick="showZoneBiceps('courte-portion')">🟥 COURTE PORTION</div>
+    <div id="pastille-brachial-radial" class="pastille" onclick="showZoneBiceps('brachial-radial')">🟩 BRACHIAL RADIAL</div>
+    <div id="pastille-brachial-anterieur" class="pastille" onclick="showZoneBiceps('brachial-anterieur')">🟨 BRACHIAL ANTÉRIEUR</div>
+    </div>
+
+    <!-- CONTENUS PAR ZONE -->
+    <div class="contenu-zone" id="contenu-longue-portion" style="display: none;">
+        <section class="guide-biceps">
+            <p>
+                La longue portion du biceps donne la hauteur au biceps. Elle est fortement sollicitée par les curls en supination et lorsque l’épaule est en extension.
+            </p>
+
+            <h3>Repères</h3>
+            <ul>
+                <li>Prise supination pour cibler la longue portion.</li>
+                <li>Curl incliné augmente l’étirement et l’implication de la longue portion.</li>
+                <li>Contrôler la phase excentrique pour créer du stress mécanique.</li>
+            </ul>
+        </section>
+
+        <section id="exercices-longue" class="exercices-recommandes">
+            <h3>EXERCICES (LONGUE PORTION)</h3>
+            <div class="grille-exo-haut">
+                <article class="carte-exo-haut" data-difficulte="intermediaire">
+                    <span class="titre-exo-haut">Curl incliné halteres</span>
+                    <img src="img/gif/pecs/placeholder.gif" alt="curl incliné">
+                    <span class="badge-diff diff-inter">Intermédiaire</span>
+                </article>
+                <article class="carte-exo-haut" data-difficulte="intermediaire">
+                    <span class="titre-exo-haut">Curl barre (supination)</span>
+                    <img src="img/gif/pecs/placeholder.gif" alt="curl barre">
+                    <span class="badge-diff diff-inter">Intermédiaire</span>
+                </article>
+            </div>
+        </section>
+    </div>
+
+    <div class="contenu-zone" id="contenu-courte-portion" style="display: none;">
+        <section class="guide-biceps">
+            <p>
+                La courte portion apporte l’épaisseur du biceps et est souvent bien sollicitée avec des prises plus serrées et des mouvements où le bras fléchit fortement.
+            </p>
+            <h3>Conseils</h3>
+            <ul>
+                <li>Prise serrée, curl concentré ou curl à la poulie basse ciblent cette portion.</li>
+                <li>Maximiser la contraction en haut du mouvement.</li>
+            </ul>
+        </section>
+    </div>
+
+    <div class="contenu-zone" id="contenu-brachial-radial" style="display: none;">
+        <section class="guide-biceps">
+            <p>
+                Le brachial radial (ou brachial) est un puissant fléchisseur du coude sous-jacent au biceps. Il apporte de la largeur au bras quand il est développé.
+            </p>
+            <h3>Exercices utiles</h3>
+            <ul>
+                <li>Curl marteau</li>
+                <li>Curl prise neutre</li>
+            </ul>
+        </section>
+    </div>
+
+    <div class="contenu-zone" id="contenu-brachial-anterieur" style="display: none;">
+        <section class="guide-biceps">
+            <p>
+                Le brachial antérieur assiste la flexion et se trouve plus bas sur le bras ; il peut être travaillé avec des curls en prise neutre et certains mouvements composés.
+            </p>
+        </section>
+    </div>
+
+    <!-- Footer -->
+    <footer>
+        <div class="footer-content">
+            <img src="img/logo_white.png" alt="BodyAtlas logo" class="footer-logo">
+        </div>
+        <p>&copy; 2025 BodyAtlas. Tout droit réservés.</p>
+    </footer>
+</body>
+
+</html>

@@ -1,0 +1,28 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+<meta charset="utf-8">
+<style>
+/* Style par défaut des sous-titres */
+video::cue { color: #fff; }
+
+/* Couleurs par classe VTT */
+video::cue(.c1)  { color: red; }
+video::cue(.c2)  { color: orange; }
+video::cue(.c3)  { color: yellow; }
+video::cue(.c4)  { color: lime; }
+/* ... répéter jusqu’à .c19 selon vos besoins ... */
+</style>
+</head>
+<body>
+<video controls>
+    <source src="video.mp4" type="video/mp4">
+    <track src="subs/DeveloppeCoucheBarre.fr.vtt" kind="subtitles" srclang="fr" label="Français" default>
+</video>
+
+<script>
+// S’assure que la piste est affichée (utile selon le navigateur)
+document.querySelector('track').track.mode = 'showing';
+</script>
+</body>
+</html>

@@ -1,0 +1,419 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+    <meta charset="UTF-8" />
+    <title>Musculation | Exercices par Muscle et Équipement</title>
+    <meta name="viewport" content="width=device-width,initial-scale=1" />
+    <meta name="description" content="Exercices de musculation classés par muscle et par équipement." />
+    <style>
+        :root {
+            --bg: #e2dbc8;
+            --bg-alt: #d9c8b4;
+            --text: #2e3138;
+            --accent: #a83d2e;
+            --accent-alt: #3e6588;
+            --soft: #6b8a78;
+            --highlight: #c9a063;
+            --radius: 12px;
+            --shadow: 0 4px 14px -6px rgba(46,49,56,0.35);
+        }
+        * { box-sizing: border-box; }
+        body {
+            margin: 0;
+            font-family: "Segoe UI", Arial, sans-serif;
+            background: linear-gradient(160deg,var(--bg) 0%, var(--bg-alt) 100%);
+            color: var(--text);
+            -webkit-font-smoothing: antialiased;
+        }
+        a { text-decoration: none; color: inherit; }
+        header {
+            background: var(--text);
+            color: var(--bg);
+            padding: 1rem 2rem;
+            display: flex;
+            align-items: center;
+            gap: 2rem;
+            flex-wrap: wrap;
+        }
+        header h1 {
+            font-size: clamp(1.4rem,3vw,2rem);
+            margin: 0;
+            font-weight: 600;
+            letter-spacing: .5px;
+        }
+        nav { display: flex; gap: 1rem; flex-wrap: wrap; }
+        nav a {
+            padding: .55rem 1rem;
+            background: var(--accent);
+            color: #fff;
+            border-radius: 30px;
+            font-size: .85rem;
+            transition: .25s;
+        }
+        nav a:hover, nav a:focus { background: var(--accent-alt); }
+        .hero {
+            padding: 3.5rem 1.25rem 2.5rem;
+            max-width: 1200px;
+            margin: 0 auto;
+        }
+        .hero h2 {
+            font-size: clamp(1.8rem,5vw,2.8rem);
+            margin: 0 0 1rem;
+            color: var(--accent);
+            font-weight: 600;
+        }
+        .hero p {
+            max-width: 780px;
+            line-height: 1.5;
+            margin: 0;
+            font-size: 1.05rem;
+        }
+        section {
+            max-width: 1200px;
+            margin: 0 auto 3.5rem;
+            padding: 0 1.25rem;
+        }
+        section h3 {
+            font-size: 1.6rem;
+            margin: 0 0 1.25rem;
+            display: flex;
+            align-items: center;
+            gap: .6rem;
+            color: var(--accent-alt);
+        }
+        .grid {
+            display: grid;
+            gap: 1.4rem;
+            grid-template-columns: repeat(auto-fill,minmax(240px,1fr));
+        }
+        .card {
+            position: relative;
+            background: #fff;
+            border-radius: var(--radius);
+            box-shadow: var(--shadow);
+            display: flex;
+            flex-direction: column;
+            overflow: hidden;
+            isolation: isolate;
+            transition: .35s;
+            border: 2px solid transparent;
+        }
+        .card:hover {
+            transform: translateY(-6px);
+            border-color: var(--highlight);
+            box-shadow: 0 10px 28px -10px rgba(46,49,56,.45);
+        }
+        .card figure {
+            margin: 0;
+            aspect-ratio: 4/3;
+            background: linear-gradient(140deg,var(--soft) 0%, var(--accent-alt) 100%);
+            position: relative;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            color: #fff;
+            font-size: 1.05rem;
+            letter-spacing: .5px;
+            font-weight: 500;
+        }
+        .card figure img {
+            width: 100%;
+            height: 100%;
+            object-fit: cover;
+            display: block;
+            mix-blend-mode: multiply;
+            opacity: .85;
+        }
+        .card-content {
+            padding: 1rem .95rem 1.1rem;
+            display: flex;
+            flex-direction: column;
+            gap: .65rem;
+        }
+        .card h4 {
+            margin: 0;
+            font-size: 1.05rem;
+            color: var(--text);
+            font-weight: 600;
+            letter-spacing: .3px;
+        }
+        .card p {
+            margin: 0;
+            font-size: .78rem;
+            line-height: 1.3;
+            color: #444;
+        }
+        .cta {
+            margin-top: auto;
+            display: inline-flex;
+            align-items: center;
+            gap: .45rem;
+            background: var(--accent);
+            color: #fff;
+            font-size: .75rem;
+            padding: .55rem .9rem;
+            border-radius: 24px;
+            font-weight: 600;
+            letter-spacing: .5px;
+            box-shadow: 0 4px 12px -4px rgba(168,61,46,.55);
+            transition: .25s;
+            border: none;
+            cursor: pointer;
+        }
+        .cta:hover, .cta:focus {
+            background: var(--accent-alt);
+            box-shadow: 0 6px 16px -6px rgba(62,101,136,.6);
+        }
+        footer {
+            background: var(--text);
+            color: var(--bg);
+            padding: 2rem 1.25rem;
+            margin-top: 2rem;
+        }
+        .footer-inner {
+            max-width: 1100px;
+            margin: 0 auto;
+            display: grid;
+            gap: 2rem;
+            grid-template-columns: repeat(auto-fit,minmax(220px,1fr));
+        }
+        footer h5 {
+            margin: 0 0 .85rem;
+            font-size: .95rem;
+            letter-spacing: .5px;
+            text-transform: uppercase;
+            color: var(--highlight);
+        }
+        footer a {
+            font-size: .75rem;
+            color: var(--bg);
+            opacity: .85;
+            display: inline-block;
+            margin-bottom: .5rem;
+            transition: .25s;
+        }
+        footer a:hover { opacity: 1; color: var(--accent); }
+        .copyright {
+            text-align: center;
+            font-size: .65rem;
+            margin-top: 2rem;
+            opacity: .7;
+        }
+        @media (hover: none) {
+            .card:hover { transform: none; }
+        }
+        @media (max-width:600px) {
+            nav { width: 100%; }
+            .hero { padding-top: 2.5rem; }
+        }
+    </style>
+</head>
+<body>
+
+<header>
+    <h1>Musculation</h1>
+    <nav aria-label="Navigation principale">
+        <a href="index.html">Accueil</a>
+        <a href="musculation.html" aria-current="page">Musculation</a>
+        <a href="nutrition.html">Nutrition</a>
+        <a href="contact.html">Contact</a>
+    </nav>
+</header>
+
+<div class="hero">
+    <h2>Exercices par muscle et par équipement</h2>
+    <p>Explorez les exercices de musculation structurés par groupes musculaires puis par types d’équipement. Chaque vignette vous conduit vers une page détaillant technique, consignes de sécurité et variations. Palette inspirée de combinaisons colorées classiques pour une interface sobre et chaleureuse.</p>
+</div>
+
+<section aria-labelledby="titre-muscles">
+    <h3 id="titre-muscles">Par muscle</h3>
+    <div class="grid">
+        <!-- Pectoraux -->
+        <article class="card">
+            <figure aria-label="Illustration pectoraux">
+                <img src="assets/images/pectoraux.jpg" alt="Exécution d'un développé couché (illustration)" loading="lazy" />
+                Pectoraux
+            </figure>
+            <div class="card-content">
+                <h4>Pectoraux</h4>
+                <p>Développés, écartés, dips. Renforcez volume et puissance du haut du torse.</p>
+                <a class="cta" href="pectoraux.html" aria-label="Voir exercices pour pectoraux">Voir exercices →</a>
+            </div>
+        </article>
+        <!-- Dos -->
+        <article class="card">
+            <figure aria-label="Illustration dos">
+                <img src="assets/images/dos.jpg" alt="Athlète effectuant un rowing barre" loading="lazy" />
+                Dos
+            </figure>
+            <div class="card-content">
+                <h4>Dos</h4>
+                <p>Rowing, tractions, tirages. Améliorez épaisseur et posture.</p>
+                <a class="cta" href="dos.html" aria-label="Voir exercices pour dos">Voir exercices →</a>
+            </div>
+        </article>
+        <!-- Jambes -->
+        <article class="card">
+            <figure aria-label="Illustration jambes">
+                <img src="assets/images/jambes.jpg" alt="Squat avec barre" loading="lazy" />
+                Jambes
+            </figure>
+            <div class="card-content">
+                <h4>Jambes</h4>
+                <p>Squats, fentes, soulevés de terre. Force fonctionnelle et stabilité.</p>
+                <a class="cta" href="jambes.html" aria-label="Voir exercices pour jambes">Voir exercices →</a>
+            </div>
+        </article>
+        <!-- Épaules -->
+        <article class="card">
+            <figure aria-label="Illustration épaules">
+                <img src="assets/images/epaules.jpg" alt="Développé militaire" loading="lazy" />
+                Épaules
+            </figure>
+            <div class="card-content">
+                <h4>Épaules</h4>
+                <p>Développés, élévations, tirages menton. Stabilité et largeur.</p>
+                <a class="cta" href="epaules.html" aria-label="Voir exercices pour épaules">Voir exercices →</a>
+            </div>
+        </article>
+        <!-- Bras -->
+        <article class="card">
+            <figure aria-label="Illustration bras">
+                <img src="assets/images/bras.jpg" alt="Curl haltère" loading="lazy" />
+                Bras
+            </figure>
+            <div class="card-content">
+                <h4>Bras</h4>
+                <p>Curls, extensions triceps, pompes diamant. Isolation ciblée.</p>
+                <a class="cta" href="bras.html" aria-label="Voir exercices pour bras">Voir exercices →</a>
+            </div>
+        </article>
+        <!-- Abdominaux -->
+        <article class="card">
+            <figure aria-label="Illustration abdominaux">
+                <img src="assets/images/abdominaux.jpg" alt="Planche abdominale" loading="lazy" />
+                Abdominaux
+            </figure>
+            <div class="card-content">
+                <h4>Abdominaux</h4>
+                <p>Gainage, crunch, rotations. Core solide et prévention blessures.</p>
+                <a class="cta" href="abdominaux.html" aria-label="Voir exercices pour abdominaux">Voir exercices →</a>
+            </div>
+        </article>
+    </div>
+</section>
+
+<section aria-labelledby="titre-equipements">
+    <h3 id="titre-equipements">Par équipement</h3>
+    <div class="grid">
+        <!-- Haltères -->
+        <article class="card">
+            <figure aria-label="Illustration haltères">
+                <img src="assets/images/halteres.jpg" alt="Haltères posés au sol" loading="lazy" />
+                Haltères
+            </figure>
+            <div class="card-content">
+                <h4>Haltères</h4>
+                <p>Polyvalence pour un travail unilatéral et équilibré.</p>
+                <a class="cta" href="equipement-halteres.html" aria-label="Voir exercices avec haltères">Voir exercices →</a>
+            </div>
+        </article>
+        <!-- Barres -->
+        <article class="card">
+            <figure aria-label="Illustration barre">
+                <img src="assets/images/barre.jpg" alt="Barre olympique" loading="lazy" />
+                Barres
+            </figure>
+            <div class="card-content">
+                <h4>Barres</h4>
+                <p>Charge progressive pour force maximale et puissance.</p>
+                <a class="cta" href="equipement-barres.html" aria-label="Voir exercices avec barre">Voir exercices →</a>
+            </div>
+        </article>
+        <!-- Kettlebells -->
+        <article class="card">
+            <figure aria-label="Illustration kettlebell">
+                <img src="assets/images/kettlebell.jpg" alt="Kettlebell noir" loading="lazy" />
+                Kettlebells
+            </figure>
+            <div class="card-content">
+                <h4>Kettlebells</h4>
+                <p>Mouvements dynamiques pour force fonctionnelle.</p>
+                <a class="cta" href="equipement-kettlebells.html" aria-label="Voir exercices avec kettlebells">Voir exercices →</a>
+            </div>
+        </article>
+        <!-- Machines -->
+        <article class="card">
+            <figure aria-label="Illustration machines">
+                <img src="assets/images/machines.jpg" alt="Machine de musculation guidée" loading="lazy" />
+                Machines
+            </figure>
+            <div class="card-content">
+                <h4>Machines</h4>
+                <p>Guidage du mouvement pour sécurité et isolation.</p>
+                <a class="cta" href="equipement-machines.html" aria-label="Voir exercices avec machines">Voir exercices →</a>
+            </div>
+        </article>
+        <!-- Poids du corps -->
+        <article class="card">
+            <figure aria-label="Illustration poids du corps">
+                <img src="assets/images/poids-du-corps.jpg" alt="Athlète réalisant des pompes" loading="lazy" />
+                Poids du corps
+            </figure>
+            <div class="card-content">
+                <h4>Poids du corps</h4>
+                <p>Accessibilité et maîtrise technique sans matériel.</p>
+                <a class="cta" href="equipement-poids-du-corps.html" aria-label="Voir exercices au poids du corps">Voir exercices →</a>
+            </div>
+        </article>
+        <!-- Élastiques -->
+        <article class="card">
+            <figure aria-label="Illustration élastiques">
+                <img src="assets/images/elastiques.jpg" alt="Bandes élastiques de résistance" loading="lazy" />
+                Élastiques
+            </figure>
+            <div class="card-content">
+                <h4>Élastiques</h4>
+                <p>Tension progressive pour activation musculaire douce.</p>
+                <a class="cta" href="equipement-elastiques.html" aria-label="Voir exercices avec élastiques">Voir exercices →</a>
+            </div>
+        </article>
+    </div>
+</section>
+
+<footer>
+    <div class="footer-inner">
+        <div>
+            <h5>Navigation</h5>
+            <a href="index.html">Accueil</a>
+            <a href="musculation.html">Musculation</a>
+            <a href="nutrition.html">Nutrition</a>
+            <a href="contact.html">Contact</a>
+        </div>
+        <div>
+            <h5>Ressources</h5>
+            <a href="securite.html">Sécurité</a>
+            <a href="methodologie.html">Méthodologie</a>
+            <a href="faq.html">FAQ</a>
+            <a href="credits.html">Crédits</a>
+        </div>
+        <div>
+            <h5>Réseaux</h5>
+            <a href="#" aria-label="Instagram">Instagram</a>
+            <a href="#" aria-label="YouTube">YouTube</a>
+            <a href="#" aria-label="LinkedIn">LinkedIn</a>
+        </div>
+        <div>
+            <h5>Contact</h5>
+            <a href="mailto:contact@exemple.com">contact@exemple.com</a>
+            <a href="tel:+33123456789">+33 1 23 45 67 89</a>
+            <a href="contact.html">Formulaire</a>
+        </div>
+    </div>
+    <div class="copyright">
+        © 2025 Site Musculation. Palette inspirée de combinaisons colorées classiques.
+    </div>
+</footer>
+
+</body>
+</html>

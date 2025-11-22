@@ -1,0 +1,248 @@
+<html>
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>PECTORAUX</title>
+    <link rel="stylesheet" href="style.css">
+    <script src="script.js"></script>
+</head>
+
+<script>
+function showZone(zone) {
+  //Changer l’image affichée
+  document.getElementById('img-pec').src = `img/Muscle/Faisceau/pec/${zone}.png`;
+
+  //Cacher tous les contenus
+  document.querySelectorAll('.contenu-zone').forEach(el => el.style.display = 'none');
+
+  //Retirer la classe active des pastilles
+  document.querySelectorAll('.pastille').forEach(el => el.classList.remove('active'));
+
+  //Afficher le bon contenu + pastille
+  document.getElementById(`contenu-${zone}`).style.display = 'block';
+  document.getElementById(`pastille-${zone}`).classList.add('active');
+}
+</script>
+
+<body>
+    <!-- NAV BAR -->
+     <div>
+        <nav>
+            <div class="navbar">
+                <img src="img/logo_white.png" alt="Logo">
+                <ul>
+                    <li><a href="index.html"><span>Accueil</span></a></li>
+                    <li><a href="musculation.html" class="active"><span>Musculation</span></a></li>
+                    <li><a href="programme.html"><span>Programme</span></a></li>
+                    <li><a href="favoris.html"><span>Favoris</span></a></li>
+                </ul>
+            </div>
+        </nav>
+        <hr class="header-separator">
+    </div>
+
+    <!-- PRESENTATION -->
+    <div class="chest-presentation">
+        <h2>LES PECTORAUX</h2>
+        <p>Les pectoraux forment l’un des groupes musculaires les plus travaillés en musculation.
+            Ils jouent un rôle essentiel dans la force de poussée, la stabilité du tronc, et participent à de nombreux mouvements fonctionnels 
+            comme pousser, soulever, lancer ou maintenir une posture.
+        </p>
+        <ul>On distingue deux muscles principaux :
+            <li><strong style="color: #ff9900;">Le grand pectoral :</strong> le plus visible, en forme d’éventail. Il couvre la majeure partie de la poitrine.</li>
+            <li><strong style="color: #ff9900;">Le petit pectoral :</strong> plus profond, sous le grand pectoral. Il intervient dans la stabilisation de l’omoplate et la respiration.</li>
+        </ul>
+        <p>
+          Lors des exercices de musculation, on sollicite principalement le grand pectoral, mais selon l’angle et la technique utilisée, 
+          on peut cibler plus spécifiquement le haut, le milieu ou le bas du muscle.  
+        </p>
+    </div>
+
+    <!-- ZONES PECTORAUX -->
+    <div class="zone-pectoraux-container">
+        <img id="img-pec" src="img/Muscle/Faisceau/pec/pec.png" usemap="#pecmap" width="600" height="430" alt="Zones pectoraux">
+        <p>cliquez sur l'une des zones pour en savoir plus</p>
+
+
+        <!-- Overlays grises -->
+        <div id="overlay-haut" class="overlay-zone"></div>
+        <div id="overlay-milieu" class="overlay-zone"></div>
+        <div id="overlay-bas" class="overlay-zone"></div>
+
+        <!-- Map des zones -->
+        <map name="pecmap">
+            <area shape="poly" coords="108,246,111,212,136,169,161,147,198,138,244,136,275,143,289,160,294,194,246,182,196,181,164,192,139,214" onclick="showZone('haut')">
+            <area shape="poly" coords="309,197,314,164,322,146,348,138,370,135,412,138,448,147,470,168,486,196,502,240,500,248,468,216,444,193,415,182,368,182,332,185" onclick="showZone('haut')">
+            <area shape="poly" coords="104,256,111,270,132,286,168,292,206,289,246,284,278,270,298,258,295,194,252,182,212,180,190,180,166,191,134,215,109,241" onclick="showZone('milieu')">
+            <area shape="poly" coords="311,195,310,258,332,274,364,283,394,288,434,294,462,290,482,281,494,269,500,247,462,210,436,188,414,180,364,180,331,182" onclick="showZone('milieu')">
+            <area shape="poly" coords="126,298,142,319,170,329,209,332,248,325,282,314,296,291,297,258,269,272,240,285,194,290,157,290,134,285,111,270" onclick="showZone('bas')">
+            <area shape="poly" coords="305,253,310,286,321,310,341,317,374,325,416,331,444,325,467,314,484,292,494,270,477,279,456,292,428,292,384,286,346,276,328,270" onclick="showZone('bas')">
+        </map>
+    </div>
+
+    <!-- Pastilles + Contenu -->
+    <div class="pastilles">
+        <div id="pastille-haut" class="pastille">🟦 HAUT DU PECTORAL</div>
+        <div id="pastille-milieu" class="pastille">🟥 MILIEU DU PECTORAL</div>
+        <div id="pastille-bas" class="pastille">🟩 BAS DU PECTORAL</div>
+    </div>
+
+    <!-- HAUT PECTORAL -->
+    <div class="contenu-zone" id="contenu-haut" style="display: none;">
+        <h3>Anatomie & Fonction</h3>
+        <p>Le faisceau sternal du grand pectoral représente la partie centrale et la plus massive du grand pectoral. 
+            Il prend naissance sur le sternum et les premières côtes, pour s’insérer aussi sur l’humérus.
+            Il est impliqué dans les mouvements de poussée horizontale, d’adduction et de convergence des bras vers l’avant.</p>
+
+        <h3>Rôle en musculation</h3>
+        <p>Le faisceau sternal est celui que l’on active le plus fréquemment, car il est directement sollicité dans les exercices les plus classiques comme le développé couché ou les pompes.
+            C’est lui qui donne le volume principal aux pectoraux, et qui permet d’avoir une poitrine massive et large. Une bonne activation de cette zone permet aussi de soulager les épaules, souvent trop engagées par erreur.</p>
+
+
+
+
+        <section id="exercices-haut-pectoraux" class="exercices-recommandes">
+            <h3>TOUS LES EXERCICES (HAUT DU PECTORAL)</h3>
+
+            <div class="filtre-exo-haut">
+                <span>Filtrer :</span>
+                <button type="button" data-filtre="tous" class="btn-filtre-haut active">Tous</button>
+                <button type="button" data-filtre="facile" class="btn-filtre-haut">Facile</button>
+                <button type="button" data-filtre="intermediaire" class="btn-filtre-haut">Intermédiaire</button>
+                <button type="button" data-filtre="avance" class="btn-filtre-haut">Avancé</button>
+            </div>
+
+            <div class="grille-exo-haut">
+                <article class="carte-exo-haut" data-difficulte="facile">
+                        <span class="titre-exo-haut">Développé incliné barre</span>
+                        <img src="img/Muscle/pec.png" alt="chest" width="400" height="30">
+                        <span class="badge-diff diff-facile">Facile</span>
+                        <button type="button" class="btn-acceder-exo" onclick="location.href='pectoraux/HautDuPectoral/DeveloppeInclineBarre.html'">accéder a l'exercice</button>
+                    </a>
+                </article>
+
+                <article class="carte-exo-haut" data-difficulte="intermediaire">
+                    <a href="pectoraux/HautDuPectoral/DeveloppeInclineHalteres.html">
+                        <span class="titre-exo-haut">Développé incliné haltères</span>
+                        <span class="badge-diff diff-inter">Intermédiaire</span>
+                    </a>
+                </article>
+
+                <article class="carte-exo-haut" data-difficulte="intermediaire">
+                    <a href="pectoraux/HautDuPectoral/DeveloppeInclineSmith.html">
+                        <span class="titre-exo-haut">Développé incliné Smith</span>
+                        <span class="badge-diff diff-inter">Intermédiaire</span>
+                    </a>
+                </article>
+
+                <article class="carte-exo-haut" data-difficulte="facile">
+                    <a href="pectoraux/HautDuPectoral/EcarteInclineHalteres.html">
+                        <span class="titre-exo-haut">Écarté incliné haltères</span>
+                        <span class="badge-diff diff-facile">Facile</span>
+                    </a>
+                </article>
+            </div>
+            <div class="grille-exo-haut">
+                <article class="carte-exo-haut" data-difficulte="intermediaire">
+                    <a href="pectoraux/HautDuPectoral/EcartePoulieHaute.html">
+                        <span class="titre-exo-haut">Écarté poulie haute</span>
+                        <span class="badge-diff diff-inter">Intermédiaire</span>
+                    </a>
+                </article>
+
+                <article class="carte-exo-haut" data-difficulte="facile">
+                    <a href="pectoraux/HautDuPectoral/PompesPiedsSureleves.html">
+                        <span class="titre-exo-haut">Pompes pieds surélevés</span>
+                        <span class="badge-diff diff-facile">Facile</span>
+                    </a>
+                </article>
+
+                <article class="carte-exo-haut" data-difficulte="intermediaire">
+                    <a href="pectoraux/HautDuPectoral/PresseInclineeMachine.html">
+                        <span class="titre-exo-haut">Presse inclinée machine</span>
+                        <span class="badge-diff diff-inter">Intermédiaire</span>
+                    </a>
+                </article>
+
+                <article class="carte-exo-haut" data-difficulte="avance">
+                    <a href="pectoraux/HautDuPectoral/DeveloppeInclineBarre.html#variation-lourde">
+                        <span class="titre-exo-haut">Développé incliné lourd (var.)</span>
+                        <span class="badge-diff diff-avance">Avancé</span>
+                    </a>
+                </article>
+            </div>
+        </section>
+
+        <!-- Filtrer les difficultés -->
+        <script>
+        (function() {
+        const boutons = document.querySelectorAll('.btn-filtre-haut');
+        const cartes = document.querySelectorAll('.carte-exo-haut');
+        boutons.forEach(b => b.addEventListener('click', () => {
+            boutons.forEach(x => x.classList.remove('active'));
+            b.classList.add('active');
+            const f = b.dataset.filtre;
+            cartes.forEach(c => {
+            c.style.display = (f === 'tous' || c.dataset.difficulte === f) ? '' : 'none';
+            });
+        }));
+        })
+        ();
+        </script>
+    </div>
+
+    <!-- MILIEU PECTORAL -->
+    <div class="contenu-zone" id="contenu-milieu" style="display: none;">
+        <h3>Anatomie & Fonction</h3>
+        <p>Le faisceau claviculaire du grand pectoral est la partie supérieure du muscle, qui s’étend de la clavicule jusqu’à l’humérus.
+            Il est principalement responsable des mouvements de flexion et d’adduction horizontale des bras.</p>
+
+        <h3>Rôle en musculation</h3>
+        <p>Ce faisceau est souvent moins sollicité que le sternal, mais il est crucial pour développer la partie supérieure de la poitrine.
+            Il contribue à l’esthétique générale des pectoraux, en apportant du volume et de la définition au niveau des clavicules.</p>
+
+        <h3 class="exercices-recommandes">EXERCICES RECOMMANDÉS</h3>
+        <div class="exercices-pec">
+            <div class="DC-barre">
+                <img src="img/Muscle/pec.png" alt="chest">
+                <h2>Développé couché à la barre</h2>
+                <p class="difficulte">Facile</p>
+                <button class="details-btn" onclick="location.href='pectoraux/MilieuDuPectoral/DeveloppeCoucheBarre.html'">
+                    <p class="text">+ DE DÉTAILS</p>
+                </button>
+            </div>
+        </div>
+    </div>
+
+    <!-- BAS PECTORAL -->
+    <div class="contenu-zone" id="contenu-bas" style="display: none;">
+        <h3>Anatomie & Fonction</h3>
+        <p>Le faisceau abdominal du grand pectoral est la partie inférieure du muscle, qui s’étend de la partie inférieure du sternum jusqu’à l’humérus.
+            Il est impliqué dans les mouvements de poussée vers le bas et d’adduction des bras.</p>
+
+        <h3>Rôle en musculation</h3>
+        <p>Ce faisceau est souvent négligé, mais il est essentiel pour compléter le développement des pectoraux.
+            Il contribue à la définition de la poitrine et à l’équilibre musculaire, en évitant les déséquilibres entre les différentes parties du muscle.</p>
+
+        <h3 class="exercices-recommandes">EXERCICES RECOMMANDÉS</h3>
+        <div class="exercices-pec">
+            <div class="DC-decline-barre">
+                <img src="img/Muscle/pec.png" alt="chest">
+                <h2>Développé couché décliné à la barre</h2>
+                <p class="difficulte">Facile</p>
+                <button class="details-btn" onclick="location.href='pectoraux/BasDuPectoral/DeveloppeDeclineBarre.html'">
+                    <p class="text">+ DE DÉTAILS</p>
+                </button>
+            </div>
+        </div>
+    </div>
+
+    <footer>
+        <div class="footer-content">
+            <img src="img/logo_white.png" alt="BodyAtlas logo" class="footer-logo">
+        </div>
+        <p>&copy; 2025 BodyAtlas. Tout droit réservés.</p>
+    </footer>
+</body>
+
+</html>

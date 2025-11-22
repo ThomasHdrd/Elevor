@@ -1,0 +1,1165 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+    <meta charset="UTF-8">
+    <title>BodyAtlas – Running</title>
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <meta name="description" content="Running – guides, programmes et conseils pratiques pour progresser en course à pied avec BodyAtlas. Learn. Move. Evolve.">
+    <style>
+        /* ---------- RESET SIMPLE ---------- */
+        *, *::before, *::after {
+            box-sizing: border-box;
+            margin: 0;
+            padding: 0;
+        }
+
+        html {
+            scroll-behavior: smooth;
+        }
+
+        body {
+            font-family: system-ui, -apple-system, BlinkMacSystemFont, "Segoe UI", sans-serif;
+            background: #050810;
+            color: #f7f7fb;
+            line-height: 1.6;
+        }
+
+        img {
+            max-width: 100%;
+            display: block;
+        }
+
+        a {
+            color: inherit;
+            text-decoration: none;
+        }
+
+        /* ---------- LAYOUT GLOBAL ---------- */
+        .container {
+            width: min(1120px, 100% - 2rem);
+            margin: 0 auto;
+        }
+
+        section {
+            padding: 4rem 0;
+        }
+
+        @media (min-width: 900px) {
+            section {
+                padding: 5rem 0;
+            }
+        }
+
+        /* ---------- HEADER / NAV ---------- */
+        header {
+            position: sticky;
+            top: 0;
+            z-index: 20;
+            backdrop-filter: blur(12px);
+            background: linear-gradient(to right, rgba(5, 8, 16, 0.96), rgba(12, 16, 32, 0.96));
+            border-bottom: 1px solid rgba(255, 255, 255, 0.04);
+        }
+
+        .nav {
+            display: flex;
+            align-items: center;
+            justify-content: space-between;
+            padding: 0.85rem 0;
+        }
+
+        .nav-left {
+            display: flex;
+            align-items: baseline;
+            gap: 0.5rem;
+        }
+
+        .logo {
+            font-weight: 800;
+            letter-spacing: 0.12em;
+            text-transform: uppercase;
+            font-size: 0.95rem;
+        }
+
+        .logo span {
+            color: #4ade80;
+        }
+
+        .nav-tagline {
+            font-size: 0.75rem;
+            opacity: 0.6;
+        }
+
+        .nav-links {
+            display: flex;
+            align-items: center;
+            gap: 1.5rem;
+            font-size: 0.9rem;
+            opacity: 0.85;
+        }
+
+        .nav-links a {
+            position: relative;
+        }
+
+        .nav-links a::after {
+            content: "";
+            position: absolute;
+            left: 0;
+            bottom: -0.25rem;
+            width: 0;
+            height: 2px;
+            border-radius: 999px;
+            background: linear-gradient(90deg, #22c55e, #38bdf8);
+            transition: width 0.2s ease-out;
+        }
+
+        .nav-links a:hover::after {
+            width: 100%;
+        }
+
+        .nav-links .nav-running {
+            color: #4ade80;
+            font-weight: 600;
+        }
+
+        .nav-cta {
+            border-radius: 999px;
+            padding: 0.45rem 1.1rem;
+            border: 1px solid rgba(148, 163, 184, 0.55);
+            font-size: 0.8rem;
+            text-transform: uppercase;
+            letter-spacing: 0.08em;
+            opacity: 0.9;
+            transition: background 0.18s ease-out, border-color 0.18s ease-out, transform 0.08s ease-out;
+        }
+
+        .nav-cta:hover {
+            background: radial-gradient(circle at top left, rgba(56, 189, 248, 0.2), transparent),
+                        radial-gradient(circle at bottom right, rgba(74, 222, 128, 0.18), transparent);
+            border-color: rgba(248, 250, 252, 0.75);
+            transform: translateY(-1px);
+        }
+
+        @media (max-width: 720px) {
+            .nav-links {
+                display: none;
+            }
+        }
+
+        /* ---------- BOUTONS GÉNÉRIQUES ---------- */
+        .btn {
+            display: inline-flex;
+            align-items: center;
+            justify-content: center;
+            gap: 0.5rem;
+            border-radius: 999px;
+            padding: 0.85rem 1.5rem;
+            border: none;
+            cursor: pointer;
+            font-weight: 600;
+            font-size: 0.95rem;
+            letter-spacing: 0.06em;
+            text-transform: uppercase;
+            background: linear-gradient(120deg, #22c55e, #38bdf8);
+            color: #020617;
+            box-shadow: 0 16px 40px rgba(56, 189, 248, 0.18);
+            transition: transform 0.12s ease-out, box-shadow 0.12s ease-out, filter 0.12s ease-out;
+        }
+
+        .btn:hover {
+            transform: translateY(-2px);
+            filter: brightness(1.05);
+            box-shadow: 0 20px 50px rgba(56, 189, 248, 0.26);
+        }
+
+        .btn-secondary {
+            background: transparent;
+            color: #e5e7eb;
+            border-radius: 999px;
+            border: 1px solid rgba(148, 163, 184, 0.6);
+            box-shadow: none;
+        }
+
+        .btn-secondary:hover {
+            background: rgba(15, 23, 42, 0.9);
+            transform: translateY(-1px);
+        }
+
+        /* ---------- HERO ---------- */
+        .hero {
+            position: relative;
+            overflow: hidden;
+            padding-top: 3rem;
+        }
+
+        .hero-inner {
+            display: grid;
+            gap: 2.5rem;
+        }
+
+        @media (min-width: 900px) {
+            .hero-inner {
+                grid-template-columns: 1.15fr 1fr;
+                align-items: center;
+            }
+        }
+
+        .hero-kicker {
+            font-size: 0.8rem;
+            text-transform: uppercase;
+            letter-spacing: 0.18em;
+            opacity: 0.7;
+            margin-bottom: 0.75rem;
+        }
+
+        .hero-title {
+            font-size: clamp(2.1rem, 4vw, 3.1rem);
+            line-height: 1.05;
+            font-weight: 800;
+            margin-bottom: 1rem;
+        }
+
+        .hero-title span {
+            background: linear-gradient(120deg, #22c55e, #38bdf8);
+            -webkit-background-clip: text;
+            background-clip: text;
+            color: transparent;
+        }
+
+        .hero-subtitle {
+            font-size: 0.98rem;
+            max-width: 34rem;
+            color: #cbd5f5;
+            opacity: 0.92;
+        }
+
+        .hero-subtitle-strong {
+            font-weight: 600;
+        }
+
+        .hero-actions {
+            display: flex;
+            flex-wrap: wrap;
+            gap: 1rem;
+            margin: 2rem 0 1.2rem;
+        }
+
+        .hero-meta {
+            display: flex;
+            flex-wrap: wrap;
+            gap: 1.5rem;
+            font-size: 0.8rem;
+            opacity: 0.75;
+        }
+
+        .hero-meta span {
+            display: flex;
+            align-items: center;
+            gap: 0.45rem;
+        }
+
+        .hero-meta-dot {
+            width: 6px;
+            height: 6px;
+            border-radius: 999px;
+            background: linear-gradient(120deg, #22c55e, #38bdf8);
+        }
+
+        .hero-right {
+            position: relative;
+            min-height: 260px;
+        }
+
+        .hero-card {
+            position: relative;
+            border-radius: 24px;
+            padding: 1.8rem 1.7rem;
+            background: radial-gradient(circle at top left, rgba(56, 189, 248, 0.22), transparent 60%),
+                        radial-gradient(circle at bottom right, rgba(22, 163, 74, 0.2), transparent 55%),
+                        linear-gradient(145deg, #020617, #020617, #020617);
+            border: 1px solid rgba(148, 163, 184, 0.4);
+            box-shadow: 0 18px 60px rgba(15, 23, 42, 0.8);
+        }
+
+        @media (min-width: 900px) {
+            .hero-card {
+                position: absolute;
+                right: 0;
+                top: 10%;
+                width: min(360px, 100%);
+            }
+        }
+
+        .hero-card-title {
+            font-size: 0.9rem;
+            text-transform: uppercase;
+            letter-spacing: 0.14em;
+            opacity: 0.9;
+            margin-bottom: 0.35rem;
+        }
+
+        .hero-card-number {
+            font-size: 2.8rem;
+            font-weight: 800;
+            line-height: 1;
+        }
+
+        .hero-card-label {
+            font-size: 0.8rem;
+            opacity: 0.8;
+            margin-bottom: 1rem;
+        }
+
+        .hero-card-divider {
+            border-top: 1px dashed rgba(148, 163, 184, 0.6);
+            margin: 1rem 0 1.2rem;
+        }
+
+        .hero-card-grid {
+            display: grid;
+            grid-template-columns: repeat(2, minmax(0, 1fr));
+            gap: 0.85rem;
+            font-size: 0.8rem;
+        }
+
+        .hero-card-pill {
+            padding: 0.4rem 0.6rem;
+            border-radius: 999px;
+            background: rgba(15, 23, 42, 0.8);
+            border: 1px solid rgba(148, 163, 184, 0.55);
+        }
+
+        .hero-card-small {
+            font-size: 0.75rem;
+            margin-top: 0.9rem;
+            opacity: 0.75;
+        }
+
+        /* ---------- TITRES DE SECTION ---------- */
+        .section-header {
+            margin-bottom: 2.5rem;
+        }
+
+        .kicker {
+            font-size: 0.8rem;
+            text-transform: uppercase;
+            letter-spacing: 0.18em;
+            opacity: 0.65;
+            margin-bottom: 0.4rem;
+        }
+
+        .section-title {
+            font-size: 1.4rem;
+            font-weight: 700;
+            margin-bottom: 0.35rem;
+        }
+
+        .section-subtitle {
+            font-size: 0.95rem;
+            opacity: 0.82;
+            max-width: 30rem;
+        }
+
+        /* ---------- POURQUOI COURIR ---------- */
+        .grid-why {
+            display: grid;
+            gap: 1.4rem;
+        }
+
+        @media (min-width: 800px) {
+            .grid-why {
+                grid-template-columns: repeat(4, minmax(0, 1fr));
+            }
+        }
+
+        .card-why {
+            border-radius: 18px;
+            padding: 1.25rem 1.1rem;
+            background: radial-gradient(circle at top left, rgba(56, 189, 248, 0.1), transparent 65%),
+                        #020617;
+            border: 1px solid rgba(30, 64, 175, 0.75);
+            font-size: 0.9rem;
+        }
+
+        .card-why-title {
+            font-weight: 600;
+            margin-bottom: 0.4rem;
+        }
+
+        .card-why p {
+            opacity: 0.85;
+        }
+
+        /* ---------- PROGRAMMES ---------- */
+        .program-layout {
+            display: grid;
+            gap: 2rem;
+        }
+
+        @media (min-width: 900px) {
+            .program-layout {
+                grid-template-columns: 1.1fr 1.1fr;
+            }
+        }
+
+        .program-intro {
+            font-size: 0.92rem;
+            opacity: 0.9;
+        }
+
+        .program-intro ul {
+            list-style: none;
+            margin-top: 1.1rem;
+            display: grid;
+            gap: 0.5rem;
+        }
+
+        .program-intro li {
+            display: flex;
+            align-items: baseline;
+            gap: 0.45rem;
+        }
+
+        .program-intro li::before {
+            content: "•";
+            color: #4ade80;
+        }
+
+        .badge {
+            display: inline-flex;
+            align-items: center;
+            gap: 0.35rem;
+            border-radius: 999px;
+            padding: 0.2rem 0.7rem;
+            border: 1px solid rgba(148, 163, 184, 0.6);
+            font-size: 0.75rem;
+            text-transform: uppercase;
+            letter-spacing: 0.09em;
+            opacity: 0.85;
+        }
+
+        .badge-dot {
+            width: 6px;
+            height: 6px;
+            border-radius: 999px;
+            background: #4ade80;
+        }
+
+        .program-grid {
+            display: grid;
+            gap: 1.1rem;
+        }
+
+        .program-card {
+            border-radius: 18px;
+            padding: 1.3rem 1.2rem;
+            background: #020617;
+            border: 1px solid rgba(30, 64, 175, 0.7);
+            position: relative;
+            overflow: hidden;
+        }
+
+        .program-card::before {
+            content: "";
+            position: absolute;
+            inset: 0;
+            background: radial-gradient(circle at top right, rgba(56, 189, 248, 0.17), transparent 60%);
+            opacity: 0.7;
+            pointer-events: none;
+        }
+
+        .program-card-inner {
+            position: relative;
+            z-index: 1;
+        }
+
+        .program-level {
+            font-size: 0.75rem;
+            text-transform: uppercase;
+            letter-spacing: 0.16em;
+            opacity: 0.7;
+            margin-bottom: 0.2rem;
+        }
+
+        .program-name {
+            font-weight: 600;
+            margin-bottom: 0.3rem;
+        }
+
+        .program-meta {
+            font-size: 0.82rem;
+            opacity: 0.82;
+            margin-bottom: 0.7rem;
+        }
+
+        .program-meta span + span::before {
+            content: "•";
+            margin: 0 0.35rem;
+            opacity: 0.6;
+        }
+
+        .program-details {
+            font-size: 0.8rem;
+            opacity: 0.85;
+        }
+
+        .program-tags {
+            display: flex;
+            flex-wrap: wrap;
+            gap: 0.4rem;
+            margin-top: 0.6rem;
+        }
+
+        .program-tag {
+            font-size: 0.75rem;
+            border-radius: 999px;
+            padding: 0.15rem 0.55rem;
+            border: 1px solid rgba(148, 163, 184, 0.5);
+            opacity: 0.9;
+        }
+
+        /* ---------- CONSEILS ESSENTIELS ---------- */
+        .tips-grid {
+            display: grid;
+            gap: 1.4rem;
+        }
+
+        @media (min-width: 900px) {
+            .tips-grid {
+                grid-template-columns: repeat(3, minmax(0, 1fr));
+            }
+        }
+
+        .tip-card {
+            border-radius: 18px;
+            padding: 1.3rem 1.1rem;
+            background: #020617;
+            border: 1px solid rgba(30, 64, 175, 0.8);
+            font-size: 0.9rem;
+        }
+
+        .tip-title {
+            font-weight: 600;
+            margin-bottom: 0.5rem;
+        }
+
+        .tip-list {
+            margin-top: 0.4rem;
+            list-style: none;
+        }
+
+        .tip-list li {
+            font-size: 0.85rem;
+            opacity: 0.9;
+            margin-bottom: 0.25rem;
+        }
+
+        .tip-list li::before {
+            content: "– ";
+            opacity: 0.7;
+        }
+
+        /* ---------- RENFORCEMENT & RUNNING ---------- */
+        .strength-layout {
+            display: grid;
+            gap: 2rem;
+        }
+
+        @media (min-width: 900px) {
+            .strength-layout {
+                grid-template-columns: 1.1fr 1.1fr;
+            }
+        }
+
+        .strength-exercises {
+            display: grid;
+            gap: 0.6rem;
+            font-size: 0.9rem;
+        }
+
+        .strength-exercises span {
+            display: inline-flex;
+            align-items: center;
+            gap: 0.5rem;
+            padding: 0.35rem 0.7rem;
+            border-radius: 999px;
+            background: #020617;
+            border: 1px solid rgba(148, 163, 184, 0.55);
+            width: fit-content;
+        }
+
+        .strength-note {
+            font-size: 0.85rem;
+            opacity: 0.85;
+            margin-top: 0.7rem;
+        }
+
+        .strength-card {
+            border-radius: 18px;
+            padding: 1.3rem 1.2rem;
+            border: 1px dashed rgba(148, 163, 184, 0.7);
+            background: radial-gradient(circle at top left, rgba(56, 189, 248, 0.12), transparent 65%),
+                        #020617;
+            font-size: 0.9rem;
+        }
+
+        /* ---------- OUTILS ---------- */
+        .tools-grid {
+            display: grid;
+            gap: 1.2rem;
+        }
+
+        @media (min-width: 800px) {
+            .tools-grid {
+                grid-template-columns: repeat(3, minmax(0, 1fr));
+            }
+        }
+
+        .tool-card {
+            border-radius: 18px;
+            padding: 1.1rem 1rem;
+            background: #020617;
+            border: 1px solid rgba(30, 64, 175, 0.8);
+            font-size: 0.9rem;
+        }
+
+        .tool-title {
+            font-weight: 600;
+            margin-bottom: 0.4rem;
+        }
+
+        .tool-desc {
+            font-size: 0.85rem;
+            opacity: 0.85;
+        }
+
+        /* ---------- ARTICLES ---------- */
+        .articles-grid {
+            display: grid;
+            gap: 1.4rem;
+        }
+
+        @media (min-width: 900px) {
+            .articles-grid {
+                grid-template-columns: repeat(3, minmax(0, 1fr));
+            }
+        }
+
+        .article-card {
+            border-radius: 18px;
+            padding: 1.2rem 1.1rem;
+            background: #020617;
+            border: 1px solid rgba(30, 64, 175, 0.75);
+            font-size: 0.9rem;
+            display: flex;
+            flex-direction: column;
+            gap: 0.4rem;
+        }
+
+        .article-tag {
+            font-size: 0.7rem;
+            text-transform: uppercase;
+            letter-spacing: 0.16em;
+            opacity: 0.55;
+        }
+
+        .article-title {
+            font-weight: 600;
+        }
+
+        .article-excerpt {
+            font-size: 0.85rem;
+            opacity: 0.85;
+        }
+
+        .article-link {
+            font-size: 0.8rem;
+            margin-top: 0.4rem;
+            opacity: 0.9;
+        }
+
+        .article-link span {
+            font-size: 0.9em;
+        }
+
+        /* ---------- CTA FINAL ---------- */
+        .cta-final {
+            text-align: center;
+            padding: 4rem 0 3rem;
+        }
+
+        .cta-title {
+            font-size: 1.6rem;
+            font-weight: 700;
+            margin-bottom: 0.5rem;
+        }
+
+        .cta-subtitle {
+            font-size: 0.95rem;
+            opacity: 0.85;
+            margin-bottom: 1.8rem;
+        }
+
+        .cta-slogan {
+            margin-top: 1.3rem;
+            font-size: 0.9rem;
+            letter-spacing: 0.2em;
+            text-transform: uppercase;
+            opacity: 0.7;
+        }
+
+        /* ---------- FOOTER SIMPLE ---------- */
+        footer {
+            border-top: 1px solid rgba(15, 23, 42, 0.9);
+            padding: 1.4rem 0 2rem;
+            font-size: 0.78rem;
+            opacity: 0.7;
+        }
+
+        .footer-inner {
+            display: flex;
+            flex-wrap: wrap;
+            gap: 0.8rem;
+            justify-content: space-between;
+            align-items: center;
+        }
+    </style>
+</head>
+<body>
+
+<header>
+    <div class="container nav">
+        <div class="nav-left">
+            <div class="logo">Body<span>Atlas</span></div>
+            <div class="nav-tagline">Learn. Move. Evolve.</div>
+        </div>
+        <nav class="nav-links">
+            <a href="index.html">Accueil</a>
+            <a href="musculation.html">Musculation</a>
+            <a href="programmes.html">Programmes</a>
+            <a href="running.html" class="nav-running">Running</a>
+            <a href="a-propos.html">À propos</a>
+        </nav>
+        <a href="#cta-start" class="nav-cta">Commencer</a>
+    </div>
+</header>
+
+<main>
+
+    <!-- HERO -->
+    <section class="hero">
+        <div class="container hero-inner">
+            <div class="hero-left">
+                <p class="hero-kicker">Running · Endurance · Mental</p>
+                <h1 class="hero-title">
+                    Running – Boost your endurance.<br>
+                    <span>Unlock your potential.</span>
+                </h1>
+                <p class="hero-subtitle">
+                    Un guide simple, efficace et complet pour progresser en course à pied — du
+                    <span class="hero-subtitle-strong">premier 30 minutes sans s’arrêter</span>
+                    jusqu’au 10 km et au-delà. Conçu pour s’intégrer à tes séances BodyAtlas.
+                </p>
+
+                <div class="hero-actions">
+                    <a href="#programmes" class="btn">Commencer un programme</a>
+                    <a href="#conseils" class="btn btn-secondary">Voir les conseils clés</a>
+                </div>
+
+                <div class="hero-meta">
+                    <span><span class="hero-meta-dot"></span> 3 niveaux · Débutant à avancé</span>
+                    <span><span class="hero-meta-dot"></span> Compatible musculation BodyAtlas</span>
+                    <span><span class="hero-meta-dot"></span> Objectifs : santé, perf, confiance</span>
+                </div>
+            </div>
+
+            <div class="hero-right">
+                <div class="hero-card">
+                    <div class="hero-card-inner">
+                        <div class="hero-card-title">Objectif classique</div>
+                        <div class="hero-card-number">30'</div>
+                        <div class="hero-card-label">Courir sans s’arrêter</div>
+                        <div class="hero-card-divider"></div>
+                        <div class="hero-card-grid">
+                            <div class="hero-card-pill">
+                                <strong>6 semaines</strong><br>
+                                Progression douce & contrôlée
+                            </div>
+                            <div class="hero-card-pill">
+                                <strong>3 séances</strong><br>
+                                Par semaine
+                            </div>
+                            <div class="hero-card-pill">
+                                <strong>+ Renfo</strong><br>
+                                Jambes & gainage
+                            </div>
+                            <div class="hero-card-pill">
+                                <strong>Risque blessure</strong><br>
+                                Réduit au minimum
+                            </div>
+                        </div>
+                        <p class="hero-card-small">
+                            Guidé étape par étape pour t’aider à prendre confiance,
+                            te surpasser et atteindre ton plein potentiel.
+                        </p>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- POURQUOI COURIR -->
+    <section id="pourquoi">
+        <div class="container">
+            <div class="section-header">
+                <p class="kicker">Pourquoi courir ?</p>
+                <h2 class="section-title">Un levier puissant pour le corps et l’esprit</h2>
+                <p class="section-subtitle">
+                    La course à pied n’est pas seulement un outil pour brûler des calories.
+                    Bien utilisée, elle renforce ton cardio, ton mental et amplifie les résultats
+                    de ta musculation.
+                </p>
+            </div>
+
+            <div class="grid-why">
+                <div class="card-why">
+                    <h3 class="card-why-title">Brûler des calories efficacement</h3>
+                    <p>La course est l’un des moyens les plus simples et accessibles pour augmenter ta dépense énergétique au quotidien.</p>
+                </div>
+                <div class="card-why">
+                    <h3 class="card-why-title">Booster ton endurance</h3>
+                    <p>Un cœur et des poumons plus efficaces, des séances de muscu mieux tolérées, une récupération plus rapide.</p>
+                </div>
+                <div class="card-why">
+                    <h3 class="card-why-title">Renforcer ton mental</h3>
+                    <p>Finir une séance difficile forge la discipline, la confiance et la capacité à se surpasser… bien au-delà du sport.</p>
+                </div>
+                <div class="card-why">
+                    <h3 class="card-why-title">Compléter BodyAtlas</h3>
+                    <p>Muscu + running = combo idéal pour recomposition corporelle, performance et bien-être long terme.</p>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- PROGRAMMES -->
+    <section id="programmes">
+        <div class="container">
+            <div class="section-header">
+                <p class="kicker">Programmes Running BodyAtlas</p>
+                <h2 class="section-title">Choisis ton niveau, on s’occupe du chemin</h2>
+                <p class="section-subtitle">
+                    Des plans simples, progressifs et réalistes, pensés pour s’intégrer
+                    à ton planning d’entraînement et à ta vie.
+                </p>
+            </div>
+
+            <div class="program-layout">
+                <div class="program-intro">
+                    <div class="badge">
+                        <span class="badge-dot"></span> Progression guidée
+                    </div>
+                    <p style="margin-top: 0.85rem;">
+                        Que tu partes de zéro ou que tu vises un meilleur temps sur 10 km,
+                        chaque programme est structuré autour de trois principes :
+                    </p>
+                    <ul>
+                        <li>Progression maîtrisée pour éviter la blessure.</li>
+                        <li>Mix de course, marche active et renforcement.</li>
+                        <li>Durée claire, objectifs concrets, séances réalistes.</li>
+                    </ul>
+                    <p style="margin-top: 1.1rem;">
+                        Tu pourras plus tard connecter ces programmes aux fiches exercices BodyAtlas
+                        pour optimiser le renfo et la récupération.
+                    </p>
+                </div>
+
+                <div class="program-grid">
+                    <!-- Débutant -->
+                    <article class="program-card">
+                        <div class="program-card-inner">
+                            <div class="program-level">Niveau · Débutant</div>
+                            <h3 class="program-name">Courir 30 minutes sans s’arrêter</h3>
+                            <div class="program-meta">
+                                <span>Durée : 6 semaines</span>
+                                <span>3 séances / semaine</span>
+                            </div>
+                            <div class="program-details">
+                                Alternance marche/course, progression douce, priorité à la technique,
+                                au souffle et à la régularité plutôt qu’à la vitesse.
+                            </div>
+                            <div class="program-tags">
+                                <span class="program-tag">Objectif santé</span>
+                                <span class="program-tag">Reprise du sport</span>
+                                <span class="program-tag">Zéro pression</span>
+                            </div>
+                        </div>
+                    </article>
+
+                    <!-- Intermédiaire -->
+                    <article class="program-card">
+                        <div class="program-card-inner">
+                            <div class="program-level">Niveau · Intermédiaire</div>
+                            <h3 class="program-name">5 km & 10 km en contrôle</h3>
+                            <div class="program-meta">
+                                <span>Durée : 6–8 semaines</span>
+                                <span>3–4 séances / semaine</span>
+                            </div>
+                            <div class="program-details">
+                                Séances d’allure confortable, un peu de fractionné léger,
+                                travail du rythme et de la gestion d’effort pour courir avec plaisir.
+                            </div>
+                            <div class="program-tags">
+                                <span class="program-tag">5 km</span>
+                                <span class="program-tag">10 km</span>
+                                <span class="program-tag">Perf & confort</span>
+                            </div>
+                        </div>
+                    </article>
+
+                    <!-- Avancé -->
+                    <article class="program-card">
+                        <div class="program-card-inner">
+                            <div class="program-level">Niveau · Avancé</div>
+                            <h3 class="program-name">Endurance & vitesse (10–15 km)</h3>
+                            <div class="program-meta">
+                                <span>Durée : 8–10 semaines</span>
+                                <span>4 séances / semaine</span>
+                            </div>
+                            <div class="program-details">
+                                Combinaison de sorties longues, fractionné contrôlé et renforcement
+                                ciblé pour améliorer tes temps tout en préservant ta récupération.
+                            </div>
+                            <div class="program-tags">
+                                <span class="program-tag">Performance</span>
+                                <span class="program-tag">Long terme</span>
+                                <span class="program-tag">Muscu + run</span>
+                            </div>
+                        </div>
+                    </article>
+                </div>
+            </div>
+
+            <div style="margin-top: 2rem;">
+                <a href="#cta-start" class="btn">Je choisis mon programme</a>
+            </div>
+        </div>
+    </section>
+
+    <!-- CONSEILS ESSENTIELS -->
+    <section id="conseils">
+        <div class="container">
+            <div class="section-header">
+                <p class="kicker">Conseils essentiels</p>
+                <h2 class="section-title">Les bases pour progresser sans te blesser</h2>
+                <p class="section-subtitle">
+                    Quelques principes simples te permettront déjà d’éviter 80 % des problèmes
+                    les plus courants en running.
+                </p>
+            </div>
+
+            <div class="tips-grid">
+                <article class="tip-card">
+                    <h3 class="tip-title">Technique de course</h3>
+                    <p>Pas besoin de courir “parfaitement”, mais quelques repères aident :</p>
+                    <ul class="tip-list">
+                        <li>Posture globale droite, regard loin devant.</li>
+                        <li>Épaules relâchées, bras qui accompagnent le mouvement.</li>
+                        <li>Foulée naturelle, pas trop “forcée” ni trop grande.</li>
+                        <li>Cadence modérée à élevée (autour de 170–180 pas/min pour beaucoup).</li>
+                    </ul>
+                </article>
+
+                <article class="tip-card">
+                    <h3 class="tip-title">Gestion de l’effort & respiration</h3>
+                    <p>Ton cardio doit suivre la progression :</p>
+                    <ul class="tip-list">
+                        <li>Commencer chaque séance par 5–10 minutes très faciles.</li>
+                        <li>Être capable de parler en courant sur la majorité des sorties.</li>
+                        <li>Respiration abdominale, fluide, sans “forcer”.</li>
+                        <li>En cas de point de côté : ralentir, souffler profondément, ne pas paniquer.</li>
+                    </ul>
+                </article>
+
+                <article class="tip-card">
+                    <h3 class="tip-title">Chaussures & prévention des blessures</h3>
+                    <p>Un bon choix de chaussures et quelques habitudes changent tout :</p>
+                    <ul class="tip-list">
+                        <li>Chaussures adaptées à ton poids, ton volume de course et ton terrain.</li>
+                        <li>Augmenter le volume <strong>progressivement</strong> (pas + de 10 %/semaine).</li>
+                        <li>Intégrer du renfo (mollets, tibias, fessiers, gainage).</li>
+                        <li>Étirements légers et marche de retour au calme après la séance.</li>
+                    </ul>
+                </article>
+            </div>
+        </div>
+    </section>
+
+    <!-- RENFORCEMENT + RUNNING -->
+    <section id="renfo">
+        <div class="container">
+            <div class="section-header">
+                <p class="kicker">Running & Musculation</p>
+                <h2 class="section-title">Utilise BodyAtlas pour courir plus loin, plus longtemps</h2>
+                <p class="section-subtitle">
+                    Le renforcement ciblé réduit les blessures, améliore la stabilité
+                    et donne plus de puissance à chaque foulée.
+                </p>
+            </div>
+
+            <div class="strength-layout">
+                <div>
+                    <p style="font-size: 0.92rem; opacity: 0.9; margin-bottom: 1rem;">
+                        Quelques exercices BodyAtlas particulièrement utiles pour les coureurs :
+                    </p>
+
+                    <div class="strength-exercises">
+                        <span><span class="hero-meta-dot"></span> Squat (barre ou haltères)</span>
+                        <span><span class="hero-meta-dot"></span> Fentes avant / arrière</span>
+                        <span><span class="hero-meta-dot"></span> Hip thrust / pont fessier</span>
+                        <span><span class="hero-meta-dot"></span> Mollets debout ou assis</span>
+                        <span><span class="hero-meta-dot"></span> Gainage (planche, side plank)</span>
+                        <span><span class="hero-meta-dot"></span> Bird-dog / anti-rotation</span>
+                    </div>
+
+                    <p class="strength-note">
+                        Tu pourras bientôt connecter chaque exercice à une fiche détaillée BodyAtlas :
+                        muscles ciblés, exécution, erreurs à éviter, variantes, etc.
+                    </p>
+
+                    <div style="margin-top: 1.3rem;">
+                        <a href="musculation.html" class="btn btn-secondary">Voir les exercices associés</a>
+                    </div>
+                </div>
+
+                <div class="strength-card">
+                    <h3 style="font-weight: 600; margin-bottom: 0.5rem;">Comment combiner muscu & running ?</h3>
+                    <p>
+                        L’idée : ne pas tout faire à 100 % en même temps. Quelques pistes :
+                    </p>
+                    <ul class="tip-list" style="margin-top: 0.5rem;">
+                        <li>Priorité muscu ➝ 2 séances running légères par semaine.</li>
+                        <li>Priorité running ➝ 1–2 séances de renfo global (jambes + tronc).</li>
+                        <li>Placer les séances lourdes de jambes loin des grosses séances running.</li>
+                        <li>Garder au minimum 1 jour de récupération totale dans la semaine.</li>
+                    </ul>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- OUTILS -->
+    <section id="outils">
+        <div class="container">
+            <div class="section-header">
+                <p class="kicker">Outils à venir</p>
+                <h2 class="section-title">Calculateurs & repères pratiques</h2>
+                <p class="section-subtitle">
+                    Prochainement, BodyAtlas intègrera des outils interactifs pour t’aider
+                    à mieux comprendre tes séances et tes progrès.
+                </p>
+            </div>
+
+            <div class="tools-grid">
+                <div class="tool-card">
+                    <h3 class="tool-title">Calcul d’allure & de vitesse</h3>
+                    <p class="tool-desc">
+                        Convertis facilement ton temps sur une distance en allure (min/km)
+                        ou en vitesse (km/h), pour mieux structurer tes séances.
+                    </p>
+                </div>
+                <div class="tool-card">
+                    <h3 class="tool-title">Tableau de zones cardiaques</h3>
+                    <p class="tool-desc">
+                        Estimation de tes zones d’effort (endurance, tempo, fractionné)
+                        pour garder tes séances dans la bonne intensité.
+                    </p>
+                </div>
+                <div class="tool-card">
+                    <h3 class="tool-title">Journal de progression</h3>
+                    <p class="tool-desc">
+                        Un suivi simple : distance, temps, ressenti, fatigue…
+                        pour voir tes progrès semaine après semaine.
+                    </p>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- ARTICLES / GUIDES -->
+    <section id="guides">
+        <div class="container">
+            <div class="section-header">
+                <p class="kicker">Guides & articles</p>
+                <h2 class="section-title">Comprendre pour mieux passer à l’action</h2>
+                <p class="section-subtitle">
+                    De courts articles pédagogiques pour répondre aux questions que
+                    tous les coureurs se posent au début… et même après.
+                </p>
+            </div>
+
+            <div class="articles-grid">
+                <article class="article-card">
+                    <div class="article-tag">Débuter</div>
+                    <h3 class="article-title">Comment commencer la course à pied sans se dégoûter ?</h3>
+                    <p class="article-excerpt">
+                        Par où commencer, combien de temps courir, quoi faire si tu es vite essoufflé…
+                        un guide simple pour transformer tes premières séances en vraie victoire.
+                    </p>
+                    <a href="#" class="article-link">Lire bientôt <span>→</span></a>
+                </article>
+
+                <article class="article-card">
+                    <div class="article-tag">Progression</div>
+                    <h3 class="article-title">Gérer son allure : courir ni trop vite, ni trop lentement</h3>
+                    <p class="article-excerpt">
+                        Comprendre la notion d’allure, apprendre à écouter tes sensations et
+                        savoir quand accélérer (ou ralentir) pour mieux progresser.
+                    </p>
+                    <a href="#" class="article-link">Lire bientôt <span>→</span></a>
+                </article>
+
+                <article class="article-card">
+                    <div class="article-tag">Prévention</div>
+                    <h3 class="article-title">Périostite, genou, cheville : les erreurs à éviter</h3>
+                    <p class="article-excerpt">
+                        Volume trop rapide, chaussures inadaptées, manque de renfo : tour d’horizon
+                        des pièges classiques et des solutions concrètes.
+                    </p>
+                    <a href="#" class="article-link">Lire bientôt <span>→</span></a>
+                </article>
+            </div>
+        </div>
+    </section>
+
+    <!-- CTA FINAL -->
+    <section id="cta-start" class="cta-final">
+        <div class="container">
+            <h2 class="cta-title">Prêt à passer à l’action ?</h2>
+            <p class="cta-subtitle">
+                Choisis un programme adapté à ton niveau, connecte-le à tes séances BodyAtlas
+                et commence à construire la version de toi qui court plus loin, plus longtemps…
+                et plus confiant.
+            </p>
+            <a href="#programmes" class="btn">Je lance mon programme running</a>
+            <div class="cta-slogan">
+                Learn. Move. Evolve.
+            </div>
+        </div>
+    </section>
+</main>
+
+<footer>
+    <div class="container footer-inner">
+        <span>© <span id="year"></span> BodyAtlas. Tous droits réservés.</span>
+        <span>Running · Musculation · Progression intelligente.</span>
+    </div>
+</footer>
+
+<script>
+    // Année dynamique dans le footer
+    document.getElementById('year').textContent = new Date().getFullYear();
+</script>
+
+</body>
+</html>

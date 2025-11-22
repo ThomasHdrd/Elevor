@@ -1,0 +1,98 @@
+<html>
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>PECTORAUX</title>
+    <link rel="stylesheet" href="style.css">
+<body>
+    <!-- NAV BAR -->
+     <div>
+        <nav>
+            <div class="navbar">
+                <img src="img/logo_white.png" alt="Logo">
+                <ul>
+                    <li><a href="index.html"><span>Accueil</span></a></li>
+                    <li><a href="musculation.html"><span>Musculation</span></a></li>
+                    <li><a href="programme.html"><span>Programme</span></a></li>
+                    <li><a href="favoris.html"><span>Favoris</span></a></li>
+                </ul>
+            </div>
+        </nav>
+        <hr class="header-separator">
+    </div>
+
+    <!-- PRESENTATION -->
+    <div class="chest-presentation">
+        <h2>LES PECTORAUX</h2>
+        <p>Les pectoraux forment l’un des groupes musculaires les plus travaillés en musculation.
+            Ils jouent un rôle essentiel dans la force de poussée, la stabilité du tronc, et participent à de nombreux mouvements fonctionnels 
+            comme pousser, soulever, lancer ou maintenir une posture.
+        </p>
+        <ul>On distingue deux muscles principaux :
+            <li><strong style="color: #ff9900;">Le grand pectoral :</strong> le plus visible, en forme d’éventail. Il couvre la majeure partie de la poitrine.</li>
+            <li><strong style="color: #ff9900;">Le petit pectoral :</strong> plus profond, sous le grand pectoral. Il intervient dans la stabilisation de l’omoplate et la respiration.</li>
+        </ul>
+        <p>
+          Lors des exercices de musculation, on sollicite principalement le grand pectoral, mais selon l’angle et la technique utilisée, 
+          on peut cibler plus spécifiquement le haut, le milieu ou le bas du muscle.  
+        </p>
+    </div>
+
+
+
+<!-- Image avec map -->
+<img src="img/Muscle/Faisceau/pec/pec.png" usemap="#pecmap" class="pectoraux-img" id="pectoraux-img">
+
+<!-- Définition des zones cliquables -->
+<map name="pecmap">
+    <area shape="poly" coords="580,220, 1000,220, 950,280, 630,280" data-zone="haut" alt="Haut du pectoral">
+    <area shape="poly" coords="580,280, 1000,280, 950,340, 630,340" data-zone="milieu" alt="Milieu du pectoral">
+    <area shape="poly" coords="580,340, 1000,340, 950,400, 630,400" data-zone="bas" alt="Bas du pectoral">
+</map>
+
+<!-- Zone de légende avec pastilles + textes alignés horizontalement -->
+<div class="faisceau-container">
+  <div class="legend-chest" id="legend-haut">
+    <span class="dot haut" id="dot-haut"></span>
+    <span class="label haut" id="label-haut">HAUT DU PECTORAL</span>
+  </div>
+  <div class="legend-chest" id="legend-milieu">
+    <span class="dot milieu" id="dot-milieu"></span>
+    <span class="label milieu" id="label-milieu">MILIEU DU PECTORAL</span>
+  </div>
+  <div class="legend-chest" id="legend-bas">
+    <span class="dot bas" id="dot-bas"></span>
+    <span class="label bas" id="label-bas">BAS DU PECTORAL</span>
+  </div>
+</div>
+
+<div id="content-haut" class="faisceau-content" style="display: none;">
+  <h3>Haut du pectoral</h3>
+  <p>Contenu spécifique au haut du pectoral...</p>
+</div>
+
+<div id="content-milieu" class="faisceau-content" style="display: none;">
+  <h3>Milieu du pectoral</h3>
+  <p>Contenu spécifique au milieu du pectoral...</p>
+</div>
+
+<div id="content-bas" class="faisceau-content" style="display: none;">
+  <h3>Bas du pectoral</h3>
+  <p>Contenu spécifique au bas du pectoral...</p>
+</div>
+
+
+
+
+
+
+    <footer>
+        <div class="footer-content">
+            <img src="img/logo_white.png" alt="BodyAtlas logo" class="footer-logo">
+        </div>
+        <p>&copy; 2025 BodyAtlas. Tout droit réservés.</p>
+    </footer>
+    <script src="script.js"></script>
+</body>
+
+</html>

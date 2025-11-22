@@ -1,0 +1,430 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0"/>
+    <title>EXERCICES À LA BARRE</title>
+    <link rel="stylesheet" href="style.css"/>
+    <script src="script.js" defer></script>
+</head>
+
+<body>
+    <!-- NAV BAR -->
+    <div>
+        <nav>
+            <div class="navbar">
+                <img src="../../img/logo_white.png" alt="Logo">
+                <ul>
+                    <li><a href="../../index.html"><span>Accueil</span></a></li>
+                    <li><a href="../../musculation.html" class="active"><span>Musculation</span></a></li>
+                    <li><a href="../../programme.html"><span>Programme</span></a></li>
+                    <li><a href="../../favoris.html"><span>Favoris</span></a></li>
+                </ul>
+            </div>
+        </nav>
+        <hr class="header-separator">
+    </div>
+
+    <!-- Mobile hamburger menu -->
+    <button class="hamburger" aria-label="Ouvrir le menu" aria-controls="main-menu" aria-expanded="false">
+        <span></span><span></span><span></span>
+    </button>
+    <div class="menu-backdrop" hidden></div>
+
+    <!-- PRESENTATION -->
+    <div class="chest-presentation">
+        <h2>EXERCICES À LA BARRE</h2>
+        <p>
+            Retrouvez ici la plupart des exercices réalisables avec une barre (barre droite, EZ, guidée).
+            Utilisez la barre de recherche, les filtres par difficulté et groupe musculaire,
+            puis triez les résultats selon vos préférences.
+        </p>
+    </div>
+
+    <!-- EXERCICES BARRE -->
+    <section id="exercices-barre" class="exercices-recommandes">
+        <h2>TOUS LES EXERCICES À LA BARRE</h2>       
+
+        <div id="filtres-barre" class="exo-toolbar">
+    <!-- Ligne 1 : recherche -->
+    <div class="exo-toolbar-row exo-toolbar-row-top">
+        <div class="exo-toolbar-group exo-toolbar-group-full">
+            <input
+                type="search"
+                id="search-exo"
+                placeholder="Rechercher un exercice (nom, groupe)..."
+                aria-label="Rechercher un exercice"
+            />
+        </div>
+    </div>
+
+    <!-- Ligne 2 : groupe / difficulté / tri / reset -->
+    <div class="exo-toolbar-row exo-toolbar-row-main">
+                <!-- Difficulté (boutons) -->
+        <div class="exo-toolbar-group">
+            <label>Difficulté</label>
+            <div class="exo-diff-pills">
+                <button type="button" data-filtre="tous" class="btn-filtre-haut active">Toutes</button>
+                <button type="button" data-filtre="facile" class="btn-filtre-haut">Facile</button>
+                <button type="button" data-filtre="intermediaire" class="btn-filtre-haut">Intermédiaire</button>
+                <button type="button" data-filtre="avance" class="btn-filtre-haut">Avancé</button>
+            </div>
+        </div>
+
+        <!-- Groupe musculaire -->
+        <div class="exo-toolbar-group">
+            <label for="filtre-groupe">Groupe musculaire</label>
+            <select id="filtre-groupe" aria-label="Filtrer par groupe musculaire">
+                <option value="tous">Tous</option>
+                <option value="pectoraux">Pectoraux</option>
+                <option value="dos">Dos</option>
+                <option value="epaules">Épaules</option>
+                <option value="biceps">Biceps</option>
+                <option value="triceps">Triceps</option>
+                <option value="quadriceps">Quadriceps</option>
+                <option value="ischios">Ischios</option>
+                <option value="fessiers">Fessiers</option>
+                <option value="mollets">Mollets</option>
+                <option value="abdominaux">Abdominaux</option>
+                <option value="lombaires">Lombaires</option>
+                <option value="trapezes">Trapèzes</option>
+                <option value="avant-bras">Avant-bras</option>
+            </select>
+        </div>
+
+        <!-- Tri -->
+        <div class="exo-toolbar-group">
+            <label for="tri-select">Tri</label>
+            <select id="tri-select" aria-label="Trier les exercices">
+                <option value="az">A → Z</option>
+                <option value="za">Z → A</option>
+                <option value="groupe">Groupe musculaire</option>
+            </select>
+        </div>
+
+        <!-- Reset -->
+        <div class="exo-toolbar-group exo-toolbar-reset">
+            <label>&nbsp;</label>
+            <button type="button" id="btn-reset-filtres" class="reset-btn-orange">Réinitialiser</button>
+        </div>
+    </div>
+
+    <!-- Ligne 3 : compteur -->
+    <div class="exo-toolbar-meta">
+        <span id="exo-count">0 exercice</span>
+    </div>
+</div>
+
+        <!-- Grille -->
+        <div id="grille-halteres" class="grille-materiel">
+            <!-- PECTORaux -->
+            <article class="carte-exo-haut" data-difficulte="facile" data-groupe="pectoraux" data-nom="Développé couché haltères">
+                <span class="titre-exo-haut">Développé couché (haltères)</span>
+                <img src="img/gif/halteres/pectoraux/dev-couche-halteres.gif" alt="développé couché haltères">
+                <div>
+                    <span class="badge-cible">Pectoraux</span>
+                    <span class="badge-diff diff-facile">Facile</span>
+                </div>
+                <button type="button" class="btn-acceder-exo" onclick="location.href='halteres/Pectoraux/DevCoucheHalteres.html'">accéder a l'exercice</button>
+            </article>
+
+            <article class="carte-exo-haut" data-difficulte="facile" data-groupe="pectoraux" data-nom="Développé incliné haltères">
+                <span class="titre-exo-haut">Développé incliné (haltères)</span>
+                <img src="img/gif/halteres/pectoraux/dev-incline-halteres.gif" alt="développé incliné haltères">
+                <div>
+                    <span class="badge-cible">Pectoraux</span>
+                    <span class="badge-diff diff-facile">Facile</span>
+                </div>
+                <button type="button" class="btn-acceder-exo" onclick="location.href='halteres/Pectoraux/DevInclineHalteres.html'">accéder a l'exercice</button>
+            </article>
+
+            <article class="carte-exo-haut" data-difficulte="intermediaire" data-groupe="pectoraux" data-nom="Développé décliné haltères">
+                <span class="titre-exo-haut">Développé décliné (haltères)</span>
+                <img src="img/gif/halteres/pectoraux/dev-decline-halteres.gif" alt="développé décliné haltères">
+                <div>
+                    <span class="badge-cible">Pectoraux</span>
+                    <span class="badge-diff diff-inter">Intermédiaire</span>
+                </div>
+                <button type="button" class="btn-acceder-exo" onclick="location.href='halteres/Pectoraux/DevDeclineHalteres.html'">accéder a l'exercice</button>
+            </article>
+
+            <article class="carte-exo-haut" data-difficulte="facile" data-groupe="pectoraux" data-nom="Écarté couché haltères">
+                <span class="titre-exo-haut">Écarté couché (haltères)</span>
+                <img src="img/gif/halteres/pectoraux/ecarte-couche-halteres.gif" alt="écarté couché haltères">
+                <div>
+                    <span class="badge-cible">Pectoraux</span>
+                    <span class="badge-diff diff-facile">Facile</span>
+                </div>
+                <button type="button" class="btn-acceder-exo" onclick="location.href='halteres/Pectoraux/EcarteCoucheHalteres.html'">accéder a l'exercice</button>
+            </article>
+
+            <article class="carte-exo-haut" data-difficulte="facile" data-groupe="pectoraux" data-nom="Pullover haltère">
+                <span class="titre-exo-haut">Pullover (haltère)</span>
+                <img src="img/gif/halteres/pectoraux/pullover-halteres.gif" alt="pullover haltère">
+                <div>
+                    <span class="badge-cible">Pectoraux</span>
+                    <span class="badge-diff diff-facile">Facile</span>
+                </div>
+                <button type="button" class="btn-acceder-exo" onclick="location.href='halteres/Pectoraux/PulloverHalteres.html'">accéder a l'exercice</button>
+            </article>
+
+            <!-- DOS -->
+            <article class="carte-exo-haut" data-difficulte="facile" data-groupe="dos" data-nom="Rowing un bras haltère">
+                <span class="titre-exo-haut">Rowing un bras (haltère)</span>
+                <img src="img/gif/halteres/dos/rowing-un-bras-halteres.gif" alt="rowing un bras haltère">
+                <div>
+                    <span class="badge-cible">Dos</span>
+                    <span class="badge-diff diff-facile">Facile</span>
+                </div>
+                <button type="button" class="btn-acceder-exo" onclick="location.href='halteres/Dos/RowingUnBrasHalteres.html'">accéder a l'exercice</button>
+            </article>
+
+            <article class="carte-exo-haut" data-difficulte="intermediaire" data-groupe="dos" data-nom="Rowing haltères buste penché">
+                <span class="titre-exo-haut">Rowing buste penché (haltères)</span>
+                <img src="img/gif/halteres/dos/rowing-double-halteres.gif" alt="rowing haltères">
+                <div>
+                    <span class="badge-cible">Dos</span>
+                    <span class="badge-diff diff-inter">Intermédiaire</span>
+                </div>
+                <button type="button" class="btn-acceder-exo" onclick="location.href='halteres/Dos/RowingBustePencheHalteres.html'">accéder a l'exercice</button>
+            </article>
+
+            <article class="carte-exo-haut" data-difficulte="avance" data-groupe="dos" data-nom="Soulevé de terre haltères">
+                <span class="titre-exo-haut">Soulevé de terre (haltères)</span>
+                <img src="img/gif/halteres/dos/souleve-terre-halteres.gif" alt="soulevé de terre haltères">
+                <div>
+                    <span class="badge-cible">Dos</span>
+                    <span class="badge-diff diff-avance">Avancé</span>
+                </div>
+                <button type="button" class="btn-acceder-exo" onclick="location.href='halteres/Dos/SouleveDeTerreHalteres.html'">accéder a l'exercice</button>
+            </article>
+
+            <!-- EPAULES -->
+            <article class="carte-exo-haut" data-difficulte="facile" data-groupe="epaules" data-nom="Élévations latérales haltères">
+                <span class="titre-exo-haut">Élévations latérales</span>
+                <img src="img/gif/halteres/epaules/elevations-laterales-halteres.gif" alt="élévations latérales">
+                <div>
+                    <span class="badge-cible">Épaules</span>
+                    <span class="badge-diff diff-facile">Facile</span>
+                </div>
+                <button type="button" class="btn-acceder-exo" onclick="location.href='halteres/Epaules/ElevationsLaterales.html'">accéder a l'exercice</button>
+            </article>
+
+            <article class="carte-exo-haut" data-difficulte="facile" data-groupe="epaules" data-nom="Développé épaules haltères">
+                <span class="titre-exo-haut">Développé épaules (haltères)</span>
+                <img src="img/gif/halteres/epaules/dev-epaules-halteres.gif" alt="développé épaules haltères">
+                <div>
+                    <span class="badge-cible">Épaules</span>
+                    <span class="badge-diff diff-facile">Facile</span>
+                </div>
+                <button type="button" class="btn-acceder-exo" onclick="location.href='halteres/Epaules/DevEpaulesHalteres.html'">accéder a l'exercice</button>
+            </article>
+
+            <article class="carte-exo-haut" data-difficulte="intermediaire" data-groupe="epaules" data-nom="Élévations frontales haltères">
+                <span class="titre-exo-haut">Élévations frontales</span>
+                <img src="img/gif/halteres/epaules/elevations-frontales-halteres.gif" alt="élévations frontales">
+                <div>
+                    <span class="badge-cible">Épaules</span>
+                    <span class="badge-diff diff-inter">Intermédiaire</span>
+                </div>
+                <button type="button" class="btn-acceder-exo" onclick="location.href='halteres/Epaules/ElevationsFrontales.html'">accéder a l'exercice</button>
+            </article>
+
+            <!-- BICEPS -->
+            <article class="carte-exo-haut" data-difficulte="facile" data-groupe="biceps" data-nom="Curl alterné haltères">
+                <span class="titre-exo-haut">Curl alterné</span>
+                <img src="img/gif/halteres/biceps/curl-alterne-halteres.gif" alt="curl alterné haltères">
+                <div>
+                    <span class="badge-cible">Biceps</span>
+                    <span class="badge-diff diff-facile">Facile</span>
+                </div>
+                <button type="button" class="btn-acceder-exo" onclick="location.href='halteres/Biceps/CurlAlterne.html'">accéder a l'exercice</button>
+            </article>
+
+            <article class="carte-exo-haut" data-difficulte="facile" data-groupe="biceps" data-nom="Curl incliné haltères">
+                <span class="titre-exo-haut">Curl incliné</span>
+                <img src="img/gif/halteres/biceps/curl-incline-halteres.gif" alt="curl incliné haltères">
+                <div>
+                    <span class="badge-cible">Biceps</span>
+                    <span class="badge-diff diff-facile">Facile</span>
+                </div>
+                <button type="button" class="btn-acceder-exo" onclick="location.href='halteres/Biceps/CurlIncline.html'">accéder a l'exercice</button>
+            </article>
+
+            <article class="carte-exo-haut" data-difficulte="intermediaire" data-groupe="biceps" data-nom="Curl marteau haltères">
+                <span class="titre-exo-haut">Curl marteau</span>
+                <img src="img/gif/halteres/biceps/curl-marteau-halteres.gif" alt="curl marteau">
+                <div>
+                    <span class="badge-cible">Biceps</span>
+                    <span class="badge-diff diff-inter">Intermédiaire</span>
+                </div>
+                <button type="button" class="btn-acceder-exo" onclick="location.href='halteres/Biceps/CurlMarteau.html'">accéder a l'exercice</button>
+            </article>
+
+            <!-- TRICEPS -->
+            <article class="carte-exo-haut" data-difficulte="facile" data-groupe="triceps" data-nom="Extensions nuque haltère">
+                <span class="titre-exo-haut">Extension nuque (haltère)</span>
+                <img src="img/gif/halteres/triceps/extension-nuque-halteres.gif" alt="extension nuque haltère">
+                <div>
+                    <span class="badge-cible">Triceps</span>
+                    <span class="badge-diff diff-facile">Facile</span>
+                </div>
+                <button type="button" class="btn-acceder-exo" onclick="location.href='halteres/Triceps/ExtensionNuqueHalteres.html'">accéder a l'exercice</button>
+            </article>
+
+            <article class="carte-exo-haut" data-difficulte="intermediaire" data-groupe="triceps" data-nom="Kickback haltère">
+                <span class="titre-exo-haut">Kickback (haltère)</span>
+                <img src="img/gif/halteres/triceps/kickback-halteres.gif" alt="kickback triceps haltère">
+                <div>
+                    <span class="badge-cible">Triceps</span>
+                    <span class="badge-diff diff-inter">Intermédiaire</span>
+                </div>
+                <button type="button" class="btn-acceder-exo" onclick="location.href='halteres/Triceps/KickbackHalteres.html'">accéder a l'exercice</button>
+            </article>
+
+            <article class="carte-exo-haut" data-difficulte="intermediaire" data-groupe="triceps" data-nom="Développé couché prise neutre haltères">
+                <span class="titre-exo-haut">Développé prise neutre</span>
+                <img src="img/gif/halteres/triceps/dev-prise-neutre-halteres.gif" alt="développé prise neutre haltères">
+                <div>
+                    <span class="badge-cible">Triceps</span>
+                    <span class="badge-diff diff-inter">Intermédiaire</span>
+                </div>
+                <button type="button" class="btn-acceder-exo" onclick="location.href='halteres/Triceps/DevPriseNeutre.html'">accéder a l'exercice</button>
+            </article>
+
+            <!-- JAMBES / QUADRICEPS -->
+            <article class="carte-exo-haut" data-difficulte="facile" data-groupe="quadriceps" data-nom="Goblet squat">
+                <span class="titre-exo-haut">Goblet squat</span>
+                <img src="img/gif/halteres/jambes/goblet-squat.gif" alt="goblet squat">
+                <div>
+                    <span class="badge-cible">Quadriceps</span>
+                    <span class="badge-diff diff-facile">Facile</span>
+                </div>
+                <button type="button" class="btn-acceder-exo" onclick="location.href='halteres/Jambes/GobletSquat.html'">accéder a l'exercice</button>
+            </article>
+
+            <article class="carte-exo-haut" data-difficulte="intermediaire" data-groupe="quadriceps" data-nom="Squat haltères">
+                <span class="titre-exo-haut">Squat (haltères)</span>
+                <img src="img/gif/halteres/jambes/squat-halteres.gif" alt="squat haltères">
+                <div>
+                    <span class="badge-cible">Quadriceps</span>
+                    <span class="badge-diff diff-inter">Intermédiaire</span>
+                </div>
+                <button type="button" class="btn-acceder-exo" onclick="location.href='halteres/Jambes/SquatHalteres.html'">accéder a l'exercice</button>
+            </article>
+
+            <article class="carte-exo-haut" data-difficulte="intermediaire" data-groupe="quadriceps" data-nom="Fentes marchées haltères">
+                <span class="titre-exo-haut">Fentes marchées</span>
+                <img src="img/gif/halteres/jambes/fentes-marchees-halteres.gif" alt="fentes marchées haltères">
+                <div>
+                    <span class="badge-cible">Quadriceps</span>
+                    <span class="badge-diff diff-inter">Intermédiaire</span>
+                </div>
+                <button type="button" class="btn-acceder-exo" onclick="location.href='halteres/Jambes/FentesMarchees.html'">accéder a l'exercice</button>
+            </article>
+
+            <!-- ISCHIOS / FESSIERS / LOMBAIRES -->
+            <article class="carte-exo-haut" data-difficulte="facile" data-groupe="ischios" data-nom="Soulevé de terre roumain haltères">
+                <span class="titre-exo-haut">Soulevé roumain (haltères)</span>
+                <img src="img/gif/halteres/jambes/sdt-roumain-halteres.gif" alt="soulevé de terre roumain haltères">
+                <div>
+                    <span class="badge-cible">Ischios</span>
+                    <span class="badge-diff diff-facile">Facile</span>
+                </div>
+                <button type="button" class="btn-acceder-exo" onclick="location.href='halteres/Jambes/SouleveRoumainHalteres.html'">accéder a l'exercice</button>
+            </article>
+
+            <article class="carte-exo-haut" data-difficulte="intermediaire" data-groupe="fessiers" data-nom="Hip thrust haltères">
+                <span class="titre-exo-haut">Hip thrust (haltères)</span>
+                <img src="img/gif/halteres/jambes/hip-thrust-halteres.gif" alt="hip thrust haltères">
+                <div>
+                    <span class="badge-cible">Fessiers</span>
+                    <span class="badge-diff diff-inter">Intermédiaire</span>
+                </div>
+                <button type="button" class="btn-acceder-exo" onclick="location.href='halteres/Jambes/HipThrustHalteres.html'">accéder a l'exercice</button>
+            </article>
+
+            <article class="carte-exo-haut" data-difficulte="intermediaire" data-groupe="lombaires" data-nom="Good morning haltères">
+                <span class="titre-exo-haut">Good morning (haltères)</span>
+                <img src="img/gif/halteres/dos/good-morning-halteres.gif" alt="good morning haltères">
+                <div>
+                    <span class="badge-cible">Lombaires</span>
+                    <span class="badge-diff diff-inter">Intermédiaire</span>
+                </div>
+                <button type="button" class="btn-acceder-exo" onclick="location.href='halteres/Lombaires/GoodMorningHalteres.html'">accéder a l'exercice</button>
+            </article>
+
+            <!-- MOLLETS -->
+            <article class="carte-exo-haut" data-difficulte="facile" data-groupe="mollets" data-nom="Mollets debout haltères">
+                <span class="titre-exo-haut">Mollets debout (haltères)</span>
+                <img src="img/gif/halteres/mollets/mollets-debout-halteres.gif" alt="mollets debout haltères">
+                <div>
+                    <span class="badge-cible">Mollets</span>
+                    <span class="badge-diff diff-facile">Facile</span>
+                </div>
+                <button type="button" class="btn-acceder-exo" onclick="location.href='halteres/Mollets/MolletsDeboutHalteres.html'">accéder a l'exercice</button>
+            </article>
+
+            <!-- ABDOS -->
+            <article class="carte-exo-haut" data-difficulte="intermediaire" data-groupe="abdominaux" data-nom="Crunch haltère sur poitrine">
+                <span class="titre-exo-haut">Crunch (haltère)</span>
+                <img src="img/gif/halteres/abdos/crunch-halteres.gif" alt="crunch haltère">
+                <div>
+                    <span class="badge-cible">Abdominaux</span>
+                    <span class="badge-diff diff-inter">Intermédiaire</span> 
+                </div>
+                <button type="button" class="btn-acceder-exo" onclick="location.href='halteres/Abdominaux/CrunchHalteres.html'">accéder a l'exercice</button>
+            </article>
+
+            <article class="carte-exo-haut" data-difficulte="avance" data-groupe="abdominaux" data-nom="Russian twist haltère">
+                <span class="titre-exo-haut">Russian twist (haltère)</span>
+                <img src="img/gif/halteres/abdos/russian-twist-halteres.gif" alt="russian twist haltère">
+                <div>
+                    <span class="badge-cible">Abdominaux</span>
+                    <span class="badge-diff diff-avance">Avancé</span> 
+                </div>
+                <button type="button" class="btn-acceder-exo" onclick="location.href='halteres/Abdominaux/RussianTwistHalteres.html'">accéder a l'exercice</button>
+            </article>
+
+            <!-- TRAPEZES -->
+            <article class="carte-exo-haut" data-difficulte="facile" data-groupe="trapezes" data-nom="Shrugs haltères">
+                <span class="titre-exo-haut">Shrugs (haltères)</span>
+                <img src="img/gif/halteres/trapezes/shrugs-halteres.gif" alt="shrugs haltères">
+                <div>
+                    <span class="badge-cible">Trapèzes</span>
+                    <span class="badge-diff diff-facile">Facile</span>
+                </div>
+                <button type="button" class="btn-acceder-exo" onclick="location.href='halteres/Trapezes/ShrugsHalteres.html'">accéder a l'exercice</button>
+            </article>
+
+            <!-- AVANT-BRAS -->
+            <article class="carte-exo-haut" data-difficulte="facile" data-groupe="avant-bras" data-nom="Wrist curl haltères">
+                <span class="titre-exo-haut">Wrist curl (haltères)</span>
+                <img src="img/gif/halteres/avant-bras/wrist-curl-halteres.gif" alt="wrist curl haltères">
+                <div>
+                    <span class="badge-cible">Avant-bras</span>
+                    <span class="badge-diff diff-facile">Facile</span>
+                </div>
+                <button type="button" class="btn-acceder-exo" onclick="location.href='halteres/AvantBras/WristCurlHalteres.html'">accéder a l'exercice</button>
+            </article>
+
+            <article class="carte-exo-haut" data-difficulte="facile" data-groupe="avant-bras" data-nom="Reverse wrist curl haltères">
+                <span class="titre-exo-haut">Reverse wrist curl (haltères)</span>
+                <img src="img/gif/halteres/avant-bras/reverse-wrist-curl-halteres.gif" alt="reverse wrist curl haltères">
+                <div>
+                    <span class="badge-cible">Avant-bras</span>
+                    <span class="badge-diff diff-facile">Facile</span>
+                </div>
+                <button type="button" class="btn-acceder-exo" onclick="location.href='halteres/AvantBras/ReverseWristCurlHalteres.html'">accéder a l'exercice</button>
+            </article>
+        </div>
+    </section>
+
+    <footer>
+        <div class="footer-content">
+            <img src="img/logo_white.png" alt="BodyAtlas logo" class="footer-logo">
+        </div>
+        <p>&copy; 2025 BodyAtlas. Tout droit réservés.</p>
+    </footer>
+</body>
+</html>

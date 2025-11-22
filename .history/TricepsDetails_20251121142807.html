@@ -1,0 +1,770 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+  <meta charset="UTF-8">
+  <title>BodyAtlas – Triceps</title>
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <link rel="stylesheet" href="style.css">
+  <link rel="icon" type="image/png" href="img/favicon.png">
+  <script src="script.js" defer></script>
+
+  <script>
+    /* PAGE MUSCLES DETAILS JS - TRICEPS */
+
+    const ZONES = ['long', 'lateral', 'medial'];
+
+    function clearZones() {
+      // Reset overlays
+      ZONES.forEach(z => {
+        const ov = document.getElementById('overlay-' + z);
+        if (ov) ov.classList.remove('dim');
+      });
+
+      // Reset sections
+      document.querySelectorAll('.zone-detail').forEach(s => s.classList.remove('active'));
+
+      // Reset légendes
+      document.querySelectorAll('.legend-item').forEach(l => {
+        l.classList.remove('active');
+        l.style.opacity = "0.4";
+      });
+    }
+
+    function showZone(zone) {
+      const img = document.getElementById("img-tri");
+
+      // Mise à jour de l’image selon la zone
+      if (img) {
+        img.src = `img/Muscle/Faisceau/triceps/${zone}.png`;
+      }
+
+      // Gestion des légendes actives/inactives
+      document.querySelectorAll(".legend-item").forEach(item => {
+        item.classList.remove("active");
+        item.style.opacity = "0.4"; // gris
+      });
+
+      const activeLegend = document.querySelector(`.legend-item[data-zone="${zone}"]`);
+      if (activeLegend) {
+        activeLegend.classList.add("active");
+        activeLegend.style.opacity = "1";
+      }
+
+      // Gestion des sections (chef long, latéral, médial)
+      document.querySelectorAll(".zone-detail").forEach(sec =>
+        sec.classList.remove("active")
+      );
+
+      const activeSection = document.getElementById(`zone-${zone}`);
+      if (activeSection) activeSection.classList.add("active");
+    }
+
+    document.addEventListener('DOMContentLoaded', () => {
+      // Légendes cliquables
+      document.querySelectorAll('.legend-item').forEach(item => {
+        const zone = item.dataset.zone;
+        item.addEventListener('click', () => showZone(zone));
+      });
+    });
+  </script>
+</head>
+
+<body>
+
+ <!-- ===== HEADER ===== -->
+<header>
+  <div class="header-inner">
+    <div class="logo">
+      <div class="logo-mark"><span>BA</span></div>
+      <div class="logo-text">BodyAtlas</div>
+    </div>
+
+    <!-- Bouton hamburger (mobile) -->
+    <button class="menu-toggle" type="button"
+            aria-label="Ouvrir le menu"
+            aria-expanded="false"
+            aria-controls="main-nav">
+      <span class="menu-bar"></span>
+      <span class="menu-bar"></span>
+      <span class="menu-bar"></span>
+    </button>
+
+    <nav id="main-nav" aria-label="Navigation principale">
+      <ul>
+        <li><a href="index.html" aria-label="Accueil">Accueil</a></li>
+        <li><a href="musculation.html" class="active" aria-current="page">Musculation</a></li>
+        <li><a href="running.html" aria-label="Running">Running</a></li>
+        <li><a href="#" aria-label="Programmes">Programmes</a></li>
+      </ul>
+    </nav>
+
+    <div class="header-cta">
+      <button class="btn-small" type="button">Se connecter</button>
+      <button class="btn-small" type="button">Essai gratuit</button>
+    </div>
+  </div>
+</header>
+
+
+<main class="shell">
+
+  <!-- INTRO TRICEPS -->
+  <section>
+    <h1>LES TRICEPS</h1>
+    <p class="lead">
+      Le triceps brachial est le principal muscle extenseur du coude. Il représente une grande partie du volume
+      du bras et intervient dans la plupart des mouvements de poussée&nbsp;: développé couché, dips, pompes,
+      press à la machine… Bien développés, les triceps apportent à la fois puissance et esthétique au bras.
+    </p>
+
+    <div class="info-grid">
+      <article class="info-card">
+        <h3>Rôle &amp; anatomie</h3>
+        <p>
+          Le triceps se compose de trois chefs&nbsp;: le chef long (vert) qui part de l’omoplate, le chef latéral
+          (rouge) et le chef médial (bleu) situés sur l’arrière de l’humérus. Ensemble, ils se rejoignent sur
+          l’olécrâne (coude) pour permettre l’extension du bras.
+        </p>
+      </article>
+
+      <article class="info-card">
+        <h3>Fonction en mouvement</h3>
+        <p>
+          Les triceps interviennent dans toutes les extensions du coude, mais aussi dans la stabilisation de
+          l’épaule, notamment via le chef long. Ils travaillent en synergie avec les pectoraux et les deltoïdes
+          sur les mouvements de poussée horizontale et verticale.
+        </p>
+      </article>
+
+      <article class="info-card">
+        <h3>En musculation</h3>
+        <p>
+          Les exercices polyarticulaires (développés, dips) et les exercices d’isolation (extensions nuque,
+          poulie, barre au front) permettent de cibler différemment les trois chefs. Varier les angles (bras le
+          long du corps, au-dessus de la tête, coude proche ou éloigné) maximise le recrutement musculaire.
+        </p>
+      </article>
+
+      <article class="info-card">
+        <h3>Prévention &amp; santé</h3>
+        <p>
+          Une technique approximative ou un volume excessif peut surcharger les coudes. Un bon placement des
+          coudes, une progression maîtrisée des charges et un équilibre avec le travail de tirage (biceps/dos)
+          réduisent le risque de tendinites et douleurs articulaires.
+        </p>
+      </article>
+    </div>
+  </section>
+
+  <!-- ZONES & IMAGE -->
+  <section>
+    <h2 class="zone-block-title">Chefs du triceps brachial</h2>
+    <p class="zone-block-sub">
+      Cliquez sur une zone du muscle pour afficher les informations détaillées et la liste des exercices
+      correspondants&nbsp;: chef long (<strong>vert</strong>), chef latéral (<strong>rouge</strong>) et chef médial (<strong>bleu</strong>).
+    </p>
+
+    <div class="zone-pectoraux-container">
+      <img id="img-tri" src="img/Muscle/Faisceau/triceps/triceps.png"
+           alt="Zones du triceps brachial" width="600" height="430">
+      <p>Cliquez sur une zone du muscle pour afficher les informations détaillées et les exercices associés.</p>
+
+      <!-- Overlays cliquables (positionnés via CSS) -->
+      <div id="overlay-long"   class="overlay-zone" onclick="showZone('long')"></div>
+      <div id="overlay-lateral" class="overlay-zone" onclick="showZone('lateral')"></div>
+      <div id="overlay-medial"    class="overlay-zone" onclick="showZone('medial')"></div>
+    </div>
+
+    <div class="zone-legend">
+      <div class="legend-item" data-zone="long">
+        <span class="legend-color legend-long"></span> <span>CHEF LONG (vert)</span>
+      </div>
+      <div class="legend-item" data-zone="lateral">
+        <span class="legend-color legend-lateral"></span> <span>CHEF LATÉRAL (rouge)</span>
+      </div>
+      <div class="legend-item" data-zone="medial">
+        <span class="legend-color legend-medial"></span> <span>CHEF MÉDIAL (bleu)</span>
+      </div>
+    </div>
+
+  </section>
+
+  <!-- CHEF LONG -->
+  <section id="zone-long" class="zone-detail">
+    <h2>Chef long du triceps</h2>
+    <p class="zone-intro">
+      Le chef long traverse l’épaule et le coude. Il est particulièrement sollicité lorsque le bras est placé
+      au-dessus de la tête (extensions nuque) ou tiré en arrière du buste. C’est un élément clé pour un bras
+      massif et puissant en extension.
+    </p>
+
+    <div class="zone-columns">
+      <div class="zone-col">
+        <h4>Bienfaits</h4>
+        <ul>
+          <li>Apporte une grande partie de l’épaisseur à l’arrière du bras.</li>
+          <li>Contribue à la stabilité de l’épaule en extension.</li>
+          <li>Joue un rôle majeur dans les exercices de poussée lourde.</li>
+        </ul>
+      </div>
+
+      <div class="zone-col">
+        <h4>Repères techniques</h4>
+        <ul>
+          <li>Bras au-dessus de la tête ou légèrement en arrière pour accentuer l’étirement.</li>
+          <li>Coudes serrés vers l’avant, sans s’ouvrir vers l’extérieur.</li>
+          <li>Amplitude contrôlée, surtout en bas du mouvement.</li>
+        </ul>
+      </div>
+
+      <div class="zone-col">
+        <h4>Erreurs fréquentes</h4>
+        <ul>
+          <li>Dos trop cambré lors des extensions au-dessus de la tête.</li>
+          <li>Coudes qui fuient vers l’extérieur, perte de tension sur le triceps.</li>
+          <li>Charge trop lourde, mouvement saccadé.</li>
+        </ul>
+      </div>
+
+      <div class="zone-col">
+        <h4>Signaux à surveiller</h4>
+        <ul>
+          <li>Douleurs à l’épaule lors de la position bras au-dessus de la tête.</li>
+          <li>Traction désagréable derrière le cou ou au niveau du coude.</li>
+          <li>Perte de contrôle en bas de l’amplitude.</li>
+        </ul>
+      </div>
+    </div>
+
+    <!-- outils + exercices chef long -->
+    <div class="tools-row">
+      <label>Exercices du chef long</label>
+      <div class="chips" data-zone="long">
+        <button class="chip chip--all active" data-diff="all">
+          <span class="chip-dot"></span> Toutes
+        </button>
+        <button class="chip chip--easy" data-diff="facile">
+          <span class="chip-dot"></span> Facile
+        </button>
+        <button class="chip chip--mid" data-diff="intermediaire">
+          <span class="chip-dot"></span> Intermédiaire
+        </button>
+        <button class="chip chip--hard" data-diff="avance">
+          <span class="chip-dot"></span> Avancé
+        </button>
+      </div>
+      <div class="search-bar">
+        <span class="search-icon">🔍</span>
+        <input type="search" placeholder="Rechercher un exercice (nom, équipement…)" data-search="long">
+      </div>
+    </div>
+
+    <div class="ex-grid" data-grid="long">
+      <article class="card" data-diff="intermediaire" data-tags="extension triceps nuque halteres overhead triceps extension extension-nuque-halteres">
+        <div class="card-image-details">
+          <img src="img/gif/triceps/extension-nuque-halteres.gif"
+               alt="Extension triceps au-dessus de la tête avec haltère" 
+               style="object-position: center 30%;"/>
+        </div>
+
+        <div class="card-body">
+          <h2 class="card-title-2">Extension nuque haltère</h2>
+          <div class="tag-line card-tags">
+            <span class="badge badge-diff-mid">Intermédiaire</span>
+            <span class="badge">Haltère</span>
+          </div>
+          <a href="Triceps/ChefLong/ExtensionNuqueHaltere.html" class="btn-cta-full">
+            <span class="icon">⟶</span> Voir la fiche
+          </a>
+        </div>
+      </article>
+
+      <article class="card" data-diff="intermediaire" data-tags="extension triceps nuque barre ez overhead triceps ez extension-nuque-barre-ez">
+        <div class="card-image-details">
+          <img src="img/gif/triceps/extension-nuque-barre-ez.gif"
+               alt="Extension triceps nuque à la barre EZ" 
+               style="object-position: center 35%;"/>
+        </div>
+
+        <div class="card-body">
+          <h2 class="card-title-2">Extension nuque barre EZ</h2>
+          <div class="tag-line card-tags">
+            <span class="badge badge-diff-mid">Intermédiaire</span>
+            <span class="badge">Barre EZ</span>
+          </div>
+          <a href="Triceps/ChefLong/ExtensionNuqueBarreEZ.html" class="btn-cta-full">
+            <span class="icon">⟶</span> Voir la fiche
+          </a>
+        </div>
+      </article>
+
+      <article class="card" data-diff="facile" data-tags="extension triceps poulie au dessus de la tete corde overhead cable extension extension-poulie-overhead-corde">
+        <div class="card-image-details">
+          <img src="img/gif/triceps/extension-poulie-overhead-corde.gif"
+               alt="Extension triceps au-dessus de la tête à la poulie corde" 
+               style="object-position: center 20%;"/>
+        </div>
+
+        <div class="card-body">
+          <h2 class="card-title-2">Extension overhead à la poulie (corde)</h2>
+          <div class="tag-line card-tags">
+            <span class="badge badge-diff-easy">Facile</span>
+            <span class="badge">Poulie</span>
+          </div>
+          <a href="Triceps/ChefLong/ExtensionOverheadPoulieCorde.html" class="btn-cta-full">
+            <span class="icon">⟶</span> Voir la fiche
+          </a>
+        </div>
+      </article>
+
+      <article class="card" data-diff="intermediaire" data-tags="kickback triceps halteres retro pulsions kickbacks-halteres">
+        <div class="card-image-details">
+          <img src="img/gif/triceps/kickback-halteres.gif"
+               alt="Kickback triceps avec haltères" 
+               style="object-position: center 40%;"/>
+        </div>
+
+        <div class="card-body">
+          <h2 class="card-title-2">Kickbacks haltères</h2>
+          <div class="tag-line card-tags">
+            <span class="badge badge-diff-mid">Intermédiaire</span>
+            <span class="badge">Haltères</span>
+          </div>
+          <a href="Triceps/ChefLong/KickbackHalteres.html" class="btn-cta-full">
+            <span class="icon">⟶</span> Voir la fiche
+          </a>
+        </div>
+      </article>
+
+      <article class="card" data-diff="intermediaire" data-tags="dips buste legerement penche triceps dips-buste-penche-triceps">
+        <div class="card-image-details">
+          <img src="img/gif/triceps/dips-triceps.gif"
+               alt="Dips pour les triceps" 
+               style="object-position: center 20%;"/>
+        </div>
+
+        <div class="card-body">
+          <h2 class="card-title-2">Dips triceps</h2>
+          <div class="tag-line card-tags">
+            <span class="badge badge-diff-mid">Intermédiaire</span>
+            <span class="badge">Poids du corps</span>
+          </div>
+          <a href="Triceps/ChefLong/DipsTriceps.html" class="btn-cta-full">
+            <span class="icon">⟶</span> Voir la fiche
+          </a>
+        </div>
+      </article>
+
+      <article class="card" data-diff="avance" data-tags="dips leste triceps dips-lestes-triceps">
+        <div class="card-image-details">
+          <img src="img/gif/triceps/dips-lestes-triceps.gif"
+               alt="Dips lestés pour les triceps" 
+               style="object-position: center 25%;"/>
+        </div>
+
+        <div class="card-body">
+          <h2 class="card-title-2">Dips lestés triceps</h2>
+          <div class="tag-line card-tags">
+            <span class="badge badge-diff-hard">Avancé</span>
+            <span class="badge">Poids du corps</span>
+          </div>
+          <a href="Triceps/ChefLong/DipsLestesTriceps.html" class="btn-cta-full">
+            <span class="icon">⟶</span> Voir la fiche
+          </a>
+        </div>
+      </article>
+    </div>
+  </section>
+
+  <!-- CHEF LATÉRAL -->
+  <section id="zone-lateral" class="zone-detail">
+    <h2>Chef latéral du triceps</h2>
+    <p class="zone-intro">
+      Le chef latéral est celui qui donne souvent l’aspect « fer à cheval » sur le côté du bras.
+      Il est très sollicité sur les extensions à la poulie en pronation et les mouvements de poussée lourds avec les coudes serrés.
+    </p>
+
+    <div class="zone-columns">
+      <div class="zone-col">
+        <h4>Bienfaits</h4>
+        <ul>
+          <li>Accentue le relief latéral du bras.</li>
+          <li>Améliore la puissance de verrouillage en fin de poussée.</li>
+          <li>Complète le travail du chef long pour un bras massif.</li>
+        </ul>
+      </div>
+
+      <div class="zone-col">
+        <h4>Repères techniques</h4>
+        <ul>
+          <li>Coudes près du corps, fixés le long du buste.</li>
+          <li>Poignets alignés avec l’avant-bras, sans cassure excessive.</li>
+          <li>Extension complète mais contrôlée, sans verrouiller violemment.</li>
+        </ul>
+      </div>
+
+      <div class="zone-col">
+        <h4>Erreurs fréquentes</h4>
+        <ul>
+          <li>Balance du buste pour aider la poussée.</li>
+          <li>Épaules qui montent vers les oreilles.</li>
+          <li>Trajectoire irrégulière ou amplitude partielle.</li>
+        </ul>
+      </div>
+
+      <div class="zone-col">
+        <h4>Signaux à surveiller</h4>
+        <ul>
+          <li>Douleur au coude (face postérieure).</li>
+          <li>Sensation de « tiraillement » au niveau de l’olécrâne.</li>
+          <li>Perte de sensation dans le triceps au profit des épaules.</li>
+        </ul>
+      </div>
+    </div>
+
+    <div class="tools-row">
+      <label>Exercices du chef latéral</label>
+      <div class="chips" data-zone="lateral">
+        <button class="chip chip--all active" data-diff="all">
+          <span class="chip-dot"></span> Toutes
+        </button>
+        <button class="chip chip--easy" data-diff="facile">
+          <span class="chip-dot"></span> Facile
+        </button>
+        <button class="chip chip--mid" data-diff="intermediaire">
+          <span class="chip-dot"></span> Intermédiaire
+        </button>
+        <button class="chip chip--hard" data-diff="avance">
+          <span class="chip-dot"></span> Avancé
+        </button>
+      </div>
+
+      <div class="search-bar">
+        <span class="search-icon">🔍</span>
+        <input type="search" placeholder="Rechercher un exercice (nom, équipement…)" data-search="lateral">
+      </div>
+    </div>
+
+    <div class="ex-grid" data-grid="lateral">
+      <article class="card" data-diff="intermediaire" data-tags="extension triceps poulie barre droite pronation extension-poulie-barre-droite">
+        <div class="card-image-details">
+          <img src="img/gif/triceps/extension-poulie-barre-droite.gif"
+               alt="Extension triceps à la poulie barre droite" 
+               style="object-position: center 25%;"/>
+        </div>
+
+        <div class="card-body">
+          <h2 class="card-title-2">Extension poulie barre droite</h2>
+          <div class="tag-line card-tags">
+            <span class="badge badge-diff-mid">Intermédiaire</span>
+            <span class="badge">Poulie</span>
+          </div>
+          <a href="Triceps/ChefLateral/ExtensionPoulieBarreDroite.html" class="btn-cta-full">
+            <span class="icon">⟶</span> Voir la fiche
+          </a>
+        </div>
+      </article>
+
+      <article class="card" data-diff="intermediaire" data-tags="extension triceps poulie corde tirage ecarte extension-poulie-corde">
+        <div class="card-image-details">
+          <img src="img/gif/triceps/extension-poulie-corde.gif"
+               alt="Extension triceps à la poulie corde" 
+               style="object-position: center 15%;"/>
+        </div>
+
+        <div class="card-body">
+          <h2 class="card-title-2">Extension poulie corde</h2>
+          <div class="tag-line card-tags">
+            <span class="badge badge-diff-mid">Intermédiaire</span>
+            <span class="badge">Poulie</span>
+          </div>
+          <a href="Triceps/ChefLateral/ExtensionPoulieCorde.html" class="btn-cta-full">
+            <span class="icon">⟶</span> Voir la fiche
+          </a>
+        </div>
+      </article>
+
+      <article class="card" data-diff="intermediaire" data-tags="extension triceps unilaterale poulie extension-unilaterale-poulie">
+        <div class="card-image-details">
+          <img src="img/gif/triceps/extension-unilaterale-poulie.gif"
+               alt="Extension triceps unilatérale à la poulie" 
+               style="object-position: center 30%;"/>
+        </div>
+
+        <div class="card-body">
+          <h2 class="card-title-2">Extension unilatérale poulie</h2>
+          <div class="tag-line card-tags">
+            <span class="badge badge-diff-mid">Intermédiaire</span>
+            <span class="badge">Poulie</span>
+          </div>
+          <a href="Triceps/ChefLateral/ExtensionUnilateralePoulie.html" class="btn-cta-full">
+            <span class="icon">⟶</span> Voir la fiche
+          </a>
+        </div>
+      </article>
+
+      <article class="card" data-diff="facile" data-tags="pompes prise serree close grip pushups pompes-prise-serree">
+        <div class="card-image-details">
+          <img src="img/gif/triceps/pompes-prise-serree.gif"
+               alt="Pompes prise serrée pour les triceps" 
+               style="object-position: center 40%;"/>
+        </div>
+
+        <div class="card-body">
+          <h2 class="card-title-2">Pompes prise serrée</h2>
+          <div class="tag-line card-tags">
+            <span class="badge badge-diff-easy">Facile</span>
+            <span class="badge">Poids du corps</span>
+          </div>
+          <a href="Triceps/ChefLateral/PompesPriseSerree.html" class="btn-cta-full">
+            <span class="icon">⟶</span> Voir la fiche
+          </a>
+        </div>
+      </article>
+
+      <article class="card" data-diff="intermediaire" data-tags="developpe couche prise serree close grip bench press developpe-couche-prise-serree">
+        <div class="card-image-details">
+          <img src="img/gif/triceps/developpe-couche-prise-serree.gif"
+               alt="Développé couché prise serrée" 
+               style="object-position: center 35%;"/>
+        </div>
+
+        <div class="card-body">
+          <h2 class="card-title-2">Développé couché prise serrée</h2>
+          <div class="tag-line card-tags">
+            <span class="badge badge-diff-mid">Intermédiaire</span>
+            <span class="badge">Barre libre</span>
+          </div>
+          <a href="Triceps/ChefLateral/DeveloppeCouchePriseSerree.html" class="btn-cta-full">
+            <span class="icon">⟶</span> Voir la fiche
+          </a>
+        </div>
+      </article>
+
+      <article class="card" data-diff="avance" data-tags="dips assis machine triceps dips-assis-machine">
+        <div class="card-image-details">
+          <img src="img/gif/triceps/dips-assis-machine.gif"
+               alt="Dips assis à la machine pour les triceps" 
+               style="object-position: center 30%;"/>
+        </div>
+
+        <div class="card-body">
+          <h2 class="card-title-2">Dips assis machine</h2>
+          <div class="tag-line card-tags">
+            <span class="badge badge-diff-hard">Avancé</span>
+            <span class="badge">Machine</span>
+          </div>
+          <a href="Triceps/ChefLateral/DipsAssisMachine.html" class="btn-cta-full">
+            <span class="icon">⟶</span> Voir la fiche
+          </a>
+        </div>
+      </article>
+    </div>
+  </section>
+
+  <!-- CHEF MÉDIAL -->
+  <section id="zone-medial" class="zone-detail">
+    <h2>Chef médial du triceps</h2>
+    <p class="zone-intro">
+      Le chef médial est situé plus en profondeur, proche du coude. Il travaille beaucoup sur les charges légères
+      à modérées et les séries longues, et participe fortement au maintien de la tension tout au long de l’extension.
+    </p>
+
+    <div class="zone-columns">
+      <div class="zone-col">
+        <h4>Bienfaits</h4>
+        <ul>
+          <li>Améliore l’endurance de poussée et le maintien de la charge.</li>
+          <li>Contribue au verrouillage stable du coude.</li>
+          <li>Participe à un développement uniforme du triceps.</li>
+        </ul>
+      </div>
+
+      <div class="zone-col">
+        <h4>Repères techniques</h4>
+        <ul>
+          <li>Charges modérées avec focus sur la sensation musculaire.</li>
+          <li>Amplitude complète sans rebond.</li>
+          <li>Coudes stables, proches du corps.</li>
+        </ul>
+      </div>
+
+      <div class="zone-col">
+        <h4>Erreurs fréquentes</h4>
+        <ul>
+          <li>Répétitions faites trop vite, sans contrôle.</li>
+          <li>Charge trop lourde, transfert vers les épaules.</li>
+          <li>Manque de volume global sur les triceps.</li>
+        </ul>
+      </div>
+
+      <div class="zone-col">
+        <h4>Signaux à surveiller</h4>
+        <ul>
+          <li>Douleur localisée près du coude.</li>
+          <li>Sensation de brûlure excessive sur le tendon.</li>
+          <li>Perte de contrôle en fin de mouvement.</li>
+        </ul>
+      </div>
+    </div>
+
+    <div class="tools-row">
+      <label>Exercices du chef médial</label>
+      <div class="chips" data-zone="medial">
+        <button class="chip chip--all active" data-diff="all">
+          <span class="chip-dot"></span> Toutes
+        </button>
+        <button class="chip chip--easy" data-diff="facile">
+          <span class="chip-dot"></span> Facile
+        </button>
+        <button class="chip chip--mid" data-diff="intermediaire">
+          <span class="chip-dot"></span> Intermédiaire
+        </button>
+        <button class="chip chip--hard" data-diff="avance">
+          <span class="chip-dot"></span> Avancé
+        </button>
+      </div>
+
+      <div class="search-bar">
+        <span class="search-icon">🔍</span>
+        <input type="search" placeholder="Rechercher un exercice (nom, équipement…)" data-search="medial">
+      </div>
+    </div>
+
+    <div class="ex-grid" data-grid="medial">
+      <article class="card" data-diff="facile" data-tags="extension triceps poulie prise neutre extension-poulie-prise-neutre">
+        <div class="card-image-details">
+          <img src="img/gif/triceps/extension-poulie-prise-neutre.gif"
+               alt="Extension triceps à la poulie prise neutre" 
+               style="object-position: center 20%;"/>
+        </div>
+
+        <div class="card-body">
+          <h2 class="card-title-2">Extension poulie prise neutre</h2>
+          <div class="tag-line card-tags">
+            <span class="badge badge-diff-easy">Facile</span>
+            <span class="badge">Poulie</span>
+          </div>
+          <a href="Triceps/ChefMedial/ExtensionPouliePriseNeutre.html" class="btn-cta-full">
+            <span class="icon">⟶</span> Voir la fiche
+          </a>
+        </div>
+      </article>
+
+      <article class="card" data-diff="intermediaire" data-tags="barre au front skull crushers barre-ez-front">
+        <div class="card-image-details">
+          <img src="img/gif/triceps/barre-au-front-ez.gif"
+               alt="Barre au front à la barre EZ" 
+               style="object-position: center 40%;"/>
+        </div>
+
+        <div class="card-body">
+          <h2 class="card-title-2">Barre au front (EZ)</h2>
+          <div class="tag-line card-tags">
+            <span class="badge badge-diff-mid">Intermédiaire</span>
+            <span class="badge">Barre EZ</span>
+          </div>
+          <a href="Triceps/ChefMedial/BarreAuFrontEZ.html" class="btn-cta-full">
+            <span class="icon">⟶</span> Voir la fiche
+          </a>
+        </div>
+      </article>
+
+      <article class="card" data-diff="facile" data-tags="extension triceps assis halteres extension-assise-halteres">
+        <div class="card-image-details">
+          <img src="img/gif/triceps/extension-assise-halteres.gif"
+               alt="Extension triceps assis avec haltères" 
+               style="object-position: center 25%;"/>
+        </div>
+
+        <div class="card-body">
+          <h2 class="card-title-2">Extension assise haltères</h2>
+          <div class="tag-line card-tags">
+            <span class="badge badge-diff-easy">Facile</span>
+            <span class="badge">Haltères</span>
+          </div>
+          <a href="Triceps/ChefMedial/ExtensionAssiseHalteres.html" class="btn-cta-full">
+            <span class="icon">⟶</span> Voir la fiche
+          </a>
+        </div>
+      </article>
+
+      <article class="card" data-diff="facile" data-tags="pompes sur banc triceps bench dips pompes-banc-triceps">
+        <div class="card-image-details">
+          <img src="img/gif/triceps/bench-dips.gif"
+               alt="Bench dips pour les triceps" 
+               style="object-position: center 30%;"/>
+        </div>
+
+        <div class="card-body">
+          <h2 class="card-title-2">Bench dips</h2>
+          <div class="tag-line card-tags">
+            <span class="badge badge-diff-easy">Facile</span>
+            <span class="badge">Poids du corps</span>
+          </div>
+          <a href="Triceps/ChefMedial/BenchDips.html" class="btn-cta-full">
+            <span class="icon">⟶</span> Voir la fiche
+          </a>
+        </div>
+      </article>
+
+      <article class="card" data-diff="intermediaire" data-tags="extension triceps elastiques extension-elastiques">
+        <div class="card-image-details">
+          <img src="img/gif/triceps/extension-elastique.gif"
+               alt="Extension triceps avec élastiques" 
+               style="object-position: center 20%;"/>
+        </div>
+
+        <div class="card-body">
+          <h2 class="card-title-2">Extension avec élastiques</h2>
+          <div class="tag-line card-tags">
+            <span class="badge badge-diff-mid">Intermédiaire</span>
+            <span class="badge">Élastiques</span>
+          </div>
+          <a href="Triceps/ChefMedial/ExtensionElastiques.html" class="btn-cta-full">
+            <span class="icon">⟶</span> Voir la fiche
+          </a>
+        </div>
+      </article>
+
+      <article class="card" data-diff="avance" data-tags="pompes triceps anneaux ring pushups pompes-triceps-anneaux">
+        <div class="card-image-details">
+          <img src="img/gif/triceps/pompes-anneaux-triceps.gif"
+               alt="Pompes triceps aux anneaux" 
+               style="object-position: center 35%;"/>
+        </div>
+
+        <div class="card-body">
+          <h2 class="card-title-2">Pompes triceps aux anneaux</h2>
+          <div class="tag-line card-tags">
+            <span class="badge badge-diff-hard">Avancé</span>
+            <span class="badge">Poids du corps</span>
+          </div>
+          <a href="Triceps/ChefMedial/PompesAnneauxTriceps.html" class="btn-cta-full">
+            <span class="icon">⟶</span> Voir la fiche
+          </a>
+        </div>
+      </article>
+    </div>
+  </section>
+</main>
+
+<footer>
+  <div class="footer-inner">
+    <div>
+      <div class="footer-logo">BodyAtlas · Learn. Move. Evolve.</div>
+      <div class="footer-links" aria-label="Liens secondaires">
+        <a href="#">Centre d’aide</a>
+        <a href="#">Contact</a>
+        <a href="#">Mentions légales</a>
+        <a href="#">Confidentialité</a>
+      </div>
+    </div>
+    <div class="footer-meta">
+      <div>© <span id="year"></span> BodyAtlas. Tous droits réservés.</div>
+    </div>
+  </div>
+</footer>
+
+</body>
+</html>

@@ -1,0 +1,244 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+  <meta charset="UTF-8" />
+  <title>BodyAtlas – Plan Semi-marathon</title>
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <link rel="stylesheet" href="style.css" />
+</head>
+<body>
+<header>
+  <div class="header-inner">
+    <a href="index.html" class="logo">
+      <div class="logo-mark"><span>BA</span></div>
+      <div class="logo-text">BodyAtlas</div>
+    </a>
+    <nav id="main-nav">
+      <ul>
+        <li><a href="index.html">Accueil</a></li>
+        <li><a href="musculation.html">Musculation</a></li>
+        <li><a href="running.html" class="active">Running</a></li>
+        <li><a href="programmes.html">Programmes</a></li>
+      </ul>
+    </nav>
+    <button class="menu-toggle" id="menu-toggle" aria-label="Ouvrir le menu">
+      <span class="menu-bar"></span>
+      <span class="menu-bar"></span>
+      <span class="menu-bar"></span>
+    </button>
+    <div class="header-cta">
+      <button class="btn-small">Se connecter</button>
+      <button class="btn-small">Créer un compte</button>
+    </div>
+  </div>
+</header>
+
+<main>
+  <div class="shell">
+    <!-- HERO -->
+    <section class="hero">
+      <div>
+        <div class="hero-kicker">Plan running · Semi-marathon</div>
+        <h1>
+          Passer le cap des <span class="hero-highlight">21,1 km</span>  
+          avec un plan <span class="hero-highlight">structuré & gérable</span>.
+        </h1>
+        <p class="hero-sub">
+          Plan sur 10–12 semaines, 3 à 4 sorties par semaine.  
+          Tu construis l’endurance, la résistance à l’allure cible et l’habitude des sorties longues,
+          sans sacrifier toute ta vie sociale.
+        </p>
+
+        <div class="hero-tags">
+          <span class="chip">Objectif : Semi-marathon</span>
+          <span class="chip">10–12 semaines</span>
+          <span class="chip">3–4 sorties / semaine</span>
+        </div>
+      </div>
+
+      <article class="hero-card">
+        <div class="hero-card-label">Objectif principal</div>
+        <div class="hero-card-main">
+          <div>
+            <h2>Finir ton semi en contrôle</h2>
+            <p class="hero-metric">
+              Tenir ton allure du début à la fin, gérer les ravitos et éviter le fameux
+              “mur” mental au-delà du 15ᵉ kilomètre.
+            </p>
+            <div class="hero-badge">
+              <span class="hero-badge-dot"></span>
+              Sorties longues + tempo maîtrisé
+            </div>
+          </div>
+          <div class="hero-illustration"><span>21K</span></div>
+        </div>
+        <div class="hero-card-footer">
+          <span>Volume hebdo : <strong>30–45 km</strong> selon les semaines.</span>
+          <div class="hero-progress"><span></span></div>
+        </div>
+      </article>
+    </section>
+
+    <!-- STRUCTURE -->
+    <section>
+      <h2 class="section-title">Structure des séances</h2>
+      <p class="section-caption">
+        Le plan s’organise autour de 4 types de séances :  
+        endurance fondamentale, fractionné, tempo/allure semi, et sortie longue.
+      </p>
+
+      <div class="info-grid">
+        <div class="info-card">
+          <h3>Endurance fondamentale</h3>
+          <p>
+            45–70 min à allure facile.  
+            C’est la base de ton volume, tu dois pouvoir discuter en courant.
+          </p>
+        </div>
+        <div class="info-card">
+          <h3>Fractionné</h3>
+          <p>
+            Intervalles rapides pour travailler VMA et économie de course.  
+            Exemple : 8 × 400 m, 6 × 800 m, etc.
+          </p>
+        </div>
+        <div class="info-card">
+          <h3>Tempo / allure semi-marathon</h3>
+          <p>
+            Blocs de 10–25 min proches de ton allure semi, avec de courtes récupérations.
+          </p>
+        </div>
+        <div class="info-card">
+          <h3>Sortie longue</h3>
+          <p>
+            80–120 min, dont certains blocs légèrement plus rapides que l’endurance.
+          </p>
+        </div>
+      </div>
+    </section>
+
+    <!-- BLOCS DE SEMAINES -->
+    <section style="margin-top: 32px;">
+      <h2 class="section-title">Déroulé du plan par blocs</h2>
+
+      <div class="grid">
+        <!-- Semaines 1-3 -->
+        <article class="card">
+          <div class="card-body">
+            <h3 class="card-title">Semaines 1–3 · Base & reprises</h3>
+            <p class="card-meta">
+              Consolider l’endurance générale avant de pousser l’intensité.
+            </p>
+            <ul class="bullets-list">
+              <li><strong>Séance 1 :</strong> 45–50 min endurance.</li>
+              <li><strong>Séance 2 :</strong> 8 × 1 min rapide / 1 min lente.</li>
+              <li><strong>Séance 3 :</strong> 45–60 min endurance vallonnée.</li>
+              <li><strong>Séance 4 (option) :</strong> 60–70 min sortie longue tranquille.</li>
+            </ul>
+          </div>
+        </article>
+
+        <!-- Semaines 4-6 -->
+        <article class="card">
+          <div class="card-body">
+            <h3 class="card-title">Semaines 4–6 · Construire l’allure semi</h3>
+            <p class="card-meta">
+              Tu commences à goûter à l’allure cible sur des blocs maîtrisés.
+            </p>
+            <ul class="bullets-list">
+              <li><strong>Séance 1 :</strong> 50–60 min endurance.</li>
+              <li><strong>Séance 2 :</strong> 6–8 × 800 m (RPE 8) récup 2 min.</li>
+              <li><strong>Séance 3 :</strong> 2 × 12–15 min allure semi (RPE 7–8).</li>
+              <li><strong>Séance 4 :</strong> Sortie longue 75–90 min.</li>
+            </ul>
+          </div>
+        </article>
+
+        <!-- Semaines 7-9 -->
+        <article class="card">
+          <div class="card-body">
+            <h3 class="card-title">Semaines 7–9 · Spécifique semi</h3>
+            <p class="card-meta">
+              Tu enchaînes des blocs à allure semi dans un contexte de fatigue contrôlée.
+            </p>
+            <ul class="bullets-list">
+              <li><strong>Séance 1 :</strong> 60 min endurance.</li>
+              <li><strong>Séance 2 :</strong> 5 × 1000 m ou 4 × 1500 m (RPE 8).</li>
+              <li><strong>Séance 3 :</strong> 3 × 10–12 min allure semi.</li>
+              <li><strong>Séance 4 :</strong> Sortie longue 90–110 min (avec dernier 20 min un peu plus soutenu).</li>
+            </ul>
+          </div>
+        </article>
+
+        <!-- Semaines 10-12 -->
+        <article class="card">
+          <div class="card-body">
+            <h3 class="card-title">Semaines 10–12 · Affûtage & course</h3>
+            <p class="card-meta">
+              On réduit le volume, on garde un peu d’intensité pour rester “réveillé”.
+            </p>
+            <ul class="bullets-list">
+              <li><strong>Séance 1 :</strong> 45–50 min endurance.</li>
+              <li><strong>Séance 2 :</strong> 6 × 400–500 m RPE 8.</li>
+              <li><strong>Séance 3 :</strong> 15–20 min allure semi + 10 min très facile.</li>
+              <li><strong>Séance 4 :</strong> Sortie longue 70–80 min (J-10 à J-7), puis 60 min (J-5 à J-3).</li>
+            </ul>
+          </div>
+        </article>
+      </div>
+    </section>
+
+    <!-- CONSEILS -->
+    <section style="margin-top: 32px;">
+      <h2 class="section-title">Conseils spécifiques semi-marathon</h2>
+      <div class="info-grid">
+        <div class="info-card">
+          <h3>Teste ton ravitaillement</h3>
+          <p>
+            Utilise les sorties longues pour tester gels, eau, boisson iso.  
+            Ne teste jamais quelque chose de nouveau le jour J.
+          </p>
+        </div>
+        <div class="info-card">
+          <h3>Partir au bon rythme</h3>
+          <p>
+            Les 3 premiers kilomètres doivent sembler faciles.  
+            Si tu es déjà dans le dur, calme aussitôt l’allure.
+          </p>
+        </div>
+        <div class="info-card">
+          <h3>Muscu & renfo</h3>
+          <p>
+            1–2 séances de renforcement (jambes + gainage) par semaine  
+            améliorent ta stabilité et retardent la fatigue musculaire.
+          </p>
+        </div>
+      </div>
+    </section>
+
+    <section style="margin-top: 32px;">
+      <a href="running.html" class="btn-cta-full">← Retour à la section running</a>
+    </section>
+  </div>
+</main>
+
+<footer>
+  <div class="footer-inner">
+    <div class="footer-logo">BodyAtlas – Learn · Move · Evolve.</div>
+    <div class="footer-meta">© <span id="year"></span> BodyAtlas. Tous droits réservés.</div>
+  </div>
+</footer>
+
+<script>
+  document.getElementById('year').textContent = new Date().getFullYear();
+  const toggle = document.getElementById('menu-toggle');
+  const nav = document.getElementById('main-nav');
+  if (toggle && nav) {
+    toggle.addEventListener('click', () => {
+      toggle.classList.toggle('is-open');
+      nav.classList.toggle('is-open');
+    });
+  }
+</script>
+</body>
+</html>

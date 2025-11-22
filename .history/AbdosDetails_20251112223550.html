@@ -1,0 +1,496 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>ABDOS</title>
+    <link rel="stylesheet" href="style.css">
+    <script src="script.js" defer></script>
+</head>
+
+<script>
+(() => {
+    const IMG_ID = 'img-abdos';
+    const MAP_NAME = 'abdosmap';
+    const BASE = 'img/Muscle/Faisceau/abdos';
+
+    // fichiers attendus
+    const ZONES = {
+        'superieur': `${BASE}/superieur.png`, // rouge
+        'inferieur': `${BASE}/inferieur.png`, // vert
+        'oblique':   `${BASE}/oblique.png`,   // bleu
+    };
+
+    // précharge
+    Object.values(ZONES).forEach(src => { const i = new Image(); i.src = src; });
+
+    // resize <map> selon la taille de l'image
+    function scaleMap(img, map) {
+        const natW = img.naturalWidth || 600;
+        const natH = img.naturalHeight || 600;
+        const curW = img.clientWidth;
+        const curH = img.clientHeight;
+        const sx = curW / natW, sy = curH / natH;
+
+        map.querySelectorAll('area').forEach(area => {
+            if (!area.dataset.origCoords) area.dataset.origCoords = area.coords;
+            const orig = area.dataset.origCoords.split(',').map(Number);
+            area.coords = orig.map((v, i) => Math.round(v * (i % 2 ? sy : sx))).join(',');
+        });
+    }
+
+    function initResponsiveMap() {
+        const img = document.getElementById(IMG_ID);
+        const map = document.querySelector(`map[name="${MAP_NAME}"]`);
+        if (!img || !map) return;
+
+        const doScale = () => scaleMap(img, map);
+        if (img.complete) doScale(); else img.addEventListener('load', doScale, { once: true });
+        window.addEventListener('resize', doScale);
+
+        const obs = new MutationObserver(() => {
+            if (img.complete) doScale();
+            else img.addEventListener('load', doScale, { once: true });
+        });
+        obs.observe(img, { attributes: true, attributeFilter: ['src'] });
+    }
+
+    // switch de zone
+    window.showZoneAbdos = function showZoneAbdos(zone) {
+        const img = document.getElementById(IMG_ID);
+
+        // 1) changer l’image (si zone connue)
+        if (ZONES[zone]) img.src = ZONES[zone];
+
+        // 2) cacher tous les contenus
+        document.querySelectorAll('.contenu-zone').forEach(el => el.style.display = 'none');
+
+        // 3) retirer l’état actif des pastilles
+        document.querySelectorAll('.pastilles-abdos .pastille').forEach(el => {
+            el.classList.remove('active');
+            el.setAttribute('aria-pressed', 'false');
+        });
+
+        // 4) afficher le bon contenu + activer la pastille
+        const panel = document.getElementById(`contenu-${zone}`);
+        if (panel) panel.style.display = 'block';
+        const chip = document.getElementById(`pastille-${zone}`);
+        if (chip) {
+            chip.classList.add('active');
+            chip.setAttribute('aria-pressed', 'true');
+            chip.focus({ preventScroll: true });
+        }
+    };
+
+    document.addEventListener('DOMContentLoaded', () => {
+        // tactile + clavier
+        document.querySelectorAll('.pastilles-abdos .pastille').forEach(btn => {
+            btn.addEventListener('touchstart', e => { e.preventDefault(); btn.click(); }, { passive: false });
+            btn.addEventListener('keydown', e => {
+                if (e.key === 'Enter' || e.key === ' ') { e.preventDefault(); btn.click(); }
+            });
+        });
+
+        initResponsiveMap();
+
+        // zone par défaut optionnelle
+        // showZoneAbdos('superieur');
+    });
+})();
+</script>
+
+<body>
+    <!-- NAV BAR -->
+    <div>
+        <nav>
+            <div class="navbar">
+                <img src="img/logo_white.png" alt="Logo">
+                <ul>
+                    <li><a href="index.html"><span>Accueil</span></a></li>
+                    <li><a href="musculation.html" class="active"><span>Musculation</span></a></li>
+                    <li><a href="programme.html"><span>Programme</span></a></li>
+                    <li><a href="favoris.html"><span>Favoris</span></a></li>
+                </ul>
+            </div>
+        </nav>
+        <hr class="header-separator">
+    </div>
+
+    <!-- Mobile hamburger menu -->
+    <button class="hamburger" aria-label="Ouvrir le menu" aria-controls="main-menu" aria-expanded="false">
+        <span></span><span></span><span></span>
+    </button>
+    <div class="menu-backdrop" hidden></div>
+
+    <!-- PRESENTATION -->
+    <div class="chest-presentation">
+        <h2>LES ABDOS</h2>
+        <p>
+            Le complexe abdominal regroupe le grand droit (parties supérieure et inférieure) et les obliques (interne/externe).
+            Ensemble, ils fléchissent le tronc, basculent le bassin, stabilisent la colonne et participent aux rotations/antirotations.
+        </p>
+
+        <h3><span style="color: #ff9900;">Rôle et anatomie</span></h3>
+        <p>
+            Le <strong>grand droit</strong> s’étend du pubis au sternum. Sa portion <strong>supérieure</strong> domine le haut des “tablettes”,
+            la portion <strong>inférieure</strong> influence le bas de l’abdomen via la rétroversion du bassin.
+            Les <strong>obliques</strong> contrôlent rotations et inclinaisons, gainent la sangle et affinent la taille.
+        </p>
+        <ul class="key-list">
+            <li><strong style="color:#ef4444;">Abdos supérieurs :</strong> flexion du tronc depuis la cage, crunchs contrôlés.</li>
+            <li><strong style="color:#22c55e;">Abdos inférieurs :</strong> rétroversion du bassin, relevés de jambes/bassin.</li>
+            <li><strong style="color:#3b82f6;">Obliques :</strong> rotations/antirotations, gainage latéral, woodchoppers.</li>
+        </ul>
+
+        <h3><span style="color: #ff9900;">Fonction en mouvement</span></h3>
+        <p>
+            La qualité vient du contrôle pelvien et du tempo. Évitez de tirer aux fléchisseurs de hanches pour les abdos inférieurs,
+            et gardez le menton rentré et la cage fermée pour les supérieurs. Les obliques stabilisent et guident la rotation.
+        </p>
+
+        <h3><span style="color: #ff9900;">En musculation</span></h3>
+        <p>
+            Variez l’angle et la charge :
+            <strong>flexion thoracique</strong> pour les <em>supérieurs</em>,
+            <strong>rétroversion et élévation des jambes/bassin</strong> pour les <em>inférieurs</em>,
+            <strong>rotations/antirotations et plans latéraux</strong> pour les <em>obliques</em>.
+        </p>
+        <ul>
+            <li>Respiration maîtrisée (souffler en phase concentrique), gainage actif.</li>
+            <li>Bassin sous contrôle, pas d’élan; amplitude confortable.</li>
+            <li>Qualité > quantité : tempo lent, focus sur la tension.</li>
+        </ul>
+    </div>
+
+    <!-- ZONES ABDOS -->
+    <div class="zone-abdos-container">
+        <!-- image par défaut = abdos neutre (gris) -->
+        <img id="img-abdos" src="img/Muscle/Faisceau/abdos/abdos.png" usemap="#abdosmap" alt="Zones des abdos">
+
+        <p>cliquez sur une zone pour en savoir plus</p>
+
+        <map name="abdosmap">
+            <!-- Abdos supérieurs (ROUGE) - gauche/droite -->
+            <area shape="poly" coords="224,177,224,183,226,191,226,203,221,211,210,212,200,213,187,212,180,207,177,198,177,188,184,182,195,178,204,176,215,174" onclick="showZoneAbdos('superieur')" alt="Abdos supérieurs gauche 1">
+            <area shape="poly" coords="228,236,227,244,222,250,211,251,200,252,190,251,184,248,179,241,178,231,181,222,188,218,200,217,216,217,223,218,225,226" onclick="showZoneAbdos('superieur')" alt="Abdos supérieurs gauche 2">
+            <area shape="poly" coords="231,177,230,184,229,193,230,198,230,205,233,210,239,213,249,213,261,213,269,213,276,211,279,203,279,191,275,182,266,178,256,176,244,176" onclick="showZoneAbdos('superieur')" alt="Abdos supérieurs droite 1">
+            <area shape="poly" coords="277,219,278,227,279,237,275,246,269,251,258,251,249,251,240,249,233,247,230,237,230,226,234,218,243,216,255,216,268,216" onclick="showZoneAbdos('superieur')" alt="Abdos supérieurs droite 2">
+
+            <!-- Abdos inférieurs (VERT) - gauche/droite -->
+            <area shape="poly" coords="226,258,226,269,226,277,223,284,227,293,227,308,227,322,228,335,225,354,224,370,224,383,224,395,216,392,208,383,202,370,197,356,192,341,189,324,187,312,185,299,182,286,181,275,180,266,188,256,205,253,219,254" onclick="showZoneAbdos('inferieur')" alt="Abdos inférieurs gauche">
+            <area shape="poly" coords="232,253,230,262,229,278,233,284,230,292,231,303,233,326,232,339,233,356,232,370,232,380,233,395,241,393,246,387,252,376,260,357,264,336,270,318,272,301,275,281,277,270,274,260,270,253,257,255,244,254" onclick="showZoneAbdos('inferieur')" alt="Abdos inférieurs droite">
+
+            <!-- Obliques (BLEU) - gauche/droite -->
+            <area shape="poly" coords="182,176,184,182,177,187,178,197,180,205,185,211,184,219,179,227,178,236,180,246,186,250,184,260,179,267,182,288,187,314,191,337,195,353,203,369,209,387,203,391,195,378,186,368,176,356,167,345,157,336,147,326,144,313,141,293,141,277,145,264,145,250,142,235,142,223,141,208,140,197,141,186,141,174,138,163,151,173,162,178,176,177" onclick="showZoneAbdos('oblique')" alt="Obliques gauche">
+            <area shape="poly" coords="273,176,274,182,279,190,280,197,278,207,276,213,276,220,278,227,279,235,277,243,275,250,273,257,276,264,275,280,273,296,272,310,267,330,264,346,257,366,251,378,246,387,254,392,259,381,267,369,275,359,290,347,302,332,310,320,314,302,315,284,313,266,312,251,310,237,315,224,316,210,319,198,317,185,318,166,308,172,298,177,285,177" onclick="showZoneAbdos('oblique')" alt="Obliques droite">
+        </map>
+    </div>
+
+    <!-- PASTILLES -->
+    <div class="pastilles pastilles-abdos">
+        <div id="pastille-superieur" class="pastille" onclick="showZoneAbdos('superieur')">🟥 ABDOS SUPÉRIEURS</div>
+        <div id="pastille-inferieur" class="pastille" onclick="showZoneAbdos('inferieur')">🟩 ABDOS INFÉRIEURS</div>
+        <div id="pastille-oblique" class="pastille" onclick="showZoneAbdos('oblique')">🟦 OBLIQUES</div>
+    </div>
+
+    <!-- CONTENUS PAR ZONE -->
+
+    <!-- SUPÉRIEUR -->
+    <div class="contenu-zone" id="contenu-superieur" style="display: none;">
+        <section class="guide-abdos-superieur">
+            <p>
+                Les abdos supérieurs dominent la flexion thoracique. Cherchez une enroulée contrôlée de la cage
+                vers le bassin, sans tirer sur la nuque. L’amplitude est courte mais la tension continue.
+            </p>
+            <br>
+
+            <h3>Bienfaits</h3>
+            <ul>
+                <li>Meilleure définition de la partie haute des “tablettes”.</li>
+                <li>Améliore la flexion thoracique et le contrôle respiratoire.</li>
+                <li>Travail sûr et accessible avec peu de matériel.</li>
+            </ul>
+
+            <h3>Repères techniques</h3>
+            <ul>
+                <li>Mentons rentré, cage qui s’enroule, lombaires en contact (sol/ballon).</li>
+                <li>Souffler en montant, inspirer en redescendant.</li>
+                <li>Mains légères derrière la tête ou sur la poitrine, pas de traction.</li>
+            </ul>
+
+            <h3>Erreurs fréquentes</h3>
+            <ul>
+                <li>Tirer sur la nuque ou monter en “sit-up” sans enroulement.</li>
+                <li>À-coups, vitesse excessive, perte de tension en bas.</li>
+                <li>Ampleur trop grande créant une hyperlordose.</li>
+            </ul>
+
+            <h3>Signaux à surveiller</h3>
+            <ul>
+                <li>Inconfort cervical: placer les mains aux tempes, regard vers l’ombilic.</li>
+                <li>Pinch lombaire: amplitude réduite, rétroversion légère, support (Swiss ball).</li>
+            </ul>
+        </section>
+
+        <section id="exercices-abdos-superieur" class="exercices-recommandes">
+            <h3>TOUS LES EXERCICES ABDOS SUPÉRIEURS</h3>
+
+            <div class="filtre-exo-haut">
+                <span>Filtrer :</span>
+                <button type="button" data-filtre="tous" class="btn-filtre-haut active">Tous</button>
+                <button type="button" data-filtre="facile" class="btn-filtre-haut">Facile</button>
+                <button type="button" data-filtre="intermediaire" class="btn-filtre-haut">Intermédiaire</button>
+                <button type="button" data-filtre="avance" class="btn-filtre-haut">Avancé</button>
+            </div>
+
+            <div class="grille-exo-haut">
+                <article class="carte-exo-haut" data-difficulte="facile">
+                    <span class="titre-exo-haut">Crunch au sol</span>
+                    <img src="img/gif/abdos/crunch-sol.gif" alt="crunch au sol">
+                    <span class="badge-diff diff-facile">Facile</span>
+                    <button type="button" class="btn-acceder-exo" onclick="location.href='abdos/Superieur/CrunchSol.html'">accéder a l'exercice</button>
+                </article>
+
+                <article class="carte-exo-haut" data-difficulte="intermediaire">
+                    <span class="titre-exo-haut">Crunch à la poulie haute</span>
+                    <img src="img/gif/abdos/crunch-poulie-haut.gif" alt="crunch poulie haute">
+                    <span class="badge-diff diff-inter">Intermédiaire</span>
+                    <button type="button" class="btn-acceder-exo" onclick="location.href='abdos/Superieur/CrunchPoulieHaut.html'">accéder a l'exercice</button>
+                </article>
+
+                <article class="carte-exo-haut" data-difficulte="facile">
+                    <span class="titre-exo-haut">Crunch sur Swiss ball</span>
+                    <img src="img/gif/abdos/crunch-swiss-ball.gif" alt="crunch swiss ball">
+                    <span class="badge-diff diff-facile">Facile</span>
+                    <button type="button" class="btn-acceder-exo" onclick="location.href='abdos/Superieur/CrunchSwissBall.html'">accéder a l'exercice</button>
+                </article>
+
+                <article class="carte-exo-haut" data-difficulte="avance">
+                    <span class="titre-exo-haut">Sit-up décliné (strict)</span>
+                    <img src="img/gif/abdos/situp-decline.gif" alt="sit-up décliné">
+                    <span class="badge-diff diff-avance">Avancé</span>
+                    <button type="button" class="btn-acceder-exo" onclick="location.href='abdos/Superieur/SitupDecline.html'">accéder a l'exercice</button>
+                </article>
+            </div>
+        </section>
+    </div>
+
+    <script>
+        (function() {
+            const section = document.getElementById('exercices-abdos-superieur');
+            if (!section) return;
+            const boutons = section.querySelectorAll('.btn-filtre-haut');
+            const cartes = section.querySelectorAll('.carte-exo-haut');
+            boutons.forEach(b => b.addEventListener('click', () => {
+                boutons.forEach(x => x.classList.remove('active'));
+                b.classList.add('active');
+                const f = b.dataset.filtre;
+                cartes.forEach(c => {
+                    c.style.display = (f === 'tous' || c.dataset.difficulte === f) ? '' : 'none';
+                });
+            }));
+        })();
+    </script>
+
+    <!-- INFÉRIEUR -->
+    <div class="contenu-zone" id="contenu-inferieur" style="display: none;">
+        <section class="guide-abdos-inferieur">
+            <p>
+                Les abdos inférieurs contrôlent la rétroversion du bassin et l’élévation des jambes/bassin.
+                Cherchez à enrouler le bassin vers la cage, sans tirer aux fléchisseurs de hanches.
+            </p>
+            <br>
+
+            <h3>Bienfaits</h3>
+            <ul>
+                <li>Bas de l’abdomen plus ferme, meilleure bascule pelvienne.</li>
+                <li>Protection lombaire via un meilleur contrôle du gainage.</li>
+                <li>Transfert vers tractions et mouvements de jambes en suspension.</li>
+            </ul>
+
+            <h3>Repères techniques</h3>
+            <ul>
+                <li>Rétroversion active en haut, lombaires au sol (version au sol).</li>
+                <li>Éviter de “plier/déplier” uniquement aux hanches.</li>
+                <li>Amplitude contrôlée, pas d’élan ni de balancement.</li>
+            </ul>
+
+            <h3>Erreurs fréquentes</h3>
+            <ul>
+                <li>Balancement en suspension, perte de contrôle du bassin.</li>
+                <li>Trop de lordose en bas, ventre relâché.</li>
+                <li>Mouvement trop rapide, sans pause en haut.</li>
+            </ul>
+
+            <h3>Signaux à surveiller</h3>
+            <ul>
+                <li>Point lombaire: amplitude réduite, genoux fléchis, tempo lent.</li>
+                <li>Tension des fléchisseurs: échauffement hanches, progression graduelle.</li>
+            </ul>
+        </section>
+
+        <section id="exercices-abdos-inferieur" class="exercices-recommandes">
+            <h3>TOUS LES EXERCICES ABDOS INFÉRIEURS</h3>
+
+            <div class="filtre-exo-haut">
+                <span>Filtrer :</span>
+                <button type="button" data-filtre="tous" class="btn-filtre-haut active">Tous</button>
+                <button type="button" data-filtre="facile" class="btn-filtre-haut">Facile</button>
+                <button type="button" data-filtre="intermediaire" class="btn-filtre-haut">Intermédiaire</button>
+                <button type="button" data-filtre="avance" class="btn-filtre-haut">Avancé</button>
+            </div>
+
+            <div class="grille-exo-haut">
+                <article class="carte-exo-haut" data-difficulte="facile">
+                    <span class="titre-exo-haut">Reverse crunch (relevé de bassin)</span>
+                    <img src="img/gif/abdos/reverse-crunch.gif" alt="reverse crunch">
+                    <span class="badge-diff diff-facile">Facile</span>
+                    <button type="button" class="btn-acceder-exo" onclick="location.href='abdos/Inferieur/ReverseCrunch.html'">accéder a l'exercice</button>
+                </article>
+
+                <article class="carte-exo-haut" data-difficulte="intermediaire">
+                    <span class="titre-exo-haut">Relevé de genoux (chaise romaine)</span>
+                    <img src="img/gif/abdos/knee-raise-chaise.gif" alt="relevé de genoux chaise romaine">
+                    <span class="badge-diff diff-inter">Intermédiaire</span>
+                    <button type="button" class="btn-acceder-exo" onclick="location.href='abdos/Inferieur/KneeRaiseChaise.html'">accéder a l'exercice</button>
+                </article>
+
+                <article class="carte-exo-haut" data-difficulte="intermediaire">
+                    <span class="titre-exo-haut">Relevé de jambes suspendu</span>
+                    <img src="img/gif/abdos/leg-raise-suspendu.gif" alt="relevé de jambes suspendu">
+                    <span class="badge-diff diff-inter">Intermédiaire</span>
+                    <button type="button" class="btn-acceder-exo" onclick="location.href='abdos/Inferieur/LegRaiseSuspendu.html'">accéder a l'exercice</button>
+                </article>
+
+                <article class="carte-exo-haut" data-difficulte="avance">
+                    <span class="titre-exo-haut">Relevé de jambes lesté (strict)</span>
+                    <img src="img/gif/abdos/leg-raise-leste.gif" alt="relevé de jambes lesté">
+                    <span class="badge-diff diff-avance">Avancé</span>
+                    <button type="button" class="btn-acceder-exo" onclick="location.href='abdos/Inferieur/LegRaiseLeste.html'">accéder a l'exercice</button>
+                </article>
+            </div>
+        </section>
+    </div>
+
+    <script>
+        (function() {
+            const section = document.getElementById('exercices-abdos-inferieur');
+            if (!section) return;
+            const boutons = section.querySelectorAll('.btn-filtre-haut');
+            const cartes = section.querySelectorAll('.carte-exo-haut');
+            boutons.forEach(b => b.addEventListener('click', () => {
+                boutons.forEach(x => x.classList.remove('active'));
+                b.classList.add('active');
+                const f = b.dataset.filtre;
+                cartes.forEach(c => {
+                    c.style.display = (f === 'tous' || c.dataset.difficulte === f) ? '' : 'none';
+                });
+            }));
+        })();
+    </script>
+
+    <!-- OBLIQUES -->
+    <div class="contenu-zone" id="contenu-oblique" style="display: none;">
+        <section class="guide-abdos-oblique">
+            <p>
+                Les obliques gèrent rotations, antirotations et inclinaisons latérales.
+                Travaillez avec contrôle du bassin et du souffle, évitez les tirages d’épaules.
+            </p>
+            <br>
+
+            <h3>Bienfaits</h3>
+            <ul>
+                <li>Taille gainée, stabilité du tronc et transmission de force.</li>
+                <li>Prévention des douleurs lombaires par contrôle rotatoire.</li>
+                <li>Meilleur transfert sur tirages, lancers, sprint.</li>
+            </ul>
+
+            <h3>Repères techniques</h3>
+            <ul>
+                <li>Hanches stables, rotation issue du tronc, pas des bras seuls.</li>
+                <li>Souffler en rapprochant côtes/hanche, garder le gainage.</li>
+                <li>Charges modérées, amplitude contrôlée, tempo régulier.</li>
+            </ul>
+
+            <h3>Erreurs fréquentes</h3>
+            <ul>
+                <li>Sur-rotation lombaire, cambrure excessive.</li>
+                <li>Tirer uniquement avec les bras (perte de tension du tronc).</li>
+                <li>Aller trop vite, rebond ou à-coups.</li>
+            </ul>
+
+            <h3>Signaux à surveiller</h3>
+            <ul>
+                <li>Point lombaire: réduire l’amplitude, privilégier l’antirotation (Pallof press).</li>
+                <li>Tension cervicale: regard neutre, épaules basses, prise légère.</li>
+            </ul>
+        </section>
+
+        <section id="exercices-abdos-oblique" class="exercices-recommandes">
+            <h3>TOUS LES EXERCICES OBLIQUES</h3>
+
+            <div class="filtre-exo-haut">
+                <span>Filtrer :</span>
+                <button type="button" data-filtre="tous" class="btn-filtre-haut active">Tous</button>
+                <button type="button" data-filtre="facile" class="btn-filtre-haut">Facile</button>
+                <button type="button" data-filtre="intermediaire" class="btn-filtre-haut">Intermédiaire</button>
+                <button type="button" data-filtre="avance" class="btn-filtre-haut">Avancé</button>
+            </div>
+
+            <div class="grille-exo-haut">
+                <article class="carte-exo-haut" data-difficulte="facile">
+                    <span class="titre-exo-haut">Russian twist (haltère/med-ball)</span>
+                    <img src="img/gif/abdos/russian-twist.gif" alt="russian twist">
+                    <span class="badge-diff diff-facile">Facile</span>
+                    <button type="button" class="btn-acceder-exo" onclick="location.href='abdos/Oblique/RussianTwist.html'">accéder a l'exercice</button>
+                </article>
+
+                <article class="carte-exo-haut" data-difficulte="intermediaire">
+                    <span class="titre-exo-haut">Woodchopper (poulie)</span>
+                    <img src="img/gif/abdos/woodchopper.gif" alt="woodchopper poulie">
+                    <span class="badge-diff diff-inter">Intermédiaire</span>
+                    <button type="button" class="btn-acceder-exo" onclick="location.href='abdos/Oblique/Woodchopper.html'">accéder a l'exercice</button>
+                </article>
+
+                <article class="carte-exo-haut" data-difficulte="intermediaire">
+                    <span class="titre-exo-haut">Gainage latéral (montées de hanches)</span>
+                    <img src="img/gif/abdos/side-plank-hip-lift.gif" alt="gainage latéral montées de hanches">
+                    <span class="badge-diff diff-inter">Intermédiaire</span>
+                    <button type="button" class="btn-acceder-exo" onclick="location.href='abdos/Oblique/SidePlankHipLift.html'">accéder a l'exercice</button>
+                </article>
+
+                <article class="carte-exo-haut" data-difficulte="avance">
+                    <span class="titre-exo-haut">Pallof press (antirotation)</span>
+                    <img src="img/gif/abdos/pallof-press.gif" alt="pallof press">
+                    <span class="badge-diff diff-avance">Avancé</span>
+                    <button type="button" class="btn-acceder-exo" onclick="location.href='abdos/Oblique/PallofPress.html'">accéder a l'exercice</button>
+                </article>
+            </div>
+        </section>
+    </div>
+
+    <script>
+        (function() {
+            const section = document.getElementById('exercices-abdos-oblique');
+            if (!section) return;
+            const boutons = section.querySelectorAll('.btn-filtre-haut');
+            const cartes = section.querySelectorAll('.carte-exo-haut');
+            boutons.forEach(b => b.addEventListener('click', () => {
+                boutons.forEach(x => x.classList.remove('active'));
+                b.classList.add('active');
+                const f = b.dataset.filtre;
+                cartes.forEach(c => {
+                    c.style.display = (f === 'tous' || c.dataset.difficulte === f) ? '' : 'none';
+                });
+            }));
+        })();
+    </script>
+
+    <footer>
+        <div class="footer-content">
+            <img src="img/logo_white.png" alt="BodyAtlas logo" class="footer-logo">
+        </div>
+        <p>&copy; 2025 BodyAtlas. Tout droit réservés.</p>
+    </footer>
+</body>
+</html>

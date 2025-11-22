@@ -1,0 +1,464 @@
+<html>
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>ÉPAULES</title>
+    <link rel="stylesheet" href="style.css">
+    <script src="../../script.js" defer></script>
+</head>
+
+<script>
+(() => {
+  const IMG_ID = 'img-epaules';
+  const BASE = 'img/muscle/faisceau/epaules';
+
+  // 2 images (avant / arrière)
+  const IMAGES = {
+    avant:   `${BASE}/epaules_avant.png`,
+    arriere: `${BASE}/epaules_arriere.png`,
+  };
+
+  const MAPS = {
+    avant:   'epaulesmap-avant',
+    arriere: 'epaulesmap-arriere',
+  };
+
+  // Précharge
+  [IMAGES.avant, IMAGES.arriere].forEach(src => { const i = new Image(); i.src = src; });
+
+  function activeMapEl(img) {
+    const name = (img.useMap || '').replace('#','');
+    return name ? document.querySelector(`map[name="${name}"]`) : null;
+  }
+
+  function scaleMap(img, map) {
+    if (!img || !map) return;
+    const natW = img.naturalWidth || 600;
+    const natH = img.naturalHeight || 600;
+    const curW = img.clientWidth;
+    const curH = img.clientHeight;
+    const sx = curW / natW, sy = curH / natH;
+    map.querySelectorAll('area').forEach(area => {
+      if (!area.dataset.origCoords) area.dataset.origCoords = area.coords;
+      const orig = area.dataset.origCoords.split(',').map(Number);
+      area.coords = orig.map((v, i) => Math.round(v * (i % 2 ? sy : sx))).join(',');
+    });
+  }
+
+  function doScale() {
+    const img = document.getElementById(IMG_ID);
+    if (!img) return;
+    const map = activeMapEl(img);
+    if (map) scaleMap(img, map);
+  }
+
+  function initResponsiveMap() {
+    const img = document.getElementById(IMG_ID);
+    if (!img) return;
+
+    if (img.complete) doScale(); else img.addEventListener('load', doScale, { once: true });
+    window.addEventListener('resize', doScale);
+
+    const obs = new MutationObserver(() => {
+      if (img.complete) doScale();
+      else img.addEventListener('load', doScale, { once: true });
+    });
+    obs.observe(img, { attributes: true, attributeFilter: ['src', 'usemap', 'useMap'] });
+  }
+
+  // Switch de zone
+  window.showZoneEpaules = function showZoneEpaules(zone) {
+    const img = document.getElementById(IMG_ID);
+    // côté selon la zone
+    const side = (zone === 'deltoide-posterieur') ? 'arriere' : 'avant';
+    img.src = IMAGES[side];
+    img.useMap = `#${MAPS[side]}`;
+
+    // Cacher/montrer contenus
+    document.querySelectorAll('.contenu-zone').forEach(el => el.style.display = 'none');
+    const panel = document.getElementById(`contenu-${zone}`);
+    if (panel) panel.style.display = 'block';
+
+    // Pastilles actives
+    document.querySelectorAll('.pastilles-epaules .pastille').forEach(el => {
+      el.classList.remove('active');
+      el.setAttribute('aria-pressed', 'false');
+    });
+    const chip = document.getElementById(`pastille-${zone}`);
+    if (chip) {
+      chip.classList.add('active');
+      chip.setAttribute('aria-pressed', 'true');
+      chip.focus({ preventScroll: true });
+    }
+  };
+
+  document.addEventListener('DOMContentLoaded', () => {
+    // Touch + clavier
+    document.querySelectorAll('.pastilles-epaules .pastille').forEach(btn => {
+      btn.addEventListener('touchstart', e => { e.preventDefault(); btn.click(); }, { passive: false });
+      btn.addEventListener('keydown', e => {
+        if (e.key === 'Enter' || e.key === ' ') { e.preventDefault(); btn.click(); }
+      });
+    });
+
+    initResponsiveMap();
+    // showZoneEpaules('deltoide-moyen'); // option: ouvrir par défaut
+  });
+})();
+</script>
+
+<body>
+    <!-- NAV BAR -->
+    <div>
+        <nav>
+            <div class="navbar">
+                <img src="../../img/logo_white.png" alt="Logo">
+                <ul>
+                    <li><a href="../../index.html"><span>Accueil</span></a></li>
+                    <li><a href="../../musculation.html" class="active"><span>Musculation</span></a></li>
+                    <li><a href="../../programme.html"><span>Programme</span></a></li>
+                    <li><a href="../../favoris.html"><span>Favoris</span></a></li>
+                </ul>
+            </div>
+        </nav>
+        <hr class="header-separator">
+    </div>
+
+    <!-- Mobile hamburger menu -->
+    <button class="hamburger" aria-label="Ouvrir le menu" aria-controls="main-menu" aria-expanded="false">
+        <span></span><span></span><span></span>
+    </button>
+    <div class="menu-backdrop" hidden></div>
+
+    <!-- PRÉSENTATION -->
+    <div class="chest-presentation">
+        <h2>LES ÉPAULES</h2>
+        <p>Le deltoïde comprend trois faisceaux: le <strong>deltoïde antérieur</strong> (avant de l’épaule), le <strong>deltoïde moyen</strong> (latéral) et le <strong>deltoïde postérieur</strong> (arrière). Ensemble, ils élèvent le bras dans différents plans et stabilisent l’articulation de l’épaule.</p>
+
+        <h3><span style="color: #ff9900;">Rôle et anatomie</span></h3>
+        <ul>
+          <li><strong style="color:#3b82f6;">Deltoïde antérieur (bleu):</strong> flexion/élévation frontale et participation au développé.</li>
+          <li><strong style="color:#ef4444;">Deltoïde moyen (rouge):</strong> abduction/élévation latérale, responsable de la largeur d’épaules.</li>
+          <li><strong style="color:#22c55e;">Deltoïde postérieur (vert):</strong> extension/horizontal tirage, “arrière d’épaule”.</li>
+        </ul>
+
+        <h3><span style="color: #ff9900;">En musculation</span></h3>
+        <ul>
+          <li>Antérieur: développés, élévations frontales, landmine.</li>
+          <li>Moyen: élévations latérales (haltères, poulie, machine).</li>
+          <li>Postérieur: oiseau, reverse pec deck, face pull.</li>
+        </ul>
+    </div>
+
+    <!-- ZONES ÉPAULES -->
+    <div class="zone-epaules-container">
+      <!-- défaut: vue avant -->
+      <img id="img-epaules" src="img/muscle/faisceau/epaules/epaules_avant.png" usemap="#epaulesmap-avant" alt="Zones des épaules">
+      <img id="img-epaules" src="img/muscle/faisceau/epaules/epaules_arriere.png" usemap="#epaulesmap-arriere" alt="Zones des épaules">
+      <style>
+        .zone-epaules-container img {
+          border: 4px solid #ff9900;
+          border-radius: 4px;
+          height: auto;
+          align-items: center;
+            display: inline;
+        }
+      </style>
+
+      <p>cliquez sur une zone pour en savoir plus</p>
+
+      <!-- MAP AVANT: antérieur + moyen -->
+      <map name="epaulesmap-avant">
+        <!-- Deltoïde antérieur (BLEU) -->
+        <area shape="poly" coords="130,85,145,78,160,76,172,80,176,92,171,108,158,120,142,118,132,104"
+              onclick="showZoneEpaules('deltoide-anterieur')" alt="Deltoïde antérieur gauche">
+        <area shape="poly" coords="328,85,314,78,300,76,288,80,284,92,289,108,302,120,318,118,328,104"
+              onclick="showZoneEpaules('deltoide-anterieur')" alt="Deltoïde antérieur droit">
+
+        <!-- Deltoïde moyen (ROUGE) -->
+        <area shape="poly" coords="112,88,125,70,150,60,176,65,190,82,186,108,165,122,135,120,118,106"
+              onclick="showZoneEpaules('deltoide-moyen')" alt="Deltoïde moyen gauche">
+        <area shape="poly" coords="346,88,333,70,308,60,282,65,268,82,272,108,293,122,323,120,340,106"
+              onclick="showZoneEpaules('deltoide-moyen')" alt="Deltoïde moyen droit">
+      </map>
+
+      <!-- MAP ARRIÈRE: postérieur -->
+      <map name="epaulesmap-arriere">
+        <!-- Deltoïde postérieur (VERT) -->
+        <area shape="poly" coords="126,92,140,86,156,86,166,94,166,110,154,124,136,124,122,112"
+              onclick="showZoneEpaules('deltoide-posterieur')" alt="Deltoïde postérieur gauche">
+        <area shape="poly" coords="332,92,318,86,302,86,292,94,292,110,304,124,322,124,336,112"
+              onclick="showZoneEpaules('deltoide-posterieur')" alt="Deltoïde postérieur droit">
+      </map>
+    </div>
+
+    <!-- PASTILLES -->
+    <div class="pastilles pastilles-epaules">
+      <div id="pastille-deltoide-moyen" class="pastille" onclick="showZoneEpaules('deltoide-moyen')">🟥 DELTOÏDE MOYEN</div>
+      <div id="pastille-deltoide-posterieur" class="pastille" onclick="showZoneEpaules('deltoide-posterieur')">🟩 DELTOÏDE POSTÉRIEUR</div>
+      <div id="pastille-deltoide-anterieur" class="pastille" onclick="showZoneEpaules('deltoide-anterieur')">🟦 DELTOÏDE ANTÉRIEUR</div>
+    </div>
+
+    <!-- CONTENUS PAR ZONE -->
+
+    <!-- DELTOÏDE MOYEN -->
+    <div class="contenu-zone" id="contenu-deltoide-moyen" style="display:none;">
+      <section class="guide-deltoide-moyen">
+        <p>Le deltoïde moyen élève le bras sur le côté et construit la largeur d’épaules. Mieux ciblé avec élévations latérales strictes et bras légèrement en avant du buste.</p>
+        <br>
+        <h3>Bienfaits</h3>
+        <ul>
+          <li>Épaules plus larges et arrondies.</li>
+          <li>Stabilité de l’épaule accrue.</li>
+          <li>Bonne tolérance au volume en séries moyennes/longues.</li>
+        </ul>
+        <h3>Repères techniques</h3>
+        <ul>
+          <li>Poignets sous les coudes, bras très légèrement en avant.</li>
+          <li>Élévation jusqu’à l’horizontale, contrôle en descente.</li>
+          <li>Épaules basses, pas d’haussement.</li>
+        </ul>
+        <h3>Erreurs fréquentes</h3>
+        <ul>
+          <li>Trop lourd: élan du buste, trapèzes dominants.</li>
+          <li>Épaule qui roule en avant, poignets “cassés”.</li>
+          <li>Montée trop haute avec pincement.</li>
+        </ul>
+        <h3>Signaux à surveiller</h3>
+        <ul>
+          <li>Conflit sous-acromial: amplitude un peu réduite, trajectoire douce.</li>
+          <li>Tension cervicale: baisser la charge, penser épaules basses.</li>
+        </ul>
+      </section>
+
+      <section id="exercices-deltoide-moyen" class="exercices-recommandes">
+        <h3>TOUS LES EXERCICES DELTOÏDE MOYEN</h3>
+        <div class="filtre-exo-haut">
+          <span>Filtrer :</span>
+          <button type="button" data-filtre="tous" class="btn-filtre-haut active">Tous</button>
+          <button type="button" data-filtre="facile" class="btn-filtre-haut">Facile</button>
+          <button type="button" data-filtre="intermediaire" class="btn-filtre-haut">Intermédiaire</button>
+          <button type="button" data-filtre="avance" class="btn-filtre-haut">Avancé</button>
+        </div>
+
+        <div class="grille-exo-haut">
+          <article class="carte-exo-haut" data-difficulte="facile">
+            <span class="titre-exo-haut">Élévations latérales (haltères)</span>
+            <img src="img/gif/epaules/elevations-laterales-halteres.gif" alt="élévations latérales haltères">
+            <span class="badge-diff diff-facile">Facile</span>
+            <button type="button" class="btn-acceder-exo" onclick="location.href='epaules/DeltoideMoyen/EleveLateralHalteres.html'">accéder a l'exercice</button>
+          </article>
+
+          <article class="carte-exo-haut" data-difficulte="intermediaire">
+            <span class="titre-exo-haut">Latérales à la poulie (unilatéral)</span>
+            <img src="img/gif/epaules/eleve-laterale-poulie.gif" alt="élévation latérale poulie">
+            <span class="badge-diff diff-inter">Intermédiaire</span>
+            <button type="button" class="btn-acceder-exo" onclick="location.href='epaules/DeltoideMoyen/EleveLateralePoulie.html'">accéder a l'exercice</button>
+          </article>
+
+          <article class="carte-exo-haut" data-difficulte="intermediaire">
+            <span class="titre-exo-haut">Machine élévations latérales</span>
+            <img src="img/gif/epaules/machine-laterales.gif" alt="machine élévations latérales">
+            <span class="badge-diff diff-inter">Intermédiaire</span>
+            <button type="button" class="btn-acceder-exo" onclick="location.href='epaules/DeltoideMoyen/MachineLaterales.html'">accéder a l'exercice</button>
+          </article>
+
+          <article class="carte-exo-haut" data-difficulte="avance">
+            <span class="titre-exo-haut">Press debout (strict)</span>
+            <img src="img/gif/epaules/overhead-press.gif" alt="overhead press">
+            <span class="badge-diff diff-avance">Avancé</span>
+            <button type="button" class="btn-acceder-exo" onclick="location.href='epaules/DeltoideMoyen/OverheadPressStrict.html'">accéder a l'exercice</button>
+          </article>
+        </div>
+      </section>
+    </div>
+
+    <script>
+    (function() {
+      const section = document.getElementById('exercices-deltoide-moyen');
+      if (!section) return;
+      const boutons = section.querySelectorAll('.btn-filtre-haut');
+      const cartes = section.querySelectorAll('.carte-exo-haut');
+      boutons.forEach(b => b.addEventListener('click', () => {
+        boutons.forEach(x => x.classList.remove('active'));
+        b.classList.add('active');
+        const f = b.dataset.filtre;
+        cartes.forEach(c => { c.style.display = (f === 'tous' || c.dataset.difficulte === f) ? '' : 'none'; });
+      }));
+    })();
+    </script>
+
+    <!-- DELTOÏDE ANTÉRIEUR -->
+    <div class="contenu-zone" id="contenu-deltoide-anterieur" style="display:none;">
+      <section class="guide-deltoide-anterieur">
+        <p>Le deltoïde antérieur participe à la flexion et l’élévation frontale, très engagé sur les mouvements de développé.</p>
+        <br>
+        <h3>Bienfaits</h3>
+        <ul>
+          <li>Force et volume sur la partie avant d’épaule.</li>
+          <li>Transfert aux développés et aux mouvements poussés.</li>
+        </ul>
+        <h3>Repères techniques</h3>
+        <ul>
+          <li>Coude sous le poignet, trajectoire fluide.</li>
+          <li>Scapulas stables, cage ouverte, gainage.</li>
+        </ul>
+        <h3>Erreurs fréquentes</h3>
+        <ul>
+          <li>Cambrure excessive, amplitude douloureuse.</li>
+          <li>Épaules qui montent et s’enroulent.</li>
+        </ul>
+        <h3>Signaux à surveiller</h3>
+        <ul>
+          <li>Gêne antérieure: réduire l’amplitude, prise neutre.</li>
+        </ul>
+      </section>
+
+      <section id="exercices-deltoide-anterieur" class="exercices-recommandes">
+        <h3>TOUS LES EXERCICES DELTOÏDE ANTÉRIEUR</h3>
+        <div class="filtre-exo-haut">
+          <span>Filtrer :</span>
+          <button type="button" data-filtre="tous" class="btn-filtre-haut active">Tous</button>
+          <button type="button" data-filtre="facile" class="btn-filtre-haut">Facile</button>
+          <button type="button" data-filtre="intermediaire" class="btn-filtre-haut">Intermédiaire</button>
+          <button type="button" data-filtre="avance" class="btn-filtre-haut">Avancé</button>
+        </div>
+
+        <div class="grille-exo-haut">
+          <article class="carte-exo-haut" data-difficulte="intermediaire">
+            <span class="titre-exo-haut">Développé militaire (barre)</span>
+            <img src="img/gif/epaules/developpe-militaire-barre.gif" alt="développé militaire barre">
+            <span class="badge-diff diff-inter">Intermédiaire</span>
+            <button type="button" class="btn-acceder-exo" onclick="location.href='epaules/DeltoideAnterieur/DeveloppeMilitaireBarre.html'">accéder a l'exercice</button>
+          </article>
+
+          <article class="carte-exo-haut" data-difficulte="facile">
+            <span class="titre-exo-haut">Développé haltères assis</span>
+            <img src="img/gif/epaules/developpe-halteres-assis.gif" alt="développé haltères assis">
+            <span class="badge-diff diff-facile">Facile</span>
+            <button type="button" class="btn-acceder-exo" onclick="location.href='epaules/DeltoideAnterieur/DeveloppeHalteresAssis.html'">accéder a l'exercice</button>
+          </article>
+
+          <article class="carte-exo-haut" data-difficulte="facile">
+            <span class="titre-exo-haut">Élévations frontales (haltères)</span>
+            <img src="img/gif/epaules/eleve-frontales-halteres.gif" alt="élévations frontales haltères">
+            <span class="badge-diff diff-facile">Facile</span>
+            <button type="button" class="btn-acceder-exo" onclick="location.href='epaules/DeltoideAnterieur/EleveFrontalesHalteres.html'">accéder a l'exercice</button>
+          </article>
+
+          <article class="carte-exo-haut" data-difficulte="avance">
+            <span class="titre-exo-haut">Landmine press</span>
+            <img src="img/gif/epaules/landmine-press.gif" alt="landmine press">
+            <span class="badge-diff diff-avance">Avancé</span>
+            <button type="button" class="btn-acceder-exo" onclick="location.href='epaules/DeltoideAnterieur/LandminePress.html'">accéder a l'exercice</button>
+          </article>
+        </div>
+      </section>
+    </div>
+
+    <script>
+    (function() {
+      const section = document.getElementById('exercices-deltoide-anterieur');
+      if (!section) return;
+      const boutons = section.querySelectorAll('.btn-filtre-haut');
+      const cartes = section.querySelectorAll('.carte-exo-haut');
+      boutons.forEach(b => b.addEventListener('click', () => {
+        boutons.forEach(x => x.classList.remove('active'));
+        b.classList.add('active');
+        const f = b.dataset.filtre;
+        cartes.forEach(c => { c.style.display = (f === 'tous' || c.dataset.difficulte === f) ? '' : 'none'; });
+      }));
+    })();
+    </script>
+
+    <!-- DELTOÏDE POSTÉRIEUR -->
+    <div class="contenu-zone" id="contenu-deltoide-posterieur" style="display:none;">
+      <section class="guide-deltoide-posterieur">
+        <p>Le deltoïde postérieur étend et tire le bras en arrière/horizontal. Clé pour l’équilibre de l’épaule et la posture.</p>
+        <br>
+        <h3>Bienfaits</h3>
+        <ul>
+          <li>Arrière d’épaule développé et posture améliorée.</li>
+          <li>Équilibre avec l’antérieur, prévention des douleurs.</li>
+        </ul>
+        <h3>Repères techniques</h3>
+        <ul>
+          <li>Coudes en ouverture contrôlée, trajectoire en écarté tiré.</li>
+          <li>Omoplates stables, focus sur l’arrière d’épaule.</li>
+        </ul>
+        <h3>Erreurs fréquentes</h3>
+        <ul>
+          <li>Tirer avec le dos uniquement (rhomboïdes/trapèzes).</li>
+          <li>Élan du buste, perte de tension.</li>
+        </ul>
+        <h3>Signaux à surveiller</h3>
+        <ul>
+          <li>Douleurs postérieures: charge trop lourde ou amplitude mal choisie.</li>
+        </ul>
+      </section>
+
+      <section id="exercices-deltoide-posterieur" class="exercices-recommandes">
+        <h3>TOUS LES EXERCICES DELTOÏDE POSTÉRIEUR</h3>
+        <div class="filtre-exo-haut">
+          <span>Filtrer :</span>
+          <button type="button" data-filtre="tous" class="btn-filtre-haut active">Tous</button>
+          <button type="button" data-filtre="facile" class="btn-filtre-haut">Facile</button>
+          <button type="button" data-filtre="intermediaire" class="btn-filtre-haut">Intermédiaire</button>
+          <button type="button" data-filtre="avance" class="btn-filtre-haut">Avancé</button>
+        </div>
+
+        <div class="grille-exo-haut">
+          <article class="carte-exo-haut" data-difficulte="facile">
+            <span class="titre-exo-haut">Oiseau (haltères)</span>
+            <img src="img/gif/epaules/oiseau-halteres.gif" alt="oiseau haltères">
+            <span class="badge-diff diff-facile">Facile</span>
+            <button type="button" class="btn-acceder-exo" onclick="location.href='epaules/DeltoidePosterieur/OiseauHalteres.html'">accéder a l'exercice</button>
+          </article>
+
+          <article class="carte-exo-haut" data-difficulte="intermediaire">
+            <span class="titre-exo-haut">Reverse pec deck</span>
+            <img src="img/gif/epaules/reverse-pec-deck.gif" alt="reverse pec deck">
+            <span class="badge-diff diff-inter">Intermédiaire</span>
+            <button type="button" class="btn-acceder-exo" onclick="location.href='epaules/DeltoidePosterieur/ReversePecDeck.html'">accéder a l'exercice</button>
+          </article>
+
+          <article class="carte-exo-haut" data-difficulte="intermediaire">
+            <span class="titre-exo-haut">Face pull (corde)</span>
+            <img src="img/gif/epaules/face-pull.gif" alt="face pull">
+            <span class="badge-diff diff-inter">Intermédiaire</span>
+            <button type="button" class="btn-acceder-exo" onclick="location.href='epaules/DeltoidePosterieur/FacePull.html'">accéder a l'exercice</button>
+          </article>
+
+          <article class="carte-exo-haut" data-difficulte="avance">
+            <span class="titre-exo-haut">Oiseau à la poulie</span>
+            <img src="img/gif/epaules/oiseau-poulie.gif" alt="oiseau poulie">
+            <span class="badge-diff diff-avance">Avancé</span>
+            <button type="button" class="btn-acceder-exo" onclick="location.href='epaules/DeltoidePosterieur/OiseauPoulie.html'">accéder a l'exercice</button>
+          </article>
+        </div>
+      </section>
+    </div>
+
+    <script>
+    (function() {
+      const section = document.getElementById('exercices-deltoide-posterieur');
+      if (!section) return;
+      const boutons = section.querySelectorAll('.btn-filtre-haut');
+      const cartes = section.querySelectorAll('.carte-exo-haut');
+      boutons.forEach(b => b.addEventListener('click', () => {
+        boutons.forEach(x => x.classList.remove('active'));
+        b.classList.add('active');
+        const f = b.dataset.filtre;
+        cartes.forEach(c => { c.style.display = (f === 'tous' || c.dataset.difficulte === f) ? '' : 'none'; });
+      }));
+    })();
+    </script>
+
+    <footer>
+        <div class="footer-content">
+            <img src="img/logo_white.png" alt="BodyAtlas logo" class="footer-logo">
+        </div>
+        <p>&copy; 2025 BodyAtlas. Tout droit réservés.</p>
+    </footer>
+</body>
+</html></article></div>

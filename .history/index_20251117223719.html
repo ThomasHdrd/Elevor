@@ -1,0 +1,970 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+  <meta charset="UTF-8" />
+  <title>Nom du site – Accueil</title>
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <meta name="description" content="Une courte description de ton site pour le référencement." />
+
+  <style>
+    :root {
+      --bg: #050816;
+      --bg-alt: #0f172a;
+      --accent: #6366f1;
+      --accent-soft: rgba(99, 102, 241, 0.15);
+      --text: #f9fafb;
+      --muted: #9ca3af;
+      --border: #1f2933;
+      --radius-lg: 18px;
+      --shadow-soft: 0 18px 45px rgba(15, 23, 42, 0.8);
+    }
+
+    * {
+      margin: 0;
+      padding: 0;
+      box-sizing: border-box;
+    }
+
+    body {
+      font-family: system-ui, -apple-system, BlinkMacSystemFont, "SF Pro Text",
+        "Segoe UI", sans-serif;
+      background: radial-gradient(circle at top, #111827 0, #020617 55%);
+      color: var(--text);
+      line-height: 1.5;
+    }
+
+    a {
+      color: inherit;
+      text-decoration: none;
+    }
+
+    img {
+      max-width: 100%;
+      display: block;
+    }
+
+    /* Layout global */
+    .page {
+      min-height: 100vh;
+      display: flex;
+      flex-direction: column;
+    }
+
+    .container {
+      width: min(1120px, 100% - 2.5rem);
+      margin: 0 auto;
+    }
+
+    /* Header */
+    header {
+      position: sticky;
+      top: 0;
+      z-index: 50;
+      backdrop-filter: blur(18px);
+      background: linear-gradient(
+        to bottom,
+        rgba(2, 6, 23, 0.92),
+        rgba(2, 6, 23, 0.75),
+        transparent
+      );
+      border-bottom: 1px solid rgba(148, 163, 184, 0.25);
+    }
+
+    .navbar {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      padding: 0.9rem 0;
+      gap: 1rem;
+    }
+
+    .logo {
+      display: flex;
+      align-items: center;
+      gap: 0.55rem;
+      font-weight: 600;
+      letter-spacing: 0.03em;
+    }
+
+    .logo-mark {
+      width: 34px;
+      height: 34px;
+      border-radius: 14px;
+      background: radial-gradient(circle at 20% 0%, #a855f7, #6366f1);
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      font-size: 0.9rem;
+      box-shadow: 0 12px 35px rgba(79, 70, 229, 0.8);
+    }
+
+    .logo span:last-child {
+      font-size: 0.8rem;
+      color: var(--muted);
+      font-weight: 400;
+    }
+
+    .nav-links {
+      display: flex;
+      align-items: center;
+      gap: 1.5rem;
+      font-size: 0.9rem;
+    }
+
+    .nav-links a {
+      position: relative;
+      color: var(--muted);
+      transition: color 0.2s ease;
+    }
+
+    .nav-links a::after {
+      content: "";
+      position: absolute;
+      inset-inline: 0;
+      bottom: -0.25rem;
+      height: 2px;
+      border-radius: 999px;
+      background: linear-gradient(to right, #6366f1, #a855f7);
+      transform-origin: center;
+      transform: scaleX(0);
+      transition: transform 0.18s ease-out;
+    }
+
+    .nav-links a:hover {
+      color: var(--text);
+    }
+
+    .nav-links a:hover::after {
+      transform: scaleX(1);
+    }
+
+    .nav-cta {
+      padding: 0.45rem 0.9rem;
+      border-radius: 999px;
+      border: 1px solid rgba(148, 163, 184, 0.45);
+      font-size: 0.8rem;
+      color: var(--muted);
+      display: inline-flex;
+      align-items: center;
+      gap: 0.4rem;
+      transition: all 0.2s ease;
+      background: radial-gradient(circle at top left, rgba(148, 163, 184, 0.12), transparent);
+    }
+
+    .nav-cta:hover {
+      border-color: var(--accent);
+      color: var(--text);
+      transform: translateY(-1px);
+      box-shadow: 0 10px 25px rgba(15, 23, 42, 0.9);
+    }
+
+    /* Menu burger mobile */
+    .nav-toggle {
+      display: none;
+      width: 32px;
+      height: 32px;
+      border-radius: 999px;
+      border: 1px solid rgba(148, 163, 184, 0.45);
+      align-items: center;
+      justify-content: center;
+      background: rgba(15, 23, 42, 0.9);
+      cursor: pointer;
+    }
+
+    .nav-toggle span {
+      width: 16px;
+      height: 2px;
+      border-radius: 999px;
+      background: #e5e7eb;
+      position: relative;
+    }
+
+    .nav-toggle span::before,
+    .nav-toggle span::after {
+      content: "";
+      position: absolute;
+      inset-inline: 0;
+      height: 2px;
+      border-radius: 999px;
+      background: #e5e7eb;
+    }
+
+    .nav-toggle span::before {
+      top: -5px;
+    }
+
+    .nav-toggle span::after {
+      top: 5px;
+    }
+
+    /* Hero */
+    .hero {
+      flex: 1;
+      display: flex;
+      align-items: center;
+      padding: 4.5rem 0 3.5rem;
+    }
+
+    .hero-grid {
+      display: grid;
+      grid-template-columns: minmax(0, 1.35fr) minmax(0, 1fr);
+      gap: 3.5rem;
+      align-items: center;
+    }
+
+    .badge {
+      display: inline-flex;
+      align-items: center;
+      gap: 0.45rem;
+      padding: 0.32rem 0.8rem 0.34rem;
+      border-radius: 999px;
+      font-size: 0.78rem;
+      background: rgba(15, 23, 42, 0.9);
+      border: 1px solid rgba(148, 163, 184, 0.45);
+      color: var(--muted);
+      margin-bottom: 0.9rem;
+    }
+
+    .badge-dot {
+      width: 8px;
+      height: 8px;
+      border-radius: 999px;
+      background: radial-gradient(circle at center, #22c55e, #16a34a);
+      box-shadow: 0 0 18px rgba(34, 197, 94, 0.9);
+    }
+
+    .badge span:last-child {
+      padding: 0.1rem 0.5rem;
+      border-radius: 999px;
+      background: rgba(37, 99, 235, 0.22);
+      color: #c7d2fe;
+      font-size: 0.75rem;
+    }
+
+    .hero-title {
+      font-size: clamp(2rem, 4vw, 3.1rem);
+      line-height: 1.02;
+      letter-spacing: -0.04em;
+      margin-bottom: 0.75rem;
+    }
+
+    .hero-title span {
+      background: linear-gradient(120deg, #6366f1, #a855f7, #22c55e);
+      -webkit-background-clip: text;
+      color: transparent;
+    }
+
+    .hero-subtitle {
+      font-size: 0.98rem;
+      max-width: 32rem;
+      color: var(--muted);
+      margin-bottom: 1.5rem;
+    }
+
+    .hero-actions {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 0.75rem;
+      margin-bottom: 1.5rem;
+    }
+
+    .btn-primary,
+    .btn-ghost {
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      gap: 0.45rem;
+      padding: 0.7rem 1.4rem;
+      border-radius: 999px;
+      border: none;
+      cursor: pointer;
+      font-size: 0.9rem;
+      font-weight: 500;
+      transition: all 0.2s ease;
+      text-decoration: none;
+    }
+
+    .btn-primary {
+      background: linear-gradient(120deg, #6366f1, #8b5cf6);
+      box-shadow: 0 18px 45px rgba(79, 70, 229, 0.65);
+      color: white;
+    }
+
+    .btn-primary:hover {
+      transform: translateY(-1px);
+      box-shadow: 0 24px 60px rgba(79, 70, 229, 0.8);
+      filter: brightness(1.05);
+    }
+
+    .btn-ghost {
+      border: 1px solid rgba(148, 163, 184, 0.5);
+      background: rgba(15, 23, 42, 0.85);
+      color: var(--muted);
+    }
+
+    .btn-ghost:hover {
+      border-color: rgba(148, 163, 184, 0.9);
+      color: var(--text);
+      transform: translateY(-1px);
+      box-shadow: 0 14px 40px rgba(15, 23, 42, 0.95);
+    }
+
+    .hero-meta {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 1.5rem;
+      font-size: 0.8rem;
+      color: var(--muted);
+    }
+
+    .hero-meta-item {
+      display: flex;
+      flex-direction: column;
+      gap: 0.15rem;
+    }
+
+    .hero-meta-label {
+      text-transform: uppercase;
+      letter-spacing: 0.08em;
+      font-size: 0.7rem;
+      color: #6b7280;
+    }
+
+    .hero-meta-value {
+      color: #e5e7eb;
+      font-weight: 500;
+    }
+
+    /* Bloc visuel / cartes */
+    .hero-panel {
+      position: relative;
+    }
+
+    .hero-card {
+      border-radius: 24px;
+      padding: 1.35rem 1.3rem;
+      background: radial-gradient(circle at top left, rgba(129, 140, 248, 0.25), transparent 60%),
+        linear-gradient(135deg, rgba(15, 23, 42, 0.92), rgba(15, 23, 42, 0.98));
+      box-shadow: var(--shadow-soft);
+      border: 1px solid rgba(148, 163, 184, 0.45);
+      backdrop-filter: blur(22px);
+      display: grid;
+      grid-template-rows: auto 1fr;
+      gap: 1rem;
+    }
+
+    .hero-card-header {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      gap: 0.75rem;
+    }
+
+    .hero-card-title {
+      font-size: 0.9rem;
+      font-weight: 500;
+    }
+
+    .hero-card-pill {
+      font-size: 0.72rem;
+      padding: 0.22rem 0.6rem;
+      border-radius: 999px;
+      background: rgba(15, 118, 110, 0.16);
+      color: #a5f3fc;
+      border: 1px solid rgba(45, 212, 191, 0.6);
+    }
+
+    .hero-card-grid {
+      display: grid;
+      grid-template-columns: 1.2fr 1fr;
+      gap: 0.9rem;
+    }
+
+    .hero-stats {
+      padding: 0.85rem;
+      border-radius: 18px;
+      background: rgba(15, 23, 42, 0.9);
+      border: 1px solid rgba(148, 163, 184, 0.5);
+      display: grid;
+      gap: 0.65rem;
+      font-size: 0.82rem;
+    }
+
+    .hero-stats-row {
+      display: flex;
+      justify-content: space-between;
+      align-items: baseline;
+      gap: 0.5rem;
+    }
+
+    .hero-stats-label {
+      color: var(--muted);
+      font-size: 0.78rem;
+    }
+
+    .hero-stats-value {
+      font-weight: 600;
+      color: #e5e7eb;
+    }
+
+    .hero-stats-tag {
+      font-size: 0.72rem;
+      padding: 0.15rem 0.55rem;
+      border-radius: 999px;
+      background: rgba(30, 64, 175, 0.35);
+      color: #bfdbfe;
+      border: 1px solid rgba(59, 130, 246, 0.75);
+      align-self: flex-start;
+    }
+
+    .hero-preview {
+      padding: 0.8rem;
+      border-radius: 18px;
+      background: radial-gradient(circle at top, rgba(56, 189, 248, 0.2), transparent 70%);
+      border: 1px solid rgba(148, 163, 184, 0.5);
+      font-size: 0.78rem;
+      color: var(--muted);
+      display: grid;
+      gap: 0.45rem;
+    }
+
+    .hero-preview-row {
+      display: flex;
+      justify-content: space-between;
+      gap: 0.5rem;
+      align-items: center;
+    }
+
+    .hero-preview-dot {
+      width: 7px;
+      height: 7px;
+      border-radius: 999px;
+      background: radial-gradient(circle at center, #22c55e, #16a34a);
+      box-shadow: 0 0 14px rgba(34, 197, 94, 0.85);
+    }
+
+    .hero-orbit {
+      position: absolute;
+      inset: -18px;
+      pointer-events: none;
+      opacity: 0.5;
+      border-radius: 32px;
+      border: 1px dashed rgba(148, 163, 184, 0.4);
+    }
+
+    /* Section fonctionnalités / services */
+    .section {
+      padding: 0 0 4rem;
+    }
+
+    .section-header {
+      display: flex;
+      justify-content: space-between;
+      align-items: flex-end;
+      gap: 1rem;
+      margin-bottom: 1.75rem;
+    }
+
+    .section-kicker {
+      font-size: 0.78rem;
+      text-transform: uppercase;
+      letter-spacing: 0.1em;
+      color: #6b7280;
+      margin-bottom: 0.2rem;
+    }
+
+    .section-title {
+      font-size: 1.3rem;
+      letter-spacing: -0.03em;
+    }
+
+    .section-description {
+      font-size: 0.9rem;
+      color: var(--muted);
+      max-width: 26rem;
+    }
+
+    .cards {
+      display: grid;
+      grid-template-columns: repeat(3, minmax(0, 1fr));
+      gap: 1.25rem;
+    }
+
+    .card {
+      border-radius: var(--radius-lg);
+      padding: 1.15rem 1.2rem;
+      background: radial-gradient(circle at top left, rgba(99, 102, 241, 0.15), transparent 60%),
+        rgba(15, 23, 42, 0.9);
+      border: 1px solid rgba(148, 163, 184, 0.45);
+      box-shadow: 0 14px 40px rgba(15, 23, 42, 0.95);
+      display: grid;
+      gap: 0.55rem;
+      font-size: 0.9rem;
+      position: relative;
+      overflow: hidden;
+    }
+
+    .card-icon {
+      width: 36px;
+      height: 36px;
+      border-radius: 16px;
+      background: rgba(15, 23, 42, 0.85);
+      border: 1px solid rgba(148, 163, 184, 0.6);
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      font-size: 1.1rem;
+      margin-bottom: 0.35rem;
+    }
+
+    .card-title {
+      font-weight: 600;
+      font-size: 0.95rem;
+    }
+
+    .card-text {
+      color: var(--muted);
+      font-size: 0.86rem;
+    }
+
+    .card-tag {
+      font-size: 0.75rem;
+      margin-top: 0.4rem;
+      color: #cbd5f5;
+    }
+
+    .card::after {
+      content: "";
+      position: absolute;
+      inset-inline: 30%;
+      bottom: -2px;
+      height: 2px;
+      border-radius: 999px;
+      background: linear-gradient(to right, #6366f1, #22c55e);
+      opacity: 0;
+      transform: translateY(4px);
+      transition: all 0.18s ease-out;
+    }
+
+    .card:hover::after {
+      opacity: 1;
+      transform: translateY(0);
+    }
+
+    /* Section contact */
+    .contact {
+      border-radius: 24px;
+      padding: 1.6rem 1.5rem 1.7rem;
+      background: radial-gradient(circle at top left, rgba(56, 189, 248, 0.2), transparent 65%),
+        rgba(15, 23, 42, 0.96);
+      border: 1px solid rgba(148, 163, 184, 0.55);
+      box-shadow: 0 18px 55px rgba(15, 23, 42, 0.95);
+      display: grid;
+      grid-template-columns: minmax(0, 1.25fr) minmax(0, 1fr);
+      gap: 1.5rem;
+      align-items: center;
+    }
+
+    .contact-text h2 {
+      font-size: 1.2rem;
+      margin-bottom: 0.4rem;
+    }
+
+    .contact-text p {
+      font-size: 0.9rem;
+      color: var(--muted);
+    }
+
+    .contact-form {
+      display: grid;
+      gap: 0.7rem;
+      font-size: 0.86rem;
+    }
+
+    .field {
+      display: grid;
+      gap: 0.25rem;
+    }
+
+    .field label {
+      font-size: 0.8rem;
+      color: #e5e7eb;
+    }
+
+    .field input,
+    .field textarea {
+      border-radius: 999px;
+      border: 1px solid rgba(148, 163, 184, 0.55);
+      background: rgba(15, 23, 42, 0.9);
+      padding: 0.55rem 0.8rem;
+      color: var(--text);
+      font: inherit;
+      outline: none;
+      transition: border-color 0.2s ease, box-shadow 0.2s ease, background 0.2s ease;
+    }
+
+    .field textarea {
+      resize: vertical;
+      min-height: 80px;
+      border-radius: 18px;
+    }
+
+    .field input:focus,
+    .field textarea:focus {
+      border-color: var(--accent);
+      box-shadow: 0 0 0 1px rgba(129, 140, 248, 0.65);
+      background: rgba(15, 23, 42, 0.95);
+    }
+
+    .contact-note {
+      font-size: 0.75rem;
+      color: var(--muted);
+    }
+
+    /* Footer */
+    footer {
+      border-top: 1px solid rgba(148, 163, 184, 0.35);
+      padding: 1.2rem 0 1.4rem;
+      font-size: 0.8rem;
+      color: var(--muted);
+      margin-top: auto;
+    }
+
+    .footer-inner {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      gap: 0.75rem;
+      flex-wrap: wrap;
+    }
+
+    .footer-links {
+      display: flex;
+      gap: 1rem;
+    }
+
+    .footer-links a {
+      text-decoration: none;
+      color: var(--muted);
+    }
+
+    .footer-links a:hover {
+      color: var(--text);
+    }
+
+    /* Responsive */
+    @media (max-width: 900px) {
+      .hero {
+        padding-top: 3.2rem;
+      }
+
+      .hero-grid {
+        grid-template-columns: minmax(0, 1fr);
+      }
+
+      .hero-panel {
+        order: -1;
+      }
+
+      .cards {
+        grid-template-columns: repeat(2, minmax(0, 1fr));
+      }
+
+      .contact {
+        grid-template-columns: minmax(0, 1fr);
+      }
+
+      .section-header {
+        flex-direction: column;
+        align-items: flex-start;
+      }
+    }
+
+    @media (max-width: 700px) {
+      .nav-links {
+        display: none;
+      }
+
+      .nav-toggle {
+        display: inline-flex;
+      }
+
+      .hero {
+        padding-top: 2.4rem;
+      }
+
+      .hero-card {
+        padding: 1.2rem 1.05rem;
+      }
+
+      .cards {
+        grid-template-columns: minmax(0, 1fr);
+      }
+    }
+
+    @media (max-width: 480px) {
+      .hero-actions {
+        flex-direction: column;
+        align-items: stretch;
+      }
+
+      .btn-primary,
+      .btn-ghost {
+        width: 100%;
+      }
+    }
+  </style>
+</head>
+<body>
+  <div class="page">
+    <!-- Header / Navigation -->
+    <header>
+      <div class="container navbar">
+        <a href="#accueil" class="logo">
+          <div class="logo-mark">N</div>
+          <div>
+            <div>Nom du site</div>
+            <span>Baseline ou slogan</span>
+          </div>
+        </a>
+
+        <nav class="nav-links">
+          <a href="#accueil">Accueil</a>
+          <a href="#services">Fonctionnalités</a>
+          <a href="#a-propos">À propos</a>
+          <a href="#contact">Contact</a>
+          <a href="#contact" class="nav-cta">
+            <span>Lancer le projet</span>
+            <span>→</span>
+          </a>
+        </nav>
+
+        <!-- Bouton burger (non fonctionnel pour l'instant, à gérer en JS si tu veux) -->
+        <button class="nav-toggle" aria-label="Ouvrir le menu">
+          <span></span>
+        </button>
+      </div>
+    </header>
+
+    <main>
+      <!-- Section Hero -->
+      <section id="accueil" class="hero">
+        <div class="container hero-grid">
+          <div>
+            <div class="badge">
+              <span class="badge-dot"></span>
+              <span>Nouveau</span>
+              <span>Version beta disponible</span>
+            </div>
+
+            <h1 class="hero-title">
+              Donne vie à ton projet<br />
+              avec <span>Nom du site</span>.
+            </h1>
+
+            <p class="hero-subtitle">
+              Présente en une phrase claire ce que fait ton site ou ton application :
+              pour qui, pour quoi, et ce qui le rend unique.
+            </p>
+
+            <div class="hero-actions">
+              <a href="#services" class="btn-primary">Découvrir les fonctionnalités</a>
+              <a href="#contact" class="btn-ghost">Parler de ton projet</a>
+            </div>
+
+            <div class="hero-meta">
+              <div class="hero-meta-item">
+                <span class="hero-meta-label">Pour qui</span>
+                <span class="hero-meta-value">Ton public cible</span>
+              </div>
+              <div class="hero-meta-item">
+                <span class="hero-meta-label">En quelques mots</span>
+                <span class="hero-meta-value">3 bénéfices clés</span>
+              </div>
+            </div>
+          </div>
+
+          <!-- Panneau visuel / aperçu -->
+          <div class="hero-panel">
+            <div class="hero-orbit"></div>
+            <article class="hero-card" aria-label="Aperçu du tableau de bord">
+              <header class="hero-card-header">
+                <div>
+                  <div class="hero-card-title">Aperçu instantané</div>
+                  <div style="font-size: 0.78rem; color: var(--muted);">
+                    Montre en un coup d’œil ce que ton site permet.
+                  </div>
+                </div>
+                <div class="hero-card-pill">Démo en temps réel</div>
+              </header>
+
+              <div class="hero-card-grid">
+                <section class="hero-stats" aria-label="Chiffres clés">
+                  <div class="hero-stats-row">
+                    <span class="hero-stats-label">Utilisateurs</span>
+                    <span class="hero-stats-value">+1 200</span>
+                  </div>
+                  <div class="hero-stats-row">
+                    <span class="hero-stats-label">Temps gagné / mois</span>
+                    <span class="hero-stats-value">12 h</span>
+                  </div>
+                  <div class="hero-stats-row">
+                    <span class="hero-stats-label">Satisfaction</span>
+                    <span class="hero-stats-value">4,9 / 5</span>
+                  </div>
+                  <span class="hero-stats-tag">Données indicatives à personnaliser</span>
+                </section>
+
+                <section class="hero-preview" aria-label="Scénario utilisateur">
+                  <div class="hero-preview-row">
+                    <span>1. L’utilisateur se connecte</span>
+                    <span class="hero-preview-dot"></span>
+                  </div>
+                  <div class="hero-preview-row">
+                    <span>2. Configure son espace en 3 clics</span>
+                    <span>≈ 2 min</span>
+                  </div>
+                  <div class="hero-preview-row">
+                    <span>3. Suit ses résultats / reçoit tes services</span>
+                    <span>+ simple</span>
+                  </div>
+                  <div style="font-size: 0.76rem; margin-top: 0.2rem;">
+                    Tu peux remplacer ce bloc par une image, un mockup ou une
+                    illustration de ton produit.
+                  </div>
+                </section>
+              </div>
+            </article>
+          </div>
+        </div>
+      </section>
+
+      <!-- Section Fonctionnalités / Services -->
+      <section id="services" class="section">
+        <div class="container">
+          <header class="section-header">
+            <div>
+              <div class="section-kicker">Fonctionnalités</div>
+              <h2 class="section-title">Ce que ton site propose</h2>
+            </div>
+            <p class="section-description">
+              Présente 3 points forts de ton service. Chaque carte ci-dessous peut
+              représenter un pilier de ton projet (produit, service, ressource, etc.).
+            </p>
+          </header>
+
+          <div class="cards">
+            <article class="card">
+              <div class="card-icon">⚡</div>
+              <h3 class="card-title">Fonctionnalité n°1</h3>
+              <p class="card-text">
+                Explique en quelques lignes ce premier avantage. Commence par le
+                bénéfice pour l’utilisateur, puis détaille comment tu l’atteins.
+              </p>
+              <div class="card-tag">Exemple : rapide, simple, intuitif</div>
+            </article>
+
+            <article class="card">
+              <div class="card-icon">🎯</div>
+              <h3 class="card-title">Fonctionnalité n°2</h3>
+              <p class="card-text">
+                Mets en avant ce qui te différencie de la concurrence : précision, qualité,
+                personnalisation, accompagnement, etc.
+              </p>
+              <div class="card-tag">Exemple : sur mesure, adapté à chacun</div>
+            </article>
+
+            <article class="card">
+              <div class="card-icon">🔒</div>
+              <h3 class="card-title">Fonctionnalité n°3</h3>
+              <p class="card-text">
+                Rassure les visiteurs : sécurité, support, fiabilité, mises à jour
+                régulières, communauté, etc.
+              </p>
+              <div class="card-tag">Exemple : données sécurisées & support</div>
+            </article>
+          </div>
+        </div>
+      </section>
+
+      <!-- Section À propos -->
+      <section id="a-propos" class="section">
+        <div class="container">
+          <header class="section-header">
+            <div>
+              <div class="section-kicker">À propos</div>
+              <h2 class="section-title">L’histoire derrière le projet</h2>
+            </div>
+            <p class="section-description">
+              Quelques lignes sur toi / ton équipe, la vision et la raison d’être de ton
+              site. C’est ici que tu crées le lien humain.
+            </p>
+          </header>
+
+          <p style="color: var(--muted); font-size: 0.9rem; max-width: 46rem;">
+            Explique en 4–6 phrases pourquoi tu as créé ce projet, ce que tu veux
+            changer ou améliorer, et la manière dont tu travailles. Tu peux ajouter ici
+            une photo, un logo, ou une timeline plus tard.
+          </p>
+        </div>
+      </section>
+
+      <!-- Section Contact -->
+      <section id="contact" class="section">
+        <div class="container contact">
+          <div class="contact-text">
+            <h2>Prêt à démarrer&nbsp;?</h2>
+            <p>
+              Envoie-moi un message avec ton besoin, ton idée ou ton projet.
+              Je te répondrai avec une proposition claire et des prochaines étapes.
+            </p>
+          </div>
+
+          <form class="contact-form">
+            <div class="field">
+              <label for="name">Nom</label>
+              <input id="name" name="name" type="text" placeholder="Ton nom" />
+            </div>
+
+            <div class="field">
+              <label for="email">E-mail</label>
+              <input id="email" name="email" type="email" placeholder="ton@email.fr" />
+            </div>
+
+            <div class="field">
+              <label for="message">Message</label>
+              <textarea id="message" name="message" placeholder="Parle-moi de ton projet..."></textarea>
+            </div>
+
+            <button type="submit" class="btn-primary" style="justify-content: center;">
+              Envoyer le message
+            </button>
+
+            <p class="contact-note">
+              Ce formulaire est statique pour l’instant : il faudra le connecter à un
+              back-end, un service d’e-mail (Formspree, EmailJS, etc.) ou ton API.
+            </p>
+          </form>
+        </div>
+      </section>
+    </main>
+
+    <!-- Footer -->
+    <footer>
+      <div class="container footer-inner">
+        <span>© <span id="year"></span> Nom du site. Tous droits réservés.</span>
+        <nav class="footer-links">
+          <a href="#a-propos">À propos</a>
+          <a href="#contact">Contact</a>
+          <a href="#">Mentions légales</a>
+        </nav>
+      </div>
+    </footer>
+  </div>
+
+  <script>
+    // Met l'année en cours automatiquement
+    document.getElementById("year").textContent = new Date().getFullYear();
+  </script>
+</body>
+</html>

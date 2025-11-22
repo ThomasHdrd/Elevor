@@ -1,0 +1,1052 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+  <meta charset="UTF-8">
+  <title>BodyAtlas – Pectoraux</title>
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <link rel="stylesheet" href="style.css">
+  <link rel="icon" type="image/png" href="img/favicon.png">
+  <script src="script.js" defer></script>
+</head>
+
+<body>
+
+ <!-- ===== HEADER ===== -->
+  <!-- ===== HEADER ===== -->
+<header>
+  <div class="header-inner">
+    <div class="logo">
+      <div class="logo-mark"><span>BA</span></div>
+      <div class="logo-text">BodyAtlas</div>
+    </div>
+
+    <!-- Bouton hamburger (mobile) -->
+    <button class="menu-toggle" type="button"
+            aria-label="Ouvrir le menu"
+            aria-expanded="false"
+            aria-controls="main-nav">
+      <span class="menu-bar"></span>
+      <span class="menu-bar"></span>
+      <span class="menu-bar"></span>
+    </button>
+
+    <nav id="main-nav" aria-label="Navigation principale">
+      <ul>
+        <li><a href="index.html" aria-label="Accueil">Accueil</a></li>
+        <li><a href="musculation.html" class="active" aria-current="page">Musculation</a></li>
+        <li><a href="#" aria-label="Running">Running</a></li>
+        <li><a href="#" aria-label="À propos">À propos</a></li>
+      </ul>
+    </nav>
+
+    <div class="header-cta">
+      <button class="btn-small" type="button">Se connecter</button>
+      <button class="btn-small" type="button">Essai gratuit</button>
+    </div>
+  </div>
+</header>
+
+
+<main class="shell">
+
+  <!-- INTRO PECTORAUX -->
+  <section>
+    <h1>LES PECTORAUX</h1>
+    <p class="lead">
+      Les pectoraux figurent parmi les groupes musculaires les plus sollicités en musculation.
+      Ils jouent un rôle essentiel dans la force de poussée, la stabilité du tronc et interviennent dans de nombreux
+      gestes fonctionnels&nbsp;: pousser, soulever, lancer ou maintenir une posture.
+    </p>
+
+    <div class="info-grid">
+      <article class="info-card">
+        <h3>Rôle &amp; anatomie</h3>
+        <p>
+          Les pectoraux se composent principalement du grand pectoral, lui-même divisé en faisceaux supérieur,
+          moyen et inférieur, ainsi que du petit pectoral situé en profondeur. Ensemble, ils relient la cage
+          thoracique à l’humérus et participent au mouvement de l’épaule.
+        </p>
+      </article>
+
+      <article class="info-card">
+        <h3>Fonction en mouvement</h3>
+        <p>
+          En dynamique, ils interviennent dans l’adduction et la flexion de l’épaule, ainsi que dans les mouvements
+          de poussée horizontale et diagonale. Ils travaillent en synergie avec les deltoïdes, les triceps et les
+          muscles stabilisateurs de la scapula.
+        </p>
+      </article>
+
+      <article class="info-card">
+        <h3>En musculation</h3>
+        <p>
+          Développés couchés, inclinés, déclinés, dips ou exercices à la poulie ciblent chaque faisceau avec un
+          angle spécifique. Un bon programme combine charges lourdes, travail d’hypertrophie et exercices de
+          contrôle pour optimiser volume, force et santé articulaire.
+        </p>
+      </article>
+
+      <article class="info-card">
+        <h3>Prévention &amp; posture</h3>
+        <p>
+          Un excès de travail poussant sans renforcer le dos favorise l’enroulement des épaules. L’équilibre
+          entre pectoraux et muscles scapulaires, associé à une bonne mobilité thoracique, limite les douleurs
+          d’épaule et améliore la posture globale.
+        </p>
+      </article>
+    </div>
+  </section>
+
+  <!-- ZONES & IMAGE -->
+  <section>
+    <h2 class="zone-block-title">Faisceaux du pectoral</h2>
+    <p class="zone-block-sub">
+      Cliquez sur une zone du muscle pour afficher les informations détaillées et la liste des exercices
+      correspondants&nbsp;: haut (claviculaire), milieu (sternal) et bas (abdominal) du pectoral.
+    </p>
+
+    <div class="zone-pectoraux-container">
+      <img id="img-pec" src="img/Muscle/Faisceau/pec/pec.png" usemap="#pecmap" width="600" height="430" alt="Zones pectoraux">
+      <p>Cliquez sur une zone du muscle pour afficher les informations détaillées et la liste des exercices correspondants</p>
+
+      <!-- Overlays cliquables -->
+      <div id="overlay-haut"   class="overlay-zone" onclick="showZone('haut')"></div>
+      <div id="overlay-milieu" class="overlay-zone" onclick="showZone('milieu')"></div>
+      <div id="overlay-bas"    class="overlay-zone" onclick="showZone('bas')"></div>
+
+
+      <!-- MAP -->
+      <map name="pecmap">
+        <!-- Haut -->
+        <area shape="poly" coords="108,246,111,212,136,169,161,147,198,138,244,136,275,143,289,160,294,194,246,182,196,181,164,192,139,214"
+              onclick="showZone('haut')">
+        <area shape="poly" coords="309,197,314,164,322,146,348,138,370,135,412,138,448,147,470,168,486,196,502,240,500,248,468,216,444,193,415,182,368,182,332,185"
+              onclick="showZone('haut')">
+
+        <!-- Milieu -->
+        <area shape="poly" coords="104,256,111,270,132,286,168,292,206,289,246,284,278,270,298,258,295,194,252,182,212,180,190,180,166,191,134,215,109,241"
+              onclick="showZone('milieu')">
+        <area shape="poly" coords="311,195,310,258,332,274,364,283,394,288,434,294,462,290,482,281,494,269,500,247,462,210,436,188,414,180,364,180,331,182"
+              onclick="showZone('milieu')">
+
+        <!-- Bas -->
+        <area shape="poly" coords="126,298,142,319,170,329,209,332,248,325,282,314,296,291,297,258,269,272,240,285,194,290,157,290,134,285,111,270"
+              onclick="showZone('bas')">
+        <area shape="poly" coords="305,253,310,286,321,310,341,317,374,325,416,331,444,325,467,314,484,292,494,270,477,279,456,292,428,292,384,286,346,276,328,270"
+              onclick="showZone('bas')">
+      </map>
+    </div>
+
+<div class="zone-legend">
+  <div class="legend-item" data-zone="haut">
+    <span class="legend-color legend-haut"></span> <span>HAUT DU PECTORAL</span>
+  </div>
+  <div class="legend-item" data-zone="milieu">
+    <span class="legend-color legend-milieu"></span> <span>MILIEU DU PECTORAL</span>
+  </div>
+  <div class="legend-item" data-zone="bas">
+    <span class="legend-color legend-bas"></span> <span>BAS DU PECTORAL</span>
+  </div>
+</div>
+
+  </section>
+
+  <!-- DÉTAILS PAR ZONE -->
+  <!-- HAUT -->
+  <section id="zone-haut" class="zone-detail">
+    <h2>Haut du pectoral (faisceau claviculaire)</h2>
+    <p class="zone-intro">
+      Le faisceau supérieur contribue au relief de la partie haute de la poitrine et participe aux mouvements
+      de poussée en trajectoire ascendante. Il est fortement sollicité dans les développés inclinés et certains
+      exercices à la poulie.
+    </p>
+
+    <div class="zone-columns">
+      <div class="zone-col">
+        <h4>Bienfaits</h4>
+        <ul>
+          <li>Donne du volume à la partie haute de la poitrine.</li>
+          <li>Améliore la puissance de poussée diagonale (bas → haut).</li>
+          <li>Participe à la stabilité de l’épaule lors des mouvements au-dessus de la tête.</li>
+        </ul>
+      </div>
+
+      <div class="zone-col">
+        <h4>Repères techniques</h4>
+        <ul>
+          <li>Banc à inclinaison modérée (20–30°) pour cibler la zone claviculaire.</li>
+          <li>Trajectoire légèrement vers le haut, sous la ligne des clavicules.</li>
+          <li>Coudes proches du buste pour préserver les épaules.</li>
+        </ul>
+      </div>
+
+      <div class="zone-col">
+        <h4>Erreurs fréquentes</h4>
+        <ul>
+          <li>Inclinaison du banc trop importante &gt; surcharge des épaules.</li>
+          <li>Amplitude tronquée en haut, sans verrouillage contrôlé.</li>
+          <li>Perte de gainage et cambrure excessive du bas du dos.</li>
+        </ul>
+      </div>
+
+      <div class="zone-col">
+        <h4>Signaux à surveiller</h4>
+        <ul>
+          <li>Douleur à l’avant de l’épaule ou au biceps.</li>
+          <li>Sensation de « pincement » en haut du mouvement.</li>
+          <li>Difficulté à garder les omoplates serrées et abaissées.</li>
+        </ul>
+      </div>
+    </div>
+
+    <!-- outils + exercices haut -->
+    <div class="tools-row">
+      <label>Exercices du haut du pectoral</label>
+      <div class="chips" data-zone="haut">
+        <button class="chip chip--all active" data-diff="all">
+          <span class="chip-dot"></span> Toutes
+        </button>
+        <button class="chip chip--easy" data-diff="facile">
+          <span class="chip-dot"></span> Facile
+        </button>
+        <button class="chip chip--mid" data-diff="intermediaire">
+          <span class="chip-dot"></span> Intermédiaire
+        </button>
+        <button class="chip chip--hard" data-diff="avance">
+          <span class="chip-dot"></span> Avancé
+        </button>
+      </div>
+      <div class="search-bar">
+        <span class="search-icon">🔍</span>
+        <input type="search" placeholder="Rechercher un exercice (nom, groupe…)" data-search="haut">
+      </div>
+    </div>
+
+    <div class="ex-grid" data-grid="haut">
+        <article class="card" data-diff="intermediaire" data-tags="developpe couche incline barre libre developpe-incline-barre">
+            <div class="card-image-details">
+                <img src="img/gif/pecs/DC-incline-barre.gif"
+                    alt="Illustration d’un exercice de pectoraux en salle de musculation" 
+                    style="object-position: center 25%;"/>
+            </div>
+
+            <div class="card-body">
+                <h2 class="card-title-2">Développé incliné barre</h2>
+
+                <!-- Tags sous le titre -->
+                <div class="tag-line card-tags">
+                    <span class="badge badge-diff-mid">Intermédiaire</span>
+                    <span class="badge">Barre libre</span>
+                </div>
+
+                <!-- Bouton en full width -->
+                <a href="pectoraux.html" class="btn-cta-full">
+                    <span class="icon">⟶</span> Voir la fiche
+                </a>
+            </div>
+        </article>
+
+        <article class="card" data-diff="intermediaire" data-tags="developpe couche incline halteres developpe-incline-halteres">
+            <div class="card-image-details">
+                <img src="img/gif/pecs/DC-incline-halteres.gif"
+                    alt="Illustration d’un exercice de pectoraux en salle de musculation"
+                    style="object-position: center 25%;" />
+            </div>
+
+            <div class="card-body">
+                <h2 class="card-title-2">Développé incliné haltères</h2>
+
+                <!-- Tags sous le titre -->
+                <div class="tag-line card-tags">
+                    <span class="badge badge-diff-mid">Intermédiaire</span>
+                    <span class="badge">Haltères</span>
+                </div>
+
+                <!-- Bouton en full width -->
+                <a href="pectoraux.html" class="btn-cta-full">
+                    <span class="icon">⟶</span> Voir la fiche
+                </a>
+            </div>
+        </article>
+
+        <article class="card" data-diff="facile" data-tags="ecarte incline halteres ecarte-incline-halteres">
+            <div class="card-image-details">
+                <img src="img/gif/pecs/DC-ecartes-inclines-haltere.gif"
+                    alt="Illustration d’un exercice de pectoraux en salle de musculation"
+                    style="object-position: center 15%;" />
+            </div>
+
+            <div class="card-body">
+                <h2 class="card-title-2">Ecarté incliné haltères</h2>
+
+                <!-- Tags sous le titre -->
+                <div class="tag-line card-tags">
+                    <span class="badge badge-diff-easy">Facile</span>
+                    <span class="badge">Haltères</span>
+                </div>
+
+                <!-- Bouton en full width -->
+                <a href="pectoraux.html" class="btn-cta-full">
+                    <span class="icon">⟶</span> Voir la fiche
+                </a>
+            </div>
+        </article>
+
+        <article class="card" data-diff="intermediaire" data-tags="developpe incline smith machine developpe-incline-smith">
+          <div class="card-image-details">
+            <img src="img/gif/pecs/DC-incline-barre-smith.gif"
+                 alt="Illustration d’un exercice ciblant le haut des pectoraux"
+                 style="object-position: center 40%;" />
+          </div>
+          <div class="card-body">
+            <h2 class="card-title-2">Développé incliné smith</h2>
+            <div class="tag-line card-tags">
+              <span class="badge badge-diff-mid">Intermédiaire</span>
+              <span class="badge">Machine guidée</span>
+            </div>
+            <a href="pectoraux.html" class="btn-cta-full">
+              <span class="icon">⟶</span> Voir la fiche
+            </a>
+          </div>
+        </article>
+
+        <article class="card" data-diff="intermediaire" data-tags="developpe incline machine convergente developpe-incline-convergente">
+          <div class="card-image-details">
+            <img src="img/gif/pecs/Developpe-incline-machine.gif"
+                 alt="Illustration d’un exercice ciblant le haut des pectoraux"
+                 style="object-position: center 15%; transform: rotateY(180deg);" />
+          </div>
+          <div class="card-body">
+            <h2 class="card-title-2">Développé incliné machine convergente</h2>
+            <div class="tag-line card-tags">
+              <span class="badge badge-diff-mid">Intermédiaire</span>
+              <span class="badge">Machine</span>
+            </div>
+            <a href="pectoraux.html" class="btn-cta-full">
+              <span class="icon">⟶</span> Voir la fiche
+            </a>
+          </div>
+        </article>
+
+        <article class="card" data-diff="facile" data-tags="ecarte poulie bas vers haut ecarte-bas-vers-haut-poulie">
+          <div class="card-image-details">
+            <img src="img/gif/pecs/Ecartes-poulie.gif"
+                 alt="Illustration d’un exercice ciblant le haut des pectoraux"
+                 style="object-position: center 5%; transform: rotateY(180deg);" />
+          </div>
+          <div class="card-body">
+            <h2 class="card-title-2">Ecarté poulie basse</h2>
+            <div class="tag-line card-tags">
+              <span class="badge badge-diff-easy">Facile</span>
+              <span class="badge">Poulie</span>
+            </div>
+            <a href="pectoraux.html" class="btn-cta-full">
+              <span class="icon">⟶</span> Voir la fiche
+            </a>
+          </div>
+        </article>
+
+        <article class="card" data-diff="intermediaire" data-tags="developpe incline poulie developpe-incline-poulie">
+          <div class="card-image-details">
+            <img src="img/gif/pecs/ecarte-incline-poulie.gif"
+                 alt="Illustration d’un exercice ciblant le haut des pectoraux"
+                 style="object-position: center 5%;" />
+          </div>
+          <div class="card-body">
+            <h2 class="card-title-2">Développé incliné à la poulie</h2>
+            <div class="tag-line card-tags">
+              <span class="badge badge-diff-mid">Intermédiaire</span>
+              <span class="badge">Poulie</span>
+            </div>
+            <a href="pectoraux.html" class="btn-cta-full">
+              <span class="icon">⟶</span> Voir la fiche
+            </a>
+          </div>
+        </article>
+
+        <article class="card" data-diff="facile" data-tags="pompes pieds sureleves push-up decline pompes-pieds-sureleves">
+          <div class="card-image-details">
+            <img src="img/gif/pecs/pompe-decline.gif"
+                 alt="Illustration d’un exercice ciblant le haut des pectoraux"
+                 style="transform: rotateY(180deg);" />
+          </div>
+          <div class="card-body">
+            <h2 class="card-title-2">Pompes pieds surélevés</h2>
+            <div class="tag-line card-tags">
+              <span class="badge badge-diff-easy">Facile</span>
+              <span class="badge">Poids du corps</span>
+            </div>
+            <a href="pectoraux.html" class="btn-cta-full">
+              <span class="icon">⟶</span> Voir la fiche
+            </a>
+          </div>
+        </article>
+
+        <article class="card" data-diff="intermediaire" data-tags="developpe couche machine chest press chest-press couché lying-chest-press-machine developpe-couche-machine">
+          <div class="card-image-details">
+            <img src="img/gif/pecs/Lying-Chest-Press-Machine.gif"
+                 alt="Illustration d’un exercice de pectoraux sur machine"
+                 style="object-position: center 25%; transform: rotateY(180deg);" />
+          </div>
+
+          <div class="card-body">
+            <h2 class="card-title-2">Lying chest press machine</h2>
+
+            <div class="tag-line card-tags">
+              <span class="badge badge-diff-mid">Intermédiaire</span>
+              <span class="badge">Machine</span>
+            </div>
+
+            <a href="pectoraux.html" class="btn-cta-full">
+              <span class="icon">⟶</span> Voir la fiche
+            </a>
+          </div>
+        </article>
+
+    </div>
+  </section>
+
+  <!-- MILIEU -->
+  <section id="zone-milieu" class="zone-detail">
+    <h2>Milieu du pectoral (faisceau sternal)</h2>
+    <p class="zone-intro">
+      Le milieu du pectoral correspond au faisceau sternal du grand pectoral, la partie la plus large et la plus
+      volumineuse du muscle. Il est principalement impliqué dans les mouvements de poussée horizontale et
+      d’adduction des bras vers le centre du torse. Son développement donne l’aspect massif et « plein » de la poitrine.
+    </p>
+
+    <div class="zone-columns">
+      <div class="zone-col">
+        <h4>Bienfaits</h4>
+        <ul>
+          <li>Apporte le volume principal à la poitrine.</li>
+          <li>Améliore la puissance de poussée horizontale.</li>
+          <li>Contribue à un développement équilibré du torse.</li>
+        </ul>
+      </div>
+
+      <div class="zone-col">
+        <h4>Repères techniques</h4>
+        <ul>
+          <li>Banc plat ou légère inclinaison (0–10°).</li>
+          <li>Trajectoire vers la ligne mamelonnaire (milieu du sternum).</li>
+          <li>Coudes à 45–60° du tronc pour préserver les épaules.</li>
+          <li>Omoplates rétractées et abaissées, poitrine sortie.</li>
+          <li>Amplitude complète sans rebond, contrôle du mouvement.</li>
+        </ul>
+      </div>
+
+      <div class="zone-col">
+        <h4>Erreurs fréquentes</h4>
+        <ul>
+          <li>Coudes trop ouverts (stress sur les épaules).</li>
+          <li>Cambrure excessive ou pontage non contrôlé.</li>
+          <li>Trajectoire trop haute ou trop basse.</li>
+          <li>Rebond sur la poitrine ou vitesse excessive.</li>
+          <li>Sur-activation des deltoïdes ou triceps par un mauvais placement.</li>
+        </ul>
+      </div>
+
+      <div class="zone-col">
+        <h4>Signaux à surveiller</h4>
+        <ul>
+          <li>Douleur aux épaules : vérifier l’angle des coudes.</li>
+          <li>Sensation de pincement à l’avant de l’épaule.</li>
+          <li>Perte de sensation dans les pectoraux : revoir la trajectoire ou réduire la charge.</li>
+        </ul>
+      </div>
+    </div>
+
+    <div class="tools-row">
+      <label>Difficulté</label>
+      <div class="chips" data-zone="milieu">
+        <button class="chip chip--all active" data-diff="all">
+          <span class="chip-dot"></span> Toutes
+        </button>
+        <button class="chip chip--easy" data-diff="facile">
+          <span class="chip-dot"></span> Facile
+        </button>
+        <button class="chip chip--mid" data-diff="intermediaire">
+          <span class="chip-dot"></span> Intermédiaire
+        </button>
+        <button class="chip chip--hard" data-diff="avance">
+          <span class="chip-dot"></span> Avancé
+        </button>
+      </div>
+
+      <div class="search-bar">
+        <span class="search-icon">🔍</span>
+        <input type="search" placeholder="Rechercher un exercice (nom, groupe…)" data-search="milieu">
+      </div>
+    </div>
+
+    <div class="ex-grid" data-grid="milieu">
+        <article class="card" data-diff="intermediaire" data-tags="developpe couche barre developpe-couche-barre">
+            <div class="card-image-details">
+                <img src="img/gif/pecs/DC-barre.gif"
+                    alt="Illustration d’un exercice de pectoraux en salle de musculation" 
+                    style="object-position: center 20%;"/>
+            </div>
+
+            <div class="card-body">
+                <h2 class="card-title-2">Développé couché barre</h2>
+
+                <!-- Tags sous le titre -->
+                <div class="tag-line card-tags">
+                    <span class="badge badge-diff-mid">Intermédiaire</span>
+                    <span class="badge">Barre libre</span>
+                </div>
+
+                <!-- Bouton en full width -->
+                <a href="pectoraux.html" class="btn-cta-full">
+                    <span class="icon">⟶</span> Voir la fiche
+                </a>
+            </div>
+        </article>
+
+        <article class="card" data-diff="intermediaire" data-tags="developpe couche haltères developpe-couche-haltères">
+            <div class="card-image-details">
+                <img src="img/gif/pecs/DC-halteres.gif"
+                    alt="Illustration d’un exercice de pectoraux en salle de musculation" 
+                    style="object-position: center 40%; transform: rotateY(180deg);"/>
+            </div>
+
+            <div class="card-body">
+                <h2 class="card-title-2">Développé couché haltères</h2>
+
+                <!-- Tags sous le titre -->
+                <div class="tag-line card-tags">
+                    <span class="badge badge-diff-mid">Intermédiaire</span>
+                    <span class="badge">Haltères</span>
+                </div>
+
+                <!-- Bouton en full width -->
+                <a href="pectoraux.html" class="btn-cta-full">
+                    <span class="icon">⟶</span> Voir la fiche
+                </a>
+            </div>
+        </article>
+
+        <article class="card" data-diff="intermediaire" data-tags="developpe couche barre smith developpe-couche-smith">
+            <div class="card-image-details">
+                <img src="img/gif/pecs/DC-barre-smith.gif"
+                    alt="Illustration d’un exercice de pectoraux en salle de musculation" 
+                    style="object-position: center 60%; transform: scale(1.2);"/>
+            </div>
+
+            <div class="card-body">
+                <h2 class="card-title-2">Développé couché smith</h2>
+
+                <!-- Tags sous le titre -->
+                <div class="tag-line card-tags">
+                    <span class="badge badge-diff-mid">Intermédiaire</span>
+                    <span class="badge">Machine guidée</span>
+                </div>
+
+                <!-- Bouton en full width -->
+                <a href="pectoraux.html" class="btn-cta-full">
+                    <span class="icon">⟶</span> Voir la fiche
+                </a>
+            </div>
+        </article>
+
+        <article class="card" data-diff="facile" data-tags="ecarte couche halteres ecarte-couche-halteres">
+          <div class="card-image-details">
+            <img src="img/gif/pecs/DC-ecartes-haltere.gif"
+                 alt="Illustration d’un exercice ciblant le milieu des pectoraux" 
+                 style="object-position: center 25%; transform: rotateY(180deg);"/>
+          </div>
+          <div class="card-body">
+            <h2 class="card-title-2">Ecarté couché haltères</h2>
+            <div class="tag-line card-tags">
+              <span class="badge badge-diff-easy">Facile</span>
+              <span class="badge">Haltères</span>
+            </div>
+            <a href="pectoraux.html" class="btn-cta-full">
+              <span class="icon">⟶</span> Voir la fiche
+            </a>
+          </div>
+        </article>
+
+        <article class="card" data-diff="facile" data-tags="ecarte poulie vis-a-vis crossover horizontal ecarte-poulie-vis-a-vis">
+          <div class="card-image-details">
+            <img src="img/gif/pecs/Ecartes-poulie.gif"
+                 alt="Illustration d’un exercice ciblant le milieu des pectoraux" 
+                 style="object-position: center 5%; transform: rotateY(180deg);"/>
+          </div>
+          <div class="card-body">
+            <h2 class="card-title-2">Ecarté poulie vis-à-vis</h2>
+            <div class="tag-line card-tags">
+              <span class="badge badge-diff-easy">Facile</span>
+              <span class="badge">Poulie</span>
+            </div>
+            <a href="pectoraux.html" class="btn-cta-full">
+              <span class="icon">⟶</span> Voir la fiche
+            </a>
+          </div>
+        </article>
+
+        <article class="card" data-diff="facile" data-tags="pec deck butterfly machine pec-deck-machine">
+          <div class="card-image-details">
+            <img src="img/gif/pecs/pec-deck-butterfly.gif"
+                 alt="Illustration d’un exercice ciblant le milieu des pectoraux" 
+                 style="object-position: center 25%; transform: rotateY(180deg);"/>
+          </div>
+          <div class="card-body">
+            <h2 class="card-title-2">Pec deck (Butterfly)</h2>
+            <div class="tag-line card-tags">
+              <span class="badge badge-diff-easy">Facile</span>
+              <span class="badge">Machine</span>
+            </div>
+            <a href="pectoraux.html" class="btn-cta-full">
+              <span class="icon">⟶</span> Voir la fiche
+            </a>
+          </div>
+        </article>
+
+        <article class="card" data-diff="intermediaire" data-tags="chest press machine developpe assis machine chest-press-machine">
+          <div class="card-image-details">
+            <img src="img/gif/pecs/Machine-Poitrine-Press.gif"
+                 alt="Illustration d’un exercice ciblant le milieu des pectoraux"
+                 style="object-position: center 15%;"/>
+          </div>
+          <div class="card-body">
+            <h2 class="card-title-2">Chest press machine</h2>
+            <div class="tag-line card-tags">
+              <span class="badge badge-diff-mid">Intermédiaire</span>
+              <span class="badge">Machine</span>
+            </div>
+            <a href="pectoraux.html" class="btn-cta-full">
+              <span class="icon">⟶</span> Voir la fiche
+            </a>
+          </div>
+        </article>
+
+        <article class="card" data-diff="intermediaire" data-tags="developpe assis machine convergente developpe-assis-machine-convergente">
+          <div class="card-image">
+            <img src="https://images.pexels.com/photos/3837781/pexels-photo-3837781.jpeg?auto=compress&cs=tinysrgb&w=1000"
+                 alt="Illustration d’un exercice ciblant le milieu des pectoraux" />
+          </div>
+          <div class="card-body">
+            <h2 class="card-title-2">Développé assis machine convergente</h2>
+            <div class="tag-line card-tags">
+              <span class="badge badge-diff-mid">Intermédiaire</span>
+              <span class="badge">Machine</span>
+            </div>
+            <a href="pectoraux.html" class="btn-cta-full">
+              <span class="icon">⟶</span> Voir la fiche
+            </a>
+          </div>
+        </article>
+
+        <article class="card" data-diff="intermediaire" data-tags="developpe poulie debout cable press developpe-poulie-debout">
+          <div class="card-image">
+            <img src="https://images.pexels.com/photos/3837781/pexels-photo-3837781.jpeg?auto=compress&cs=tinysrgb&w=1000"
+                 alt="Illustration d’un exercice ciblant le milieu des pectoraux" />
+          </div>
+          <div class="card-body">
+            <h2 class="card-title-2">Développé à la poulie</h2>
+            <div class="tag-line card-tags">
+              <span class="badge badge-diff-mid">Intermédiaire</span>
+              <span class="badge">Poulie</span>
+            </div>
+            <a href="pectoraux.html" class="btn-cta-full">
+              <span class="icon">⟶</span> Voir la fiche
+            </a>
+          </div>
+        </article>
+
+        <article class="card" data-diff="intermediaire" data-tags="ecarte couche poulie lying cable fly ecarte-couche-poulie">
+          <div class="card-image-details">
+            <img src="img/gif/pecs/ecartes-poulie-vis-a-vis.gif"
+                 alt="Illustration d’un exercice ciblant le milieu des pectoraux" 
+                 style="object-position: center 70%;"/>
+          </div>
+          <div class="card-body">
+            <h2 class="card-title-2">Ecarté couché à la poulie</h2>
+            <div class="tag-line card-tags">
+              <span class="badge badge-diff-mid">Intermédiaire</span>
+              <span class="badge">Poulie</span>
+            </div>
+            <a href="pectoraux.html" class="btn-cta-full">
+              <span class="icon">⟶</span> Voir la fiche
+            </a>
+          </div>
+        </article>
+
+        <article class="card" data-diff="intermediaire" data-tags="squeeze press halteres press halteres ensemble squeeze-press-halteres">
+          <div class="card-image-details">
+            <img src="img/gif/pecs/developpe-couche-serre-avec-halteres.gif"
+                 alt="Illustration d’un exercice ciblant le milieu des pectoraux" 
+                 style="object-position: center 10%; transform: rotateY(180deg);"/>
+          </div>
+          <div class="card-body">
+            <h2 class="card-title-2">Squeeze press haltères</h2>
+            <div class="tag-line card-tags">
+              <span class="badge badge-diff-mid">Intermédiaire</span>
+              <span class="badge">Haltères</span>
+            </div>
+            <a href="pectoraux.html" class="btn-cta-full">
+              <span class="icon">⟶</span> Voir la fiche
+            </a>
+          </div>
+        </article>
+
+        <article class="card" data-diff="facile" data-tags="pompes push-ups classiques pompes-classiques">
+          <div class="card-image-details">
+            <img src="img/gif/pecs/Pompes.gif"
+                 alt="Illustration d’un exercice ciblant le milieu des pectoraux" 
+                 style="transform: rotateY(180deg);"/>
+          </div>
+          <div class="card-body">
+            <h2 class="card-title-2">Pompes classiques</h2>
+            <div class="tag-line card-tags">
+              <span class="badge badge-diff-easy">Facile</span>
+              <span class="badge">Poids du corps</span>
+            </div>
+            <a href="pectoraux.html" class="btn-cta-full">
+              <span class="icon">⟶</span> Voir la fiche
+            </a>
+          </div>
+        </article>
+
+        <article class="card" data-diff="avance" data-tags="pompes lestees weighted push-ups pompes-lestees">
+          <div class="card-image-details">
+            <img src="img/gif/pecs/pompe-gilet-leste.gif"
+                 alt="Illustration d’un exercice ciblant le milieu des pectoraux"
+                 style="transform: rotateY(180deg);"/>
+          </div>
+          <div class="card-body">
+            <h2 class="card-title-2">Pompes lestées</h2>
+            <div class="tag-line card-tags">
+              <span class="badge badge-diff-hard">Avancé</span>
+              <span class="badge">Poids du corps</span>
+            </div>
+            <a href="pectoraux.html" class="btn-cta-full">
+              <span class="icon">⟶</span> Voir la fiche
+            </a>
+          </div>
+        </article>
+
+        <article class="card" data-diff="facile" data-tags="developpe elastiques band press developpe-elastiques">
+          <div class="card-image-details">
+            <img src="img/gif/pecs/developpe-couche-avec-elastique.gif"
+                 alt="Illustration d’un exercice ciblant le milieu des pectoraux" 
+                 style="object-position: center 10%;"/>
+          </div>
+          <div class="card-body">
+            <h2 class="card-title-2">Développé avec élastiques</h2>
+            <div class="tag-line card-tags">
+              <span class="badge badge-diff-easy">Facile</span>
+              <span class="badge">Élastiques</span>
+            </div>
+            <a href="pectoraux.html" class="btn-cta-full">
+              <span class="icon">⟶</span> Voir la fiche
+            </a>
+          </div>
+        </article>
+    </div>
+  </section>
+
+  <!-- BAS -->
+  <section id="zone-bas" class="zone-detail">
+    <h2>Bas du pectoral (faisceau abdominal)</h2>
+    <p class="zone-intro">
+      Le faisceau inférieur est activé lorsque la trajectoire de poussée est légèrement descendante. Il donne
+      de la densité à la partie basse de la poitrine et soutient les mouvements de dips, de développés déclinés
+      et certains exercices à la poulie.
+    </p>
+
+    <div class="zone-columns">
+      <div class="zone-col">
+        <h4>Bienfaits</h4>
+        <ul>
+          <li>Renforce la partie basse de la poitrine et le raccord avec les abdominaux.</li>
+          <li>Améliore les performances sur les dips et pompes en appui élevé.</li>
+          <li>Contribue à un aspect « plein » et homogène du torse.</li>
+        </ul>
+      </div>
+
+      <div class="zone-col">
+        <h4>Repères techniques</h4>
+        <ul>
+          <li>Pour les développés déclinés, angle modéré du banc.</li>
+          <li>Trajectoire des bras légèrement vers le bas.</li>
+          <li>Gainage fort pour éviter de « tomber » dans les épaules sur les dips.</li>
+        </ul>
+      </div>
+
+      <div class="zone-col">
+        <h4>Erreurs fréquentes</h4>
+        <ul>
+          <li>Dips réalisés trop verticaux (stress sur les triceps/épaules).</li>
+          <li>Amplitudes excessives sans contrôle en bas du mouvement.</li>
+          <li>Perte de neutralité cervicale et enroulement du haut du dos.</li>
+        </ul>
+      </div>
+
+      <div class="zone-col">
+        <h4>Signaux à surveiller</h4>
+        <ul>
+          <li>Douleur sous la clavicule ou à l’insert du pectoral.</li>
+          <li>Traction excessive dans les biceps ou les coudes.</li>
+          <li>Sensation de « coupure » ou de crampe dans le bas du pectoral.</li>
+        </ul>
+      </div>
+    </div>
+
+    <div class="tools-row">
+      <label>Exercices du bas du pectoral</label>
+      <div class="chips" data-zone="bas">
+        <button class="chip chip--all active" data-diff="all">
+          <span class="chip-dot"></span> Toutes
+        </button>
+        <button class="chip chip--easy" data-diff="facile">
+          <span class="chip-dot"></span> Facile
+        </button>
+        <button class="chip chip--mid" data-diff="intermediaire">
+          <span class="chip-dot"></span> Intermédiaire
+        </button>
+        <button class="chip chip--hard" data-diff="avance">
+          <span class="chip-dot"></span> Avancé
+        </button>
+      </div>
+
+      <div class="search-bar">
+        <span class="search-icon">🔍</span>
+        <input type="search" placeholder="Rechercher un exercice (nom, groupe…)" data-search="bas">
+      </div>
+    </div>
+
+    <div class="ex-grid" data-grid="bas">
+        <article class="card" data-diff="intermediaire" data-tags="developpe decline barre developpe-decline-barre">
+            <div class="card-image-details">
+                <img src="img/gif/pecs/DC-decline-barre.gif"
+                    alt="Illustration d’un exercice de pectoraux en salle de musculation" 
+                    style="object-position: center 40%;"/>
+            </div>
+
+            <div class="card-body">
+                <h2 class="card-title-2">Développé décliné barre</h2>
+
+                <!-- Tags sous le titre -->
+                <div class="tag-line card-tags">
+                    <span class="badge badge-diff-mid">Intermédiaire</span>
+                    <span class="badge">Barre libre</span>
+                </div>
+
+                <!-- Bouton en full width -->
+                <a href="pectoraux.html" class="btn-cta-full">
+                    <span class="icon">⟶</span> Voir la fiche
+                </a>
+            </div>
+        </article>
+
+        <article class="card" data-diff="intermediaire" data-tags="developpe decline haltères developpe-decline-haltères">
+            <div class="card-image-details">
+                <img src="img/gif/pecs/DC-decline-haltere.gif"
+                    alt="Illustration d’un exercice de pectoraux en salle de musculation" 
+                    style="object-position: center 30%;"/>
+            </div>
+
+            <div class="card-body">
+                <h2 class="card-title-2">Développé décliné haltères</h2>
+
+                <!-- Tags sous le titre -->
+                <div class="tag-line card-tags">
+                    <span class="badge badge-diff-mid">Intermédiaire</span>
+                    <span class="badge">Haltères</span>
+                </div>
+
+                <!-- Bouton en full width -->
+                <a href="pectoraux.html" class="btn-cta-full">
+                    <span class="icon">⟶</span> Voir la fiche
+                </a>
+            </div>
+        </article>
+
+        <article class="card" data-diff="intermediaire" data-tags="dips buste penché dips-buste-penché">
+            <div class="card-image-details">
+                <img src="img/gif/pecs/dips-pec.gif"
+                    alt="Illustration d’un exercice de pectoraux en salle de musculation" 
+                    style="object-position: center 5%;"/>
+            </div>
+
+            <div class="card-body">
+                <h2 class="card-title-2">Dips buste penché</h2>
+
+                <!-- Tags sous le titre -->
+                <div class="tag-line card-tags">
+                    <span class="badge badge-diff-mid">Intermédiaire</span>
+                    <span class="badge">Poids du corps</span>
+                </div>
+
+                <!-- Bouton en full width -->
+                <a href="pectoraux.html" class="btn-cta-full">
+                    <span class="icon">⟶</span> Voir la fiche
+                </a>
+            </div>
+        </article>
+
+        <article class="card" data-diff="intermediaire" data-tags="developpe decline machine convergente developpe-decline-convergente">
+          <div class="card-image">
+            <img src="https://images.pexels.com/photos/3837781/pexels-photo-3837781.jpeg?auto=compress&cs=tinysrgb&w=1000"
+                 alt="Illustration d’un exercice ciblant le bas des pectoraux" />
+          </div>
+          <div class="card-body">
+            <h2 class="card-title-2">Développé décliné machine convergente</h2>
+            <div class="tag-line card-tags">
+              <span class="badge badge-diff-mid">Intermédiaire</span>
+              <span class="badge">Machine</span>
+            </div>
+            <a href="pectoraux.html" class="btn-cta-full">
+              <span class="icon">⟶</span> Voir la fiche
+            </a>
+          </div>
+        </article>
+
+        <article class="card" data-diff="intermediaire" data-tags="chest press decline machine decline-chest-press-machine">
+          <div class="card-image-details">
+            <img src="img/gif/pecs/Developpe-decline-machine.gif"
+                 alt="Illustration d’un exercice ciblant le bas des pectoraux" 
+                 style="object-position: center 30%;"/>
+          </div>
+          <div class="card-body">
+            <h2 class="card-title-2">Decline chest press machine</h2>
+            <div class="tag-line card-tags">
+              <span class="badge badge-diff-mid">Intermédiaire</span>
+              <span class="badge">Machine</span>
+            </div>
+            <a href="pectoraux.html" class="btn-cta-full">
+              <span class="icon">⟶</span> Voir la fiche
+            </a>
+          </div>
+        </article>
+
+        <article class="card" data-diff="facile" data-tags="ecarte decline halteres ecarte-decline-halteres">
+          <div class="card-image-details">
+            <img src="img/gif/pecs/Ecarte-decline-halteres.gif"
+                 alt="Illustration d’un exercice ciblant le bas des pectoraux"
+                 style="object-position: center 20%;"/>
+          </div>
+          <div class="card-body">
+            <h2 class="card-title-2">Ecarté décliné haltères</h2>
+            <div class="tag-line card-tags">
+              <span class="badge badge-diff-easy">Facile</span>
+              <span class="badge">Haltères</span>
+            </div>
+            <a href="pectoraux.html" class="btn-cta-full">
+              <span class="icon">⟶</span> Voir la fiche
+            </a>
+          </div>
+        </article>
+
+        <article class="card" data-diff="intermediaire" data-tags="ecarte decline poulie ecarte-decline-poulie">
+          <div class="card-image">
+            <img src="https://images.pexels.com/photos/3837781/pexels-photo-3837781.jpeg?auto=compress&cs=tinysrgb&w=1000"
+                 alt="Illustration d’un exercice ciblant le bas des pectoraux" />
+          </div>
+          <div class="card-body">
+            <h2 class="card-title-2">Ecarté décliné à la poulie</h2>
+            <div class="tag-line card-tags">
+              <span class="badge badge-diff-mid">Intermédiaire</span>
+              <span class="badge">Poulie</span>
+            </div>
+            <a href="pectoraux.html" class="btn-cta-full">
+              <span class="icon">⟶</span> Voir la fiche
+            </a>
+          </div>
+        </article>
+
+        <article class="card" data-diff="facile" data-tags="ecarte poulie haut vers bas high-to-low fly ecarte-poulie-haute">
+          <div class="card-image">
+            <img src="https://images.pexels.com/photos/3837781/pexels-photo-3837781.jpeg?auto=compress&cs=tinysrgb&w=1000"
+                 alt="Illustration d’un exercice ciblant le bas des pectoraux" />
+          </div>
+          <div class="card-body">
+            <h2 class="card-title-2">Ecarté poulie haute</h2>
+            <div class="tag-line card-tags">
+              <span class="badge badge-diff-easy">Facile</span>
+              <span class="badge">Poulie</span>
+            </div>
+            <a href="pectoraux.html" class="btn-cta-full">
+              <span class="icon">⟶</span> Voir la fiche
+            </a>
+          </div>
+        </article>
+
+        <article class="card" data-diff="facile" data-tags="pompes mains surelevees incline push-ups pompes-mains-surelevees">
+          <div class="card-image">
+            <img src="https://images.pexels.com/photos/3837781/pexels-photo-3837781.jpeg?auto=compress&cs=tinysrgb&w=1000"
+                 alt="Illustration d’un exercice ciblant le bas des pectoraux" />
+          </div>
+          <div class="card-body">
+            <h2 class="card-title-2">Pompes mains surélevées</h2>
+            <div class="tag-line card-tags">
+              <span class="badge badge-diff-easy">Facile</span>
+              <span class="badge">Poids du corps</span>
+            </div>
+            <a href="pectoraux.html" class="btn-cta-full">
+              <span class="icon">⟶</span> Voir la fiche
+            </a>
+          </div>
+        </article>
+
+        <article class="card" data-diff="avance" data-tags="dips lestes buste penche dips-lestes-buste-penche">
+          <div class="card-image">
+            <img src="https://images.pexels.com/photos/3837781/pexels-photo-3837781.jpeg?auto=compress&cs=tinysrgb&w=1000"
+                 alt="Illustration d’un exercice ciblant le bas des pectoraux" />
+          </div>
+          <div class="card-body">
+            <h2 class="card-title-2">Dips lestés buste penché</h2>
+            <div class="tag-line card-tags">
+              <span class="badge badge-diff-hard">Avancé</span>
+              <span class="badge">Poids du corps</span>
+            </div>
+            <a href="pectoraux.html" class="btn-cta-full">
+              <span class="icon">⟶</span> Voir la fiche
+            </a>
+          </div>
+        </article>
+
+        <article class="card" data-diff="intermediaire" data-tags="squeeze press decline halteres squeeze-press-decline-halteres">
+          <div class="card-image">
+            <img src="https://images.pexels.com/photos/3837781/pexels-photo-3837781.jpeg?auto=compress&cs=tinysrgb&w=1000"
+                 alt="Illustration d’un exercice ciblant le bas des pectoraux" />
+          </div>
+          <div class="card-body">
+            <h2 class="card-title-2">Squeeze press décliné haltères</h2>
+            <div class="tag-line card-tags">
+              <span class="badge badge-diff-mid">Intermédiaire</span>
+              <span class="badge">Haltères</span>
+            </div>
+            <a href="pectoraux.html" class="btn-cta-full">
+              <span class="icon">⟶</span> Voir la fiche
+            </a>
+          </div>
+        </article>
+
+    </div>
+  </section>
+</main>
+
+  <footer>
+    <div class="footer-inner">
+      <div>
+        <div class="footer-logo">BodyAtlas · Learn. Move. Evolve.</div>
+        <div class="footer-links" aria-label="Liens secondaires">
+          <a href="#">Centre d’aide</a>
+          <a href="#">Contact</a>
+          <a href="#">Mentions légales</a>
+          <a href="#">Confidentialité</a>
+        </div>
+      </div>
+      <div class="footer-meta">
+        <div>© <span id="year"></span> BodyAtlas. Tous droits réservés.</div>
+      </div>
+    </div>
+  </footer>
+
+</body>
+</html>
+

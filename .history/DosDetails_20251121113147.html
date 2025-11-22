@@ -1,0 +1,580 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+    <meta charset="UTF-8">
+    <title>BodyAtlas – Dos</title>
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <link rel="stylesheet" href="style.css">
+    <link rel="icon" type="image/png" href="img/favicon.png">
+    <script src="script.js" defer></script>
+    <style>
+        /* Couleurs spécifiques dos (à intégrer dans votre feuille globale si besoin) */
+        .legend-trapeze { background:#39b54a; }
+        .legend-rond { background:#1d6ee8; }
+        .legend-dorsal { background:#e53935; }
+        .legend-lombaire { background:#e6c637; }
+        .overlay-zone-dos { position:absolute; cursor:pointer; }
+        .zone-dos-container { position:relative; max-width:620px; }
+        .zone-dos-container img { width:600px; height:auto; display:block; }
+        .zone-dos-container map area { outline:none; }
+        .zone-detail { display:none; }
+        .zone-detail.active { display:block; }
+    </style>
+</head>
+
+<body>
+<header>
+    <div class="header-inner">
+        <div class="logo">
+            <div class="logo-mark"><span>BA</span></div>
+            <div class="logo-text">BodyAtlas</div>
+        </div>
+
+        <button class="menu-toggle" type="button" aria-label="Ouvrir le menu" aria-expanded="false" aria-controls="main-nav">
+            <span class="menu-bar"></span><span class="menu-bar"></span><span class="menu-bar"></span>
+        </button>
+
+        <nav id="main-nav" aria-label="Navigation principale">
+            <ul>
+                <li><a href="index.html">Accueil</a></li>
+                <li><a href="musculation.html">Musculation</a></li>
+                <li><a href="running.html">Running</a></li>
+                <li><a href="#">Programmes</a></li>
+            </ul>
+        </nav>
+
+        <div class="header-cta">
+            <button class="btn-small" type="button">Se connecter</button>
+            <button class="btn-small" type="button">Essai gratuit</button>
+        </div>
+    </div>
+</header>
+
+<main class="shell">
+    <!-- INTRO DOS -->
+    <section>
+        <h1>LE DOS</h1>
+        <p class="lead">
+            Le dos regroupe un ensemble de muscles responsables de la posture, de la stabilité scapulaire et de la puissance de tirage. Un développement équilibré optimise la performance globale et prévient les douleurs cervicales, dorsales ou d’épaule.
+        </p>
+
+        <div class="info-grid">
+            <article class="info-card">
+                <h3>Rôle &amp; anatomie</h3>
+                <p>Principaux groupes&nbsp;: trapèze, grand dorsal, grand rond, érecteurs du rachis (lombaires). Ils interviennent dans les mouvements de tirage vertical, horizontal, de maintien postural et de transfert de force.</p>
+            </article>
+            <article class="info-card">
+                <h3>Fonction en mouvement</h3>
+                <p>Tirage (tractions, row), maintien scapulaire, extension et stabilisation de la colonne. Synergie avec biceps, avant-bras, deltoïdes postérieurs et gainage.</p>
+            </article>
+            <article class="info-card">
+                <h3>En musculation</h3>
+                <p>Combiner tirages verticaux, horizontaux, travail unilatéral, isométriques scapulaires et mobilité thoracique pour un dos fort et protecteur.</p>
+            </article>
+            <article class="info-card">
+                <h3>Prévention &amp; posture</h3>
+                <p>Équilibre tirage/poussée, renforcement des lombaires et contrôle des omoplates réduisent les risques de tensions cervicales et d’instabilité d’épaule.</p>
+            </article>
+        </div>
+    </section>
+
+    <!-- ZONES + IMAGE -->
+    <section>
+        <h2 class="zone-block-title">Zones du dos</h2>
+        <p class="zone-block-sub">
+            Cliquez sur une zone (trapèze, grand rond / haut latéral, grand dorsal, lombaires) pour afficher les informations et les exercices associés.
+        </p>
+
+        <div class="zone-dos-container">
+            <img id="img-dos" src="img/Muscle/Faisceau/dos/dos.png" usemap="#dosmap" width="600" height="480" alt="Zones du dos (trapèze, grand rond, grand dorsal, lombaires)">
+            <p>Cliquez sur une zone pour afficher les détails</p>
+
+            <!-- MAP CLIQUABLE -->
+            <map name="dosmap">
+                <area shape="poly" coords="129,52,150,58,161,64,167,70,170,79,172,101,177,124,183,151,190,172,206,201,212,214,244,213,258,187,271,156,276,136,283,109,289,81,293,66,305,58,317,55,326,52,281,30,253,31,230,29,210,28,199,29,180,26"
+                            onclick="showZoneDos('trapeze')" alt="Trapèze">
+                <area shape="poly" coords="186,160,193,176,202,193,212,215,202,228,192,239,178,247,166,253,157,252,145,245,134,219,124,199,116,182,114,169,115,159,129,165,148,163,168,154,177,155"
+                            onclick="showZoneDos('grand-dorsal')" alt="Grand dorsal (gauche)">
+                <area shape="poly" coords="274,155,283,155,298,160,313,164,323,164,336,159,339,171,336,190,327,201,319,214,313,224,306,240,298,245,285,247,270,242,260,235,251,226,243,214,253,196,264,173"
+                            onclick="showZoneDos('grand-dorsal')" alt="Grand dorsal (droit)">
+                <area shape="poly" coords="171,75,150,79,127,87,109,96,91,107,80,118,101,118,107,135,110,150,115,161,123,165,135,166,150,162,162,157,175,155,186,161,178,124,171,94"
+                            onclick="showZoneDos('rond')" alt="Grand rond / haut latéral (gauche)">
+                <area shape="poly" coords="290,74,307,81,324,86,344,95,355,101,366,111,377,120,360,118,352,117,347,129,345,141,341,150,338,159,330,161,315,162,303,159,288,154,271,153,279,127,285,103"
+                            onclick="showZoneDos('rond')" alt="Grand rond / haut latéral (droit)">
+                <area shape="poly" coords="212,214,227,214,243,214,250,226,258,234,271,241,282,246,301,247,293,261,284,271,279,287,275,302,273,315,260,324,245,337,238,349,232,361,228,380,222,362,214,346,204,332,193,323,174,314,172,292,167,273,162,261,154,249,169,252,185,243,196,237,204,226"
+                            onclick="showZoneDos('lombaire')" alt="Lombaires">
+            </map>
+        </div>
+
+        <div class="zone-legend">
+            <div class="legend-item" data-zone="trapeze">
+                <span class="legend-color legend-trapeze"></span> <span>TRAPÈZE</span>
+            </div>
+            <div class="legend-item" data-zone="rond">
+                <span class="legend-color legend-rond"></span> <span>GRAND ROND / HAUT LATÉRAL</span>
+            </div>
+            <div class="legend-item" data-zone="grand-dorsal">
+                <span class="legend-color legend-dorsal"></span> <span>GRAND DORSAL</span>
+            </div>
+            <div class="legend-item" data-zone="lombaire">
+                <span class="legend-color legend-lombaire"></span> <span>LOMBAIRES</span>
+            </div>
+        </div>
+    </section>
+
+    <!-- TRAPEZE -->
+    <section id="zone-trapeze" class="zone-detail">
+        <h2>Trapèze</h2>
+        <p class="zone-intro">
+            Le trapèze (supérieur, moyen, inférieur) stabilise les scapulas, participe aux élévations et aux abaissements des épaules ainsi qu’à la posture cervicale. Un développement harmonieux réduit les tensions de nuque et améliore la qualité des tirages.
+        </p>
+        <div class="zone-columns">
+            <div class="zone-col">
+                <h4>Bienfaits</h4>
+                <ul>
+                    <li>Stabilité des omoplates.</li>
+                    <li>Prévention des douleurs cervicales.</li>
+                    <li>Transmission de force sur les tirages lourds.</li>
+                </ul>
+            </div>
+            <div class="zone-col">
+                <h4>Repères techniques</h4>
+                <ul>
+                    <li>Omoplates déprimées puis rétractées (portion moyenne/inférieure).</li>
+                    <li>Éviter sur-sollicitation du trapèze supérieur dans tous les rows.</li>
+                    <li>Mouvement contrôlé sur les shrugs.</li>
+                </ul>
+            </div>
+            <div class="zone-col">
+                <h4>Erreurs fréquentes</h4>
+                <ul>
+                    <li>Haussement constant des épaules.</li>
+                    <li>Tirage sans rétraction scapulaire préalable.</li>
+                    <li>Charges trop lourdes, amplitude réduite.</li>
+                </ul>
+            </div>
+            <div class="zone-col">
+                <h4>Signaux à surveiller</h4>
+                <ul>
+                    <li>Tension cervicale persistante.</li>
+                    <li>Picotement ou irradiation vers le cou.</li>
+                    <li>Perte de sensation scapulaire.</li>
+                </ul>
+            </div>
+        </div>
+
+        <div class="tools-row">
+            <label>Exercices trapèze</label>
+            <div class="chips" data-zone="trapeze">
+                <button class="chip chip--all active" data-diff="all"><span class="chip-dot"></span> Toutes</button>
+                <button class="chip chip--easy" data-diff="facile"><span class="chip-dot"></span> Facile</button>
+                <button class="chip chip--mid" data-diff="intermediaire"><span class="chip-dot"></span> Intermédiaire</button>
+                <button class="chip chip--hard" data-diff="avance"><span class="chip-dot"></span> Avancé</button>
+            </div>
+            <div class="search-bar">
+                <span class="search-icon">🔍</span>
+                <input type="search" placeholder="Rechercher un exercice…" data-search="trapeze">
+            </div>
+        </div>
+
+        <div class="ex-grid" data-grid="trapeze">
+            <article class="card" data-diff="facile" data-tags="shrug halteres shrug-halteres trapèze">
+                <div class="card-image-details"><img src="img/gif/dos/shrug-halteres.gif" alt="Shrugs haltères"></div>
+                <div class="card-body">
+                    <h2 class="card-title-2">Shrug haltères</h2>
+                    <div class="tag-line card-tags"><span class="badge badge-diff-easy">Facile</span><span class="badge">Haltères</span></div>
+                    <a href="dos.html" class="btn-cta-full"><span class="icon">⟶</span> Voir la fiche</a>
+                </div>
+            </article>
+
+            <article class="card" data-diff="intermediaire" data-tags="shrug barre shrug-barre trapèze">
+                <div class="card-image-details"><img src="img/gif/dos/shrug-barre.gif" alt="Shrug barre"></div>
+                <div class="card-body">
+                    <h2 class="card-title-2">Shrug barre</h2>
+                    <div class="tag-line card-tags"><span class="badge badge-diff-mid">Intermédiaire</span><span class="badge">Barre</span></div>
+                    <a href="dos.html" class="btn-cta-full"><span class="icon">⟶</span> Voir la fiche</a>
+                </div>
+            </article>
+
+            <article class="card" data-diff="intermediaire" data-tags="face pull poulie face-pull trapèze moyen inferieur">
+                <div class="card-image-details"><img src="img/gif/dos/face-pull.gif" alt="Face pull"></div>
+                <div class="card-body">
+                    <h2 class="card-title-2">Face pull</h2>
+                    <div class="tag-line card-tags"><span class="badge badge-diff-mid">Intermédiaire</span><span class="badge">Poulie</span></div>
+                    <a href="dos.html" class="btn-cta-full"><span class="icon">⟶</span> Voir la fiche</a>
+                </div>
+            </article>
+
+            <article class="card" data-diff="facile" data-tags="tirage scapulaire suspension scapular pull-up trapèze inferieur">
+                <div class="card-image-details"><img src="img/gif/dos/scapular-pullup.gif" alt="Tirage scapulaire en suspension"></div>
+                <div class="card-body">
+                    <h2 class="card-title-2">Scapular pull-up</h2>
+                    <div class="tag-line card-tags"><span class="badge badge-diff-easy">Facile</span><span class="badge">Poids du corps</span></div>
+                    <a href="dos.html" class="btn-cta-full"><span class="icon">⟶</span> Voir la fiche</a>
+                </div>
+            </article>
+
+            <article class="card" data-diff="avance" data-tags="farmer walk marche du fermier farmer-walk trapèze">
+                <div class="card-image-details"><img src="img/gif/dos/farmer-walk.gif" alt="Farmer walk"></div>
+                <div class="card-body">
+                    <h2 class="card-title-2">Farmer walk</h2>
+                    <div class="tag-line card-tags"><span class="badge badge-diff-hard">Avancé</span><span class="badge">Charge portée</span></div>
+                    <a href="dos.html" class="btn-cta-full"><span class="icon">⟶</span> Voir la fiche</a>
+                </div>
+            </article>
+        </div>
+    </section>
+
+    <!-- GRAND ROND -->
+    <section id="zone-rond" class="zone-detail">
+        <h2>Grand rond / haut latéral</h2>
+        <p class="zone-intro">
+            Le grand rond assiste le grand dorsal dans l’adduction et l’extension de l’épaule. Son développement renforce l’épaisseur haute du dos et contribue au « V » dorsal.
+        </p>
+        <div class="zone-columns">
+            <div class="zone-col">
+                <h4>Bienfaits</h4>
+                <ul><li>Épaisseur latérale haute.</li><li>Meilleure chaîne de tirage vertical.</li><li>Stabilité de l’épaule.</li></ul>
+            </div>
+            <div class="zone-col">
+                <h4>Repères techniques</h4>
+                <ul><li>Coude dirigé vers l’arrière et bas.</li><li>Éviter de tirer uniquement avec le biceps.</li><li>Trajectoire contrôlée en phase excentrique.</li></ul>
+            </div>
+            <div class="zone-col">
+                <h4>Erreurs fréquentes</h4>
+                <ul><li>Rotation excessive du tronc.</li><li>Épaule qui « monte » en fin de tirage.</li><li>Amplitude raccourcie.</li></ul>
+            </div>
+            <div class="zone-col">
+                <h4>Signaux à surveiller</h4>
+                <ul><li>Tension antérieure d’épaule.</li><li>Perte de sensation dorsale.</li><li>Compensation lombaire.</li></ul>
+            </div>
+        </div>
+
+        <div class="tools-row">
+            <label>Exercices haut latéral</label>
+            <div class="chips" data-zone="rond">
+                <button class="chip chip--all active" data-diff="all"><span class="chip-dot"></span> Toutes</button>
+                <button class="chip chip--easy" data-diff="facile"><span class="chip-dot"></span> Facile</button>
+                <button class="chip chip--mid" data-diff="intermediaire"><span class="chip-dot"></span> Intermédiaire</button>
+                <button class="chip chip--hard" data-diff="avance"><span class="chip-dot"></span> Avancé</button>
+            </div>
+            <div class="search-bar">
+                <span class="search-icon">🔍</span>
+                <input type="search" placeholder="Rechercher un exercice…" data-search="rond">
+            </div>
+        </div>
+
+        <div class="ex-grid" data-grid="rond">
+            <article class="card" data-diff="intermediaire" data-tags="lat pulldown prise large tirage vertical lat-pulldown">
+                <div class="card-image-details"><img src="img/gif/dos/lat-pulldown.gif" alt="Lat pulldown prise large"></div>
+                <div class="card-body">
+                    <h2 class="card-title-2">Lat pulldown (prise large)</h2>
+                    <div class="tag-line card-tags"><span class="badge badge-diff-mid">Intermédiaire</span><span class="badge">Poulie</span></div>
+                    <a href="dos.html" class="btn-cta-full"><span class="icon">⟶</span> Voir la fiche</a>
+                </div>
+            </article>
+
+            <article class="card" data-diff="facile" data-tags="tirage horizontal neutre rowing poulie row-souple">
+                <div class="card-image-details"><img src="img/gif/dos/row-poulie.gif" alt="Row poulie neutre"></div>
+                <div class="card-body">
+                    <h2 class="card-title-2">Row poulie neutre</h2>
+                    <div class="tag-line card-tags"><span class="badge badge-diff-easy">Facile</span><span class="badge">Poulie</span></div>
+                    <a href="dos.html" class="btn-cta-full"><span class="icon">⟶</span> Voir</a>
+                </div>
+            </article>
+
+            <article class="card" data-diff="intermediaire" data-tags="tirage un bras poulie haute one arm lat pulldown unilatéral">
+                <div class="card-image-details"><img src="img/gif/dos/one-arm-lat.gif" alt="Tirage un bras poulie haute"></div>
+                <div class="card-body">
+                    <h2 class="card-title-2">Lat pulldown un bras</h2>
+                    <div class="tag-line card-tags"><span class="badge badge-diff-mid">Intermédiaire</span><span class="badge">Poulie</span></div>
+                    <a href="dos.html" class="btn-cta-full"><span class="icon">⟶</span> Voir</a>
+                </div>
+            </article>
+
+            <article class="card" data-diff="facile" data-tags="pull over halteres pullover grand rond">
+                <div class="card-image-details"><img src="img/gif/dos/pullover-halteres.gif" alt="Pull-over haltères"></div>
+                <div class="card-body">
+                    <h2 class="card-title-2">Pull-over haltères</h2>
+                    <div class="tag-line card-tags"><span class="badge badge-diff-easy">Facile</span><span class="badge">Haltères</span></div>
+                    <a href="dos.html" class="btn-cta-full"><span class="icon">⟶</span> Voir</a>
+                </div>
+            </article>
+
+            <article class="card" data-diff="avance" data-tags="tractions prise large wide pull-up tractions">
+                <div class="card-image-details"><img src="img/gif/dos/tractions-large.gif" alt="Tractions prise large"></div>
+                <div class="card-body">
+                    <h2 class="card-title-2">Tractions larges</h2>
+                    <div class="tag-line card-tags"><span class="badge badge-diff-hard">Avancé</span><span class="badge">Poids du corps</span></div>
+                    <a href="dos.html" class="btn-cta-full"><span class="icon">⟶</span> Voir</a>
+                </div>
+            </article>
+        </div>
+    </section>
+
+    <!-- GRAND DORSAL -->
+    <section id="zone-grand-dorsal" class="zone-detail">
+        <h2>Grand dorsal</h2>
+        <p class="zone-intro">
+            Le grand dorsal est le principal muscle du tirage et participe à l’extension, l’adduction et la rotation interne de l’épaule. Son hypertrophie crée la largeur du dos et améliore la force sur les mouvements de tirage.
+        </p>
+        <div class="zone-columns">
+            <div class="zone-col">
+                <h4>Bienfaits</h4>
+                <ul><li>Largeur du dos (forme en V).</li><li>Force de tirage verticale/horizontale.</li><li>Stabilité scapulo-humérale.</li></ul>
+            </div>
+            <div class="zone-col">
+                <h4>Repères techniques</h4>
+                <ul><li>Omoplates engagées avant tirage.</li><li>Coude suit une trajectoire proche du flanc.</li><li>Éviter extension lombaire excessive.</li></ul>
+            </div>
+            <div class="zone-col">
+                <h4>Erreurs fréquentes</h4>
+                <ul><li>Rebond en bas du mouvement.</li><li>Tirer avec les bras uniquement.</li><li>Hyperextension du bas du dos.</li></ul>
+            </div>
+            <div class="zone-col">
+                <h4>Signaux à surveiller</h4>
+                <ul><li>Pincement antérieur épaule.</li><li>Tension bicipitale forte.</li><li>Perte de contrôle scapulaire.</li></ul>
+            </div>
+        </div>
+
+        <div class="tools-row">
+            <label>Exercices grand dorsal</label>
+            <div class="chips" data-zone="grand-dorsal">
+                <button class="chip chip--all active" data-diff="all"><span class="chip-dot"></span> Toutes</button>
+                <button class="chip chip--easy" data-diff="facile"><span class="chip-dot"></span> Facile</button>
+                <button class="chip chip--mid" data-diff="intermediaire"><span class="chip-dot"></span> Intermédiaire</button>
+                <button class="chip chip--hard" data-diff="avance"><span class="chip-dot"></span> Avancé</button>
+            </div>
+            <div class="search-bar">
+                <span class="search-icon">🔍</span>
+                <input type="search" placeholder="Rechercher un exercice…" data-search="grand-dorsal">
+            </div>
+        </div>
+
+        <div class="ex-grid" data-grid="grand-dorsal">
+            <article class="card" data-diff="intermediaire" data-tags="row barre rowing barre developpe dos tirage horizontal">
+                <div class="card-image-details"><img src="img/gif/dos/barbell-row.gif" alt="Row barre"></div>
+                <div class="card-body">
+                    <h2 class="card-title-2">Row barre</h2>
+                    <div class="tag-line card-tags"><span class="badge badge-diff-mid">Intermédiaire</span><span class="badge">Barre</span></div>
+                    <a href="dos.html" class="btn-cta-full"><span class="icon">⟶</span> Voir</a>
+                </div>
+            </article>
+
+            <article class="card" data-diff="facile" data-tags="row machine rowing machine tirage horizontal">
+                <div class="card-image-details"><img src="img/gif/dos/row-machine.gif" alt="Row machine"></div>
+                <div class="card-body">
+                    <h2 class="card-title-2">Row machine</h2>
+                    <div class="tag-line card-tags"><span class="badge badge-diff-easy">Facile</span><span class="badge">Machine</span></div>
+                    <a href="dos.html" class="btn-cta-full"><span class="icon">⟶</span> Voir</a>
+                </div>
+            </article>
+
+            <article class="card" data-diff="intermediaire" data-tags="row haltere un bras rowing haltere unilatéral">
+                <div class="card-image-details"><img src="img/gif/dos/one-arm-row.gif" alt="Row haltère un bras"></div>
+                <div class="card-body">
+                    <h2 class="card-title-2">Row un bras haltère</h2>
+                    <div class="tag-line card-tags"><span class="badge badge-diff-mid">Intermédiaire</span><span class="badge">Haltères</span></div>
+                    <a href="dos.html" class="btn-cta-full"><span class="icon">⟶</span> Voir</a>
+                </div>
+            </article>
+
+            <article class="card" data-diff="facile" data-tags="tirage vertical neutre lat pulldown prise neutre grand dorsal">
+                <div class="card-image-details"><img src="img/gif/dos/lat-pulldown-neutral.gif" alt="Lat pulldown neutre"></div>
+                <div class="card-body">
+                    <h2 class="card-title-2">Lat pulldown neutre</h2>
+                    <div class="tag-line card-tags"><span class="badge badge-diff-easy">Facile</span><span class="badge">Poulie</span></div>
+                    <a href="dos.html" class="btn-cta-full"><span class="icon">⟶</span> Voir</a>
+                </div>
+            </article>
+
+            <article class="card" data-diff="avance" data-tags="tractions pronation pull-up dos large">
+                <div class="card-image-details"><img src="img/gif/dos/tractions.gif" alt="Tractions pronation"></div>
+                <div class="card-body">
+                    <h2 class="card-title-2">Tractions pronation</h2>
+                    <div class="tag-line card-tags"><span class="badge badge-diff-hard">Avancé</span><span class="badge">Poids du corps</span></div>
+                    <a href="dos.html" class="btn-cta-full"><span class="icon">⟶</span> Voir</a>
+                </div>
+            </article>
+
+            <article class="card" data-diff="intermediaire" data-tags="row poulie basse tirage horizontal poulie">
+                <div class="card-image-details"><img src="img/gif/dos/row-cable.gif" alt="Row poulie basse"></div>
+                <div class="card-body">
+                    <h2 class="card-title-2">Row poulie basse</h2>
+                    <div class="tag-line card-tags"><span class="badge badge-diff-mid">Intermédiaire</span><span class="badge">Poulie</span></div>
+                    <a href="dos.html" class="btn-cta-full"><span class="icon">⟶</span> Voir</a>
+                </div>
+            </article>
+
+            <article class="card" data-diff="intermediaire" data-tags="pulldown prise supination tirage vertical biceps">
+                <div class="card-image-details"><img src="img/gif/dos/lat-pulldown-under.gif" alt="Pulldown supination"></div>
+                <div class="card-body">
+                    <h2 class="card-title-2">Pulldown supination</h2>
+                    <div class="tag-line card-tags"><span class="badge badge-diff-mid">Intermédiaire</span><span class="badge">Poulie</span></div>
+                    <a href="dos.html" class="btn-cta-full"><span class="icon">⟶</span> Voir</a>
+                </div>
+            </article>
+        </div>
+    </section>
+
+    <!-- LOMBAIRES -->
+    <section id="zone-lombaire" class="zone-detail">
+        <h2>Lombaires</h2>
+        <p class="zone-intro">
+            Les érecteurs du rachis stabilisent la colonne et interviennent dans l’extension et l’anti-flexion. Leur renforcement protège contre les douleurs lombaires et améliore la transmission de force sur les mouvements poly-articulaires.
+        </p>
+        <div class="zone-columns">
+            <div class="zone-col">
+                <h4>Bienfaits</h4>
+                <ul><li>Protection rachis.</li><li>Transfert de force soulevé de terre.</li><li>Posture debout prolongée.</li></ul>
+            </div>
+            <div class="zone-col">
+                <h4>Repères techniques</h4>
+                <ul><li>Neutre lombaire (éviter hyperlordose).</li><li>Gainage abdominal actif.</li><li>Progression charge contrôlée.</li></ul>
+            </div>
+            <div class="zone-col">
+                <h4>Erreurs fréquentes</h4>
+                <ul><li>Dos rond lourd.</li><li>Hyperextension finale forcée.</li><li>Absence de gainage.</li></ul>
+            </div>
+            <div class="zone-col">
+                <h4>Signaux à surveiller</h4>
+                <ul><li>Douleur vive irradiant.</li><li>Picotement jambe.</li><li>Fatigue lombaire précoce.</li></ul>
+            </div>
+        </div>
+
+        <div class="tools-row">
+            <label>Exercices lombaires</label>
+            <div class="chips" data-zone="lombaire">
+                <button class="chip chip--all active" data-diff="all"><span class="chip-dot"></span> Toutes</button>
+                <button class="chip chip--easy" data-diff="facile"><span class="chip-dot"></span> Facile</button>
+                <button class="chip chip--mid" data-diff="intermediaire"><span class="chip-dot"></span> Intermédiaire</button>
+                <button class="chip chip--hard" data-diff="avance"><span class="chip-dot"></span> Avancé</button>
+            </div>
+            <div class="search-bar">
+                <span class="search-icon">🔍</span>
+                <input type="search" placeholder="Rechercher un exercice…" data-search="lombaire">
+            </div>
+        </div>
+
+        <div class="ex-grid" data-grid="lombaire">
+            <article class="card" data-diff="intermediaire" data-tags="souleve de terre deadlift barre lombaires">
+                <div class="card-image-details"><img src="img/gif/dos/deadlift.gif" alt="Soulevé de terre"></div>
+                <div class="card-body">
+                    <h2 class="card-title-2">Soulevé de terre</h2>
+                    <div class="tag-line card-tags"><span class="badge badge-diff-mid">Intermédiaire</span><span class="badge">Barre</span></div>
+                    <a href="dos.html" class="btn-cta-full"><span class="icon">⟶</span> Voir</a>
+                </div>
+            </article>
+
+            <article class="card" data-diff="intermediaire" data-tags="souleve de terre roumain romanian deadlift ischios lombaires">
+                <div class="card-image-details"><img src="img/gif/dos/rdl.gif" alt="Soulevé de terre roumain"></div>
+                <div class="card-body">
+                    <h2 class="card-title-2">Soulevé de terre roumain</h2>
+                    <div class="tag-line card-tags"><span class="badge badge-diff-mid">Intermédiaire</span><span class="badge">Barre</span></div>
+                    <a href="dos.html" class="btn-cta-full"><span class="icon">⟶</span> Voir</a>
+                </div>
+            </article>
+
+            <article class="card" data-diff="facile" data-tags="hyperextension lombaire extension banc roman chair">
+                <div class="card-image-details"><img src="img/gif/dos/hyperextension.gif" alt="Hyperextensions banc"></div>
+                <div class="card-body">
+                    <h2 class="card-title-2">Hyperextensions</h2>
+                    <div class="tag-line card-tags"><span class="badge badge-diff-easy">Facile</span><span class="badge">Banc</span></div>
+                    <a href="dos.html" class="btn-cta-full"><span class="icon">⟶</span> Voir</a>
+                </div>
+            </article>
+
+            <article class="card" data-diff="intermediaire" data-tags="good morning barre good-morning lombaires">
+                <div class="card-image-details"><img src="img/gif/dos/good-morning.gif" alt="Good morning barre"></div>
+                <div class="card-body">
+                    <h2 class="card-title-2">Good morning</h2>
+                    <div class="tag-line card-tags"><span class="badge badge-diff-mid">Intermédiaire</span><span class="badge">Barre</span></div>
+                    <a href="dos.html" class="btn-cta-full"><span class="icon">⟶</span> Voir</a>
+                </div>
+            </article>
+
+            <article class="card" data-diff="facile" data-tags="bird dog core stabilisation lombaire">
+                <div class="card-image-details"><img src="img/gif/dos/bird-dog.gif" alt="Bird dog"></div>
+                <div class="card-body">
+                    <h2 class="card-title-2">Bird dog</h2>
+                    <div class="tag-line card-tags"><span class="badge badge-diff-easy">Facile</span><span class="badge">Poids du corps</span></div>
+                    <a href="dos.html" class="btn-cta-full"><span class="icon">⟶</span> Voir</a>
+                </div>
+            </article>
+
+            <article class="card" data-diff="avance" data-tags="souleve de terre lourd deadlift avance force">
+                <div class="card-image-details"><img src="img/gif/dos/deadlift-heavy.gif" alt="Soulevé de terre lourd"></div>
+                <div class="card-body">
+                    <h2 class="card-title-2">Deadlift lourd</h2>
+                    <div class="tag-line card-tags"><span class="badge badge-diff-hard">Avancé</span><span class="badge">Barre</span></div>
+                    <a href="dos.html" class="btn-cta-full"><span class="icon">⟶</span> Voir</a>
+                </div>
+            </article>
+        </div>
+    </section>
+</main>
+
+<footer>
+    <div class="footer-inner">
+        <div>
+            <div class="footer-logo">BodyAtlas · Learn. Move. Evolve.</div>
+            <div class="footer-links" aria-label="Liens secondaires">
+                <a href="#">Centre d’aide</a>
+                <a href="#">Contact</a>
+                <a href="#">Mentions légales</a>
+                <a href="#">Confidentialité</a>
+            </div>
+        </div>
+        <div class="footer-meta">© <span id="year"></span> BodyAtlas. Tous droits réservés.</div>
+    </div>
+</footer>
+
+<script>
+    // Sélection affichage zone dos
+    function showZoneDos(zone) {
+        document.querySelectorAll('.zone-detail').forEach(s => {
+            s.classList.remove('active');
+        });
+        const target = document.getElementById('zone-' + zone);
+        if (target) target.classList.add('active');
+        window.scrollTo({ top: target.offsetTop - 80, behavior: 'smooth' });
+    }
+
+    // (Optionnel) Activation initiale
+    document.addEventListener('DOMContentLoaded', () => {
+        document.getElementById('year').textContent = new Date().getFullYear();
+        // Affiche par défaut grand-dorsal
+        showZoneDos('grand-dorsal');
+
+        // Filtrage chips + recherche (si script global absent)
+        function applyFilter(zone) {
+            const grid = document.querySelector('[data-grid="'+zone+'"]');
+            const activeDiff = document.querySelector('.chips[data-zone="'+zone+'"] .chip.active').getAttribute('data-diff');
+            const q = document.querySelector('input[data-search="'+zone+'"]').value.trim().toLowerCase();
+            grid.querySelectorAll('.card').forEach(card => {
+                const diff = card.getAttribute('data-diff');
+                const tags = (card.getAttribute('data-tags')||'').toLowerCase();
+                let ok = (activeDiff==='all' || diff===activeDiff);
+                if (q) ok = ok && tags.indexOf(q) !== -1;
+                card.style.display = ok ? '' : 'none';
+            });
+        }
+
+        document.querySelectorAll('.chips .chip').forEach(btn => {
+            btn.addEventListener('click', e => {
+                const zone = btn.closest('.chips').getAttribute('data-zone');
+                btn.parentElement.querySelectorAll('.chip').forEach(c => c.classList.remove('active'));
+                btn.classList.add('active');
+                applyFilter(zone);
+            });
+        });
+
+        document.querySelectorAll('.search-bar input').forEach(inp => {
+            inp.addEventListener('input', () => {
+                applyFilter(inp.getAttribute('data-search'));
+            });
+        });
+    });
+</script>
+</body>
+</html>

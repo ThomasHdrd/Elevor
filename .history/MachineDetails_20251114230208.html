@@ -1,0 +1,370 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0"/>
+    <title>EXERCICES A LA MACHINE</title>
+    <link rel="stylesheet" href="style.css"/>
+    <script src="script.js" defer></script>
+</head>
+
+<body>
+    <!-- NAV BAR -->
+    <div>
+        <nav>
+            <div class="navbar">
+                <img src="../../img/logo_white.png" alt="Logo">
+                <ul>
+                    <li><a href="../../index.html"><span>Accueil</span></a></li>
+                    <li><a href="../../musculation.html" class="active"><span>Musculation</span></a></li>
+                    <li><a href="../../programme.html"><span>Programme</span></a></li>
+                    <li><a href="../../favoris.html"><span>Favoris</span></a></li>
+                </ul>
+            </div>
+        </nav>
+        <hr class="header-separator">
+    </div>
+
+    <!-- Mobile hamburger menu -->
+    <button class="hamburger" aria-label="Ouvrir le menu" aria-controls="main-menu" aria-expanded="false">
+        <span></span><span></span><span></span>
+    </button>
+    <div class="menu-backdrop" hidden></div>
+
+    <!-- PRESENTATION -->
+    <div class="chest-presentation">
+        <h2>EXERCICES A LA MACHINE</h2>
+        <p>
+            Retrouvez ici une sélection d’exercices réalisables sur les différentes machines de musculation.
+            Utilisez la recherche, les filtres (difficulté, groupe musculaire) puis le tri pour affiner les résultats.
+        </p>
+    </div>
+
+    <!-- EXERCICES BARRE -->
+    <section id="exercices-barre" class="exercices-recommandes">   
+        <div id="filtres-barre" class="exo-toolbar">
+    <!-- Ligne 1 : recherche -->
+    <div class="exo-toolbar-row exo-toolbar-row-top">
+        <div class="exo-toolbar-group exo-toolbar-group-full">
+            <input
+                type="search"
+                id="search-exo"
+                placeholder="Rechercher un exercice (nom, groupe)..."
+                aria-label="Rechercher un exercice"
+            />
+        </div>
+    </div>
+
+    <!-- Ligne 2 : groupe / difficulté / tri / reset -->
+    <div class="exo-toolbar-row exo-toolbar-row-main">
+                <!-- Difficulté (boutons) -->
+        <div class="exo-toolbar-group">
+            <label>Difficulté</label>
+            <div class="exo-diff-pills">
+                <button type="button" data-filtre="tous" class="btn-filtre-haut active">Toutes</button>
+                <button type="button" data-filtre="facile" class="btn-filtre-haut">Facile</button>
+                <button type="button" data-filtre="intermediaire" class="btn-filtre-haut">Intermédiaire</button>
+                <button type="button" data-filtre="avance" class="btn-filtre-haut">Avancé</button>
+            </div>
+        </div>
+
+        <!-- Groupe musculaire -->
+        <div class="exo-toolbar-group">
+            <label for="filtre-groupe">Groupe musculaire</label>
+            <select id="filtre-groupe" aria-label="Filtrer par groupe musculaire">
+                <option value="tous">Tous</option>
+                <option value="pectoraux">Pectoraux</option>
+                <option value="dos">Dos</option>
+                <option value="epaules">Épaules</option>
+                <option value="biceps">Biceps</option>
+                <option value="triceps">Triceps</option>
+                <option value="quadriceps">Quadriceps</option>
+                <option value="ischios">Ischios</option>
+                <option value="fessiers">Fessiers</option>
+                <option value="mollets">Mollets</option>
+                <option value="abdominaux">Abdominaux</option>
+                <option value="lombaires">Lombaires</option>
+                <option value="trapezes">Trapèzes</option>
+                <option value="avant-bras">Avant-bras</option>
+            </select>
+        </div>
+
+        <!-- Tri -->
+        <div class="exo-toolbar-group">
+            <label for="tri-select">Tri</label>
+            <select id="tri-select" aria-label="Trier les exercices">
+                <option value="az">A → Z</option>
+                <option value="za">Z → A</option>
+                <option value="groupe">Groupe musculaire</option>
+            </select>
+        </div>
+
+        <!-- Reset -->
+        <div class="exo-toolbar-group exo-toolbar-reset">
+            <label>&nbsp;</label>
+            <button type="button" id="btn-reset-filtres" class="reset-btn-orange">Réinitialiser</button>
+        </div>
+    </div>
+
+    <!-- Ligne 3 : compteur -->
+    <div class="exo-toolbar-meta">
+        <span id="exo-count">0 exercice</span>
+    </div>
+</div>
+
+        <!-- Grille -->
+        <div id="grille-machine" class="grille-materiel">
+
+            <!-- PECTORAUX -->
+            <article class="carte-exo-haut" data-difficulte="facile" data-groupe="pectoraux" data-nom="Chest press machine">
+                <span class="titre-exo-haut">Chest press (machine)</span>
+                <img src="img/gif/machine/pectoraux/chest-press-machine.gif" alt="chest press machine">
+                <div>
+                    <span class="badge-cible">Pectoraux</span>
+                    <span class="badge-diff diff-facile">Facile</span>
+                </div>
+                <button type="button" class="btn-acceder-exo" onclick="location.href='machine/Pectoraux/ChestPressMachine.html'">accéder a l'exercice</button>
+            </article>
+
+            <article class="carte-exo-haut" data-difficulte="facile" data-groupe="pectoraux" data-nom="Pec deck">
+                <span class="titre-exo-haut">Pec deck</span>
+                <img src="img/gif/machine/pectoraux/pec-deck.gif" alt="pec deck machine">
+                <div>
+                    <span class="badge-cible">Pectoraux</span>
+                    <span class="badge-diff diff-facile">Facile</span>
+                </div>
+                <button type="button" class="btn-acceder-exo" onclick="location.href='machine/Pectoraux/PecDeck.html'">accéder a l'exercice</button>
+            </article>
+
+            <article class="carte-exo-haut" data-difficulte="intermediaire" data-groupe="pectoraux" data-nom="Incline chest press machine">
+                <span class="titre-exo-haut">Chest press incliné (machine)</span>
+                <img src="img/gif/machine/pectoraux/incline-chest-press.gif" alt="incline chest press machine">
+                <div>
+                    <span class="badge-cible">Pectoraux</span>
+                    <span class="badge-diff diff-inter">Intermédiaire</span>
+                </div>
+                <button type="button" class="btn-acceder-exo" onclick="location.href='machine/Pectoraux/InclineChestPress.html'">accéder a l'exercice</button>
+            </article>
+
+            <!-- DOS -->
+            <article class="carte-exo-haut" data-difficulte="facile" data-groupe="dos" data-nom="Lat pulldown">
+                <span class="titre-exo-haut">Lat pulldown (machine)</span>
+                <img src="img/gif/machine/dos/lat-pulldown.gif" alt="lat pulldown machine">
+                <div>
+                    <span class="badge-cible">Dos</span>
+                    <span class="badge-diff diff-facile">Facile</span>
+                </div>
+                <button type="button" class="btn-acceder-exo" onclick="location.href='machine/Dos/LatPulldown.html'">accéder a l'exercice</button>
+            </article>
+
+            <article class="carte-exo-haut" data-difficulte="intermediaire" data-groupe="dos" data-nom="Seated row machine">
+                <span class="titre-exo-haut">Row assis (machine)</span>
+                <img src="img/gif/machine/dos/seated-row.gif" alt="row assis machine">
+                <div>
+                    <span class="badge-cible">Dos</span>
+                    <span class="badge-diff diff-inter">Intermédiaire</span>
+                </div>
+                <button type="button" class="btn-acceder-exo" onclick="location.href='machine/Dos/RowAssisMachine.html'">accéder a l'exercice</button>
+            </article>
+
+            <article class="carte-exo-haut" data-difficulte="avance" data-groupe="dos" data-nom="Pullover machine">
+                <span class="titre-exo-haut">Pullover (machine)</span>
+                <img src="img/gif/machine/dos/pullover-machine.gif" alt="pullover machine">
+                <div>
+                    <span class="badge-cible">Dos</span>
+                    <span class="badge-diff diff-avance">Avancé</span>
+                </div>
+                <button type="button" class="btn-acceder-exo" onclick="location.href='machine/Dos/PulloverMachine.html'">accéder a l'exercice</button>
+            </article>
+
+            <!-- EPAULES -->
+            <article class="carte-exo-haut" data-difficulte="facile" data-groupe="epaules" data-nom="Shoulder press machine">
+                <span class="titre-exo-haut">Développé épaules (machine)</span>
+                <img src="img/gif/machine/epaules/shoulder-press.gif" alt="shoulder press machine">
+                <div>
+                    <span class="badge-cible">Épaules</span>
+                    <span class="badge-diff diff-facile">Facile</span>
+                </div>
+                <button type="button" class="btn-acceder-exo" onclick="location.href='machine/Epaules/ShoulderPressMachine.html'">accéder a l'exercice</button>
+            </article>
+
+            <article class="carte-exo-haut" data-difficulte="intermediaire" data-groupe="epaules" data-nom="Lateral raise machine">
+                <span class="titre-exo-haut">Élévations latérales (machine)</span>
+                <img src="img/gif/machine/epaules/lateral-raise.gif" alt="lateral raise machine">
+                <div>
+                    <span class="badge-cible">Épaules</span>
+                    <span class="badge-diff diff-inter">Intermédiaire</span>
+                </div>
+                <button type="button" class="btn-acceder-exo" onclick="location.href='machine/Epaules/LateralRaiseMachine.html'">accéder a l'exercice</button>
+            </article>
+
+            <!-- BICEPS -->
+            <article class="carte-exo-haut" data-difficulte="facile" data-groupe="biceps" data-nom="Biceps curl machine">
+                <span class="titre-exo-haut">Curl biceps (machine)</span>
+                <img src="img/gif/machine/biceps/biceps-curl.gif" alt="biceps curl machine">
+                <div>
+                    <span class="badge-cible">Biceps</span>
+                    <span class="badge-diff diff-facile">Facile</span>
+                </div>
+                <button type="button" class="btn-acceder-exo" onclick="location.href='machine/Biceps/CurlBicepsMachine.html'">accéder a l'exercice</button>
+            </article>
+
+            <!-- TRICEPS -->
+            <article class="carte-exo-haut" data-difficulte="facile" data-groupe="triceps" data-nom="Triceps extension machine">
+                <span class="titre-exo-haut">Extension triceps (machine)</span>
+                <img src="img/gif/machine/triceps/triceps-extension.gif" alt="triceps extension machine">
+                <div>
+                    <span class="badge-cible">Triceps</span>
+                    <span class="badge-diff diff-facile">Facile</span>
+                </div>
+                <button type="button" class="btn-acceder-exo" onclick="location.href='machine/Triceps/ExtensionTricepsMachine.html'">accéder a l'exercice</button>
+            </article>
+
+            <!-- QUADRICEPS -->
+            <article class="carte-exo-haut" data-difficulte="facile" data-groupe="quadriceps" data-nom="Leg extension machine">
+                <span class="titre-exo-haut">Leg extension (machine)</span>
+                <img src="img/gif/machine/jambes/leg-extension.gif" alt="leg extension machine">
+                <div>
+                    <span class="badge-cible">Quadriceps</span>
+                    <span class="badge-diff diff-facile">Facile</span>
+                </div>
+                <button type="button" class="btn-acceder-exo" onclick="location.href='machine/Jambes/LegExtension.html'">accéder a l'exercice</button>
+            </article>
+
+            <article class="carte-exo-haut" data-difficulte="intermediaire" data-groupe="quadriceps" data-nom="Leg press machine">
+                <span class="titre-exo-haut">Leg press (machine)</span>
+                <img src="img/gif/machine/jambes/leg-press.gif" alt="leg press machine">
+                <div>
+                    <span class="badge-cible">Quadriceps</span>
+                    <span class="badge-diff diff-inter">Intermédiaire</span>
+                </div>
+                <button type="button" class="btn-acceder-exo" onclick="location.href='machine/Jambes/LegPress.html'">accéder a l'exercice</button>
+            </article>
+
+            <article class="carte-exo-haut" data-difficulte="avance" data-groupe="quadriceps" data-nom="Hack squat machine">
+                <span class="titre-exo-haut">Hack squat (machine)</span>
+                <img src="img/gif/machine/jambes/hack-squat.gif" alt="hack squat machine">
+                <div>
+                    <span class="badge-cible">Quadriceps</span>
+                    <span class="badge-diff diff-avance">Avancé</span>
+                </div>
+                <button type="button" class="btn-acceder-exo" onclick="location.href='machine/Jambes/HackSquat.html'">accéder a l'exercice</button>
+            </article>
+
+            <!-- ISCHIOS / FESSIERS / LOMBAIRES -->
+            <article class="carte-exo-haut" data-difficulte="facile" data-groupe="ischios" data-nom="Leg curl machine">
+                <span class="titre-exo-haut">Leg curl (machine)</span>
+                <img src="img/gif/machine/jambes/leg-curl.gif" alt="leg curl machine">
+                <div>
+                    <span class="badge-cible">Ischios</span>
+                    <span class="badge-diff diff-facile">Facile</span>
+                </div>
+                <button type="button" class="btn-acceder-exo" onclick="location.href='machine/Jambes/LegCurl.html'">accéder a l'exercice</button>
+            </article>
+
+            <article class="carte-exo-haut" data-difficulte="intermediaire" data-groupe="fessiers" data-nom="Glute drive machine">
+                <span class="titre-exo-haut">Glute drive (machine)</span>
+                <img src="img/gif/machine/jambes/glute-drive.gif" alt="glute drive machine">
+                <div>
+                    <span class="badge-cible">Fessiers</span>
+                    <span class="badge-diff diff-inter">Intermédiaire</span>
+                </div>
+                <button type="button" class="btn-acceder-exo" onclick="location.href='machine/Jambes/GluteDrive.html'">accéder a l'exercice</button>
+            </article>
+
+            <article class="carte-exo-haut" data-difficulte="facile" data-groupe="lombaires" data-nom="Back extension machine">
+                <span class="titre-exo-haut">Extension lombaire (machine)</span>
+                <img src="img/gif/machine/dos/back-extension.gif" alt="extension lombaire machine">
+                <div>
+                    <span class="badge-cible">Lombaires</span>
+                    <span class="badge-diff diff-facile">Facile</span>
+                </div>
+                <button type="button" class="btn-acceder-exo" onclick="location.href='machine/Lombaires/BackExtensionMachine.html'">accéder a l'exercice</button>
+            </article>
+
+            <!-- MOLLETS -->
+            <article class="carte-exo-haut" data-difficulte="facile" data-groupe="mollets" data-nom="Calf raise machine">
+                <span class="titre-exo-haut">Mollets (machine debout)</span>
+                <img src="img/gif/machine/mollets/calf-raise-standing.gif" alt="mollets machine debout">
+                <div>
+                    <span class="badge-cible">Mollets</span>
+                    <span class="badge-diff diff-facile">Facile</span>
+                </div>
+                <button type="button" class="btn-acceder-exo" onclick="location.href='machine/Mollets/CalfRaiseDebout.html'">accéder a l'exercice</button>
+            </article>
+
+            <!-- ABDOMINAUX -->
+            <article class="carte-exo-haut" data-difficulte="facile" data-groupe="abdominaux" data-nom="Ab crunch machine">
+                <span class="titre-exo-haut">Crunch (machine)</span>
+                <img src="img/gif/machine/abdos/ab-crunch.gif" alt="ab crunch machine">
+                <div>
+                    <span class="badge-cible">Abdominaux</span>
+                    <span class="badge-diff diff-facile">Facile</span>
+                </div>
+                <button type="button" class="btn-acceder-exo" onclick="location.href='machine/Abdominaux/CrunchMachine.html'">accéder a l'exercice</button>
+            </article>
+
+            <article class="carte-exo-haut" data-difficulte="intermediaire" data-groupe="abdominaux" data-nom="Cable woodchop">
+                <span class="titre-exo-haut">Woodchop (poulie)</span>
+                <img src="img/gif/machine/abdos/woodchop.gif" alt="woodchop poulie">
+                <div>
+                    <span class="badge-cible">Abdominaux</span>
+                    <span class="badge-diff diff-inter">Intermédiaire</span>
+                </div>
+                <button type="button" class="btn-acceder-exo" onclick="location.href='machine/Abdominaux/WoodchopPoulie.html'">accéder a l'exercice</button>
+            </article>
+
+            <!-- TRAPEZES -->
+            <article class="carte-exo-haut" data-difficulte="facile" data-groupe="trapezes" data-nom="Shrug machine">
+                <span class="titre-exo-haut">Shrugs (machine)</span>
+                <img src="img/gif/machine/trapezes/shrug-machine.gif" alt="shrug machine">
+                <div>
+                    <span class="badge-cible">Trapèzes</span>
+                    <span class="badge-diff diff-facile">Facile</span>
+                </div>
+                <button type="button" class="btn-acceder-exo" onclick="location.href='machine/Trapezes/ShrugsMachine.html'">accéder a l'exercice</button>
+            </article>
+
+            <!-- AVANT-BRAS -->
+            <article class="carte-exo-haut" data-difficulte="intermediaire" data-groupe="avant-bras" data-nom="Grip machine hold">
+                <span class="titre-exo-haut">Grip hold (machine)</span>
+                <img src="img/gif/machine/avant-bras/grip-hold.gif" alt="grip hold machine">
+                <div>
+                    <span class="badge-cible">Avant-bras</span>
+                    <span class="badge-diff diff-inter">Intermédiaire</span>
+                </div>
+                <button type="button" class="btn-acceder-exo" onclick="location.href='machine/AvantBras/GripHoldMachine.html'">accéder a l'exercice</button>
+            </article>
+
+            <!-- ABDUCTEURS / ADDUCTEURS -->
+            <article class="carte-exo-haut" data-difficulte="facile" data-groupe="fessiers" data-nom="Hip abductor machine">
+                <span class="titre-exo-haut">Abducteurs (machine)</span>
+                <img src="img/gif/machine/jambes/hip-abductor.gif" alt="hip abductor machine">
+                <div>
+                    <span class="badge-cible">Fessiers</span>
+                    <span class="badge-diff diff-facile">Facile</span>
+                </div>
+                <button type="button" class="btn-acceder-exo" onclick="location.href='machine/Jambes/HipAbductor.html'">accéder a l'exercice</button>
+            </article>
+
+            <article class="carte-exo-haut" data-difficulte="facile" data-groupe="fessiers" data-nom="Hip adductor machine">
+                <span class="titre-exo-haut">Adducteurs (machine)</span>
+                <img src="img/gif/machine/jambes/hip-adductor.gif" alt="hip adductor machine">
+                <div>
+                    <span class="badge-cible">Fessiers</span>
+                    <span class="badge-diff diff-facile">Facile</span>
+                </div>
+                <button type="button" class="btn-acceder-exo" onclick="location.href='machine/Jambes/HipAdductor.html'">accéder a l'exercice</button>
+            </article>
+
+        </div>
+    </section>
+
+    <footer>
+        <div class="footer-content">
+            <img src="img/logo_white.png" alt="BodyAtlas logo" class="footer-logo">
+        </div>
+        <p>&copy; 2025 BodyAtlas. Tout droit réservés.</p>
+    </footer>
+</body>
+</html>

@@ -1,0 +1,541 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+    <meta charset="UTF-8" />
+    <title>BodyAtlas – Développé incliné barre</title>
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <link rel="stylesheet" href="../../style.css" />
+    <script src="../../script.js" defer></script>
+    <link rel="icon" type="image/png" href="../images/favicon.png" />
+</head>
+<body>
+    <!-- HEADER -->
+    <header>
+        <div class="header-inner">
+            <a href="index.html" class="logo">
+                <div class="logo-mark"><span>BA</span></div>
+                <div class="logo-text">BodyAtlas</div>
+            </a>
+            <nav id="main-nav">
+                <ul>
+                    <li><a href="../../index.html">Accueil</a></li>
+                    <li><a href="../../musculation.html" class="active">Musculation</a></li>
+                    <li><a href="../../running.html">Running</a></li>
+                    <li><a href="../../programmes.html">Programmes</a></li>
+                </ul>
+            </nav>
+            <button class="menu-toggle" id="menu-toggle" aria-label="Ouvrir le menu">
+                <span class="menu-bar"></span><span class="menu-bar"></span><span class="menu-bar"></span>
+            </button>
+            <div class="header-cta">
+                <button class="btn-small">Se connecter</button>
+                <button class="btn-small">Créer un compte</button>
+            </div>
+        </div>
+    </header>
+
+    <main>
+        <div class="shell">
+            <!-- Fil d’Ariane -->
+            <a href="../../PectorauxDetails.html" class="back-link">
+                <span>←</span> Retour aux exercices des pectoraux
+            </a>
+
+            <!-- Titre + intro -->
+            <h1>Développé incliné à la barre</h1>
+            <p class="lead">
+        Variante du développé couché qui met l’accent sur la partie haute des pectoraux
+        et l’avant des épaules. Le développé incliné à la barre est idéal pour donner du
+        volume au haut de la poitrine, à condition de maîtriser l’angle du banc, la trajectoire
+        de la barre et la stabilité de la ceinture scapulaire.
+            </p>
+
+            <!-- Tags -->
+            <div class="hero-tags" style="margin-bottom:18px;">
+                <span class="chip">Pectoraux (portion haute)</span>
+                <span class="chip">Niveau : Intermédiaire</span>
+                <span class="chip">Barre libre</span>
+                <span class="chip">Objectif : Masse &amp; forme</span>
+            </div>
+
+            <!-- Layout -->
+            <section class="exercise-layout">
+                <!-- MEDIA -->
+                <article class="card">
+                    <div class="card-image-details2">
+                        <img src="/img/gif/pecs/DC-incline-barre.gif"
+                                 alt="Animation anatomique du développé incliné barre"
+                                 style="object-position:center 25%;" />
+                        <span class="card-tag">Pectoraux haut</span>
+                    </div>
+                    <div class="card-body">
+                        <h2 class="card-title">Présentation visuelle</h2>
+                        <p class="card-meta">
+              Visualise le mouvement complet : descente contrôlée vers le haut des pectoraux,
+              trajectoire légèrement oblique, poussée dans l’axe des épaules tout en gardant
+              les omoplates serrées.
+                        </p>
+
+                        <div class="video-wrapper">
+                            <!-- Desktop -->
+                            <div class="video-desktop">
+                                <video
+                                    muted playsinline preload="metadata" loop controls
+                                    disablePictureInPicture
+                                    controlslist="nodownload noremoteplayback noplaybackrate noaudio"
+                                    onclick="this.paused?this.play():this.pause();">
+                                    <source src="../../video/DeveloppeInclineBarre.mp4" type="video/mp4">
+                                    <track kind="subtitles" src="../../subs/DeveloppeInclineBarre.fr.vtt" srclang="fr" label="Français" default>
+                                    <track kind="subtitles" src="../../subs/DeveloppeInclineBarre.en.vtt" srclang="en" label="English">
+                                    Votre navigateur ne supporte pas la vidéo HTML5.
+                                </video>
+                            </div>
+                            <!-- Mobile -->
+                            <div class="video-mobile">
+                                <video
+                                    muted playsinline preload="metadata" loop controls
+                                    disablePictureInPicture
+                                    controlslist="nodownload noremoteplayback noplaybackrate noaudio"
+                                    onclick="this.paused?this.play():this.pause();">
+                                    <source src="../../video/DeveloppeInclineBarre.mp4" type="video/mp4">
+                                    <track kind="subtitles" src="../../subs/DeveloppeInclineBarre.fr.vtt" srclang="fr" label="Français" default>
+                                    <track kind="subtitles" src="../../subs/DeveloppeInclineBarre.en.vtt" srclang="en" label="English">
+                                    Votre navigateur ne supporte pas la vidéo HTML5.
+                                </video>
+                            </div>
+                            <p class="video-caption">
+                                Vidéo explicative : version PC & mobile.
+                            </p>
+                        </div>
+                    </div>
+                </article>
+
+                <!-- FICHE RAPIDE -->
+                <article class="card">
+                    <div class="card-body">
+                        <h2 class="card-title">Fiche rapide</h2>
+                        <ul class="bullets-list" style="margin-bottom:14px;">
+                            <li><strong>Type :</strong> Poussée inclinée / poly-articulaire.</li>
+                            <li><strong>Muscles principaux :</strong> pectoraux supérieurs.</li>
+                            <li><strong>Synergistes :</strong> deltoïdes antérieurs, triceps.</li>
+                            <li><strong>Matériel :</strong> banc incliné + barre + rack.</li>
+                            <li><strong>Objectifs :</strong> épaisseur haut de poitrine, masse, esthétique clavicule.</li>
+                        </ul>
+
+                        <h3>Placement &amp; exécution</h3>
+                        <ul class="steps-list">
+                            <li>
+                                <span class="step-label">1 · Setup</span>
+                                <br>
+                                Régle le banc entre <strong>30 et 45°</strong> d’inclinaison. Allonge-toi, pieds bien ancrés dans le sol,
+                                légère cambrure naturelle, omoplates serrées sur le dossier.
+                            </li>
+                            <li>
+                                <span class="step-label">2 · Prise</span>
+                                <br>
+                                Saisis la barre un peu plus large que les épaules, poignets dans l’axe des avant-bras.
+                                La barre doit se trouver au-dessus du haut de la poitrine lorsque tu la décroches.
+                            </li>
+                            <li>
+                                <span class="step-label">3 · Descente</span>
+                                <br>
+                                Inspire, casse les coudes en suivant une trajectoire oblique vers le <strong>haut des pectoraux</strong>.
+                                Descends de façon contrôlée jusqu’à effleurer la partie supérieure de la poitrine, sans rebondir.
+                            </li>
+                            <li>
+                                <span class="step-label">4 · Poussée</span>
+                                <br>
+                                Expire en poussant la barre dans l’axe des épaules, en gardant les omoplates collées au banc
+                                et les fesses en contact avec celui-ci.
+                            </li>
+                            <li>
+                                <span class="step-label">5 · Fin</span>
+                                <br>
+                                Reviens à la position de départ, bras presque tendus, sans verrouiller violemment les coudes.
+                                Garde le contrôle avant de repartir sur la répétition suivante.
+                            </li>
+                        </ul>
+                    </div>
+                </article>
+            </section>
+
+            <!-- ASTUCES / ERREURS -->
+            <section>
+                <h2 class="section-title">Astuces &amp; erreurs fréquentes</h2>
+                <p class="section-caption">
+                Utilise cette section comme check-list pour que ton développé incliné cible vraiment le haut des pectoraux,
+                sans surcharger les épaules.
+                </p>
+
+                <div class="info-grid">
+                <!-- Astuces -->
+                <div class="info-card">
+                    <h3>Astuces BodyAtlas</h3>
+                    <p>
+                    • Choisis un angle modéré (30–35°) si tu as des épaules sensibles : plus l’angle est élevé,
+                    plus les deltoïdes antérieurs travaillent.<br /><br />
+                    • Pense à “tirer” la barre vers toi pendant la descente pour garder les omoplates serrées
+                    et la barre stable.<br /><br />
+                    • Garde un tempo contrôlé (2–3 s à la descente) pour sentir le haut des pecs plutôt que simplement pousser lourd.
+                    </p>
+                </div>
+
+                <!-- Erreurs -->
+                <div class="info-card">
+                    <h3>Erreurs à éviter</h3>
+                    <p>
+                    • Banc trop incliné (au-delà de 45–50°) qui transforme l’exercice en quasi développé épaules.<br /><br />
+                    • Laisser la barre partir trop vers l’avant (au-dessus du visage) : perte de force et stress sur l’épaule.<br /><br />
+                    • Cambrure excessive ou fesses qui décollent du banc : tu reviens vers un développé couché classique
+                    et tu augmentes le risque pour le bas du dos.
+                    </p>
+                </div>
+            </section>
+
+            <!-- SÉCURITÉ -->
+            <section style="margin-top: 30px;">
+                <h2 class="section-title">Sécurité & contre-indications</h2>
+                <p class="section-caption">
+                Le développé incliné stimule fortement le haut des pectoraux, mais il peut charger l’avant de l’épaule
+                si la technique ou l’angle ne sont pas adaptés.
+                </p>
+
+                <div class="info-grid">
+
+                <!-- Point 1 -->
+                <div class="info-card">
+                    <h3>⚠️ Épaules sensibles</h3>
+                    <p>
+                    Si tu ressens une gêne à l’avant de l’épaule :  
+                    • réduis l’angle du banc,  
+                    • rapproche légèrement les coudes du buste,  
+                    • privilégie les haltères pour plus de liberté articulaire.  
+                    </p>
+                </div>
+
+                <!-- Point 2 -->
+                <div class="info-card">
+                    <h3>🛑 Charges lourdes sans sécurité</h3>
+                    <p>
+                    Avec la barre en position inclinée, il est difficile de se dégager en cas d’échec.  
+                    Utilise un <strong>spotter</strong> ou des <strong>safety bars</strong>, ou laisse 1–2 reps en réserve (RPE 8 max).
+                    </p>
+                </div>
+
+                <!-- Point 3 -->
+                <div class="info-card">
+                    <h3>🚫 Barre trop haute</h3>
+                    <p>
+                    Descendre la barre vers le cou ou la gorge augmente fortement le stress sur l’articulation de l’épaule.  
+                    Vise plutôt le <strong>haut des pectoraux</strong>, pas la base du cou.
+                    </p>
+                </div>
+
+                <!-- Point 4 -->
+                <div class="info-card">
+                    <h3>⚡ Instabilité des pieds</h3>
+                    <p>
+                    Pieds mal ancrés = perte de force et de stabilité.  
+                    Enracine bien tes pieds dans le sol pour garder une chaîne solide, même sur banc incliné.
+                    </p>
+                </div>
+
+                </div>
+            </section>
+
+            <!-- INDICATEURS -->
+            <section style="margin-top: 32px;">
+                <h2 class="section-title">Indicateurs visuels</h2>
+                <p class="section-caption">
+                Un aperçu rapide de la difficulté, des muscles sollicités et du niveau de risque articulaire.
+                </p>
+
+                <div class="info-grid">
+
+                    <!-- Difficulté -->
+                    <div class="info-card">
+                        <h3>🎚️ Difficulté générale</h3>
+                        <p>
+                        <span class="pill">Intermédiaire</span><br><br>
+                        La trajectoire est un peu plus technique que sur le couché classique,
+                        surtout pour garder le haut des pectoraux sous tension.
+                        </p>
+                    </div>
+
+                    <!-- Sollicitations musculaires -->
+                    <div class="info-card">
+                        <h3>💪 Répartition musculaire</h3>
+                        <p>
+                        <strong>Pectoraux haut :</strong> 60%<br>
+                        <strong>Deltoïdes antérieurs :</strong> 25%<br>
+                        <strong>Triceps :</strong> 15%<br><br>
+                        Parfait pour compléter un développé couché et donner du relief à la poitrine.
+                        </p>
+                    </div>
+
+                    <!-- Risque articulations -->
+                    <div class="info-card">
+                        <h3>🛡️ Risque articulaire</h3>
+                        <p>
+                        <span class="pill">Épaules : Moyen à Élevé</span><br>
+                        <span class="pill">Poignets : Faible</span><br><br>
+                        Le risque augmente si :  
+                        • angle du banc trop élevé  
+                        • barre descend trop haut vers le cou  
+                        • manque de serrage d’omoplates
+                        </p>
+                    </div>
+
+                    <!-- Matériel nécessaire -->
+                    <div class="info-card">
+                        <h3>🏋️ Matériel requis</h3>
+                        <p>
+                        <span class="pill">Barre</span>
+                        <span class="pill">Rack</span>
+                        <span class="pill">Banc incliné</span><br><br>
+                        Optionnel mais conseillé :  
+                        • sécurité (safety bars)  
+                        • spotter partenaire
+                        </p>
+                    </div>
+                </div>
+            </section>
+
+            <!-- FAQ -->
+            <section style="margin-top:32px;">
+                <h2 class="section-title">FAQ – Développé incliné barre</h2>
+                <p class="section-caption">
+          Quelques questions fréquentes pour mieux intégrer le développé incliné dans ta routine.
+                </p>
+
+                <div class="faq-list">
+                    <article class="info-card faq-item">
+                        <button class="faq-question" type="button">
+                            <span>Quel angle choisir pour le banc&nbsp;?</span><span class="faq-toggle">+</span>
+                        </button>
+                        <div class="faq-answer">
+                            <p>Pour cibler le haut des pectoraux tout en préservant les épaules, un angle de <strong>30 à 35°</strong> est généralement idéal. Au-delà de 45°, l’exercice ressemble davantage
+                                à un développé épaules.</p>
+                        </div>
+                    </article>
+                    <article class="info-card faq-item">
+                        <button class="faq-question" type="button">
+                            <span>Dois-je descendre jusqu’à la poitrine ?</span><span class="faq-toggle">+</span>
+                        </button>
+                        <div class="faq-answer">
+                            <p>Effleurer le haut/milieu des pecs sans faire rebondir la barre. Si une douleur est présente, réduis l'amplitude.</p>
+                        </div>
+                    </article>
+                    <article class="info-card faq-item">
+                        <button class="faq-question" type="button">
+                            <span>Je sens surtout mes épaules, que faire&nbsp;?</span><span class="faq-toggle">+</span>
+                        </button>
+                        <div class="faq-answer">
+                             <p>
+                                Vérifie les points suivants :  
+                                • angle du banc pas trop élevé,  
+                                • barre qui descend vers le <strong>haut des pecs</strong> et pas vers le cou,  
+                                • omoplates bien serrées,  
+                                • coudes légèrement rapprochés du buste.  
+                                Tu peux aussi passer un temps sur les <strong>haltères</strong> pour mieux sentir la trajectoire.
+                            </p>
+                        </div>
+                    </article>
+                    <article class="info-card faq-item">
+                        <button class="faq-question" type="button">
+                            <span>Incliné avant ou après le couché ?</span><span class="faq-toggle">+</span>
+                        </button>
+                        <div class="faq-answer">
+                            <p>Si objectif portion haute prioritaire, place-le en premier. Sinon après couché lourd.</p>
+                        </div>
+                    </article>
+                </div>
+            </section>
+
+            <!-- VARIANTES -->
+            <section style="margin-top:32px;">
+                <h2 class="section-title">Variantes du développé incliné</h2>
+                <p class="section-caption">
+                    Adaptations selon matériel, stabilité et focus haut des pectoraux.
+                </p>
+
+                <div class="grid">
+                    <!-- Incliné haltères -->
+                    <article class="info-card-variantes">
+                        <div class="card-image-details">
+                            <img src="../../img/gif/pecs/DC-incline-halteres.gif"
+                                     alt="Développé incliné haltères"
+                                     style="object-position:center 40%;" />
+                            <span class="card-tag">Haltères</span>
+                        </div>
+                        <div class="card-body-variantes">
+                            <h3 class="card-title">Développé incliné haltères</h3>
+                            <p class="card-meta">Amplitude libre + meilleur étirement contrôlé.</p>
+                            <div class="card-footer">
+                                <div class="card-stats">
+                                    <span class="pill">Hypertrophie</span><span class="pill">Amplitude ++</span>
+                                </div>
+                                <a href="exercice-developpe-incline-halteres.html">
+                                    <button class="btn-cta"><span>Voir l’exercice</span><span class="icon">→</span></button>
+                                </a>
+                            </div>
+                        </div>
+                    </article>
+
+                    <!-- Smith incliné -->
+                    <article class="info-card-variantes">
+                        <div class="card-image-details">
+                            <img src="../../img/gif/pecs/DC-incline-smith.gif" alt="Développé incliné Smith" />
+                            <span class="card-tag">Smith</span>
+                        </div>
+                        <div class="card-body-variantes">
+                            <h3 class="card-title">Incliné guidé (Smith)</h3>
+                            <p class="card-meta">Trajectoire fixe pour surcharge sécurisée.</p>
+                            <div class="card-footer">
+                                <div class="card-stats">
+                                    <span class="pill">Sécurité</span><span class="pill">Focus tension</span>
+                                </div>
+                                <a href="exercice-developpe-incline-smith.html">
+                                    <button class="btn-cta"><span>Voir l’exercice</span><span class="icon">→</span></button>
+                                </a>
+                            </div>
+                        </div>
+                    </article>
+
+                    <!-- Prise neutre barre EZ (simulation) -->
+                        <article class="info-card-variantes">
+                            <div class="card-image-details">
+                                <img src="../../img/gif/pecs/DC-incline-prise-neutre.gif"
+                                         alt="Développé incliné prise neutre" style="object-position:center 35%;" />
+                                <span class="card-tag">Technique</span>
+                            </div>
+                            <div class="card-body-variantes">
+                                <h3 class="card-title">Incliné prise neutre (barre/EZ)</h3>
+                                <p class="card-meta">Diminue stress épaules, accent interne pectoraux.</p>
+                                <div class="card-footer">
+                                    <div class="card-stats">
+                                        <span class="pill">Épaules -</span><span class="pill">Contrôle</span>
+                                    </div>
+                                    <a href="exercice-developpe-incline-prise-neutre.html">
+                                        <button class="btn-cta"><span>Voir l’exercice</span><span class="icon">→</span></button>
+                                    </a>
+                                </div>
+                            </div>
+                        </article>
+
+                    <!-- Incliné élastiques -->
+                    <article class="info-card-variantes">
+                        <div class="card-image-details">
+                            <img src="../../img/gif/pecs/DC-incline-elastiques.gif"
+                                     alt="Développé incliné avec élastiques" style="object-position:center 25%;" />
+                            <span class="card-tag">Élastiques</span>
+                        </div>
+                        <div class="card-body-variantes">
+                            <h3 class="card-title">Incliné avec élastiques</h3>
+                            <p class="card-meta">Résistance croissante en fin de poussée.</p>
+                            <div class="card-footer">
+                                <div class="card-stats">
+                                    <span class="pill">Résistance variable</span><span class="pill">Lockout ++</span>
+                                </div>
+                                <a href="exercice-incline-elastiques.html">
+                                    <button class="btn-cta"><span>Voir l’exercice</span><span class="icon">→</span></button>
+                                </a>
+                            </div>
+                        </div>
+                    </article>
+
+                    <!-- Presse inclinée -->
+                    <article class="info-card-variantes">
+                        <div class="card-image-details">
+                            <img src="../../img/gif/pecs/Presse-Incline-Machine.gif"
+                                     alt="Presse inclinée pectoraux" style="object-position:center 15%;" />
+                            <span class="card-tag">Machine</span>
+                        </div>
+                        <div class="card-body-variantes">
+                            <h3 class="card-title">Presse inclinée machine</h3>
+                            <p class="card-meta">Stabilité maximale pour séries lourdes ou fin de séance.</p>
+                            <div class="card-footer">
+                                <div class="card-stats">
+                                    <span class="pill">Guidée</span><span class="pill">Surcharge</span>
+                                </div>
+                                <a href="exercice-presse-incline.html">
+                                    <button class="btn-cta"><span>Voir l’exercice</span><span class="icon">→</span></button>
+                                </a>
+                            </div>
+                        </div>
+                    </article>
+                </div>
+            </section>
+
+            <!-- CTA retour -->
+            <section style="margin-top:26px;">
+                <a href="../../PectorauxDetails.html" class="btn-cta-full">
+                    ← Retour à tous les exercices des pectoraux
+                </a>
+            </section>
+        </div>
+    </main>
+
+    <footer>
+        <div class="footer-inner">
+            <div>
+                <div class="footer-logo">BodyAtlas · Learn. Move. Evolve.</div>
+                <div class="footer-links" aria-label="Liens secondaires">
+                    <a href="#">Centre d’aide</a>
+                        <a href="#">Contact</a>
+                        <a href="#">Mentions légales</a>
+                        <a href="#">Confidentialité</a>
+                </div>
+            </div>
+            <div class="footer-meta">
+                <div>© <span id="year"></span> BodyAtlas. Tous droits réservés.</div>
+            </div>
+        </div>
+    </footer>
+
+    <script>
+        // année auto
+        document.getElementById('year').textContent = new Date().getFullYear();
+
+        // menu mobile
+        const toggle = document.getElementById('menu-toggle');
+        const nav = document.getElementById('main-nav');
+        if (toggle && nav) {
+            toggle.addEventListener('click', () => {
+                toggle.classList.toggle('is-open');
+                nav.classList.toggle('is-open');
+            });
+        }
+
+        // FAQ
+        const faqQuestions = document.querySelectorAll('.faq-question');
+        faqQuestions.forEach(btn => {
+            btn.addEventListener('click', () => {
+                const item = btn.closest('.faq-item');
+                faqQuestions.forEach(other => {
+                    const oItem = other.closest('.faq-item');
+                    if (oItem !== item) oItem.classList.remove('is-open');
+                });
+                item.classList.toggle('is-open');
+            });
+        });
+    </script>
+
+    <script>
+        // vidéo sous-titres
+        const vid = document.querySelector('.video-wrapper video');
+        if (vid) {
+            vid.muted = true;
+            vid.volume = 0;
+            vid.loop = true;
+            vid.addEventListener('loadedmetadata', () => {
+                for (const track of vid.textTracks) {
+                    if (track.language === 'fr' || track.label.toLowerCase().includes('fr')) {
+                        track.mode = 'showing';
+                    }
+                }
+            });
+        }
+    </script>
+</body>
+</html>

@@ -1,0 +1,372 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+  <meta charset="UTF-8" />
+  <title>BodyAtlas – Running</title>
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <link rel="stylesheet" href="style.css" />
+</head>
+<body>
+  <!-- HEADER -->
+  <header>
+    <div class="header-inner">
+      <a href="index.html" class="logo">
+        <div class="logo-mark"><span>BA</span></div>
+        <div class="logo-text">BodyAtlas</div>
+      </a>
+
+      <nav id="main-nav">
+        <ul>
+          <li><a href="index.html">Accueil</a></li>
+          <li><a href="musculation.html">Musculation</a></li>
+          <li><a href="running.html" class="active">Running</a></li>
+          <li><a href="programmes.html">Programmes</a></li>
+        </ul>
+      </nav>
+
+      <button class="menu-toggle" id="menu-toggle" aria-label="Ouvrir le menu">
+        <span class="menu-bar"></span>
+        <span class="menu-bar"></span>
+        <span class="menu-bar"></span>
+      </button>
+
+      <div class="header-cta">
+        <button class="btn-small">Se connecter</button>
+        <button class="btn-small">Créer un compte</button>
+      </div>
+    </div>
+  </header>
+
+  <main>
+    <div class="shell">
+      <!-- HERO RUNNING -->
+      <section class="hero">
+        <div>
+          <div class="hero-kicker">Section running</div>
+          <h1>
+            Structure tes <span class="hero-highlight">séances de course</span>  
+            sans exploser ta <span class="hero-highlight">récupération</span>.
+          </h1>
+          <p class="hero-sub">
+            BodyAtlas t’aide à organiser tes sorties (endurance, fractionné, tempo)
+            et à les combiner avec la musculation. Objectif : progresser sur 5–10 km et plus,
+            tout en limitant les blessures.
+          </p>
+
+          <div class="hero-tags">
+            <span class="chip">Plans 5 &amp; 10 km</span>
+            <span class="chip">Endurance &amp; fractionné</span>
+            <span class="chip">Compatible musculation</span>
+          </div>
+
+          <div style="display:flex;flex-wrap:wrap;gap:10px;margin-top:14px;">
+            <button class="btn-cta" onclick="document.getElementById('plans').scrollIntoView({behavior:'smooth'})">
+              <span>Créer mon plan running</span>
+              <span class="icon">→</span>
+            </button>
+            <button class="btn-cta btn-cta-secondary" onclick="document.getElementById('conseils').scrollIntoView({behavior:'smooth'})">
+              <span>Voir les conseils techniques</span>
+            </button>
+          </div>
+        </div>
+
+        <!-- petite carte récap -->
+        <!-- <article class="hero-card">
+          <div class="hero-card-label">Aperçu de ta semaine</div>
+
+          <div class="hero-card-main">
+            <div>
+              <h2>Semaine type – 10 km</h2>
+              <p class="hero-metric">
+                1 sortie endurance, 1 sortie fractionné, 1 sortie tempo.  
+                Répartition pensée pour garder de l’énergie pour la musculation.
+              </p>
+              <div class="hero-badge">
+                <span class="hero-badge-dot"></span>
+                Volume adapté à ton niveau
+              </div>
+            </div>
+
+            <div class="hero-illustration">
+              <span>RUN</span>
+            </div>
+          </div>
+
+          <div class="hero-card-footer">
+            <span>Objectif actuel : <strong>10 km fluide</strong> sans finir détruit.</span>
+            <div class="hero-progress">
+              <span></span>
+            </div>
+          </div>
+        </article> -->
+      </section>
+
+      <!-- TYPES DE SÉANCES -->
+      <section>
+        <h2 class="section-title">Les 4 piliers de tes séances de course</h2>
+        <p class="section-caption">
+          Chaque plan BodyAtlas utilise ces types de séances avec des intensités et durées adaptées.
+          Comprendre leur rôle t’aide à mieux accepter les jours “lents” et à tirer profit des jours “rapides”.
+        </p>
+
+        <div class="grid">
+          <!-- Endurance fondamentale -->
+          <article class="card">
+            <div class="card-image">
+              <img src="images/running/endurance-pexels.jpg" alt="Course en endurance fondamentale" />
+              <span class="card-tag">Endurance</span>
+            </div>
+            <div class="card-body">
+              <h3 class="card-title">Endurance fondamentale</h3>
+              <p class="card-meta">
+                Sortie à allure confortable, respiration fluide, tu peux parler en courant.
+                C’est la base pour progresser sans te cramer.
+              </p>
+              <div class="card-footer">
+                <div class="card-stats">
+                  <span class="pill">70–80% du volume</span>
+                  <span class="pill">RPE 4–6</span>
+                </div>
+              </div>
+            </div>
+          </article>
+
+          <!-- Fractionné -->
+          <article class="card">
+            <div class="card-image">
+              <img src="images/running/fractionne-pexels.jpg" alt="Séance de fractionné" />
+              <span class="card-tag">Fractionné</span>
+            </div>
+            <div class="card-body">
+              <h3 class="card-title">Fractionné</h3>
+              <p class="card-meta">
+                Alternance d’efforts rapides et de récupérations.  
+                Améliore ta VMA, ton cardio et ta capacité à tenir un rythme plus élevé.
+              </p>
+              <div class="card-footer">
+                <div class="card-stats">
+                  <span class="pill">Court ou long</span>
+                  <span class="pill">RPE 7–9</span>
+                </div>
+              </div>
+            </div>
+          </article>
+
+          <!-- Tempo / seuil -->
+          <article class="card">
+            <div class="card-image">
+              <img src="images/running/tempo-pexels.jpg" alt="Séance tempo ou seuil" />
+              <span class="card-tag">Tempo / seuil</span>
+            </div>
+            <div class="card-body">
+              <h3 class="card-title">Tempo / allure seuil</h3>
+              <p class="card-meta">
+                Allure soutenue mais contrôlée, juste en dessous de ta limite.
+                Idéale pour préparer un 5 ou 10 km en conditions réalistes.
+              </p>
+              <div class="card-footer">
+                <div class="card-stats">
+                  <span class="pill">RPE 7–8</span>
+                  <span class="pill">Bloc continu</span>
+                </div>
+              </div>
+            </div>
+          </article>
+
+          <!-- Récupération -->
+          <article class="card">
+            <div class="card-image">
+              <img src="images/running/recuperation-pexels.jpg" alt="Footing de récupération" />
+              <span class="card-tag">Récupération</span>
+            </div>
+            <div class="card-body">
+              <h3 class="card-title">Footing de récupération</h3>
+              <p class="card-meta">
+                Courir très lentement pour faire circuler le sang et récupérer activement.
+                Parfait après une grosse séance jambes ou fractionné.
+              </p>
+              <div class="card-footer">
+                <div class="card-stats">
+                  <span class="pill">Très facile</span>
+                  <span class="pill">RPE 3–4</span>
+                </div>
+              </div>
+            </div>
+          </article>
+        </div>
+      </section>
+
+      <!-- PLANS RUNNING -->
+      <section id="plans" style="margin-top: 32px;">
+        <h2 class="section-title">Plans de course guidés par objectif</h2>
+        <p class="section-caption">
+          Choisis ton niveau et ton objectif. Chaque plan indique le type de séance à faire, la durée,
+          et comment l’intégrer avec ta musculation pour éviter le surentraînement.
+        </p>
+
+        <div class="grid">
+          <!-- 5 km débutant -->
+          <article class="card">
+            <div class="card-body">
+              <h3 class="card-title">Plan 5 km – Débutant</h3>
+              <p class="card-meta">
+                Objectif : courir 5 km sans t’arrêter, en construisant une base cardio solide,
+                sans séance “trop dure” inutile.
+              </p>
+              <div class="card-footer">
+                <div class="card-stats">
+                  <span class="pill">8 semaines</span>
+                  <span class="pill">2–3 sorties / semaine</span>
+                </div>
+                <button class="btn-cta">
+                  <a href="plan-5km.html"></a><span>Voir le plan </span>
+                  <span class="icon">→</span>
+                </button>
+              </div>
+            </div>
+          </article>
+
+          <!-- 10 km -->
+          <article class="card">
+            <div class="card-body">
+              <h3 class="card-title">Plan 10 km – Progression</h3>
+              <p class="card-meta">
+                Pour passer du “je cours de temps en temps” à un 10 km structuré,
+                avec alternance endurance / fractionné / tempo.
+              </p>
+              <div class="card-footer">
+                <div class="card-stats">
+                  <span class="pill">8–10 semaines</span>
+                  <span class="pill">3 sorties / semaine</span>
+                </div>
+                <button class="btn-cta">
+                  <span>Voir le plan</span>
+                  <span class="icon">→</span>
+                </button>
+              </div>
+            </div>
+          </article>
+
+          <!-- Perte de poids / remise en forme -->
+          <article class="card">
+            <div class="card-body">
+              <h3 class="card-title">Running &amp; perte de poids</h3>
+              <p class="card-meta">
+                Combinaison de marche rapide, footing lent et petites accélérations.
+                Focus sur la régularité et le plaisir, pas sur le chrono.
+              </p>
+              <div class="card-footer">
+                <div class="card-stats">
+                  <span class="pill">3 séances / semaine</span>
+                  <span class="pill">Compatible muscu</span>
+                </div>
+                <button class="btn-cta">
+                  <span>Voir le plan</span>
+                  <span class="icon">→</span>
+                </button>
+              </div>
+            </div>
+          </article>
+
+          <!-- Trail / terrain vallonné -->
+          <article class="card">
+            <div class="card-body">
+              <h3 class="card-title">Plan trail court &amp; côtes</h3>
+              <p class="card-meta">
+                Séances en côte, renforcement des quadriceps et du gainage,
+                pour être à l’aise sur les parcours vallonnés.
+              </p>
+              <div class="card-footer">
+                <div class="card-stats">
+                  <span class="pill">10–12 semaines</span>
+                  <span class="pill">Relief &amp; nature</span>
+                </div>
+                <button class="btn-cta">
+                  <span>Voir le plan</span>
+                  <span class="icon">→</span>
+                </button>
+              </div>
+            </div>
+          </article>
+        </div>
+      </section>
+
+      <!-- CONSEILS TECHNIQUES -->
+      <section id="conseils" style="margin-top: 32px;">
+        <h2 class="section-title">Conseils techniques &amp; récupération</h2>
+        <p class="section-caption">
+          Quelques repères simples pour courir plus efficacement, limiter les douleurs
+          et garder de l’énergie pour tes séances de musculation.
+        </p>
+
+        <div class="info-grid">
+          <div class="info-card">
+            <h3>Technique de course</h3>
+            <p>
+              Cadence autour de 165–180 pas/min, foulée légèrement vers l’avant,
+              regard à l’horizon, buste relâché.  
+              Pas besoin de “tirer les genoux” exagérément : cherche la fluidité.
+            </p>
+          </div>
+
+          <div class="info-card">
+            <h3>Gestion de l’allure</h3>
+            <p>
+              Utilise l’échelle de RPE (effort perçu) :  
+              <strong>Endurance :</strong> 4–6 / 10  
+              <strong>Tempo :</strong> 7–8 / 10  
+              <strong>Fractionné :</strong> 8–9 / 10  
+              Tu dois finir la majorité de tes sorties en ayant encore un peu de marge.
+            </p>
+          </div>
+
+          <div class="info-card">
+            <h3>Récupération &amp; musculation</h3>
+            <p>
+              Évite de faire une séance jambes très lourde la veille d’un gros fractionné.
+              Place idéalement :  
+              • muscu jambes loin des séances intenses  
+              • haut du corps le jour des footings faciles.
+            </p>
+          </div>
+        </div>
+      </section>
+
+      <!-- CTA RETOUR MUSCU -->
+      <section style="margin-top: 32px;">
+        <a href="musculation.html" class="btn-cta-full">
+          ← Voir les exercices de musculation associés
+        </a>
+      </section>
+    </div>
+  </main>
+
+  <!-- FOOTER -->
+  <footer>
+    <div class="footer-inner">
+      <div class="footer-logo">
+        BodyAtlas – Learn · Move · Evolve.
+      </div>
+      <div class="footer-meta">
+        © <span id="year"></span> BodyAtlas. Tous droits réservés.
+      </div>
+    </div>
+  </footer>
+
+  <script>
+    // année auto
+    document.getElementById('year').textContent = new Date().getFullYear();
+
+    // menu mobile
+    const toggle = document.getElementById('menu-toggle');
+    const nav = document.getElementById('main-nav');
+
+    if (toggle && nav) {
+      toggle.addEventListener('click', () => {
+        toggle.classList.toggle('is-open');
+        nav.classList.toggle('is-open');
+      });
+    }
+  </script>
+</body>
+</html>

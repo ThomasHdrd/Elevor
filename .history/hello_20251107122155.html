@@ -1,0 +1,231 @@
+<!doctype html>
+<html lang="fr">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width,initial-scale=1.0" />
+  <title>DC Barre — DA fusion</title>
+
+  <!-- DA existante du site -->
+  <link rel="stylesheet" href="../../style.css">
+  <script src="../../script.js" defer></script>
+  <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.0/css/all.min.css">
+
+  <!-- Micro styles pour reproduire la grille/cartes de hello.html sans casser ta DA -->
+  <style>
+    .grid{display:grid;gap:16px}
+    .media{grid-template-columns:repeat(12,1fr);align-items:start}
+    .col-6{grid-column:span 6}.col-12{grid-column:span 12}
+    @media (max-width:820px){.col-6{grid-column:span 12}}
+    .card{background:var(--card, #111);border:1px solid var(--line, #262626);
+          border-radius:12px;padding:16px}
+    .meta{display:flex;flex-wrap:wrap;gap:8px;margin:12px 0}
+    .tag{padding:6px 10px;border:1px solid var(--line,#262626);border-radius:999px;
+         background:#12141a;color:#aeb1bb;font-size:.9rem}
+    .small{color:#aeb1bb;font-size:.9rem}
+    .two-col{display:grid;grid-template-columns:1fr 1fr;gap:16px}
+    @media (max-width:820px){.two-col{grid-template-columns:1fr}}
+    .kbd{font-family:ui-monospace,Menlo,Consolas,monospace;background:#111319;
+         border:1px solid #262626;padding:1px 6px;border-radius:6px}
+    /* Harmonise les blocs accordéon avec les "cards" */
+    .accordion-content .card{background:transparent;border:none;padding:0}
+    .gif-exercice, .media figure img, .media figure video{width:100%;height:auto;display:block;background:#0b0c10;border-radius:12px}
+    .media figure{margin:0}
+    .media figcaption{padding:10px 12px;color:#aeb1bb;font-size:.9rem;border-top:1px solid #262626;background:rgba(255,255,255,0.02)}
+    /* Container principal pour s’aligner avec ta section .exercices-presentation */
+    .fiche-technique-wrapper{max-width:980px;margin:0 auto;padding:0 16px}
+  </style>
+</head>
+
+<body>
+  <!-- NAV BAR (DA existante) -->
+  <div>
+    <nav>
+      <div class="navbar">
+        <img src="../../img/logo_white.png" alt="Logo">
+        <ul>
+          <li><a href="../../index.html"><span>Accueil</span></a></li>
+          <li><a href="../../musculation.html" class="active"><span>Musculation</span></a></li>
+          <li><a href="../../programme.html"><span>Programme</span></a></li>
+          <li><a href="../../favoris.html"><span>Favoris</span></a></li>
+        </ul>
+      </div>
+    </nav>
+    <hr class="header-separator">
+  </div>
+
+  <!-- En-tête de la fiche (DA de ta page + titre hello) -->
+  <div class="exercices-presentation fiche-technique-wrapper">
+    <h2>Développé couché à la barre — Fiche technique</h2>
+    <div class="pastille-milieu">🟥 MILIEU DU PECTORAL</div>
+    <p class="small">Exercice de poussée horizontal. Objectif : force et hypertrophie du haut du corps.</p>
+    <div class="meta">
+      <span class="tag">Niveau : Débutant → Avancé</span>
+      <span class="tag">Matériel : Barre + banc + disques</span>
+      <span class="tag">Catégorie : Poussée</span>
+      <span class="tag">Mouvements : Multi-articulaire</span>
+    </div>
+    <p class="small">Muscles principaux : pectoraux (grand pectoral), triceps, deltoïdes antérieurs. Synergistes : dentelé antérieur, trapèze moyen/inf., gainage.</p>
+  </div>
+
+  <div class="fiche-technique-wrapper">
+
+    <!-- ACCORDÉON 1 : Médias (photos/gif/vidéo) -->
+    <div class="accordion">
+      <div class="accordion-header" onclick="toggleAccordion(this)">
+        <h2>MÉDIAS</h2>
+        <i class="fa-solid fa-caret-down"></i>
+      </div>
+      <div class="accordion-content">
+        <section class="grid media" aria-label="Médias démonstratifs">
+          <figure class="col-6">
+            <img src="images/photo-bench-press.jpg" alt="Position de départ du développé couché à la barre sur banc plat" loading="lazy" />
+            <figcaption>Photo — Position de départ et prise.</figcaption>
+          </figure>
+          <figure class="col-6">
+            <img src="images/bench-press.gif" alt="GIF d'une exécution contrôlée du développé couché à la barre" loading="lazy" />
+            <figcaption>GIF — Mouvement complet (descente contrôlée, poussée explosive).</figcaption>
+          </figure>
+          <figure class="col-12">
+            <video controls preload="metadata" poster="images/photo-bench-press.jpg">
+              <source src="videos/bench-press.webm" type="video/webm" />
+              <source src="videos/bench-press.mp4" type="video/mp4" />
+              Votre navigateur ne supporte pas la vidéo HTML5. Téléchargez la vidéo
+              <a href="videos/bench-press.mp4">ici</a>.
+            </video>
+            <figcaption>Tutoriel vidéo — Angles, trajectoire en J, points de contact.</figcaption>
+          </figure>
+        </section>
+      </div>
+    </div>
+
+    <!-- ACCORDÉON 2 : Réglages & Exécution -->
+    <div class="accordion">
+      <div class="accordion-header" onclick="toggleAccordion(this)">
+        <h2>RÉGLAGES & EXÉCUTION</h2>
+        <i class="fa-solid fa-caret-down"></i>
+      </div>
+      <div class="accordion-content">
+        <section class="grid" style="margin-top:18px">
+          <div class="card">
+            <h3>Réglages</h3>
+            <ul>
+              <li>Hauteur supports : la barre au niveau des bras tendus (coudes très légèrement fléchis).</li>
+              <li>Largeur de prise : index sur l’anneau ou angle de coude ~75–90° en bas.</li>
+              <li>Pieds à plat et stables, cinq points de contact : tête, haut du dos, fessiers, pied gauche, pied droit.</li>
+              <li>Scapulas : rétraction + légère dépression pour stabiliser le haut du dos.</li>
+            </ul>
+          </div>
+
+          <div class="card">
+            <h3>Exécution (pas à pas)</h3>
+            <ol>
+              <li>Déverrouiller la barre en tendant les bras sans perdre la mise en tension dorsale.</li>
+              <li>Inspirer et verrouiller la cage. Descendre la barre vers le bas des pectoraux, coudes ~45–60° du buste.</li>
+              <li>Trajectoire : oblique légère vers le bas à la descente, contact doux sur le bas de la poitrine.</li>
+              <li>Marquer 0–1 s de contrôle sur la poitrine (sans rebond).</li>
+              <li>Expirer en poussant vers le haut et légèrement vers l’arrière (trajectoire en J) jusqu’à l’extension sans sur-verrouillage.</li>
+              <li>Replacer au rack épaules serrées.</li>
+            </ol>
+          </div>
+        </section>
+      </div>
+    </div>
+
+    <!-- ACCORDÉON 3 : Respiration & Points clés -->
+    <div class="accordion">
+      <div class="accordion-header" onclick="toggleAccordion(this)">
+        <h2>RESPIRATION & POINTS CLÉS</h2>
+        <i class="fa-solid fa-caret-down"></i>
+      </div>
+      <div class="accordion-content">
+        <div class="card two-col">
+          <div>
+            <h3>Respiration & gainage</h3>
+            <ul>
+              <li>Inspiration diaphragmatique avant la descente + Valsalva légère.</li>
+              <li>Expirer sur le tiers supérieur de la poussée ou en haut.</li>
+            </ul>
+          </div>
+          <div>
+            <h3>Points clés</h3>
+            <ul>
+              <li>Barre au-dessus des poignets, avant-bras verticaux en bas.</li>
+              <li>Épaules basses et serrées ; poitrine fière.</li>
+              <li>Pieds ancrés ; légère cambrure neutre.</li>
+            </ul>
+          </div>
+        </div>
+        <p class="small" style="margin-top:8px">
+          Astuce : pense à <span class="kbd">coudes sous la barre</span> et <span class="kbd">pousser le sol avec les pieds</span> pour stabiliser la trajectoire.
+        </p>
+      </div>
+    </div>
+
+    <!-- ACCORDÉON 4 : Erreurs & Sécurité -->
+    <div class="accordion">
+      <div class="accordion-header" onclick="toggleAccordion(this)">
+        <h2>ERREURS & SÉCURITÉ</h2>
+        <i class="fa-solid fa-caret-down"></i>
+      </div>
+      <div class="accordion-content">
+        <div class="card two-col">
+          <div>
+            <h3>Erreurs fréquentes</h3>
+            <ul>
+              <li>Rebondir la barre sur la poitrine.</li>
+              <li>Épaules qui se décollent du banc.</li>
+              <li>Poignets cassés ou coudes évasés à 90°.</li>
+              <li>Perte d’appuis des pieds.</li>
+            </ul>
+          </div>
+          <div>
+            <h3>Sécurité</h3>
+            <ul>
+              <li>Utiliser des sécurités (spotter ou barres de sécurité).</li>
+              <li>Clips sur les disques ; rester sous la capacité technique.</li>
+              <li>Échauffer : mobilité épaules/poignets + séries progressives.</li>
+            </ul>
+          </div>
+        </div>
+      </div>
+    </div>
+
+    <!-- ACCORDÉON 5 : Variations & Programmation -->
+    <div class="accordion">
+      <div class="accordion-header" onclick="toggleAccordion(this)">
+        <h2>VARIATIONS & PROGRAMMATION</h2>
+        <i class="fa-solid fa-caret-down"></i>
+      </div>
+      <div class="accordion-content">
+        <div class="card two-col">
+          <div>
+            <h3>Variations</h3>
+            <ul>
+              <li>Prise serrée (triceps), prise large (pectoraux).</li>
+              <li>Pause bench (2 s sur la poitrine).</li>
+              <li>Spoto press (pause à 1–2 cm au-dessus).</li>
+              <li>Barre guidée ou haltères selon objectifs.</li>
+            </ul>
+          </div>
+          <div>
+            <h3>Programmation (repères)</h3>
+            <ul>
+              <li>Force : 3–6 séries × 2–5 reps, RPE 7–9, repos 2–4 min.</li>
+              <li>Hypertrophie : 3–5 séries × 6–12 reps, RPE 6–8, repos 90–150 s.</li>
+              <li>Technique : 3–5 séries × 3–5 reps légères, tempo 3-1-1.</li>
+            </ul>
+          </div>
+        </div>
+      </div>
+    </div>
+
+  </div><!-- /.fiche-technique-wrapper -->
+
+  <footer>
+    <div class="footer-content">
+      <img src="../../img/logo_white.png" alt="BodyAtlas logo" class="footer-logo">
+    </div>
+    <p>&copy; 2025 BodyAtlas. Tous droits réservés.</p>
+  </footer>
+</body>
+</html>

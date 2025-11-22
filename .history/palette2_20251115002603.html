@@ -1,0 +1,772 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+  <meta charset="UTF-8" />
+  <title>BodyAtlas – Musculation</title>
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+
+  <style>
+    :root {
+      --primary: #F29800;
+      --accent: #F29800;
+      --neutral-dark: #0e0e0f;
+      --neutral-grey: #2e3238;
+      --neutral-light: #f4f4f4;
+      --white: #ffffff;
+      --radius-lg: 18px;
+      --radius-md: 12px;
+      --shadow-soft: 0 18px 45px rgba(0, 0, 0, 0.45);
+      --transition-fast: 0.18s ease-out;
+    }
+
+    * {
+      box-sizing: border-box;
+      margin: 0;
+      padding: 0;
+    }
+
+    body {
+      font-family: system-ui, -apple-system, BlinkMacSystemFont, "Segoe UI",
+        sans-serif;
+      background: radial-gradient(circle at top, #1b1b1f 0, #050508 70%);
+      color: var(--neutral-light);
+      min-height: 100vh;
+      display: flex;
+      justify-content: center;
+      padding: 32px 16px;
+    }
+
+    .app {
+      width: 100%;
+      max-width: 1100px;
+      background: linear-gradient(145deg, #141418, #0b0b0f 60%, #18181f 100%);
+      border-radius: 28px;
+      box-shadow: var(--shadow-soft);
+      padding: 24px 24px 28px;
+      position: relative;
+      overflow: hidden;
+    }
+
+    .app::before {
+      content: "";
+      position: absolute;
+      inset: -80px;
+      background:
+        radial-gradient(circle at 10% 0%, rgba(255, 74, 74, 0.18), transparent 55%),
+        radial-gradient(circle at 90% 100%, rgba(209, 43, 50, 0.24), transparent 60%);
+      opacity: 0.8;
+      pointer-events: none;
+      z-index: -1;
+    }
+
+    header {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 16px;
+      margin-bottom: 24px;
+    }
+
+    .logo {
+      display: flex;
+      align-items: center;
+      gap: 10px;
+    }
+
+    .logo-mark {
+      width: 34px;
+      height: 34px;
+      border-radius: 999px;
+      background: conic-gradient(
+        from 210deg,
+        var(--accent),
+        var(--primary),
+        #7a161a,
+        var(--accent)
+      );
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      box-shadow: 0 0 0 1px rgba(255, 255, 255, 0.05),
+        0 12px 30px rgba(0, 0, 0, 0.8);
+      position: relative;
+      overflow: hidden;
+    }
+
+    .logo-mark::after {
+      content: "";
+      position: absolute;
+      width: 60%;
+      height: 60%;
+      border-radius: 999px;
+      border: 2px solid rgba(0, 0, 0, 0.65);
+      box-shadow: 0 0 0 1px rgba(255, 255, 255, 0.12) inset;
+    }
+
+    .logo-text-main {
+      font-weight: 700;
+      letter-spacing: 0.14em;
+      font-size: 0.85rem;
+      text-transform: uppercase;
+    }
+
+    .logo-text-sub {
+      font-size: 0.72rem;
+      color: rgba(255, 255, 255, 0.68);
+      text-transform: uppercase;
+      letter-spacing: 0.16em;
+    }
+
+    .header-right {
+      display: flex;
+      align-items: center;
+      gap: 10px;
+    }
+
+    .small-pill {
+      font-size: 0.72rem;
+      text-transform: uppercase;
+      letter-spacing: 0.14em;
+      padding: 6px 10px;
+      border-radius: 999px;
+      border: 1px solid rgba(255, 255, 255, 0.14);
+      color: rgba(255, 255, 255, 0.7);
+      background: rgba(15, 15, 17, 0.76);
+      backdrop-filter: blur(14px);
+      display: inline-flex;
+      align-items: center;
+      gap: 6px;
+    }
+
+    .live-dot {
+      width: 7px;
+      height: 7px;
+      border-radius: 999px;
+      background: var(--accent);
+      box-shadow: 0 0 0 5px rgba(255, 74, 74, 0.3);
+    }
+
+    .cta-main {
+      border-radius: 999px;
+      border: none;
+      padding: 8px 18px;
+      font-size: 0.85rem;
+      letter-spacing: 0.12em;
+      text-transform: uppercase;
+      font-weight: 600;
+      cursor: pointer;
+      background: linear-gradient(135deg, var(--primary), var(--accent));
+      color: var(--white);
+      display: inline-flex;
+      align-items: center;
+      gap: 8px;
+      box-shadow: 0 10px 26px rgba(0, 0, 0, 0.7);
+      transition: transform var(--transition-fast),
+        box-shadow var(--transition-fast),
+        filter var(--transition-fast);
+    }
+
+    .cta-main span.icon {
+      font-size: 1rem;
+      transform: translateY(1px);
+    }
+
+    .cta-main:hover {
+      transform: translateY(-1px);
+      filter: brightness(1.1);
+      box-shadow: 0 16px 40px rgba(0, 0, 0, 0.85);
+    }
+
+    .cta-main:active {
+      transform: translateY(1px) scale(0.98);
+      box-shadow: 0 4px 16px rgba(0, 0, 0, 0.7);
+    }
+
+    main {
+      display: grid;
+      grid-template-columns: minmax(0, 1.4fr) minmax(0, 1fr);
+      gap: 20px;
+    }
+
+    @media (max-width: 900px) {
+      main {
+        grid-template-columns: 1fr;
+      }
+
+      .app {
+        padding: 20px 18px 24px;
+      }
+    }
+
+    .hero {
+      background: radial-gradient(circle at top left, #ffae19 0, #15151b 55%);
+      border-radius: var(--radius-lg);
+      padding: 18px 18px 16px;
+      border: 1px solid rgba(255, 255, 255, 0.06);
+      position: relative;
+      overflow: hidden;
+    }
+
+    .hero-badge {
+      display: inline-flex;
+      align-items: center;
+      gap: 8px;
+      font-size: 0.7rem;
+      text-transform: uppercase;
+      letter-spacing: 0.18em;
+      padding: 6px 11px;
+      border-radius: 999px;
+      background: rgba(14, 14, 15, 0.85);
+      border: 1px solid rgba(255, 74, 74, 0.5);
+      margin-bottom: 10px;
+      backdrop-filter: blur(16px);
+    }
+
+    .hero-badge strong {
+      color: var(--accent);
+    }
+
+    .hero-title {
+      font-size: 1.8rem;
+      margin-bottom: 6px;
+      line-height: 1.15;
+    }
+
+    .hero-title span {
+      color: var(--accent);
+    }
+
+    .hero-sub {
+      font-size: 0.9rem;
+      color: rgba(255, 255, 255, 0.7);
+      margin-bottom: 14px;
+      max-width: 420px;
+    }
+
+    .hero-meta {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 10px;
+      margin-bottom: 12px;
+      font-size: 0.78rem;
+    }
+
+    .hero-chip {
+      padding: 6px 9px;
+      border-radius: 999px;
+      background: rgba(15, 15, 17, 0.75);
+      border: 1px solid rgba(255, 255, 255, 0.06);
+      display: inline-flex;
+      align-items: center;
+      gap: 7px;
+    }
+
+    .hero-chip .dot {
+      width: 6px;
+      height: 6px;
+      border-radius: 999px;
+      background: var(--accent);
+    }
+
+    .hero-bottom {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 10px;
+      margin-top: 6px;
+    }
+
+    .hero-stat {
+      display: flex;
+      flex-direction: column;
+      gap: 2px;
+      font-size: 0.75rem;
+      color: rgba(255, 255, 255, 0.7);
+    }
+
+    .hero-stat strong {
+      font-size: 1.05rem;
+      color: var(--neutral-light);
+    }
+
+    .glow-circle {
+      position: absolute;
+      right: -40px;
+      bottom: -40px;
+      width: 160px;
+      height: 160px;
+      border-radius: 999px;
+      background: radial-gradient(circle, rgba(255, 74, 74, 0.9), transparent 65%);
+      opacity: 0.15;
+      pointer-events: none;
+    }
+
+    .filters {
+      margin-top: 16px;
+      display: flex;
+      flex-wrap: wrap;
+      gap: 8px;
+      font-size: 0.75rem;
+    }
+
+    .filter-pill {
+      padding: 6px 11px;
+      border-radius: 999px;
+      border: 1px solid rgba(255, 255, 255, 0.16);
+      background: rgba(10, 10, 12, 0.8);
+      color: rgba(255, 255, 255, 0.76);
+      cursor: pointer;
+      text-transform: uppercase;
+      letter-spacing: 0.16em;
+      transition: background var(--transition-fast),
+        border-color var(--transition-fast),
+        color var(--transition-fast),
+        transform var(--transition-fast);
+    }
+
+    .filter-pill.active {
+      background: linear-gradient(135deg, var(--primary), var(--accent));
+      border-color: transparent;
+      color: var(--white);
+      transform: translateY(-1px);
+    }
+
+    .filter-pill:active {
+      transform: translateY(1px);
+    }
+
+    .workouts {
+      margin-top: 16px;
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 12px;
+    }
+
+    @media (max-width: 700px) {
+      .workouts {
+        grid-template-columns: 1fr;
+      }
+    }
+
+    .workout-card {
+      border-radius: var(--radius-md);
+      padding: 10px 11px 10px;
+      background: rgba(8, 8, 12, 0.85);
+      border: 1px solid rgba(255, 255, 255, 0.05);
+      cursor: pointer;
+      transition: transform var(--transition-fast),
+        box-shadow var(--transition-fast),
+        border-color var(--transition-fast),
+        background var(--transition-fast);
+      position: relative;
+      overflow: hidden;
+    }
+
+    .workout-card[data-difficulty="expert"] {
+      border-color: rgba(255, 74, 74, 0.35);
+    }
+
+    .workout-card:hover {
+      transform: translateY(-2px);
+      box-shadow: 0 18px 35px rgba(0, 0, 0, 0.7);
+      background: radial-gradient(circle at top, #2a0c10 0, #09090c 65%);
+    }
+
+    .workout-title {
+      font-size: 0.9rem;
+      margin-bottom: 2px;
+    }
+
+    .workout-meta {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      font-size: 0.74rem;
+      color: rgba(255, 255, 255, 0.7);
+      margin-bottom: 2px;
+    }
+
+    .badge-objectif {
+      padding: 3px 7px;
+      border-radius: 999px;
+      font-size: 0.7rem;
+      text-transform: uppercase;
+      letter-spacing: 0.12em;
+      background: rgba(209, 43, 50, 0.12);
+      color: #ffb3b6;
+    }
+
+    .difficulty {
+      font-size: 0.7rem;
+      text-transform: uppercase;
+      letter-spacing: 0.12em;
+      color: rgba(255, 255, 255, 0.65);
+    }
+
+    .workout-footer {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      font-size: 0.72rem;
+      color: rgba(255, 255, 255, 0.65);
+    }
+
+    .tag {
+      padding: 3px 7px;
+      border-radius: 999px;
+      border: 1px solid rgba(255, 255, 255, 0.1);
+      font-size: 0.68rem;
+    }
+
+    .hidden {
+      display: none !important;
+    }
+
+    .side-panel {
+      border-radius: var(--radius-lg);
+      background: linear-gradient(155deg, #111217, #191a20);
+      padding: 16px 16px 14px;
+      border: 1px solid rgba(255, 255, 255, 0.06);
+      display: flex;
+      flex-direction: column;
+      gap: 14px;
+    }
+
+    .side-title {
+      font-size: 0.95rem;
+      margin-bottom: 2px;
+    }
+
+    .range-block {
+      background: rgba(4, 4, 6, 0.9);
+      border-radius: var(--radius-md);
+      padding: 10px 11px 11px;
+      border: 1px solid rgba(255, 255, 255, 0.06);
+    }
+
+    .range-header {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      margin-bottom: 6px;
+      font-size: 0.8rem;
+    }
+
+    .range-value {
+      color: var(--accent);
+      font-weight: 600;
+      font-size: 0.82rem;
+    }
+
+    input[type="range"] {
+      width: 100%;
+      appearance: none;
+      height: 6px;
+      border-radius: 999px;
+      background: #2e2f38;
+      outline: none;
+      cursor: pointer;
+    }
+
+    input[type="range"]::-webkit-slider-thumb {
+      appearance: none;
+      width: 18px;
+      height: 18px;
+      border-radius: 999px;
+      background: radial-gradient(circle at 30% 30%, #ffecec, var(--accent));
+      box-shadow: 0 0 0 1px #520d10, 0 0 18px rgba(255, 74, 74, 0.6);
+      margin-top: -6px;
+    }
+
+    input[type="range"]::-moz-range-thumb {
+      width: 18px;
+      height: 18px;
+      border-radius: 999px;
+      background: radial-gradient(circle at 30% 30%, #ffecec, var(--accent));
+      box-shadow: 0 0 0 1px #520d10, 0 0 18px rgba(255, 74, 74, 0.6);
+    }
+
+    .mini-list {
+      display: flex;
+      flex-direction: column;
+      gap: 8px;
+      font-size: 0.78rem;
+    }
+
+    .mini-row {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      padding: 6px 0;
+      border-bottom: 1px dashed rgba(255, 255, 255, 0.08);
+    }
+
+    .mini-row:last-child {
+      border-bottom: none;
+    }
+
+    .mini-tag {
+      padding: 3px 7px;
+      border-radius: 999px;
+      border: 1px solid rgba(255, 255, 255, 0.1);
+      font-size: 0.68rem;
+      text-transform: uppercase;
+      letter-spacing: 0.14em;
+    }
+
+    .note {
+      font-size: 0.7rem;
+      color: rgba(255, 255, 255, 0.6);
+      line-height: 1.5;
+    }
+  </style>
+</head>
+<body>
+  <div class="app">
+    <header>
+      <div class="logo">
+        <div class="logo-mark"></div>
+        <div>
+          <div class="logo-text-main">BodyAtlas</div>
+          <div class="logo-text-sub">Section Musculation</div>
+        </div>
+      </div>
+
+      <div class="header-right">
+        <div class="small-pill">
+          <span class="live-dot"></span>
+          <span>Session du jour prête</span>
+        </div>
+        <button class="cta-main" id="ctaStart">
+          <span class="icon">▶</span>
+          <span>Démarrer la séance</span>
+        </button>
+      </div>
+    </header>
+
+    <main>
+      <!-- Colonne principale -->
+      <section class="hero">
+        <div class="hero-badge">
+          Programme · <strong>Force &amp; Performance</strong>
+        </div>
+
+        <h1 class="hero-title">
+          Session <span>Pectoraux &amp; Triceps</span>
+        </h1>
+
+        <p class="hero-sub">
+          Un entraînement axé sur la puissance, la tension continue et le contrôle
+          du tempo. Pensé pour les athlètes qui veulent progresser proprement.
+        </p>
+
+        <div class="hero-meta">
+          <div class="hero-chip">
+            <span class="dot"></span>
+            60–70 min · 4 blocs principaux
+          </div>
+          <div class="hero-chip">
+            <span class="dot"></span>
+            Matériel : barre, haltères, poulie
+          </div>
+        </div>
+
+        <div class="hero-bottom">
+          <div class="hero-stat">
+            <span>Volume estimé</span>
+            <strong id="volumeEstimate">16 séries</strong>
+          </div>
+          <div class="hero-stat">
+            <span>RPE cible</span>
+            <strong>7–8/10</strong>
+          </div>
+        </div>
+
+        <div class="filters" aria-label="Filtrer les séances">
+          <button class="filter-pill active" data-filter="all">
+            Tout
+          </button>
+          <button class="filter-pill" data-filter="force">
+            Force
+          </button>
+          <button class="filter-pill" data-filter="hypertrophie">
+            Hypertrophie
+          </button>
+          <button class="filter-pill" data-filter="perte">
+            Perte de graisse
+          </button>
+        </div>
+
+        <div class="workouts" id="workouts">
+          <!-- Cartes de séances -->
+          <article
+            class="workout-card"
+            data-category="force"
+            data-difficulty="intermediaire"
+          >
+            <div class="workout-meta">
+              <span class="badge-objectif">Force</span>
+              <span class="difficulty">Intermédiaire</span>
+            </div>
+            <h2 class="workout-title">Force Bench 5×5 + Déficit Push</h2>
+            <div class="workout-footer">
+              <span>5×5 développé couché · 3×8 pompes lestées</span>
+              <span class="tag">60–65 min</span>
+            </div>
+          </article>
+
+          <article
+            class="workout-card"
+            data-category="hypertrophie"
+            data-difficulty="avance"
+          >
+            <div class="workout-meta">
+              <span class="badge-objectif">Hypertrophie</span>
+              <span class="difficulty">Avancé</span>
+            </div>
+            <h2 class="workout-title">Chest Density – Tempo Control</h2>
+            <div class="workout-footer">
+              <span>4×8–10 barre · 4×12 écartés poulie</span>
+              <span class="tag">70 min</span>
+            </div>
+          </article>
+
+          <article
+            class="workout-card"
+            data-category="perte"
+            data-difficulty="debutant"
+          >
+            <div class="workout-meta">
+              <span class="badge-objectif">Perte de graisse</span>
+              <span class="difficulty">Débutant</span>
+            </div>
+            <h2 class="workout-title">Circuit Full Upper – Métabolique</h2>
+            <div class="workout-footer">
+              <span>3 circuits × 6 exos · repos court</span>
+              <span class="tag">45–50 min</span>
+            </div>
+          </article>
+
+          <article
+            class="workout-card"
+            data-category="force"
+            data-difficulty="expert"
+          >
+            <div class="workout-meta">
+              <span class="badge-objectif">Force</span>
+              <span class="difficulty">Expert</span>
+            </div>
+            <h2 class="workout-title">Heavy Bench + Board Press</h2>
+            <div class="workout-footer">
+              <span>Top single + 4×3 · accessoires ciblés</span>
+              <span class="tag">75–80 min</span>
+            </div>
+          </article>
+        </div>
+
+        <div class="glow-circle"></div>
+      </section>
+
+      <!-- Colonne latérale -->
+      <aside class="side-panel">
+        <div>
+          <h2 class="side-title">Réglage rapide de la séance</h2>
+          <p class="note">
+            Ajuste le volume pour adapter la difficulté. Les suggestions
+            BodyAtlas restent centrées sur une exécution propre et contrôlée.
+          </p>
+        </div>
+
+        <div class="range-block">
+          <div class="range-header">
+            <span>Séries totales</span>
+            <span class="range-value">
+              <span id="seriesCount">16</span> séries
+            </span>
+          </div>
+          <input
+            type="range"
+            id="seriesRange"
+            min="8"
+            max="24"
+            step="2"
+            value="16"
+          />
+        </div>
+
+        <div class="mini-list">
+          <div class="mini-row">
+            <span>Pectoraux – priorité</span>
+            <span class="mini-tag">Masse</span>
+          </div>
+          <div class="mini-row">
+            <span>Triceps – priorité</span>
+            <span class="mini-tag">Force</span>
+          </div>
+          <div class="mini-row">
+            <span>Fin de séance</span>
+            <span class="mini-tag">Burnout optionnel</span>
+          </div>
+        </div>
+
+        <p class="note">
+          Astuce : reste 1–2 reps avant l’échec sur la majorité de tes séries.
+          Tu dois finir essoufflé, mais pas détruit.
+        </p>
+      </aside>
+    </main>
+  </div>
+
+  <script>
+    // --- Filtres de séances ---
+    const filterButtons = document.querySelectorAll(".filter-pill");
+    const workoutCards = document.querySelectorAll(".workout-card");
+
+    filterButtons.forEach((btn) => {
+      btn.addEventListener("click", () => {
+        const filter = btn.getAttribute("data-filter");
+
+        filterButtons.forEach((b) => b.classList.remove("active"));
+        btn.classList.add("active");
+
+        workoutCards.forEach((card) => {
+          const category = card.getAttribute("data-category");
+
+          if (filter === "all" || category === filter) {
+            card.classList.remove("hidden");
+          } else {
+            card.classList.add("hidden");
+          }
+        });
+      });
+    });
+
+    // --- Slider de séries ---
+    const seriesRange = document.getElementById("seriesRange");
+    const seriesCount = document.getElementById("seriesCount");
+    const volumeEstimate = document.getElementById("volumeEstimate");
+
+    function updateSeries(value) {
+      seriesCount.textContent = value;
+      volumeEstimate.textContent = value + " séries";
+    }
+
+    seriesRange.addEventListener("input", (e) => {
+      updateSeries(e.target.value);
+    });
+
+    // Valeur initiale
+    updateSeries(seriesRange.value);
+
+    // --- CTA démarrer la séance ---
+    const ctaStart = document.getElementById("ctaStart");
+    ctaStart.addEventListener("click", () => {
+      alert(
+        "BodyAtlas – Session Musculation chargée.\n\n" +
+          "Étape suivante : sélectionne ta séance dans la grille, " +
+          "puis suis les consignes sur tempo, reps et séries."
+      );
+    });
+  </script>
+</body>
+</html>

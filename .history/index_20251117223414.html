@@ -1,0 +1,1070 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+  <meta charset="UTF-8" />
+  <title>BodyAtlas – Apprends chaque mouvement</title>
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+
+  <!-- Police -->
+  <link href="https://fonts.googleapis.com/css2?family=Outfit:wght@300;400;500;600;700&display=swap" rel="stylesheet" />
+
+  <style>
+    :root {
+      --bg-main: #050919;
+      --bg-card: #0c1224;
+      --bg-card-soft: #0b1020;
+      --accent: #18f6ff;
+      --accent-2: #4bffb5;
+      --text-main: #f7f9ff;
+      --text-muted: #9ea7c9;
+      --border-soft: #1b2440;
+      --danger: #ff507a;
+      --radius-lg: 18px;
+      --shadow-soft: 0 16px 40px rgba(0, 0, 0, 0.7);
+      --gradient-cta: linear-gradient(90deg, #18f6ff, #4bffb5);
+      --gradient-pill: radial-gradient(circle at 0% 0%, #18f6ff, #4bffb5);
+    }
+
+    * {
+      box-sizing: border-box;
+      margin: 0;
+      padding: 0;
+    }
+
+    body {
+      font-family: "Outfit", system-ui, -apple-system, BlinkMacSystemFont, sans-serif;
+      background: radial-gradient(circle at top, #111735 0, #050919 45%, #02030a 100%);
+      color: var(--text-main);
+      min-height: 100vh;
+    }
+
+    a {
+      text-decoration: none;
+      color: inherit;
+    }
+
+    img {
+      max-width: 100%;
+      display: block;
+    }
+
+    /* Layout de base */
+
+    .page {
+      min-height: 100vh;
+      display: flex;
+      flex-direction: column;
+    }
+
+    .container {
+      width: 100%;
+      max-width: 1200px;
+      margin: 0 auto;
+      padding: 0 1.5rem;
+    }
+
+    header {
+      position: sticky;
+      top: 0;
+      z-index: 20;
+      backdrop-filter: blur(20px);
+      background: linear-gradient(to bottom, rgba(5, 9, 25, 0.98), rgba(5, 9, 25, 0.85), transparent);
+      border-bottom: 1px solid rgba(60, 76, 122, 0.5);
+    }
+
+    .nav {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      padding: 1rem 0;
+      gap: 1rem;
+    }
+
+    .logo {
+      display: flex;
+      align-items: center;
+      gap: 0.6rem;
+    }
+
+    .logo-mark {
+      width: 32px;
+      height: 32px;
+      border-radius: 999px;
+      background: conic-gradient(from 140deg, #18f6ff, #4bffb5, #18f6ff);
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      box-shadow: 0 0 18px rgba(24, 246, 255, 0.5);
+      font-size: 0.9rem;
+      font-weight: 700;
+      color: #050919;
+    }
+
+    .logo-text-main {
+      font-weight: 700;
+      letter-spacing: 0.1em;
+      font-size: 0.95rem;
+      text-transform: uppercase;
+    }
+
+    .logo-text-sub {
+      font-size: 0.75rem;
+      text-transform: uppercase;
+      color: var(--text-muted);
+      letter-spacing: 0.15em;
+    }
+
+    .nav-links {
+      display: flex;
+      align-items: center;
+      gap: 1.5rem;
+      font-size: 0.9rem;
+    }
+
+    .nav-links a {
+      position: relative;
+      color: var(--text-muted);
+      font-weight: 500;
+    }
+
+    .nav-links a::after {
+      content: "";
+      position: absolute;
+      left: 0;
+      bottom: -4px;
+      width: 0;
+      height: 2px;
+      border-radius: 999px;
+      background: var(--gradient-cta);
+      transition: width 0.2s ease;
+    }
+
+    .nav-links a:hover::after,
+    .nav-links a.is-active::after {
+      width: 100%;
+    }
+
+    .nav-links a.is-active {
+      color: var(--text-main);
+    }
+
+    .nav-cta {
+      display: flex;
+      align-items: center;
+      gap: 0.75rem;
+    }
+
+    .nav-chip {
+      padding: 0.25rem 0.75rem;
+      border-radius: 999px;
+      background: rgba(10, 230, 255, 0.12);
+      border: 1px solid rgba(24, 246, 255, 0.4);
+      color: var(--accent);
+      font-size: 0.75rem;
+      font-weight: 500;
+    }
+
+    .btn-small {
+      padding: 0.45rem 1rem;
+      border-radius: 999px;
+      border: 1px solid rgba(152, 163, 211, 0.35);
+      background: rgba(9, 14, 37, 0.9);
+      color: var(--text-main);
+      font-size: 0.8rem;
+      font-weight: 500;
+      cursor: pointer;
+      display: inline-flex;
+      align-items: center;
+      gap: 0.4rem;
+      transition: background 0.2s ease, border-color 0.2s ease, transform 0.15s ease;
+    }
+
+    .btn-small span {
+      font-size: 0.9rem;
+    }
+
+    .btn-small:hover {
+      background: rgba(12, 20, 58, 0.98);
+      border-color: rgba(218, 230, 255, 0.7);
+      transform: translateY(-1px);
+    }
+
+    /* HERO */
+
+    .hero {
+      padding: 3.5rem 0 3rem;
+    }
+
+    .hero-grid {
+      display: grid;
+      grid-template-columns: minmax(0, 1.4fr) minmax(0, 1.1fr);
+      gap: 2.6rem;
+      align-items: center;
+    }
+
+    .hero-kicker {
+      display: inline-flex;
+      align-items: center;
+      gap: 0.35rem;
+      padding: 0.25rem 0.7rem;
+      border-radius: 999px;
+      background: rgba(9, 14, 37, 0.9);
+      border: 1px solid rgba(86, 114, 192, 0.7);
+      font-size: 0.75rem;
+      color: var(--text-muted);
+      text-transform: uppercase;
+      letter-spacing: 0.12em;
+      margin-bottom: 0.9rem;
+    }
+
+    .hero-kicker-dot {
+      width: 8px;
+      height: 8px;
+      border-radius: 999px;
+      background: var(--gradient-pill);
+      box-shadow: 0 0 10px rgba(24, 246, 255, 0.7);
+    }
+
+    .hero-title {
+      font-size: clamp(2.1rem, 3.2vw + 1rem, 3rem);
+      line-height: 1.1;
+      margin-bottom: 0.9rem;
+    }
+
+    .hero-title span {
+      background: var(--gradient-cta);
+      -webkit-background-clip: text;
+      color: transparent;
+    }
+
+    .hero-subtitle {
+      font-size: 0.98rem;
+      color: var(--text-muted);
+      max-width: 36rem;
+      line-height: 1.6;
+      margin-bottom: 1.5rem;
+    }
+
+    .hero-badges {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 0.6rem;
+      margin-bottom: 1.5rem;
+    }
+
+    .hero-badge {
+      font-size: 0.78rem;
+      padding: 0.35rem 0.7rem;
+      border-radius: 999px;
+      border: 1px solid rgba(80, 104, 182, 0.8);
+      background: rgba(10, 16, 42, 0.95);
+      color: var(--text-muted);
+      display: inline-flex;
+      align-items: center;
+      gap: 0.35rem;
+    }
+
+    .hero-badge-dot {
+      width: 6px;
+      height: 6px;
+      border-radius: 999px;
+      background: #4bffb5;
+    }
+
+    .hero-actions {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 0.75rem;
+      align-items: center;
+      margin-bottom: 1.3rem;
+    }
+
+    .btn-primary {
+      padding: 0.75rem 1.5rem;
+      border-radius: 999px;
+      border: none;
+      background: var(--gradient-cta);
+      color: #020308;
+      font-weight: 600;
+      font-size: 0.9rem;
+      display: inline-flex;
+      align-items: center;
+      gap: 0.4rem;
+      cursor: pointer;
+      box-shadow: 0 10px 30px rgba(24, 246, 255, 0.4);
+      transition: transform 0.12s ease, box-shadow 0.12s ease;
+    }
+
+    .btn-primary:hover {
+      transform: translateY(-1px);
+      box-shadow: 0 16px 40px rgba(24, 246, 255, 0.55);
+    }
+
+    .btn-ghost {
+      padding: 0.7rem 1.2rem;
+      border-radius: 999px;
+      border: 1px solid rgba(118, 138, 204, 0.8);
+      background: rgba(6, 10, 29, 0.9);
+      color: var(--text-main);
+      font-size: 0.88rem;
+      font-weight: 500;
+      display: inline-flex;
+      align-items: center;
+      gap: 0.4rem;
+      cursor: pointer;
+      transition: background 0.18s ease, border-color 0.18s ease, transform 0.12s ease;
+    }
+
+    .btn-ghost:hover {
+      background: rgba(12, 18, 46, 0.98);
+      border-color: rgba(199, 210, 255, 0.9);
+      transform: translateY(-1px);
+    }
+
+    .hero-footnote {
+      font-size: 0.78rem;
+      color: var(--text-muted);
+    }
+
+    .hero-footnote strong {
+      color: var(--accent);
+    }
+
+    /* HERO SIDE CARD */
+
+    .hero-panel {
+      background: radial-gradient(circle at 0 0, rgba(24, 246, 255, 0.25), transparent 55%), radial-gradient(circle at 100% 100%, rgba(75, 255, 181, 0.2), transparent 55%), #050814;
+      border-radius: 22px;
+      border: 1px solid rgba(60, 82, 150, 0.9);
+      box-shadow: var(--shadow-soft);
+      padding: 1.3rem 1.4rem 1.4rem;
+      position: relative;
+      overflow: hidden;
+    }
+
+    .hero-panel-header {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      margin-bottom: 1rem;
+    }
+
+    .hero-panel-title {
+      font-size: 0.9rem;
+      font-weight: 600;
+      letter-spacing: 0.08em;
+      text-transform: uppercase;
+      color: var(--text-muted);
+    }
+
+    .hero-panel-pill {
+      font-size: 0.72rem;
+      padding: 0.25rem 0.6rem;
+      border-radius: 999px;
+      background: rgba(5, 9, 25, 0.9);
+      border: 1px solid rgba(119, 156, 255, 0.8);
+      color: var(--accent);
+      display: inline-flex;
+      align-items: center;
+      gap: 0.35rem;
+    }
+
+    .hero-panel-pill-dot {
+      width: 7px;
+      height: 7px;
+      border-radius: 999px;
+      background: var(--gradient-pill);
+    }
+
+    .hero-panel-main {
+      background: rgba(6, 11, 33, 0.96);
+      border-radius: 18px;
+      border: 1px solid rgba(74, 103, 180, 0.9);
+      padding: 0.9rem;
+      margin-bottom: 0.9rem;
+      display: grid;
+      grid-template-columns: minmax(0, 1.2fr) minmax(0, 0.9fr);
+      gap: 0.75rem;
+      align-items: center;
+    }
+
+    .hero-panel-text-kicker {
+      font-size: 0.7rem;
+      text-transform: uppercase;
+      letter-spacing: 0.12em;
+      color: var(--text-muted);
+      margin-bottom: 0.35rem;
+    }
+
+    .hero-panel-text-title {
+      font-size: 1.05rem;
+      font-weight: 600;
+      margin-bottom: 0.3rem;
+    }
+
+    .hero-panel-text-body {
+      font-size: 0.78rem;
+      color: var(--text-muted);
+      line-height: 1.5;
+    }
+
+    .hero-panel-metric {
+      background: radial-gradient(circle at 0 0, rgba(24, 246, 255, 0.22), transparent 55%), #030615;
+      border-radius: 16px;
+      padding: 0.8rem 0.75rem;
+      display: flex;
+      flex-direction: column;
+      gap: 0.2rem;
+      border: 1px solid rgba(84, 122, 220, 0.7);
+    }
+
+    .hero-panel-metric-label {
+      font-size: 0.72rem;
+      color: var(--text-muted);
+    }
+
+    .hero-panel-metric-value {
+      font-size: 1.3rem;
+      font-weight: 700;
+    }
+
+    .hero-panel-metric-tag {
+      font-size: 0.7rem;
+      text-transform: uppercase;
+      letter-spacing: 0.12em;
+      color: #4bffb5;
+    }
+
+    .hero-panel-footer {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      gap: 0.75rem;
+      font-size: 0.75rem;
+      color: var(--text-muted);
+    }
+
+    .hero-panel-footer strong {
+      color: var(--accent);
+    }
+
+    .hero-panel-progress {
+      flex: 1;
+      height: 6px;
+      border-radius: 999px;
+      background: rgba(23, 32, 70, 0.9);
+      overflow: hidden;
+      position: relative;
+    }
+
+    .hero-panel-progress-inner {
+      position: absolute;
+      inset: 0;
+      background: var(--gradient-cta);
+      width: 58%;
+    }
+
+    /* SECTIONS */
+
+    section {
+      padding: 2.5rem 0;
+    }
+
+    .section-header {
+      display: flex;
+      justify-content: space-between;
+      align-items: baseline;
+      gap: 1rem;
+      margin-bottom: 1.5rem;
+    }
+
+    .section-title {
+      font-size: 1.2rem;
+      font-weight: 600;
+    }
+
+    .section-subtitle {
+      font-size: 0.88rem;
+      color: var(--text-muted);
+      max-width: 460px;
+    }
+
+    .section-pill {
+      font-size: 0.75rem;
+      padding: 0.35rem 0.75rem;
+      border-radius: 999px;
+      border: 1px solid rgba(71, 94, 175, 0.8);
+      color: var(--text-muted);
+      background: rgba(7, 11, 31, 0.94);
+    }
+
+    /* CARTES CATÉGORIES */
+
+    .grid {
+      display: grid;
+      gap: 1.25rem;
+    }
+
+    .grid-3 {
+      grid-template-columns: repeat(3, minmax(0, 1fr));
+    }
+
+    .grid-2 {
+      grid-template-columns: repeat(2, minmax(0, 1fr));
+    }
+
+    .category-card {
+      border-radius: var(--radius-lg);
+      background: radial-gradient(circle at 0 0, rgba(24, 246, 255, 0.18), transparent 55%), #050917;
+      border: 1px solid rgba(54, 76, 150, 0.9);
+      overflow: hidden;
+      display: flex;
+      flex-direction: column;
+      box-shadow: 0 12px 30px rgba(0, 0, 0, 0.8);
+      cursor: pointer;
+      transition: transform 0.16s ease, box-shadow 0.16s ease, border-color 0.16s ease;
+    }
+
+    .category-card:hover {
+      transform: translateY(-4px);
+      box-shadow: 0 22px 45px rgba(0, 0, 0, 0.95);
+      border-color: rgba(126, 202, 255, 0.95);
+    }
+
+    .category-card-media {
+      position: relative;
+      height: 160px;
+      overflow: hidden;
+      background: radial-gradient(circle at top, rgba(24, 246, 255, 0.16), transparent 60%);
+    }
+
+    .category-card-media img {
+      width: 100%;
+      height: 100%;
+      object-fit: cover;
+      transform: scale(1.08);
+      filter: contrast(1.15) saturation(1.05);
+      transition: transform 0.25s ease;
+    }
+
+    .category-card:hover .category-card-media img {
+      transform: scale(1.14);
+    }
+
+    .category-chip {
+      position: absolute;
+      left: 0.8rem;
+      top: 0.8rem;
+      padding: 0.28rem 0.75rem;
+      border-radius: 999px;
+      background: rgba(4, 8, 24, 0.85);
+      border: 1px solid rgba(166, 183, 245, 0.95);
+      font-size: 0.75rem;
+      text-transform: uppercase;
+      letter-spacing: 0.12em;
+      color: var(--text-muted);
+    }
+
+    .category-card-body {
+      padding: 0.9rem 1rem 1.05rem;
+      display: flex;
+      flex-direction: column;
+      gap: 0.55rem;
+    }
+
+    .category-title {
+      font-size: 1rem;
+      font-weight: 600;
+    }
+
+    .category-desc {
+      font-size: 0.85rem;
+      color: var(--text-muted);
+      line-height: 1.5;
+    }
+
+    .category-meta {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 0.35rem;
+      font-size: 0.76rem;
+      color: var(--text-muted);
+    }
+
+    .category-meta span {
+      padding: 0.15rem 0.55rem;
+      border-radius: 999px;
+      border: 1px solid rgba(84, 103, 178, 0.85);
+      background: rgba(7, 11, 29, 0.9);
+    }
+
+    .category-cta {
+      margin-top: 0.4rem;
+      font-size: 0.82rem;
+      color: var(--accent);
+      display: inline-flex;
+      align-items: center;
+      gap: 0.35rem;
+    }
+
+    .category-cta svg {
+      width: 14px;
+      height: 14px;
+    }
+
+    /* SECTION AVANTAGES */
+
+    .benefits {
+      display: grid;
+      gap: 1.2rem;
+      grid-template-columns: repeat(3, minmax(0, 1fr));
+    }
+
+    .benefit-card {
+      background: var(--bg-card-soft);
+      border-radius: var(--radius-lg);
+      border: 1px solid rgba(52, 73, 132, 0.9);
+      padding: 1rem 1rem 1.1rem;
+      font-size: 0.86rem;
+      color: var(--text-muted);
+      display: flex;
+      flex-direction: column;
+      gap: 0.4rem;
+    }
+
+    .benefit-icon {
+      width: 26px;
+      height: 26px;
+      border-radius: 999px;
+      background: rgba(24, 246, 255, 0.12);
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      margin-bottom: 0.3rem;
+      font-size: 0.9rem;
+    }
+
+    .benefit-title {
+      font-size: 0.95rem;
+      font-weight: 600;
+      color: var(--text-main);
+    }
+
+    /* SECTION CTA FINALE */
+
+    .cta-final {
+      margin-top: 0.5rem;
+    }
+
+    .cta-banner {
+      border-radius: 20px;
+      padding: 1.3rem 1.4rem;
+      background: radial-gradient(circle at 0 0, rgba(24, 246, 255, 0.26), transparent 55%), radial-gradient(circle at 100% 100%, rgba(75, 255, 181, 0.25), transparent 55%), #050918;
+      border: 1px solid rgba(101, 144, 239, 0.95);
+      display: flex;
+      flex-wrap: wrap;
+      gap: 1rem;
+      align-items: center;
+      justify-content: space-between;
+    }
+
+    .cta-banner-text {
+      max-width: 430px;
+    }
+
+    .cta-banner-title {
+      font-size: 1.05rem;
+      font-weight: 600;
+      margin-bottom: 0.25rem;
+    }
+
+    .cta-banner-sub {
+      font-size: 0.86rem;
+      color: var(--text-muted);
+    }
+
+    /* FOOTER */
+
+    footer {
+      margin-top: auto;
+      border-top: 1px solid rgba(49, 65, 121, 0.9);
+      padding: 1.2rem 0 1.6rem;
+      font-size: 0.78rem;
+      color: var(--text-muted);
+    }
+
+    .footer-inner {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      gap: 0.75rem;
+      flex-wrap: wrap;
+    }
+
+    .footer-links {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 0.75rem;
+    }
+
+    .footer-links a {
+      color: var(--text-muted);
+    }
+
+    /* RESPONSIVE */
+
+    @media (max-width: 960px) {
+      .hero-grid {
+        grid-template-columns: minmax(0, 1fr);
+      }
+
+      .hero {
+        padding-top: 2.8rem;
+      }
+
+      .hero-panel {
+        order: -1;
+      }
+
+      .grid-3,
+      .benefits {
+        grid-template-columns: repeat(2, minmax(0, 1fr));
+      }
+
+      .nav-links {
+        display: none; /* simple version mobile : on peut ajouter un burger plus tard */
+      }
+    }
+
+    @media (max-width: 720px) {
+      .grid-3,
+      .grid-2,
+      .benefits {
+        grid-template-columns: minmax(0, 1fr);
+      }
+
+      .cta-banner {
+        align-items: flex-start;
+      }
+    }
+  </style>
+</head>
+
+<body>
+  <div class="page">
+    <header>
+      <div class="container nav">
+        <a href="#" class="logo">
+          <div class="logo-mark">BA</div>
+          <div>
+            <div class="logo-text-main">BodyAtlas</div>
+            <div class="logo-text-sub">Learn · Move · Evolve</div>
+          </div>
+        </a>
+
+        <nav class="nav-links">
+          <a href="accueil.html" class="is-active">Accueil</a>
+          <a href="musculation.html">Musculation</a>
+          <a href="running.html">Running</a>
+          <a href="#programmes">Programmes</a>
+          <a href="#apropos">À propos</a>
+        </nav>
+
+        <div class="nav-cta">
+          <div class="nav-chip">Accès gratuit en bêta</div>
+          <button class="btn-small" onclick="document.getElementById('programmes').scrollIntoView({behavior:'smooth'})">
+            <span>Commencer</span> →
+          </button>
+        </div>
+      </div>
+    </header>
+
+    <main>
+      <!-- HERO -->
+      <section class="hero">
+        <div class="container hero-grid">
+          <div>
+            <div class="hero-kicker">
+              <span class="hero-kicker-dot"></span>
+              Plateforme d’apprentissage des mouvements
+            </div>
+            <h1 class="hero-title">
+              Apprends chaque <span>mouvement</span>.  
+              Progresse à chaque <span>séance</span>.
+            </h1>
+            <p class="hero-subtitle">
+              BodyAtlas t’aide à comprendre exactement comment exécuter tes exercices :  
+              visuels anatomiques, consignes claires, erreurs à éviter et variantes pour tous les niveaux.
+            </p>
+
+            <div class="hero-badges">
+              <div class="hero-badge">
+                <span class="hero-badge-dot"></span> Musculation &amp; running
+              </div>
+              <div class="hero-badge">
+                🎯 Fiches détaillées par exercice
+              </div>
+              <div class="hero-badge">
+                🧠 Compréhension avant exécution
+              </div>
+            </div>
+
+            <div class="hero-actions">
+              <button class="btn-primary" onclick="document.getElementById('programmes').scrollIntoView({behavior:'smooth'})">
+                → Créer mon programme
+              </button>
+              <button class="btn-ghost" onclick="document.getElementById('exercices').scrollIntoView({behavior:'smooth'})">
+                Voir tous les exercices
+              </button>
+            </div>
+
+            <div class="hero-footnote">
+              Débute avec <strong>les bases</strong>, progresse vers <strong>des mouvements avancés</strong>,  
+              sans te blesser et sans perdre de temps.
+            </div>
+          </div>
+
+          <aside class="hero-panel">
+            <div class="hero-panel-header">
+              <div class="hero-panel-title">Instantané de ta séance</div>
+              <div class="hero-panel-pill">
+                <span class="hero-panel-pill-dot"></span>
+                Smart Session
+              </div>
+            </div>
+
+            <div class="hero-panel-main">
+              <div>
+                <div class="hero-panel-text-kicker">Prochaine séance</div>
+                <div class="hero-panel-text-title">Haut du pectoral &amp; triceps</div>
+                <p class="hero-panel-text-body">
+                  Développé incliné barre, haltères, écartés, pompes inclinées.  
+                  BodyAtlas te montre l’angle, l’amplitude et le placement à respecter.
+                </p>
+              </div>
+              <div class="hero-panel-metric">
+                <div class="hero-panel-metric-label">Exercices maîtrisés</div>
+                <div class="hero-panel-metric-value">12 / 48</div>
+                <div class="hero-panel-metric-tag">En progression</div>
+              </div>
+            </div>
+
+            <div class="hero-panel-footer">
+              <span>Tu consolides ta technique sur <strong>3 nouveaux mouvements</strong> cette semaine.</span>
+              <div class="hero-panel-progress">
+                <div class="hero-panel-progress-inner"></div>
+              </div>
+            </div>
+          </aside>
+        </div>
+      </section>
+
+      <!-- SECTION EXERCICES -->
+      <section id="exercices">
+        <div class="container">
+          <div class="section-header">
+            <div>
+              <div class="section-title">Explorer les exercices</div>
+              <p class="section-subtitle">
+                Parcours les mouvements par zone du corps. Chaque fiche détaille la technique,
+                les muscles ciblés, les erreurs fréquentes et les variantes selon ton matériel.
+              </p>
+            </div>
+            <div class="section-pill">Visuels anatomiques · Explications claires</div>
+          </div>
+
+          <div class="grid grid-3">
+            <!-- Catégorie 1 -->
+            <a href="musculation.html#haut-pectoraux" class="category-card">
+              <div class="category-card-media">
+                <!-- Remplace par ton GIF / image anatomique -->
+                <img src="images/exercices/haut-pecs.gif" alt="Haut du pectoral" />
+                <div class="category-chip">Pectoraux</div>
+              </div>
+              <div class="category-card-body">
+                <div class="category-title">Exercices du haut du pectoral</div>
+                <p class="category-desc">
+                  Développés inclinés, écartés, poulies. Comprends comment cibler la partie haute
+                  sans surcharger les épaules.
+                </p>
+                <div class="category-meta">
+                  <span>6 exercices</span>
+                  <span>Niveaux : facile → avancé</span>
+                </div>
+                <div class="category-cta">
+                  Voir les exercices
+                  <svg viewBox="0 0 20 20" fill="none">
+                    <path d="M5 10h8m0 0L10 6m3 4-3 4" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" />
+                  </svg>
+                </div>
+              </div>
+            </a>
+
+            <!-- Catégorie 2 -->
+            <a href="musculation.html#dos" class="category-card">
+              <div class="category-card-media">
+                <img src="images/exercices/dos-largeur.gif" alt="Dos largeur et épaisseur" />
+                <div class="category-chip">Dos</div>
+              </div>
+              <div class="category-card-body">
+                <div class="category-title">Dos – largeur &amp; épaisseur</div>
+                <p class="category-desc">
+                  Tractions, tirages, rowings : apprends à vraiment sentir ton dos travailler
+                  sans tout faire avec les biceps.
+                </p>
+                <div class="category-meta">
+                  <span>10 exercices</span>
+                  <span>Barre, haltères, poulies</span>
+                </div>
+                <div class="category-cta">
+                  Voir les exercices
+                  <svg viewBox="0 0 20 20" fill="none">
+                    <path d="M5 10h8m0 0L10 6m3 4-3 4" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" />
+                  </svg>
+                </div>
+              </div>
+            </a>
+
+            <!-- Catégorie 3 -->
+            <a href="musculation.html#jambes" class="category-card">
+              <div class="category-card-media">
+                <img src="images/exercices/jambes-squat.gif" alt="Jambes et bas du corps" />
+                <div class="category-chip">Jambes</div>
+              </div>
+              <div class="category-card-body">
+                <div class="category-title">Jambes &amp; bas du corps</div>
+                <p class="category-desc">
+                  Squats, fentes, hip thrust, presse : maîtrise les placements pour protéger tes
+                  genoux et ton dos.
+                </p>
+                <div class="category-meta">
+                  <span>12 exercices</span>
+                  <span>Quadriceps · Ischios · Fessiers</span>
+                </div>
+                <div class="category-cta">
+                  Voir les exercices
+                  <svg viewBox="0 0 20 20" fill="none">
+                    <path d="M5 10h8m0 0L10 6m3 4-3 4" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" />
+                  </svg>
+                </div>
+              </div>
+            </a>
+          </div>
+        </div>
+      </section>
+
+      <!-- SECTION PROGRAMMES -->
+      <section id="programmes">
+        <div class="container">
+          <div class="section-header">
+            <div>
+              <div class="section-title">Programmes guidés par objectif</div>
+              <p class="section-subtitle">
+                Choisis ton objectif (perte de poids, prise de masse, force, à la maison) et laisse
+                BodyAtlas générer un plan adapté à ton niveau et à ton temps disponible.
+              </p>
+            </div>
+            <div class="section-pill">Bientôt · Génération intelligente de programmes</div>
+          </div>
+
+          <div class="grid grid-2">
+            <div class="benefit-card">
+              <div class="benefit-icon">🎯</div>
+              <div class="benefit-title">Objectif clair, structure simple</div>
+              <p>
+                Des blocs de séances déjà organisés : haut / bas du corps, full body, split
+                classique… Tu sais quoi faire dès ton arrivée à la salle.
+              </p>
+            </div>
+            <div class="benefit-card">
+              <div class="benefit-icon">🧠</div>
+              <div class="benefit-title">Comprendre avant d’exécuter</div>
+              <p>
+                Chaque exercice renvoie vers une fiche détaillée : muscles ciblés, consignes de
+                placement, respiration, tempo, variantes.
+              </p>
+            </div>
+          </div>
+
+          <div class="cta-final">
+            <div class="cta-banner">
+              <div class="cta-banner-text">
+                <div class="cta-banner-title">Commence avec un programme simple, améliore ton exécution.</div>
+                <p class="cta-banner-sub">
+                  Tu peux d’abord parcourir les exercices, puis revenir ici pour construire un plan
+                  à partir de ceux que tu maîtrises le mieux.
+                </p>
+              </div>
+              <div>
+                <button class="btn-primary" onclick="document.getElementById('exercices').scrollIntoView({behavior:'smooth'})">
+                  → Explorer les exercices
+                </button>
+              </div>
+            </div>
+          </div>
+        </div>
+      </section>
+
+      <!-- SECTION AVANTAGES / A PROPOS -->
+      <section id="apropos">
+        <div class="container">
+          <div class="section-header">
+            <div>
+              <div class="section-title">Pourquoi BodyAtlas ?</div>
+              <p class="section-subtitle">
+                Parce que la plupart des gens exécutent leurs exercices sans vraiment savoir
+                <em>ce</em> qu’ils travaillent, ni <em>pourquoi</em>.
+                BodyAtlas reconnecte la technique, la compréhension et tes objectifs.
+              </p>
+            </div>
+          </div>
+
+          <div class="benefits">
+            <div class="benefit-card">
+              <div class="benefit-icon">📚</div>
+              <div class="benefit-title">Compréhension anatomique</div>
+              <p>
+                Visualise les muscles principaux et secondaires, l’angle du mouvement et l’amplitude
+                efficace pour chaque exercice.
+              </p>
+            </div>
+            <div class="benefit-card">
+              <div class="benefit-icon">✅</div>
+              <div class="benefit-title">Check-list technique claire</div>
+              <p>
+                Points de repère simples : placement des pieds, trajectoire, respiration,
+                stabilité. Tu sais exactement quoi vérifier pendant ta série.
+              </p>
+            </div>
+            <div class="benefit-card">
+              <div class="benefit-icon">🚫</div>
+              <div class="benefit-title">Erreurs à éviter</div>
+              <p>
+                Les pièges classiques sont mis en avant : dos creusé, épaules en avant, charge
+                mal orientée… pour préserver tes articulations.
+              </p>
+            </div>
+          </div>
+        </div>
+      </section>
+    </main>
+
+    <!-- FOOTER -->
+    <footer>
+      <div class="container footer-inner">
+        <div>© <span id="year"></span> BodyAtlas — Learn · Move · Evolve.</div>
+        <div class="footer-links">
+          <a href="#apropos">À propos</a>
+          <a href="#programmes">Programmes</a>
+          <a href="#exercices">Exercices</a>
+        </div>
+      </div>
+    </footer>
+  </div>
+
+  <script>
+    // année auto dans le footer
+    document.getElementById("year").textContent = new Date().getFullYear();
+  </script>
+</body>
+</html>

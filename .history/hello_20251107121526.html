@@ -1,0 +1,260 @@
+<!doctype html>
+<html lang="fr">
+<head>
+<meta charset="utf-8" />
+<meta name="viewport" content="width=device-width,initial-scale=1" />
+<title>Développé couché — Fiche technique</title>
+<meta name="description" content="Fiche technique du développé couché à la barre." />
+<style>
+:root {
+    --bg:#0f0f12; --fg:#e9e9ee; --muted:#aeb1bb; --accent:#5ec2a9; --card:#181a20; --line:#282b33;
+}
+*{box-sizing:border-box;margin:0;padding:0}
+body{background:var(--bg);color:var(--fg);font:16px/1.5 system-ui,-apple-system,Segoe UI,Roboto,Ubuntu,"Helvetica Neue",Arial}
+a{color:var(--accent);text-decoration:none}
+a:hover{text-decoration:underline}
+header{padding:22px 20px;border-bottom:1px solid var(--line);background:linear-gradient(180deg,#14161c,transparent)}
+h1{margin:0;font-size:1.8rem}
+main{max-width:980px;margin:0 auto;padding:22px}
+.nav-bar{display:flex;flex-wrap:wrap;gap:12px;align-items:center;margin-top:12px}
+.select-wrap{position:relative}
+select{appearance:none;background:#12141a;color:var(--fg);border:1px solid var(--line);padding:10px 40px 10px 14px;border-radius:10px;font-size:.95rem;cursor:pointer}
+.select-wrap:after{content:"▾";position:absolute;top:50%;right:14px;transform:translateY(-50%);color:var(--muted);pointer-events:none;font-size:.8rem}
+.grid{display:grid;gap:16px}
+.media{grid-template-columns:repeat(12,1fr);align-items:start}
+figure{margin:0;background:var(--card);border:1px solid var(--line);border-radius:12px;overflow:hidden}
+figure img,video{display:block;width:100%;height:auto;background:#0b0c10}
+figcaption{padding:10px 12px;color:var(--muted);font-size:.85rem;border-top:1px solid var(--line)}
+.col-6{grid-column:span 6}
+.col-12{grid-column:span 12}
+@media (max-width:820px){.col-6{grid-column:span 12}}
+.card{background:var(--card);border:1px solid var(--line);border-radius:12px;padding:16px}
+h2{margin:6px 0 10px;font-size:1.15rem}
+.meta{display:flex;flex-wrap:wrap;gap:8px;margin:12px 0}
+.tag{padding:6px 10px;border:1px solid var(--line);border-radius:999px;background:#12141a;color:var(--muted);font-size:.75rem;white-space:nowrap}
+ol,ul{margin:0;padding-left:18px}
+.two-col{display:grid;grid-template-columns:1fr 1fr;gap:16px}
+@media (max-width:820px){.two-col{grid-template-columns:1fr}}
+.small{color:var(--muted);font-size:.8rem}
+.kbd{font-family:ui-monospace,SFMono-Regular,Menlo,Monaco,Consolas,"Liberation Mono",monospace;background:#111319;border:1px solid var(--line);padding:1px 6px;border-radius:6px;font-size:.75rem}
+.section-block{margin-top:22px}
+.fade{animation:fade .25s}
+@keyframes fade{from{opacity:0;transform:translateY(4px)}to{opacity:1;transform:translateY(0)}}
+.hidden{display:none!important}
+</style>
+</head>
+<body>
+<header>
+    <h1>Développé couché — Fiche technique</h1>
+    <p class="small">Force & hypertrophie poussé horizontale.</p>
+    <div class="nav-bar">
+        <label class="small" for="sectionSelect">Section:</label>
+        <div class="select-wrap"></div>
+            <select id="sectionSelect" aria-label="Choisir une section"></select>
+                <option value="apercu">Aperçu</option>
+                <option value="execution">Exécution</option>
+                <option value="astuces">Astuces</option>
+                <option value="erreurs">Erreurs</option>
+                <option value="variations">Variations</option>
+            </select>
+        </div>
+    </div>
+</header>
+
+<main>
+    <!-- Aperçu -->
+    <section class="section-block" data-block="apercu">
+        <div class="card">
+            <h2>Aperçu</h2>
+            <div class="meta">
+                <span class="tag">Niveau: Débutant → Avancé</span>
+                <span class="tag">Matériel: Barre + banc</span>
+                <span class="tag">Catégorie: Poussée</span>
+                <span class="tag">Multi-articulaire</span>
+            </div>
+            <p class="small">Principaux: grand pectoral, triceps, deltoïde antérieur. Synergistes: dentelé ant., trapèze moyen/inf., gainage.</p>
+        </div>
+
+        <div class="grid media" aria-label="Médias">
+            <figure class="col-6">
+                <img src="images/photo-bench-press.jpg" alt="Position de départ développé couché" loading="lazy">
+                <figcaption>Position de départ.</figcaption>
+            </figure>
+            <figure class="col-6">
+                <img src="images/bench-press.gif" alt="Exécution contrôlée développé couché" loading="lazy">
+                <figcaption>Mouvement complet.</figcaption>
+            </figure>
+            <figure class="col-12"></figure>
+                <video controls preload="metadata" poster="images/photo-bench-press.jpg"></video>
+                    <source src="videos/bench-press.webm" type="video/webm">
+                    <source src="videos/bench-press.mp4" type="video/mp4">
+                    Votre navigateur ne supporte pas la vidéo. <a href="videos/bench-press.mp4">Télécharger</a>.
+                </video>
+                <figcaption>Angles & trajectoire.</figcaption>
+            </figure>
+        </div>
+    </section>
+
+    <!-- Exécution -->
+    <section class="section-block hidden" data-block="execution">
+        <div class="grid">
+            <div class="card">
+                <h2>Réglages</h2>
+                <ul>
+                    <li>Supports: barre à bras presque tendus.</li>
+                    <li>Prise: angle coude ~75–90° en bas.</li>
+                    <li>5 points de contact stables.</li>
+                    <li>Scapulas rétractées/déprimées.</li>
+                </ul>
+            </div>
+            <div class="card">
+                <h2>Exécution pas à pas</h2>
+                <ol>
+                    <li>Déverrouiller sans perdre la tension dorsale.</li>
+                    <li>Inspiration, descente contrôlée coudes ~45–60°.</li>
+                    <li>Trajectoire légèrement diagonale.</li>
+                    <li>Pause contrôlée 0–1 s sans rebond.</li>
+                    <li>Poussée + légère translation arrière (J).</li>
+                    <li>Rack sans ouvrir les épaules.</li>
+                </ol>
+            </div>
+            <div class="card two-col">
+                <div>
+                    <h2>Respiration</h2>
+                    <ul>
+                        <li>Inspiration diaphragme + légère Valsalva.</li>
+                        <li>Expiration haut de poussée.</li>
+                    </ul>
+                </div>
+                <div>
+                    <h2>Points clés</h2>
+                    <ul>
+                        <li>Poignets neutres au-dessus des avant-bras.</li>
+                        <li>Épaules serrées, poitrine haute.</li>
+                        <li>Pieds ancrés, cambrure neutre.</li>
+                    </ul>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Astuces -->
+    <section class="section-block hidden" data-block="astuces">
+        <div class="grid">
+            <div class="card">
+                <h2>Astuces rapides</h2>
+                <ul>
+                    <li>Penser: coudes sous la barre.</li>
+                    <li>Pousser le sol avec les pieds pour stabilité.</li>
+                    <li>Regard fixe légèrement sous la barre.</li>
+                    <li>Micro-pause bas pour éliminer rebond.</li>
+                </ul>
+            </div>
+            <div class="card">
+                <h2>Optimisation technique</h2>
+                <ul>
+                    <li>Filmer 1 série lourde/semaine (angle latéral).</li>
+                    <li>Utiliser repères visuels sur la barre pour symétrie.</li>
+                    <li>Progression charge: +2,5–5 kg seulement avec vitesse préservée.</li>
+                </ul>
+            </div>
+            <div class="card">
+                <h2>Tempo suggéré</h2>
+                <ul>
+                    <li>Force: 2-0-X-1</li>
+                    <li>Hypertrophie: 3-1-1-1</li>
+                    <li>Technique: 3-2-1-1</li>
+                </ul>
+            </div>
+        </div>
+    </section>
+
+    <!-- Erreurs -->
+    <section class="section-block hidden" data-block="erreurs">
+        <div class="grid">
+            <div class="card two-col">
+                <div>
+                    <h2>Erreurs fréquentes</h2>
+                    <ul>
+                        <li>Rebond poitrine.</li>
+                        <li>Épaules qui glissent vers l’avant.</li>
+                        <li>Poignets cassés.</li>
+                        <li>Coudes à 90° (évasés).</li>
+                        <li>Pieds qui bougent.</li>
+                    </ul>
+                </div>
+                <div>
+                    <h2>Corrections</h2>
+                    <ul>
+                        <li>Pause stricte.</li>
+                        <li>Rétraction scapulaire active.</li>
+                        <li>Grip plus ferme + poignets neutres.</li>
+                        <li>Coudes légèrement sous la barre.</li>
+                        <li>Tension jambes continue.</li>
+                    </ul>
+                </div>
+            </div>
+            <div class="card">
+                <h2>Sécurité</h2>
+                <ul>
+                    <li>Spotter ou barres de sécurité.</li>
+                    <li>Clips + charges maîtrisées.</li>
+                    <li>Échauffement progressif articulations.</li>
+                </ul>
+            </div>
+        </div>
+    </section>
+
+    <!-- Variations -->
+    <section class="section-block hidden" data-block="variations">
+        <div class="grid">
+            <div class="card two-col">
+                <div>
+                    <h2>Variations</h2>
+                    <ul>
+                        <li>Prise serrée (triceps).</li>
+                        <li>Prise large (pectoraux).</li>
+                        <li>Pause 2 s.</li>
+                        <li>Spoto press.</li>
+                        <li>Haltères (stabilité + amplitude).</li>
+                    </ul>
+                </div>
+                <div>
+                    <h2>Programmation</h2>
+                    <ul>
+                        <li>Force: 3–6 × 2–5 (RPE 7–9).</li>
+                        <li>Hypertrophie: 3–5 × 6–12 (RPE 6–8).</li>
+                        <li>Technique: 3–5 × 3–5 léger tempo 3-1-1.</li>
+                    </ul>
+                </div>
+            </div>
+            <div class="card">
+                <h2>Progressions</h2>
+                <ul>
+                    <li>Double progression (reps puis charge).</li>
+                    <li>Top set + back-off volume.</li>
+                    <li>Ondulation lourde/légère/semi-lourde.</li>
+                </ul>
+            </div>
+        </div>
+    </section>
+
+    <section class="small" style="margin-top:28px">
+        <p>Médias: remplacez images/photo-bench-press.jpg, images/bench-press.gif, videos/bench-press.* par vos fichiers.</p>
+    </section>
+</main>
+
+<script>
+const select = document.getElementById('sectionSelect');
+const blocks = document.querySelectorAll('[data-block]');
+function showBlock(name){
+    blocks.forEach(b=>{
+        if(b.dataset.block===name){b.classList.remove('hidden');b.classList.add('fade');}
+        else{b.classList.add('hidden');b.classList.remove('fade');}
+    });
+}
+select.addEventListener('change', e=> showBlock(e.target.value));
+showBlock(select.value);
+</script>
+</body>
+</html></div>

@@ -1,0 +1,265 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <title>Elevor — Accueil</title>
+    <meta name="description" content="Elevor : plateforme de coaching et de programmes pour progresser simplement. Découvrez notre méthode, nos plans et notre approche orientée résultats.">
+    <link rel="stylesheet" href="style.css" />
+    <link rel="icon" href="favicon.ico" />
+</head>
+<body class="page page--home">
+    <!-- Header -->
+    <header class="header" data-header>
+        <div class="container header__inner">
+            <a href="index.html" class="logo" aria-label="Elevor - Accueil">
+                <span class="logo__mark">E</span>
+                <span class="logo__text">Elevor</span>
+            </a>
+
+            <button class="nav-toggle" aria-label="Ouvrir le menu" aria-expanded="false" aria-controls="site-nav" data-nav-toggle>
+                <span class="nav-toggle__bar"></span>
+                <span class="nav-toggle__bar"></span>
+                <span class="nav-toggle__bar"></span>
+            </button>
+
+            <nav id="site-nav" class="nav" role="navigation">
+                <ul class="nav__list">
+                    <li class="nav__item"><a class="nav__link is-active" href="index.html">Accueil</a></li>
+                    <li class="nav__item"><a class="nav__link" href="musculation.html">Musculation</a></li>
+                    <li class="nav__item"><a class="nav__link" href="#programmes">Programmes</a></li>
+                    <li class="nav__item"><a class="nav__link" href="#apropos">À propos</a></li>
+                    <li class="nav__item"><a class="nav__link" href="#contact">Contact</a></li>
+                </ul>
+            </nav>
+        </div>
+    </header>
+
+    <!-- Hero -->
+    <section class="hero hero--home" data-hero>
+        <div class="container hero__inner">
+            <div class="hero__content">
+                <span class="tag hero__tag">Bienvenue</span>
+                <h1 class="hero__title">Élever votre niveau, simplement</h1>
+                <p class="hero__subtitle">
+                    Elevor est la porte d’entrée pour structurer vos entraînements, suivre vos progrès et rester motivé.
+                    Une direction artistique claire, une expérience focus, des résultats concrets.
+                </p>
+                <div class="hero__actions">
+                    <a class="btn btn--primary" href="musculation.html">Découvrir la musculation</a>
+                    <a class="btn btn--ghost" href="#apropos">En savoir plus</a>
+                </div>
+            </div>
+            <div class="hero__media">
+                <!-- L’image/visuel de hero peut être gérée via CSS (background) ou remplacée par une image -->
+                <!-- <img class="hero__image" src="assets/hero.jpg" alt="Présentation Elevor"> -->
+            </div>
+        </div>
+        <div class="hero__scroll-indicator" aria-hidden="true"></div>
+    </section>
+
+    <!-- Points clés / Valeur -->
+    <section class="section section--features" id="valeurs">
+        <div class="container">
+            <header class="section__header">
+                <h2 class="section__title">Ce que vous trouvez sur Elevor</h2>
+                <p class="section__subtitle">Des contenus clairs, des méthodes éprouvées, une progression mesurable.</p>
+            </header>
+
+            <div class="grid grid--3">
+                <article class="card feature">
+                    <div class="feature__icon" aria-hidden="true">
+                        <svg viewBox="0 0 24 24" class="icon"><path d="M4 6h16v2H4zM4 11h16v2H4zM4 16h10v2H4z"/></svg>
+                    </div>
+                    <h3 class="card__title">Méthode structurée</h3>
+                    <p class="card__text">Des repères simples et un cadre clair pour organiser vos séances sans vous éparpiller.</p>
+                </article>
+
+                <article class="card feature">
+                    <div class="feature__icon" aria-hidden="true">
+                        <svg viewBox="0 0 24 24" class="icon"><path d="M19 3H5a2 2 0 0 0-2 2v14l4-4h12a2 2 0 0 0 2-2V5a2 2 0 0 0-2-2z"/></svg>
+                    </div>
+                    <h3 class="card__title">Programmes clairs</h3>
+                    <p class="card__text">Des plans par objectifs avec progressions, variantes et charges adaptées.</p>
+                </article>
+
+                <article class="card feature">
+                    <div class="feature__icon" aria-hidden="true">
+                        <svg viewBox="0 0 24 24" class="icon"><path d="M3 12a9 9 0 1 0 18 0A9 9 0 0 0 3 12zm8 5V7h2v10h-2z"/></svg>
+                    </div>
+                    <h3 class="card__title">Suivi sans friction</h3>
+                    <p class="card__text">Indicateurs essentiels, historique et feedback pour rester engagé.</p>
+                </article>
+            </div>
+        </div>
+    </section>
+
+    <!-- Aperçu Programmes -->
+    <section class="section section--alt" id="programmes">
+        <div class="container">
+            <header class="section__header">
+                <h2 class="section__title">Programmes mis en avant</h2>
+                <p class="section__subtitle">Choisissez un point de départ et laissez-vous guider.</p>
+            </header>
+
+            <div class="grid grid--3">
+                <article class="card card--program">
+                    <div class="card__body">
+                        <span class="tag">Débutant</span>
+                        <h3 class="card__title">Full Body — 3 jours</h3>
+                        <p class="card__text">Renforcez les bases, apprenez les bons gestes et construisez une routine solide.</p>
+                    </div>
+                    <div class="card__footer">
+                        <a class="btn btn--secondary" href="musculation.html#fullbody">Voir le plan</a>
+                    </div>
+                </article>
+
+                <article class="card card--program">
+                    <div class="card__body">
+                        <span class="tag">Intermédiaire</span>
+                        <h3 class="card__title">Upper/Lower — 4 jours</h3>
+                        <p class="card__text">Volume maîtrisé, intensité progressive, repères objectifs par pattern.</p>
+                    </div>
+                    <div class="card__footer">
+                        <a class="btn btn--secondary" href="musculation.html#upper-lower">Voir le plan</a>
+                    </div>
+                </article>
+
+                <article class="card card--program">
+                    <div class="card__body">
+                        <span class="tag">Performance</span>
+                        <h3 class="card__title">Force — 3 à 5 jours</h3>
+                        <p class="card__text">Cycles, RPE, doubles objectifs techniques et charges pour progresser propre.</p>
+                    </div>
+                    <div class="card__footer">
+                        <a class="btn btn--secondary" href="musculation.html#force">Voir le plan</a>
+                    </div>
+                </article>
+            </div>
+
+            <div class="section__actions">
+                <a class="btn btn--primary" href="musculation.html">Tous les programmes</a>
+            </div>
+        </div>
+    </section>
+
+    <!-- À propos -->
+    <section class="section section--about" id="apropos">
+        <div class="container grid grid--2">
+            <div class="about__content">
+                <h2 class="section__title">Elevor, en bref</h2>
+                <p class="lead">
+                    Une plateforme pensée pour aller à l’essentiel : des pages rapides, une lecture claire, un design
+                    cohérent avec notre univers et des contenus actionnables dès aujourd’hui.
+                </p>
+                <ul class="list list--checks">
+                    <li>Guides et programmes lisibles sur mobile</li>
+                    <li>Terminologie simple et repères concrets</li>
+                    <li>Approche progressive et durable</li>
+                </ul>
+                <div class="section__actions">
+                    <a class="btn btn--ghost" href="#contact">Nous contacter</a>
+                </div>
+            </div>
+            <div class="about__media">
+                <!-- Placeholder géré par CSS ou image locale -->
+                <!-- <img src="assets/about.jpg" alt="L’univers visuel d’Elevor" class="about__image"> -->
+            </div>
+        </div>
+    </section>
+
+    <!-- Preuve sociale / Stats -->
+    <section class="section section--stats" aria-label="Indicateurs">
+        <div class="container grid grid--3 stats">
+            <div class="stat">
+                <div class="stat__value">+150</div>
+                <div class="stat__label">Séances modélisées</div>
+            </div>
+            <div class="stat">
+                <div class="stat__value">+30k</div>
+                <div class="stat__label">Mouvements suivis</div>
+            </div>
+            <div class="stat">
+                <div class="stat__value">100%</div>
+                <div class="stat__label">DA cohérente</div>
+            </div>
+        </div>
+    </section>
+
+    <!-- CTA -->
+    <section class="section section--cta">
+        <div class="container cta">
+            <h2 class="cta__title">Prêt à démarrer ?</h2>
+            <p class="cta__text">Choisissez un programme et commencez dès aujourd’hui.</p>
+            <a class="btn btn--primary btn--lg" href="musculation.html">Lancer ma progression</a>
+        </div>
+    </section>
+
+    <!-- Footer -->
+    <footer class="footer" id="contact">
+        <div class="container footer__inner">
+            <div class="footer__brand">
+                <a href="index.html" class="logo logo--invert">
+                    <span class="logo__mark">E</span>
+                    <span class="logo__text">Elevor</span>
+                </a>
+                <p class="footer__desc">Une direction artistique claire. Un focus sur l’essentiel.</p>
+            </div>
+
+            <div class="footer__links">
+                <h4 class="footer__title">Navigation</h4>
+                <ul class="footer__list">
+                    <li><a class="footer__link" href="index.html">Accueil</a></li>
+                    <li><a class="footer__link" href="musculation.html">Musculation</a></li>
+                    <li><a class="footer__link" href="#programmes">Programmes</a></li>
+                    <li><a class="footer__link" href="#apropos">À propos</a></li>
+                </ul>
+            </div>
+
+            <div class="footer__contact">
+                <h4 class="footer__title">Contact</h4>
+                <ul class="footer__list">
+                    <li><a class="footer__link" href="mailto:contact@elevor.fr">contact@elevor.fr</a></li>
+                    <li><a class="footer__link" href="#" rel="noopener">Instagram</a></li>
+                    <li><a class="footer__link" href="#" rel="noopener">YouTube</a></li>
+                </ul>
+            </div>
+        </div>
+
+        <div class="footer__bar">
+            <div class="container footer__bar-inner">
+                <small>© <span id="year"></span> Elevor. Tous droits réservés.</small>
+                <a class="footer__bar-link" href="#">Mentions légales</a>
+            </div>
+        </div>
+    </footer>
+
+    <script>
+        // Année dynamique
+        document.getElementById('year').textContent = new Date().getFullYear();
+
+        // Burger menu
+        const toggle = document.querySelector('[data-nav-toggle]');
+        const nav = document.getElementById('site-nav');
+        if (toggle && nav) {
+            toggle.addEventListener('click', () => {
+                const expanded = toggle.getAttribute('aria-expanded') === 'true';
+                toggle.setAttribute('aria-expanded', String(!expanded));
+                document.documentElement.classList.toggle('nav-open', !expanded);
+                nav.classList.toggle('is-open', !expanded);
+            });
+        }
+
+        // Réduction du header au scroll (si supporté par le CSS)
+        const header = document.querySelector('[data-header]');
+        let lastY = window.scrollY;
+        window.addEventListener('scroll', () => {
+            const y = window.scrollY;
+            if (!header) return;
+            header.classList.toggle('is-scrolled', y > 8);
+            header.classList.toggle('is-hidden', y > lastY && y > 120);
+            lastY = y;
+        });
+    </script>
+</body>
+</html>

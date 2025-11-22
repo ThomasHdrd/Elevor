@@ -1,0 +1,364 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+    <meta charset="UTF-8">
+    <title>BodyAtlas – Musculation</title>
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+    <style>
+
+/* ————————————————————————————————————— */
+/* PALETTE BODYATLAS */
+/* ————————————————————————————————————— */
+:root {
+  --bg-main:#05060a;
+  --bg-soft:#0c0f18;
+  --bg-card:#0b0f1a;
+  --accent:#4ade80;
+  --accent-soft:rgba(74, 222, 128, 0.2);
+  --text:#f5f8ff;
+  --text-muted:#9da7c7;
+  --border:rgba(255,255,255,0.08);
+  --radius:18px;
+  --transition:0.25s ease;
+  --shadow-soft:0 10px 40px rgba(0,0,0,0.45);
+}
+
+/* ————————————————————————————————————— */
+/* GLOBAL */
+/* ————————————————————————————————————— */
+* {box-sizing:border-box; margin:0; padding:0;}
+body {
+  font-family:system-ui, sans-serif;
+  background:radial-gradient(circle at top, #151926 0%, #05060a 60%);
+  color:var(--text);
+  line-height:1.6;
+}
+img {display:block; width:100%;}
+
+/* ————————————————————————————————————— */
+/* NAVIGATION */
+/* ————————————————————————————————————— */
+header {
+  position:sticky; top:0; z-index:40;
+  backdrop-filter:blur(14px);
+  background:rgba(5,6,10,0.9);
+  border-bottom:1px solid rgba(255,255,255,0.05);
+}
+.nav {
+  width:min(1120px, 100% - 2rem);
+  margin:0 auto;
+  padding:0.9rem 0;
+  display:flex; justify-content:space-between; align-items:center;
+}
+.logo {
+  font-weight:800;
+  text-transform:uppercase;
+  letter-spacing:0.12em;
+}
+.logo span {color:var(--accent);}
+
+.nav-links a {
+  margin-left:1rem;
+  text-decoration:none;
+  color:var(--text-muted);
+  transition:var(--transition);
+}
+.nav-links a:hover {color:var(--accent);}
+.nav-links a.active {color:var(--accent); font-weight:600;}
+
+/* ————————————————————————————————————— */
+/* HERO */
+/* ————————————————————————————————————— */
+.hero {
+  padding:4rem 0 3rem;
+  width:min(1120px, 100% - 2rem);
+  margin:0 auto;
+}
+.hero-title {
+  font-size:clamp(2.2rem, 4vw, 3rem);
+  margin-bottom:1rem;
+  font-weight:700;
+}
+.hero-title span {color:var(--accent);}
+
+.hero-subtitle {
+  max-width:560px;
+  color:var(--text-muted);
+  margin-bottom:1.8rem;
+  font-size:1.1rem;
+}
+
+.btn {
+  padding:0.75rem 1.4rem;
+  border-radius:999px;
+  font-weight:600;
+  text-transform:uppercase;
+  text-decoration:none;
+  transition:var(--transition);
+  display:inline-block;
+  letter-spacing:0.08em;
+}
+.btn-primary {
+  background:var(--accent);
+  color:#050908;
+  margin-right:0.7rem;
+}
+.btn-secondary {
+  background:rgba(0,0,0,0.3);
+  color:var(--accent);
+  border:1px solid var(--accent);
+}
+.btn:hover {
+  opacity:0.85;
+  transform:translateY(-3px);
+}
+
+/* ————————————————————————————————————— */
+/* SEARCH BAR */
+/* ————————————————————————————————————— */
+.search-section {
+  width:min(1120px, 100% - 2rem);
+  margin:2.2rem auto 3rem;
+  padding:1.6rem;
+  border-radius:var(--radius);
+  background:var(--accent-soft);
+  border:1px solid var(--accent);
+}
+#search-input {
+  width:100%;
+  padding:0.9rem 1rem;
+  font-size:1rem;
+  border-radius:999px;
+  border:1px solid rgba(255,255,255,0.1);
+  background:#070c14;
+  color:white;
+}
+#search-input:focus {
+  border-color:var(--accent);
+  outline:none;
+}
+
+/* ————————————————————————————————————— */
+/* SECTION TITLES */
+/* ————————————————————————————————————— */
+.section {
+  width:min(1120px, 100% - 2rem);
+  margin:0 auto 3rem;
+}
+.section h2 {
+  font-size:1.7rem;
+  margin-bottom:0.8rem;
+}
+.section p {
+  color:var(--text-muted);
+  margin-bottom:1.4rem;
+}
+
+/* ————————————————————————————————————— */
+/* GRID */
+/* ————————————————————————————————————— */
+.grid {
+  display:grid;
+  grid-template-columns:repeat(auto-fill, minmax(260px, 1fr));
+  gap:1.6rem;
+}
+
+/* ————————————————————————————————————— */
+/* CARD */
+/* ————————————————————————————————————— */
+.card {
+  background:var(--bg-card);
+  border-radius:var(--radius);
+  border:1px solid var(--border);
+  box-shadow:var(--shadow-soft);
+  overflow:hidden;
+  transition:var(--transition);
+}
+.card:hover {
+  transform:translateY(-5px);
+  border-color:var(--accent);
+}
+.card-body {
+  padding:1.2rem;
+}
+.card-title {
+  font-size:1.25rem;
+  margin-bottom:0.5rem;
+}
+.card-desc {
+  color:var(--text-muted);
+  font-size:0.92rem;
+  margin-bottom:0.9rem;
+}
+.card a {
+  color:var(--accent);
+  text-decoration:none;
+  font-weight:600;
+  transition:var(--transition);
+}
+.card a:hover {opacity:0.8;}
+
+.hidden {display:none !important;}
+
+    </style>
+</head>
+
+
+<body>
+
+<!-- ————————————————————————————————————— -->
+<!-- NAV -->
+<!-- ————————————————————————————————————— -->
+<header>
+  <div class="nav">
+    <div class="logo">Body<span>Atlas</span></div>
+
+    <div class="nav-links">
+      <a href="index.html">Accueil</a>
+      <a href="#" class="active">Musculation</a>
+      <a href="running.html">Running</a>
+      <a href="programmes.html">Programmes</a>
+    </div>
+  </div>
+</header>
+
+
+<!-- ————————————————————————————————————— -->
+<!-- HERO -->
+<!-- ————————————————————————————————————— -->
+<section class="hero">
+  <h1 class="hero-title">
+    Musculation — Map your muscles.<br><span>Build your strength.</span>
+  </h1>
+
+  <p class="hero-subtitle">
+    Explore les exercices par <strong>muscle</strong> ou par <strong>équipement</strong>.
+    Construis tes propres séances en suivant une logique anatomique claire.
+  </p>
+
+  <a class="btn btn-primary" href="#muscles">Par muscle</a>
+  <a class="btn btn-secondary" href="#equipements">Par équipement</a>
+</section>
+
+
+<!-- ————————————————————————————————————— -->
+<!-- SEARCH BAR -->
+<!-- ————————————————————————————————————— -->
+<section class="search-section">
+  <label style="color:var(--text-muted);">Rechercher un exercice, un muscle ou un équipement :</label>
+  <input id="search-input" type="text" placeholder="Exemples : pectoraux, dos, haltères, poulie, biceps…">
+</section>
+
+
+<!-- ————————————————————————————————————— -->
+<!-- PAR MUSCLE -->
+<!-- ————————————————————————————————————— -->
+<section class="section" id="muscles">
+  <h2>Exercices par muscle</h2>
+  <p>Accède aux exercices classés par zones anatomiques.</p>
+
+  <div class="grid">
+
+    <article class="card" data-tags="pectoraux pecs poitrine incliné décliné">
+      <img src="images/musculation/pectoraux.jpg">
+      <div class="card-body">
+        <h3 class="card-title">Pectoraux</h3>
+        <p class="card-desc">Développés, écartés, pompes, incliné…</p>
+        <a href="exercices-pectoraux.html">Voir les exercices →</a>
+      </div>
+    </article>
+
+    <article class="card" data-tags="dos dorsal tirage row haut bas lombaires">
+      <img src="images/musculation/dos.jpg">
+      <div class="card-body">
+        <h3 class="card-title">Dos</h3>
+        <p class="card-desc">Tractions, tirages, rowings…</p>
+        <a href="exercices-dos.html">Voir les exercices →</a>
+      </div>
+    </article>
+
+    <article class="card" data-tags="epaules deltoides deltoide élévations militaire">
+      <img src="images/musculation/epaules.jpg">
+      <div class="card-body">
+        <h3 class="card-title">Épaules</h3>
+        <p class="card-desc">Développé militaire, élévations…</p>
+        <a href="exercices-epaules.html">Voir les exercices →</a>
+      </div>
+    </article>
+
+    <article class="card" data-tags="jambes jambes quadriceps ischios fessiers mollets">
+      <img src="images/musculation/jambes.jpg">
+      <div class="card-body">
+        <h3 class="card-title">Jambes</h3>
+        <p class="card-desc">Squats, presse, fentes…</p>
+        <a href="exercices-jambes.html">Voir les exercices →</a>
+      </div>
+    </article>
+
+  </div>
+</section>
+
+
+<!-- ————————————————————————————————————— -->
+<!-- PAR ÉQUIPEMENT -->
+<!-- ————————————————————————————————————— -->
+<section class="section" id="equipements">
+  <h2>Exercices par équipement</h2>
+  <p>Choisis selon le matériel à ta disposition.</p>
+
+  <div class="grid">
+
+    <article class="card" data-tags="haltere halteres dumbbell">
+      <img src="images/musculation/equipements/halteres.jpg">
+      <div class="card-body">
+        <h3 class="card-title">Haltères</h3>
+        <a href="exercices-halteres.html">Voir les exercices →</a>
+      </div>
+    </article>
+
+    <article class="card" data-tags="bar barre barbell powerlifting">
+      <img src="images/musculation/equipements/barre.jpg">
+      <div class="card-body">
+        <h3 class="card-title">Barre</h3>
+        <a href="exercices-barre.html">Voir les exercices →</a>
+      </div>
+    </article>
+
+    <article class="card" data-tags="poulies cable cables tirage">
+      <img src="images/musculation/equipements/poulies.jpg">
+      <div class="card-body">
+        <h3 class="card-title">Poulies & Câbles</h3>
+        <a href="exercices-poulies.html">Voir les exercices →</a>
+      </div>
+    </article>
+
+  </div>
+</section>
+
+
+<!-- ————————————————————————————————————— -->
+<!-- JS SEARCH -->
+<!-- ————————————————————————————————————— -->
+<script>
+const search = document.getElementById("search-input");
+const cards = document.querySelectorAll(".card");
+
+search.addEventListener("input", () => {
+  const q = search.value.toLowerCase().trim();
+
+  cards.forEach(card => {
+    const title = card.querySelector(".card-title").textContent.toLowerCase();
+    const tags  = card.dataset.tags.toLowerCase();
+
+    if(q === "" || title.includes(q) || tags.includes(q)) {
+      card.classList.remove("hidden");
+    } else {
+      card.classList.add("hidden");
+    }
+  });
+});
+</script>
+
+</body>
+</html>

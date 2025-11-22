@@ -1,0 +1,260 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+  <meta charset="UTF-8" />
+  <title>BodyAtlas – Accueil</title>
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <link rel="stylesheet" href="style.css" />
+</head>
+<body>
+  <!-- HEADER -->
+<header>
+  <div class="header-inner">
+    <div class="logo">
+      <div class="logo-mark"><span>BA</span></div>
+      <div class="logo-text">BodyAtlas</div>
+    </div>
+
+    <!-- Bouton hamburger (mobile) -->
+    <button class="menu-toggle" type="button"
+            aria-label="Ouvrir le menu"
+            aria-expanded="false"
+            aria-controls="main-nav">
+      <span class="menu-bar"></span>
+      <span class="menu-bar"></span>
+      <span class="menu-bar"></span>
+    </button>
+
+    <nav id="main-nav" aria-label="Navigation principale">
+      <ul>
+        <li><a href="index.html" aria-label="Accueil" class="active" aria-current="page">Accueil</a></li>
+        <li><a href="musculation.html">Musculation</a></li>
+        <li><a href="running.html" aria-label="Running">Running</a></li>
+        <li><a href="#" aria-label="Programmes">Programmes</a></li>
+      </ul>
+    </nav>
+
+    <div class="header-cta">
+      <button class="btn-small" type="button">Se connecter</button>
+      <button class="btn-small" type="button">Essai gratuit</button>
+    </div>
+  </div>
+</header>
+  <main>
+    <div class="shell">
+      <!-- HERO -->
+      <section class="hero">
+        <!-- Colonne texte -->
+        <div>
+          <div class="hero-kicker">Plateforme d’apprentissage des mouvements</div>
+          <h1>
+            Comprends chaque <span class="hero-highlight">mouvement</span>,  
+            progresse à chaque <span class="hero-highlight">séance</span>.
+          </h1>
+          <p class="hero-sub">
+            BodyAtlas décortique les mouvements et la logique d’entraînement : musculation, course à pied et bientôt d’autres disciplines. Technique, muscles sollicités, erreurs fréquentes et adaptations selon ton matériel et ton niveau pour que chaque séance ait un vrai sens.
+          </p>
+
+          <div class="hero-tags">
+            <span class="chip">Musculation &amp; Running</span>
+            <span class="chip">Visuels anatomiques</span>
+            <span class="chip">Erreurs à éviter</span>
+          </div>
+        </div>
+
+        <!-- Colonne carte hero (déjà stylée dans ton CSS) -->
+        <!-- <article class="hero-card">
+          <div class="hero-card-label">Aperçu de ta séance</div>
+
+          <div class="hero-card-main">
+            <div>
+              <h2>Haut du pectoral &amp; triceps</h2>
+              <p class="hero-metric">
+                Développé incliné, écartés, pompes inclinées.<br />
+                BodyAtlas te montre l’angle, l’amplitude et le placement.
+              </p>
+              <div class="hero-badge">
+                <span class="hero-badge-dot"></span>
+                3 nouveaux mouvements à maîtriser cette semaine
+              </div>
+            </div>
+
+            <div class="hero-illustration">
+              <span>BA</span>
+            </div>
+          </div>
+
+          <div class="hero-card-footer">
+            <span>Exercices correctement exécutés : <strong>12 / 40</strong></span>
+            <div class="hero-progress">
+              <span></span>
+            </div>
+          </div>
+        </article> -->
+      </section>
+
+      <!-- SECTION : accès rapide aux grandes zones du site -->
+      <section>
+        <h2 class="section-title">Explorer BodyAtlas</h2>
+        <p class="section-caption">
+          Choisis par où commencer : comprendre les exercices de musculation, préparer ton running
+          ou générer un programme guidé selon ton niveau.
+        </p>
+
+        <div class="grid">
+          <!-- Carte Musculation -->
+          <article class="card">
+            <div class="card-image">
+              <!-- Mets ici un GIF anatomique ou une image de muscu -->
+              <img src="img/musculation_presentation.png" alt="Illustration musculation" 
+              style="object-position: center 40%;"/>
+              <span class="card-tag">Musculation</span>
+            </div>
+            <div class="card-body">
+              <h3 class="card-title">Tous les exercices par muscle</h3>
+              <p class="card-meta">
+                Pectoraux, dos, jambes, bras…  
+                Chaque fiche te montre la technique, les muscles ciblés, les erreurs fréquentes et les variantes suivant ton matériel.
+              </p>
+              <div class="card-footer">
+                <div class="card-stats">
+                  <span class="pill">+ de 100 exercices</span>
+                  <span class="pill">Débutant à avancé</span>
+                </div>
+                <a href="musculation.html">
+                  <button class="btn-cta">
+                    <span>Voir les exercices</span>
+                    <span class="icon">→</span>
+                  </button>
+                </a>
+              </div>
+            </div>
+          </article>
+
+          <!-- Carte Running -->
+          <article class="card">
+            <div class="card-image">
+              <img src="img/running_presentation.png" alt="Illustration running"
+               style="object-position: center 40%;"/>
+              <span class="card-tag">Running</span>
+            </div>
+            <div class="card-body">
+              <h3 class="card-title">Structure tes séances de course</h3>
+              <p class="card-meta">
+                Comprends comment organiser tes sorties (endurance, fractionné, tempo)  
+                et comment les combiner avec la musculation sans exploser ta récupération.
+              </p>
+              <div class="card-footer">
+                <div class="card-stats">
+                  <span class="pill">Plans 10 km &amp; plus</span>
+                  <span class="pill">Progression logique</span>
+                </div>
+                <a href="running.html">
+                  <button class="btn-cta">
+                    <span>Découvrir la section</span>
+                    <span class="icon">→</span>
+                  </button>
+                </a>
+              </div>
+            </div>
+          </article>
+
+          <!-- Carte Programmes -->
+          <article class="card">
+            <div class="card-image">
+              <img src="images/programmes-cover.jpg" alt="Illustration programme" />
+              <span class="card-tag">Programmes</span>
+            </div>
+            <div class="card-body">
+              <h3 class="card-title">Programmes guidés par objectif</h3>
+              <p class="card-meta">
+                Perte de poids, prise de masse, force ou entraînement à la maison :
+                génère un plan structuré selon ton niveau, ton matériel et ton temps disponible.
+              </p>
+              <div class="card-footer">
+                <div class="card-stats">
+                  <span class="pill">Objectifs clairs</span>
+                  <span class="pill">Séances prêtes à l’emploi</span>
+                </div>
+                <a href="programmes.html">
+                  <button class="btn-cta">
+                    <span>Créer mon programme</span>
+                    <span class="icon">→</span>
+                  </button>
+                </a>
+              </div>
+            </div>
+          </article>
+        </div>
+      </section>
+
+      <!-- SECTION "pourquoi BodyAtlas" -->
+      <section style="margin-top: 32px;">
+        <h2 class="section-title">Pourquoi BodyAtlas ?</h2>
+        <p class="section-caption">
+          Parce que la plupart des gens reproduisent des mouvements vus sur les réseaux sociaux sans comprendre
+          comment ils fonctionnent. BodyAtlas te donne la partie “cerveau” de l’entraînement.
+        </p>
+
+        <div class="info-grid">
+          <div class="info-card">
+            <h3>Compréhension avant exécution</h3>
+            <p>
+              Tu vois les muscles principaux, l’angle du mouvement et les points de repère à garder en tête.
+              L’objectif : que chaque série serve vraiment à quelque chose.
+            </p>
+          </div>
+          <div class="info-card">
+            <h3>Technique & sécurité</h3>
+            <p>
+              Les erreurs fréquentes sont mises en avant : trajectoire approximative, dos en danger, charge mal placée.
+              Tu progresses sans te cramer les articulations.
+            </p>
+          </div>
+          <div class="info-card">
+            <h3>Adapté à ton matériel</h3>
+            <p>
+              Pour chaque exercice, des variantes avec barre, haltères, machines ou poids du corps.
+              Tu peux t’entraîner efficacement même dans une petite salle ou à la maison.
+            </p>
+          </div>
+        </div>
+      </section>
+    </div>
+  </main>
+
+  <!-- FOOTER -->
+   <footer>
+    <div class="footer-inner">
+      <div>
+        <div class="footer-logo">BodyAtlas · Learn. Move. Evolve.</div>
+        <div class="footer-links" aria-label="Liens secondaires">
+          <a href="#">Centre d’aide</a>
+          <a href="#">Contact</a>
+          <a href="#">Mentions légales</a>
+          <a href="#">Confidentialité</a>
+        </div>
+      </div>
+      <div class="footer-meta">
+        <div>© <span id="year"></span> BodyAtlas. Tous droits réservés.</div>
+      </div>
+    </div>
+  </footer>
+
+    <script>
+        // Met à jour l'année dans le footer
+        document.getElementById('year').textContent = new Date().getFullYear();
+    
+        // Gestion du menu hamburger
+        const menuToggle = document.querySelector('.menu-toggle');
+        const mainNav = document.getElementById('main-nav');
+    
+        menuToggle.addEventListener('click', () => {
+        const isExpanded = menuToggle.getAttribute('aria-expanded') === 'true';
+        menuToggle.setAttribute('aria-expanded', !isExpanded);
+        mainNav.classList.toggle('open');
+        });
+    </script>
+
+</body>
+</html>

@@ -1,0 +1,394 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+  <meta charset="UTF-8" />
+  <title>BodyAtlas – Accueil</title>
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <meta
+    name="description"
+    content="BodyAtlas : anatomie, exercices et programmes d'entraînement intelligents pour musculation, running et multisport."
+  />
+  <link rel="stylesheet" href="style.css" />
+</head>
+<body>
+  <!-- HEADER -->
+  <header>
+    <div class="header-inner">
+      <!-- Logo -->
+      <a href="index.html" class="logo">
+        <div class="logo-mark">
+          <span>BA</span>
+        </div>
+        <div class="logo-text">BodyAtlas</div>
+      </a>
+
+      <!-- Navigation principale -->
+      <nav id="main-nav">
+        <ul>
+          <li><a href="index.html" class="active">Accueil</a></li>
+          <li><a href="#programmes">Programmes</a></li>
+          <li><a href="#exercices">Exercices</a></li>
+          <li><a href="#anatomie">Anatomie</a></li>
+        </ul>
+      </nav>
+
+      <!-- CTA header (desktop) -->
+      <div class="header-cta">
+        <button class="btn-small">Se connecter</button>
+        <button class="btn-small">Créer un compte</button>
+      </div>
+
+      <!-- Bouton menu mobile -->
+      <button class="menu-toggle" id="menu-toggle" aria-label="Ouvrir le menu">
+        <span class="menu-bar"></span>
+        <span class="menu-bar"></span>
+        <span class="menu-bar"></span>
+      </button>
+    </div>
+  </header>
+
+  <main>
+    <div class="shell">
+      <!-- HERO -->
+      <section class="hero">
+        <!-- Colonne texte -->
+        <div>
+          <div class="hero-kicker">Plateforme d’entraînement & anatomie</div>
+          <h1>
+            Mappe ton corps.<br />
+            <span class="hero-highlight">Optimise chaque séance.</span>
+          </h1>
+          <p class="hero-sub">
+            BodyAtlas combine anatomie, fiches d’exercices illustrées et programmes
+            intelligents pour t’aider à progresser en musculation, running
+            et multisport, sans te perdre dans l’info.
+          </p>
+
+          <div class="hero-tags">
+            <span class="chip">Musculation & Full body</span>
+            <span class="chip">Running & Cardio</span>
+            <span class="chip">Cartes anatomiques</span>
+            <span class="chip">Programmes sur mesure</span>
+          </div>
+        </div>
+
+        <!-- Colonne carte Hero -->
+        <article class="hero-card" aria-label="Aperçu BodyAtlas">
+          <div class="hero-card-label">Vue d’ensemble BodyAtlas</div>
+
+          <div class="hero-card-main">
+            <div>
+              <h2>Ton tableau de bord d’entraînement</h2>
+              <div class="hero-metric">
+                Visualise tes séances, les muscles travaillés et ta charge
+                hebdomadaire sur une seule interface.
+              </div>
+
+              <div class="hero-badge">
+                <span class="hero-badge-dot"></span>
+                <span>Multi-sport</span>
+                <span>Musculation • Running • Cardio</span>
+              </div>
+            </div>
+
+            <div class="hero-illustration">
+              <span>3D</span>
+            </div>
+          </div>
+
+          <div class="hero-card-footer">
+            <span>Progression hebdomadaire</span>
+            <div class="hero-progress">
+              <span></span>
+            </div>
+            <span>+72 % de cohérence</span>
+          </div>
+        </article>
+      </section>
+
+      <!-- TOOLBAR : filtres & recherche -->
+      <section aria-label="Navigation rapide BodyAtlas">
+        <div class="toolbar">
+          <!-- Tabs -->
+          <div class="tab-group">
+            <button class="tab tab--active" data-filter="all">Tout</button>
+            <button class="tab" data-filter="programmes">Programmes</button>
+            <button class="tab" data-filter="exercices">Exercices</button>
+            <button class="tab" data-filter="anatomie">Anatomie</button>
+          </div>
+
+          <!-- Recherche -->
+          <div class="search">
+            <span class="search-icon">🔍</span>
+            <input
+              type="search"
+              id="search-input"
+              placeholder="Rechercher un exercice, un muscle, un programme..."
+            />
+          </div>
+        </div>
+      </section>
+
+      <!-- SECTION PRINCIPALE : cartes -->
+      <section id="programmes">
+        <h2 class="section-title">Commence par ce qui compte pour toi</h2>
+        <p class="section-caption">
+          Que tu veuilles prendre du muscle, perdre du poids ou simplement mieux comprendre
+          comment ton corps travaille, BodyAtlas t’accompagne étape par étape.
+        </p>
+
+        <div class="grid" id="home-grid">
+          <!-- Carte Programmes -->
+          <article class="card" data-category="programmes">
+            <div class="card-image">
+              <!-- Tu peux mettre une vraie image ici -->
+              <img src="assets/programmes.jpg" alt="Programmes d'entraînement BodyAtlas" />
+              <span class="card-tag">Programmes</span>
+            </div>
+            <div class="card-body">
+              <h3 class="card-title">Programmes intelligents</h3>
+              <p class="card-meta">
+                Choisis ton objectif (perte de poids, prise de masse, force, maison)
+                et laisse BodyAtlas générer un plan optimisé sur plusieurs semaines.
+              </p>
+              <div class="card-footer">
+                <div class="card-stats">
+                  <span class="pill">2–6 séances / semaine</span>
+                  <span class="pill">Durée adaptée</span>
+                </div>
+                <button class="btn-cta" onclick="location.href='programmes.html'">
+                  <span>Voir les programmes</span>
+                  <span class="icon">→</span>
+                </button>
+              </div>
+            </div>
+          </article>
+
+          <!-- Carte Exercices -->
+          <article class="card" data-category="exercices">
+            <div class="card-image">
+              <img src="assets/exercices.jpg" alt="Bibliothèque d'exercices BodyAtlas" />
+              <span class="card-tag">Exercices</span>
+            </div>
+            <div class="card-body">
+              <h3 class="card-title">Bibliothèque d’exercices</h3>
+              <p class="card-meta">
+                Accède à des fiches claires : muscles ciblés, consignes, erreurs fréquentes,
+                variantes, niveaux de difficulté. Idéal pour structurer tes séances.
+              </p>
+              <div class="card-footer">
+                <div class="card-stats">
+                  <span class="pill">Muscu • Cardio • Running</span>
+                  <span class="pill">Débutant à expert</span>
+                </div>
+                <button class="btn-cta" onclick="location.href='exercices.html'">
+                  <span>Explorer les exercices</span>
+                  <span class="icon">→</span>
+                </button>
+              </div>
+            </div>
+          </article>
+
+          <!-- Carte Anatomie -->
+          <article class="card" data-category="anatomie">
+            <div class="card-image">
+              <img src="assets/anatomie.jpg" alt="Cartes anatomiques BodyAtlas" />
+              <span class="card-tag">Anatomie</span>
+            </div>
+            <div class="card-body">
+              <h3 class="card-title">Cartes anatomiques interactives</h3>
+              <p class="card-meta">
+                Visualise rapidement quels exercices recrutent chaque zone musculaire
+                (pectoraux, dos, jambes, bras, épaules, tronc…).
+              </p>
+              <div class="card-footer">
+                <div class="card-stats">
+                  <span class="pill">Vues par zone</span>
+                  <span class="pill">Liées aux fiches</span>
+                </div>
+                <button class="btn-cta" onclick="location.href='pectoraux.html'">
+                  <span>Voir les cartes</span>
+                  <span class="icon">→</span>
+                </button>
+              </div>
+            </div>
+          </article>
+
+          <!-- Carte Suivi & Multi-sport -->
+          <article class="card" data-category="programmes exercices">
+            <div class="card-image">
+              <img src="assets/suivi.jpg" alt="Suivi multi-sport BodyAtlas" />
+              <span class="card-tag">Suivi</span>
+            </div>
+            <div class="card-body">
+              <h3 class="card-title">Suivi de progression multi-sport</h3>
+              <p class="card-meta">
+                Combine musculation, running et cardio dans une seule vue :
+                volume de travail, fréquence, muscles les plus sollicités.
+              </p>
+              <div class="card-footer">
+                <div class="card-stats">
+                  <span class="pill">Vue hebdo / mensuelle</span>
+                  <span class="pill">Charge & récupération</span>
+                </div>
+                <button class="btn-cta" onclick="location.href='#'">
+                  <span>Découvrir le suivi</span>
+                  <span class="icon">→</span>
+                </button>
+              </div>
+            </div>
+          </article>
+        </div>
+      </section>
+
+      <!-- SECTION "Pourquoi BodyAtlas ?" -->
+      <section id="exercices" style="margin-top: 32px;">
+        <h2 class="section-title">Pourquoi utiliser BodyAtlas&nbsp;?</h2>
+        <p class="section-caption">
+          L’objectif : te faire comprendre ce que tu fais à la salle (ou à la maison),
+          éviter les blessures bêtes, et te donner une vision claire de ta progression.
+        </p>
+
+        <div class="grid">
+          <article class="card" data-category="programmes exercices">
+            <div class="card-body">
+              <h3 class="card-title">Compréhension anatomique</h3>
+              <p class="card-meta">
+                Tu ne suis pas juste un programme : tu vois vraiment quels muscles
+                travaillent, comment les combiner et comment équilibrer ton corps.
+              </p>
+              <div class="card-footer">
+                <div class="card-stats">
+                  <span class="pill">Prévention blessures</span>
+                  <span class="pill">Meilleure technique</span>
+                </div>
+              </div>
+            </div>
+          </article>
+
+          <article class="card" data-category="programmes">
+            <div class="card-body">
+              <h3 class="card-title">Programmes adaptables</h3>
+              <p class="card-meta">
+                Pas besoin d’être “parfait” : adapte le nombre de séances, la durée,
+                ton niveau et ton matériel. BodyAtlas suit.
+              </p>
+              <div class="card-footer">
+                <div class="card-stats">
+                  <span class="pill">Salle & maison</span>
+                  <span class="pill">Guidé mais flexible</span>
+                </div>
+              </div>
+            </div>
+          </article>
+
+          <article class="card" data-category="exercices anatomie">
+            <div class="card-body">
+              <h3 class="card-title">Clair et actionnable</h3>
+              <p class="card-meta">
+                Pas de blabla inutile : des fiches propres, structurées, avec les infos
+                dont tu as besoin pour ta séance d’aujourd’hui.
+              </p>
+              <div class="card-footer">
+                <div class="card-stats">
+                  <span class="pill">UX clean</span>
+                  <span class="pill">Focus pratique</span>
+                </div>
+              </div>
+            </div>
+          </article>
+        </div>
+      </section>
+
+      <!-- SECTION "Call to action" -->
+      <section id="anatomie" style="margin-top: 32px;">
+        <div class="card">
+          <div class="card-body">
+            <h3 class="card-title-2">Prêt à cartographier ton entraînement ?</h3>
+            <div class="card-tags">
+              <span class="pill">Parfait si tu es déjà régulier</span>
+              <span class="pill">Compatible débutant à confirmé</span>
+            </div>
+            <p class="card-meta" style="margin-bottom: 16px;">
+              Crée ton compte BodyAtlas, choisis ton objectif et commence avec un
+              premier programme guidé en quelques clics. Tu pourras ensuite explorer
+              les fiches muscles, les exercices et ajuster ton plan selon tes sensations.
+            </p>
+            <a href="#"
+               class="btn-cta-full">
+              <span>Commencer avec BodyAtlas</span>
+              <span>→</span>
+            </a>
+          </div>
+        </div>
+      </section>
+    </div>
+  </main>
+
+  <!-- FOOTER -->
+  <footer>
+    <div class="footer-inner">
+      <div>
+        <div class="footer-logo">BodyAtlas</div>
+        <div class="footer-links">
+          <a href="#programmes">Programmes</a>
+          <a href="#exercices">Exercices</a>
+          <a href="#anatomie">Anatomie</a>
+          <a href="#">Mentions légales</a>
+        </div>
+      </div>
+      <div class="footer-meta">
+        © <span id="year"></span> BodyAtlas. Tous droits réservés.
+      </div>
+    </div>
+  </footer>
+
+  <!-- JS léger pour le menu mobile + filtres -->
+  <script>
+    // Année dynamique
+    document.getElementById("year").textContent = new Date().getFullYear();
+
+    // Menu mobile
+    const menuToggle = document.getElementById("menu-toggle");
+    const nav = document.getElementById("main-nav");
+
+    if (menuToggle && nav) {
+      menuToggle.addEventListener("click", () => {
+        menuToggle.classList.toggle("is-open");
+        nav.classList.toggle("is-open");
+      });
+    }
+
+    // Filtres de la grille (tabs)
+    const tabs = document.querySelectorAll(".tab");
+    const cards = document.querySelectorAll("#home-grid .card");
+    const searchInput = document.getElementById("search-input");
+
+    function applyFilters() {
+      const activeTab = document.querySelector(".tab.tab--active");
+      const filter = activeTab ? activeTab.getAttribute("data-filter") : "all";
+      const query = searchInput ? searchInput.value.toLowerCase() : "";
+
+      cards.forEach(card => {
+        const categories = (card.getAttribute("data-category") || "").split(" ");
+        const text = card.textContent.toLowerCase();
+        const matchTab = filter === "all" || categories.includes(filter);
+        const matchSearch = !query || text.includes(query);
+        card.style.display = matchTab && matchSearch ? "" : "none";
+      });
+    }
+
+    tabs.forEach(tab => {
+      tab.addEventListener("click", () => {
+        tabs.forEach(t => t.classList.remove("tab--active"));
+        tab.classList.add("tab--active");
+        applyFilters();
+      });
+    });
+
+    if (searchInput) {
+      searchInput.addEventListener("input", applyFilters);
+    }
+  </script>
+</body>
+</html>

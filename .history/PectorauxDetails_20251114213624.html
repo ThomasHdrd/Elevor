@@ -1,0 +1,669 @@
+<html>
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>PECTORAUX</title>
+    <link rel="stylesheet" href="style.css">
+    <script src="../../script.js" defer></script>
+</head>
+
+<script>
+function showZone(zone) {
+  //Changer l’image affichée
+  document.getElementById('img-pec').src = `img/Muscle/Faisceau/pec/${zone}.png`;
+
+  //Cacher tous les contenus
+  document.querySelectorAll('.contenu-zone').forEach(el => el.style.display = 'none');
+
+  //Retirer la classe active des pastilles
+  document.querySelectorAll('.pastille').forEach(el => el.classList.remove('active'));
+
+  //Afficher le bon contenu + pastille
+  document.getElementById(`contenu-${zone}`).style.display = 'block';
+  document.getElementById(`pastille-${zone}`).classList.add('active');
+}
+</script>
+
+<body>
+    <!-- NAV BAR -->
+     <div>
+        <nav>
+            <div class="navbar">
+                <img src="../../img/logo_white.png" alt="Logo">
+                <ul>
+                    <li><a href="../../index.html"><span>Accueil</span></a></li>
+                    <li><a href="../../musculation.html" class="active"><span>Musculation</span></a></li>
+                    <li><a href="../../programme.html"><span>Programme</span></a></li>
+                    <li><a href="../../favoris.html"><span>Favoris</span></a></li>
+                </ul>
+            </div>
+        </nav>
+        <hr class="header-separator">
+    </div>
+
+    <!-- Mobile hamburger menu -->
+    <button class="hamburger" aria-label="Ouvrir le menu" aria-controls="main-menu" aria-expanded="false">
+        <span></span><span></span><span></span>
+    </button>
+    <div class="menu-backdrop" hidden></div>
+
+    <!-- PRESENTATION -->
+    <div class="chest-presentation">
+        <h2>LES PECTORAUX</h2>
+        <p>Les pectoraux figurent parmi les groupes musculaires les plus sollicités en musculation. 
+            Ils jouent un rôle essentiel dans la force de poussée, la stabilité du tronc et interviennent dans de nombreux gestes fonctionnels : pousser, soulever, lancer ou maintenir une posture.
+        </p>
+    
+        <h3><span style="color: #ff9900;">Rôle et anatomie</span></h3>
+        <p>
+            Anatomiquement, les pectoraux s’étendent de la clavicule, du sternum et des côtes vers l’humérus.
+            Leur structure en éventail autorise une large variété de mouvements et d’exercices.
+        </p>
+        <ul class="key-list">
+            <li>
+                <strong style="color:#3b82f6;">Haut du pectoral (faisceau claviculaire) :</strong>
+                met en relief la partie supérieure; sollicité sur banc incliné 15–30°, trajectoires ascendantes (développés/écartés, poulies basses vers haut).
+            </li>
+            <li>
+                <strong style="color:#ef4444;">Milieu du pectoral (faisceau sternal) :</strong>
+                apporte le volume principal; ciblé au banc plat 0–10°, poussées horizontales et adduction (développés, pec deck, pompes).
+            </li>
+            <li>
+                <strong style="color:#22c55e;">Bas du pectoral (faisceau abdominal) :</strong>
+                souligne la ligne inférieure; sollicité en décliné léger 10–20°, trajectoires descendantes (développés déclinés, dips, poulie haute vers bas).
+            </li>
+        </ul>
+      
+        <h3><span style="color: #ff9900;">Fonction en mouvement</span></h3>
+        <p> Le grand pectoral assure l’adduction et l’adduction horizontale des bras, la flexion (faisceau claviculaire), l’extension depuis une position de flexion (fibres sternales) et la rotation interne de l’humérus. 
+            Il stabilise la tête humérale lors des mouvements de poussée. 
+            Le petit pectoral participe à la protraction, à l’abaissement et à la bascule antérieure de la scapula, et peut assister l’inspiration.
+        </p>
+   
+        <h3><span style="color: #ff9900;">En musculation</span></h3>
+        <p>
+            L’angle du banc détermine la sollicitation des faisceaux du grand pectoral :
+            <strong>incliné léger (15° à 30°)</strong> pour le haut (claviculaire),
+            <strong>plat</strong> pour le milieu (sternal) et <strong>décliné</strong> pour le bas (abdominal).
+        </p>
+        <ul>
+            <li>Trajectoire des coudes ~ <strong>45° à 60°</strong> par rapport au tronc.</li>
+            <li>Omoplates <strong>rétractées et abaissées</strong> pour protéger les épaules.</li>
+            <li>Amplitude <strong>contrôlée</strong> et rotation interne <strong>modérée</strong>.</li>
+            <li>Échauffement : mobilité scapulaire + activation des <strong>rotateurs externes</strong>.</li>
+            <li>Équilibre : alterner poussées et tirages pour prévenir les déséquilibres et réduire le risque de blessure.</li>
+        </ul>
+    </div>
+
+
+
+    <!-- ZONES PECTORAUX -->
+    <div class="zone-pectoraux-container">
+        <img id="img-pec" src="img/Muscle/Faisceau/pec/pec.png" usemap="#pecmap" width="600" height="430" alt="Zones pectoraux">
+        <p>cliquez sur l'une des zones pour en savoir plus</p>
+
+
+        <!-- Overlays grises -->
+        <div id="overlay-haut" class="overlay-zone"></div>
+        <div id="overlay-milieu" class="overlay-zone"></div>
+        <div id="overlay-bas" class="overlay-zone"></div>
+
+        <!-- Map des zones -->
+        <map name="pecmap">
+            <area shape="poly" coords="108,246,111,212,136,169,161,147,198,138,244,136,275,143,289,160,294,194,246,182,196,181,164,192,139,214" onclick="showZone('haut')">
+            <area shape="poly" coords="309,197,314,164,322,146,348,138,370,135,412,138,448,147,470,168,486,196,502,240,500,248,468,216,444,193,415,182,368,182,332,185" onclick="showZone('haut')">
+            <area shape="poly" coords="104,256,111,270,132,286,168,292,206,289,246,284,278,270,298,258,295,194,252,182,212,180,190,180,166,191,134,215,109,241" onclick="showZone('milieu')">
+            <area shape="poly" coords="311,195,310,258,332,274,364,283,394,288,434,294,462,290,482,281,494,269,500,247,462,210,436,188,414,180,364,180,331,182" onclick="showZone('milieu')">
+            <area shape="poly" coords="126,298,142,319,170,329,209,332,248,325,282,314,296,291,297,258,269,272,240,285,194,290,157,290,134,285,111,270" onclick="showZone('bas')">
+            <area shape="poly" coords="305,253,310,286,321,310,341,317,374,325,416,331,444,325,467,314,484,292,494,270,477,279,456,292,428,292,384,286,346,276,328,270" onclick="showZone('bas')">
+        </map>
+    </div>
+
+    <!-- Pastilles + Contenu -->
+    <div class="pastilles">
+        <div id="pastille-haut" class="pastille">🟦 HAUT DU PECTORAL</div>
+        <div id="pastille-milieu" class="pastille">🟥 MILIEU DU PECTORAL</div>
+        <div id="pastille-bas" class="pastille">🟩 BAS DU PECTORAL</div>
+    </div>
+
+    <!-- HAUT PECTORAL -->
+    <div class="contenu-zone" id="contenu-haut" style="display: none;">
+        <section class="guide-haut-pec">
+            <p>Le haut du pectoral correspond au faisceau claviculaire du grand pectoral, situé juste sous la clavicule. 
+                Il soutient la posture, la puissance de poussée au-dessus des épaules et l’esthétique de la poitrine. 
+                Il se développe grâce aux mouvements de poussée et d’adduction réalisés sur un plan incliné.</p>
+            <br>
+            <h3>Bienfaits</h3>
+            <ul>
+                <li>Dessine la partie supérieure de la poitrine</li>
+                <li>Améliore la stabilité des épaules et la posture</li>
+                <li>Équilibre le développement global du thorax</li>
+            </ul>
+            
+            <h3>Repères techniques</h3>
+            <ul>
+                <li>Angle de banc : 15–30° pour cibler le haut sans sur-solliciter les deltoïdes</li>
+                <li>Omoplates serrées et abaissées, poitrine ouverte</li>
+                <li>Coudes : ~30–45° du buste, trajectoire vers le haut des pectoraux</li>
+                <li>Amplitude contrôlée, tempo régulier, respiration maîtrisée</li>
+            </ul>
+            
+            <h3>Erreurs fréquentes</h3>
+            <ul>
+                <li>Inclinaison trop forte (travail transféré aux deltoïdes)</li>
+                <li>Épaules qui avancent, perte de stabilité scapulaire</li>
+                <li>Coudes trop ouverts ou trop collés</li>
+                <li>Amplitude écourtée ou rebond sur la poitrine</li>
+                <li>Charge excessive : trajectoire instable, cambrure exagérée</li>
+            </ul>
+            
+            <h3>Signaux à surveiller</h3>
+            <ul>
+                <li>Douleur d’épaule : réduire l’inclinaison, ajuster les coudes à 45–60°</li>
+                <li>Perte de contrôle : diminuer l’amplitude, ralentir le tempo, mieux s’échauffer</li>
+            </ul>
+        </section>
+
+
+        <section id="exercices-haut-pectoraux" class="exercices-recommandes">
+            <h3>TOUS LES EXERCICES HAUT DU PECTORAL</h3>
+
+            <div class="filtre-exo-haut">
+                <span>Filtrer :</span>
+                <button type="button" data-filtre="tous" class="btn-filtre-haut active">Tous</button>
+                <button type="button" data-filtre="facile" class="btn-filtre-haut">Facile</button>
+                <button type="button" data-filtre="intermediaire" class="btn-filtre-haut">Intermédiaire</button>
+                <button type="button" data-filtre="avance" class="btn-filtre-haut">Avancé</button>
+            </div>
+
+            <div class="grille-exo-haut">
+                <article class="carte-exo-haut" data-difficulte="facile">
+                    <span class="titre-exo-haut">Développé incliné barre</span>
+                    <img src="img/gif/pecs/DC-incline-barre.gif" alt="chest">
+                    <span class="badge-diff diff-facile">Facile</span>
+                    <button type="button" class="btn-acceder-exo" onclick="location.href='pectoraux/HautDuPectoral/DeveloppeInclineBarre.html'">accéder a l'exercice</button>
+                </article>
+
+                <article class="carte-exo-haut" data-difficulte="intermediaire">
+                    <span class="titre-exo-haut">Développé incliné haltères</span>
+                    <img src="img/gif/pecs/DC-incline-halteres.gif" alt="chest">
+                    <span class="badge-diff diff-inter">Intermédiaire</span>
+                    <button type="button" class="btn-acceder-exo" onclick="location.href='pectoraux/HautDuPectoral/DeveloppeInclineHalteres.html'">accéder a l'exercice</button>
+                </article>
+
+                <article class="carte-exo-haut" data-difficulte="intermediaire">
+                    <span class="titre-exo-haut">Développé incliné Smith</span>
+                    <img src="img/gif/pecs/DC-incline-barre-smith.gif" alt="chest">
+                    <span class="badge-diff diff-inter">Intermédiaire</span>
+                    <button type="button" class="btn-acceder-exo" onclick="location.href='pectoraux/HautDuPectoral/DeveloppeInclineSmith.html'">accéder a l'exercice</button>
+                </article>
+
+                <article class="carte-exo-haut" data-difficulte="facile">
+                    <span class="titre-exo-haut">Écarté incliné haltères</span>
+                    <img src="img/gif/pecs/DC-ecartes-inclines-haltere.gif" alt="chest">
+                    <span class="badge-diff diff-facile">Facile</span>
+                    <button type="button" class="btn-acceder-exo" onclick="location.href='pectoraux/HautDuPectoral/EcarteInclineHalteres.html'">accéder a l'exercice</button>
+                </article>
+
+                <article class="carte-exo-haut" data-difficulte="intermediaire">
+                    <span class="titre-exo-haut">Écarté poulie basses</span>
+                    <img src="img/gif/pecs/Ecartes-poulie.gif" alt="chest" style="transform: rotateY(180deg);">
+                    <span class="badge-diff diff-inter">Intermédiaire</span>
+                    <button type="button" class="btn-acceder-exo" onclick="location.href='pectoraux/HautDuPectoral/EcartePoulieBasse.html'">accéder a l'exercice</button>
+                </article>
+
+                <article class="carte-exo-haut" data-difficulte="intermediaire">
+                    <span class="titre-exo-haut">Lying chest press machine</span>
+                    <img src="img/gif/pecs/Lying-chest-press-machine.gif" alt="chest" style="height: 390px; transform: rotateY(180deg);">
+                    <span class="badge-diff diff-inter">Intermédiaire</span>
+                    <button type="button" class="btn-acceder-exo" onclick="location.href='pectoraux/HautDuPectoral/LyingChestPressMachine.html'">accéder a l'exercice</button>
+                </article>
+
+                <article class="carte-exo-haut" data-difficulte="intermediaire">
+                    <span class="titre-exo-haut">Écarté incliné poulie</span>
+                    <img src="img/gif/pecs/developpe-incline-poulie.gif" alt="chest" style="height: 390px;">
+                    <span class="badge-diff diff-inter">Intermédiaire</span>
+                    <button type="button" class="btn-acceder-exo" onclick="location.href='pectoraux/HautDuPectoral/EcarteInclinePoulie.html'">accéder a l'exercice</button>
+                </article>
+
+                <article class="carte-exo-haut" data-difficulte="facile">
+                    <span class="titre-exo-haut">Pompes pieds surélevés</span>
+                    <img src="img/gif/pecs/pompe-decline.gif" alt="chest" style="transform: rotateY(180deg);">
+                    <span class="badge-diff diff-facile">Facile</span>
+                    <button type="button" class="btn-acceder-exo" onclick="location.href='pectoraux/HautDuPectoral/PompesPiedsSureleves.html'">accéder a l'exercice</button>
+                </article>
+
+                <article class="carte-exo-haut" data-difficulte="intermediaire">
+                    <span class="titre-exo-haut">Développé incliné à la machine convergente</span>
+                    <img src="img/gif/pecs/Developpe-incline-machine.gif" alt="chest" style="transform: rotateY(180deg);">
+                    <span class="badge-diff diff-inter">Intermédiaire</span>
+                    <button type="button" class="btn-acceder-exo" onclick="location.href='pectoraux/HautDuPectoral/PresseInclineeMachine.html'">accéder a l'exercice</button>
+                </article>
+            </div>
+        </section>
+
+        <!-- Filtrer les difficultés -->
+        <script>
+        (function() {
+        const boutons = document.querySelectorAll('.btn-filtre-haut');
+        const cartes = document.querySelectorAll('.carte-exo-haut');
+        boutons.forEach(b => b.addEventListener('click', () => {
+            boutons.forEach(x => x.classList.remove('active'));
+            b.classList.add('active');
+            const f = b.dataset.filtre;
+            cartes.forEach(c => {
+            c.style.display = (f === 'tous' || c.dataset.difficulte === f) ? '' : 'none';
+            });
+        }));
+        })
+        ();
+        </script>
+    </div>
+
+    <!-- MILIEU PECTORAL -->
+    <div class="contenu-zone" id="contenu-milieu" style="display: none;">
+        <section class="guide-milieu-pec">
+            <p>
+                Le milieu du pectoral correspond au faisceau sternal du grand pectoral, la partie la plus large et la plus volumineuse du muscle. 
+                Il est principalement impliqué dans les mouvements de poussée horizontale et d’adduction des bras vers le centre du torse. 
+                Son développement donne l’aspect massif et “plein” de la poitrine.
+            </p>
+            <br>
+
+            <h3>Bienfaits</h3>
+            <ul>
+                <li>Apporte le volume principal à la poitrine</li>
+                <li>Améliore la puissance de poussée horizontale</li>
+                <li>Contribue à un développement équilibré du torse</li>
+            </ul>
+
+            <h3>Repères techniques</h3>
+            <ul>
+                <li>Banc plat ou légère inclinaison (0–10°) pour cibler la zone sternal</li>
+                <li>Trajectoire vers la ligne mamelonnaire (milieu du sternum)</li>
+                <li>Coudes à 45–60° du tronc pour préserver les épaules</li>
+                <li>Omoplates rétractées et abaissées, poitrine sortie</li>
+                <li>Amplitude complète sans rebond, contrôle du mouvement</li>
+                <li>Respiration : inspiration en descente, expiration à la poussée</li>
+            </ul>
+
+            <h3>Erreurs fréquentes</h3>
+            <ul>
+                <li>Coudes trop ouverts (stress sur les épaules)</li>
+                <li>Cambrure excessive ou pontage incontrôlé</li>
+                <li>Trajectoire trop haute ou trop basse (perte de tension sur les pectoraux)</li>
+                <li>Rebond de la barre sur la poitrine ou vitesse excessive</li>
+                <li>Suractivation des deltoïdes ou triceps due à un mauvais placement</li>
+            </ul>
+
+            <h3>Signaux à surveiller</h3>
+            <ul>
+                <li>Douleur aux épaules : vérifier l’angle des coudes et la position scapulaire</li>
+                <li>Perte de sensation dans les pectoraux : revoir la trajectoire ou réduire la charge</li>
+            </ul>
+        </section>
+
+<!-- EXERCICES BARRE -->
+<section id="exercices-barre" class="exercices-recommandes">
+    <div id="filtres-barre" class="exo-toolbar">
+        <!-- Une seule ligne : recherche + difficulté -->
+        <div class="exo-toolbar-row exo-toolbar-row-main">
+            <!-- Recherche (prend toute la largeur dispo) -->
+            <div class="exo-toolbar-group exo-toolbar-group-full">
+                <input
+                    type="search"
+                    id="search-exo"
+                    placeholder="Rechercher un exercice (nom, groupe)..."
+                    aria-label="Rechercher un exercice"
+                />
+            </div>
+
+            <!-- Difficulté (boutons) -->
+            <div class="exo-toolbar-group exo-diff-inline">
+                <span class="exo-label-inline">Difficulté</span>
+                <div class="exo-diff-pills">
+                    <button type="button" data-filtre="tous" class="btn-filtre-haut active">Toutes</button>
+                    <button type="button" data-filtre="facile" class="btn-filtre-haut">Facile</button>
+                    <button type="button" data-filtre="intermediaire" class="btn-filtre-haut">Intermédiaire</button>
+                    <button type="button" data-filtre="avance" class="btn-filtre-haut">Avancé</button>
+                </div>
+            </div>
+
+        </div>
+    </div>
+</section>
+
+
+<style>
+/* Place label + boutons sur une seule ligne */
+.exo-diff-inline {
+    display: flex;
+    flex-direction: row;   /* <-- très important */
+
+    gap: 12px;
+    min-width: auto;
+}
+
+/* Label sur la même ligne, centré verticalement */
+.exo-label-inline {
+    display: flex;         /* le texte devient un flex-item */
+    align-items: end;   /* centre le texte verticalement */
+    justify-content: flex-end;
+    margin: 0;
+    padding: 0;
+    line-height: 1;
+    color: var(--ba-muted);
+    font-size: 0.9rem;
+    font-weight: 600;
+    white-space: nowrap;
+}
+
+.exo-toolbar-row-main {
+    display: flex;
+    align-items: center;
+    gap: 24px;
+}
+.exo-toolbar-group-full {
+    flex: 1 1 auto;
+    min-width: 0;
+}
+.exo-diff-inline {
+    margin-left: auto;
+    flex: 0 0 auto;
+    display: flex;
+    align-items: center;
+    gap: 12px;
+}
+.exo-diff-pills {
+    display: flex;
+    gap: 8px;
+}
+.exo-diff-pills button {
+    white-space: nowrap;
+}
+@media (max-width: 700px) {
+    .exo-toolbar-row-main {
+        flex-wrap: wrap;
+    }
+    .exo-diff-inline {
+        margin-left: 0;
+        width: 100%;
+        justify-content: flex-end;
+    }
+}
+
+
+
+</style>
+
+
+            <div class="grille-exo-haut">
+                <article class="carte-exo-haut" data-difficulte="facile">
+                    <span class="titre-exo-haut">Développé couché barre</span>
+                    <img src="img/gif/pecs/DC-barre.gif" alt="chest">
+                    <span class="badge-diff diff-facile">Facile</span>
+                    <button type="button" class="btn-acceder-exo" onclick="location.href='pectoraux/MilieuDuPectoral/DeveloppeCoucheBarre.html'">accéder a l'exercice</button>
+                </article>
+
+                <article class="carte-exo-haut" data-difficulte="intermediaire">
+                    <span class="titre-exo-haut">Développé couché haltères</span>
+                    <img src="img/gif/pecs/DC-halteres.gif" alt="chest" style="transform: rotateY(180deg);">
+                    <span class="badge-diff diff-inter">Intermédiaire</span>
+                    <button type="button" class="btn-acceder-exo" onclick="location.href='pectoraux/MilieuDuPectoral/DeveloppeCoucheHalteres.html'">accéder a l'exercice</button>
+                </article>
+
+                <article class="carte-exo-haut" data-difficulte="intermediaire">
+                    <span class="titre-exo-haut">Développé couché Smith</span>
+                    <img src="img/gif/pecs/DC-barre-smith.gif" alt="chest">
+                    <span class="badge-diff diff-inter">Intermédiaire</span>
+                    <button type="button" class="btn-acceder-exo" onclick="location.href='pectoraux/MilieuDuPectoral/DeveloppeCoucheSmith.html'">accéder a l'exercice</button>
+                </article>
+
+                <article class="carte-exo-haut" data-difficulte="facile">
+                    <span class="titre-exo-haut">Écarté haltères</span>
+                    <img src="img/gif/pecs/DC-ecartes-haltere.gif" alt="chest" style="transform: rotateY(180deg);">
+                    <span class="badge-diff diff-facile">Facile</span>
+                    <button type="button" class="btn-acceder-exo" onclick="location.href='pectoraux/MilieuDuPectoral/EcarteCoucheHalteres.html'">accéder a l'exercice</button>
+                </article>
+
+                <article class="carte-exo-haut" data-difficulte="intermediaire">
+                    <span class="titre-exo-haut">Écarté poulie vis-à-vis</span>
+                    <img src="img/gif/pecs/Ecartes-poulie.gif" alt="chest" style="transform: rotateY(180deg);">
+                    <span class="badge-diff diff-inter">Intermédiaire</span>
+                    <button type="button" class="btn-acceder-exo" onclick="location.href='pectoraux/MilieuDuPectoral/EcartePoulieHorizontale.html'">accéder a l'exercice</button>
+                </article>
+
+                <article class="carte-exo-haut" data-difficulte="facile">
+                    <span class="titre-exo-haut">Pompes classiques</span>
+                    <img src="img/gif/pecs/Pompes.gif" alt="chest" style="transform: rotateY(180deg);">
+                    <span class="badge-diff diff-facile">Facile</span>
+                    <button type="button" class="btn-acceder-exo" onclick="location.href='pectoraux/MilieuDuPectoral/PompesClassiques.html'">accéder a l'exercice</button>
+                </article>
+
+                <article class="carte-exo-haut" data-difficulte="intermediaire">
+                    <span class="titre-exo-haut">Presse poitrine machine</span>
+                    <img src="img/gif/pecs/Machine-Poitrine-Press.gif" alt="chest">
+                    <span class="badge-diff diff-inter">Intermédiaire</span>
+                    <button type="button" class="btn-acceder-exo" onclick="location.href='pectoraux/MilieuDuPectoral/PressePoitrineMachine.html'">accéder a l'exercice</button>
+                </article>
+                <article class="carte-exo-haut" data-difficulte="intermediaire">
+                    <span class="titre-exo-haut">Développé couché serré haltères</span>
+                    <img src="img/gif/pecs/developpe-couche-serre-avec-halteres.gif" alt="chest">
+                    <span class="badge-diff diff-inter">Intermédiaire</span>
+                    <button type="button" class="btn-acceder-exo" onclick="location.href='pectoraux/MilieuDuPectoral/DeveloppeCoucheSerreHalteres.html'">accéder a l'exercice</button>
+                </article>
+
+                <article class="carte-exo-haut" data-difficulte="facile">
+                    <span class="titre-exo-haut">Pec deck butterfly</span>
+                    <img src="img/gif/pecs/pec-deck-butterfly.gif" alt="chest" style="transform: rotateY(180deg);">
+                    <span class="badge-diff diff-facile">Facile</span>
+                    <button type="button" class="btn-acceder-exo" onclick="location.href='pectoraux/MilieuDuPectoral/PecDeck.html'">accéder a l'exercice</button>
+                </article>
+            </div>
+        </section>
+
+        <!-- Filtrer les difficultés -->
+        <script>
+        (function() {
+        const boutons = document.querySelectorAll('.btn-filtre-haut');
+        const cartes = document.querySelectorAll('.carte-exo-haut');
+        boutons.forEach(b => b.addEventListener('click', () => {
+            boutons.forEach(x => x.classList.remove('active'));
+            b.classList.add('active');
+            const f = b.dataset.filtre;
+            cartes.forEach(c => {
+            c.style.display = (f === 'tous' || c.dataset.difficulte === f) ? '' : 'none';
+            });
+        }));
+        })
+        ();
+        </script>
+    </div>
+
+
+    <!-- BAS PECTORAL -->
+    <div class="contenu-zone" id="contenu-bas" style="display: none;">
+        <section class="guide-bas-pec">
+            <p>
+                Le bas du pectoral correspond au faisceau abdominal (portion inférieure) du grand pectoral.
+                Il intervient dans les mouvements de poussée en décliné et les adductions diagonales vers le bas.
+                Son développement accentue la ligne inférieure de la poitrine et complète l’esthétique du thorax.
+            </p>
+            <br>
+
+            <h3>Bienfaits</h3>
+            <ul>
+                <li>Renforce la partie inférieure de la poitrine</li>
+                <li>Améliore la puissance en trajectoires descendantes</li>
+                <li>Équilibre le développement global des pectoraux</li>
+            </ul>
+
+            <h3>Repères techniques</h3>
+            <ul>
+                <li>Banc décliné léger (10–20°) pour cibler la portion inférieure</li>
+                <li>Trajectoire vers la partie basse du sternum (zone xiphoïde)</li>
+                <li>Coudes à 45–60° du tronc, poignets neutres</li>
+                <li>Omoplates rétractées/abaissées, amplitude contrôlée</li>
+                <li>Inspiration à la descente, expiration à la poussée</li>
+            </ul>
+
+            <h3>Erreurs fréquentes</h3>
+            <ul>
+                <li>Inclinaison trop forte (inconfort et perte de contrôle)</li>
+                <li>Coudes trop ouverts, stress antérieur d’épaule</li>
+                <li>Rebond ou vitesse excessive en bas de mouvement</li>
+                <li>Cambrure et gainage négligés</li>
+            </ul>
+
+            <h3>Signaux à surveiller</h3>
+            <ul>
+                <li>Douleur antérieure d’épaule ou au sternum</li>
+                <li>Perte de trajectoire: réduire la charge, revoir les repères</li>
+            </ul>
+        </section>
+
+        <section id="exercices-bas-pectoraux" class="exercices-recommandes">
+            <h3>TOUS LES EXERCICES BAS DU PECTORAL</h3>
+
+            <div class="filtre-exo-haut">
+                <span>Filtrer :</span>
+                <button type="button" data-filtre="tous" class="btn-filtre-haut active">Tous</button>
+                <button type="button" data-filtre="facile" class="btn-filtre-haut">Facile</button>
+                <button type="button" data-filtre="intermediaire" class="btn-filtre-haut">Intermédiaire</button>
+                <button type="button" data-filtre="avance" class="btn-filtre-haut">Avancé</button>
+            </div>
+
+            <div class="grille-exo-haut">
+                <article class="carte-exo-haut" data-difficulte="facile">
+                    <span class="titre-exo-haut">Développé décliné barre</span>
+                    <img src="img/gif/pecs/DC-decline-barre.gif" alt="chest">
+                    <span class="badge-diff diff-facile">Facile</span>
+                    <button type="button" class="btn-acceder-exo" onclick="location.href='pectoraux/BasDuPectoral/DeveloppeDeclineBarre.html'">accéder a l'exercice</button>
+                </article>
+
+                <article class="carte-exo-haut" data-difficulte="intermediaire">
+                    <span class="titre-exo-haut">Développé décliné haltères</span>
+                    <img src="img/gif/pecs/DC-decline-haltere.gif" alt="chest">
+                    <span class="badge-diff diff-inter">Intermédiaire</span>
+                    <button type="button" class="btn-acceder-exo" onclick="location.href='pectoraux/BasDuPectoral/DeveloppeDeclineHalteres.html'">accéder a l'exercice</button>
+                </article>
+
+                <article class="carte-exo-haut" data-difficulte="facile">
+                    <span class="titre-exo-haut">Écarté décliné haltères</span>
+                    <img src="img/gif/pecs/Ecarte-decline-halteres.gif" alt="chest">
+                    <span class="badge-diff diff-facile">Facile</span>
+                    <button type="button" class="btn-acceder-exo" onclick="location.href='pectoraux/BasDuPectoral/EcarteDeclineHalteres.html'">accéder a l'exercice</button>
+                </article>
+
+                <article class="carte-exo-haut" data-difficulte="intermediaire">
+                    <span class="titre-exo-haut">Écarté poulie haute</span>
+                    <img src="img/gif/pecs/Ecarte-poulie-haute.gif" alt="chest">
+                    <span class="badge-diff diff-inter">Intermédiaire</span>
+                    <button type="button" class="btn-acceder-exo" onclick="location.href='pectoraux/BasDuPectoral/EcartePoulieHauteVersBas.html'">accéder a l'exercice</button>
+                </article>
+
+                <article class="carte-exo-haut" data-difficulte="facile">
+                    <span class="titre-exo-haut">Pompes en décliné</span>
+                    <img src="img/gif/pecs/pompe-decline.gif" alt="chest">
+                    <span class="badge-diff diff-facile">Facile</span>
+                    <button type="button" class="btn-acceder-exo" onclick="location.href='pectoraux/BasDuPectoral/PompesDeclinees.html'">accéder a l'exercice</button>
+                </article>
+
+                <article class="carte-exo-haut" data-difficulte="intermediaire">
+                    <span class="titre-exo-haut">Dips buste penché</span>
+                    <img src="img/gif/pecs/dips-pec.gif" alt="chest">
+                    <span class="badge-diff diff-inter">Intermédiaire</span>
+                    <button type="button" class="btn-acceder-exo" onclick="location.href='pectoraux/BasDuPectoral/DipsBustePenche.html'">accéder a l'exercice</button>
+                </article>
+
+                <article class="carte-exo-haut" data-difficulte="intermediaire">
+                    <span class="titre-exo-haut">Développé décliné machine convergente</span>
+                    <img src="img/gif/pecs/Developpe-decline-machine.gif" alt="chest">
+                    <span class="badge-diff diff-inter">Intermédiaire</span>
+                    <button type="button" class="btn-acceder-exo" onclick="location.href='pectoraux/BasDuPectoral/DeveloppeDeclineMachineConvergente.html'">accéder a l'exercice</button>
+                </article>
+            </div>
+        </section>
+
+        <script>
+        (function() {
+            const boutons = document.querySelectorAll('.btn-filtre-haut');
+            const cartes = document.querySelectorAll('.carte-exo-haut');
+            boutons.forEach(b => b.addEventListener('click', () => {
+                boutons.forEach(x => x.classList.remove('active'));
+                b.classList.add('active');
+                const f = b.dataset.filtre;
+                cartes.forEach(c => {
+                    c.style.display = (f === 'tous' || c.dataset.difficulte === f) ? '' : 'none';
+                });
+            }));
+        })();
+        </script>
+    </div>
+
+    <footer>
+        <div class="footer-content">
+            <img src="img/logo_white.png" alt="BodyAtlas logo" class="footer-logo">
+        </div>
+        <p>&copy; 2025 BodyAtlas. Tout droit réservés.</p>
+    </footer>
+</body>
+
+</html>
+
+
+<!-- Responsive Image Map -->
+<script>
+(function () {
+    const img = document.getElementById('img-pec');
+    if (!img) return;
+
+    // Ensure overlays don't block taps
+    document.querySelectorAll('.overlay-zone').forEach(el => {
+        el.style.pointerEvents = 'none';
+    });
+
+    const map = document.querySelector('map[name="pecmap"]');
+    const areas = map ? Array.from(map.querySelectorAll('area')) : [];
+
+    // Make areas tappable on mobile (need href) and prevent navigation
+    areas.forEach(a => {
+        if (!a.hasAttribute('href')) a.setAttribute('href', '#');
+        a.addEventListener('click', e => e.preventDefault(), { passive: false });
+    });
+
+    // Responsive image map
+    const baseW = parseInt(img.getAttribute('width'), 10) || img.naturalWidth || img.clientWidth;
+    const baseH = parseInt(img.getAttribute('height'), 10) || img.naturalHeight || img.clientHeight;
+    const originalCoords = areas.map(a => (a.coords || '').split(',').map(Number));
+
+    function resizeMap() {
+        const w = img.clientWidth;
+        const h = img.clientHeight;
+        if (!w || !h || !baseW || !baseH) return;
+        const rx = w / baseW;
+        const ry = h / baseH;
+        areas.forEach((a, i) => {
+            const oc = originalCoords[i];
+            if (!oc || !oc.length) return;
+            const scaled = oc.map((n, idx) => Math.round(n * (idx % 2 ? ry : rx)));
+            a.coords = scaled.join(',');
+        });
+    }
+
+    if (img.complete) resizeMap();
+    else img.addEventListener('load', resizeMap, { once: true });
+
+    window.addEventListener('resize', resizeMap);
+    window.addEventListener('orientationchange', resizeMap);
+
+    // Re-run resize when zone image changes
+    if (typeof window.showZone === 'function') {
+        const originalShowZone = window.showZone;
+        window.showZone = function (zone) {
+            originalShowZone(zone);
+            requestAnimationFrame(resizeMap);
+        };
+    }
+})();
+</script>

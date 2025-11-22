@@ -1,0 +1,217 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+  <meta charset="UTF-8" />
+  <title>BodyAtlas – Running &amp; perte de poids</title>
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <link rel="stylesheet" href="style.css" />
+</head>
+<body>
+<header>
+  <div class="header-inner">
+    <a href="index.html" class="logo">
+      <div class="logo-mark"><span>BA</span></div>
+      <div class="logo-text">BodyAtlas</div>
+    </a>
+    <nav id="main-nav">
+      <ul>
+        <li><a href="index.html">Accueil</a></li>
+        <li><a href="musculation.html">Musculation</a></li>
+        <li><a href="running.html" class="active">Running</a></li>
+        <li><a href="programmes.html">Programmes</a></li>
+      </ul>
+    </nav>
+    <button class="menu-toggle" id="menu-toggle" aria-label="Ouvrir le menu">
+      <span class="menu-bar"></span>
+      <span class="menu-bar"></span>
+      <span class="menu-bar"></span>
+    </button>
+    <div class="header-cta">
+      <button class="btn-small">Se connecter</button>
+      <button class="btn-small">Créer un compte</button>
+    </div>
+  </div>
+</header>
+
+<main>
+  <div class="shell">
+    <section class="hero">
+      <div>
+        <div class="hero-kicker">Plan running · Perte de poids</div>
+        <h1>
+          Utiliser la <span class="hero-highlight">course à pied</span>  
+          pour perdre du gras <span class="hero-highlight">sans s’épuiser</span>.
+        </h1>
+        <p class="hero-sub">
+          Plan sur 8 semaines, 3 séances par semaine, combinant marche rapide,
+          footing très lent et quelques accélérations.  
+          Priorité : régularité, plaisir et récupération.
+        </p>
+
+        <div class="hero-tags">
+          <span class="chip">Objectif : Perte de poids</span>
+          <span class="chip">8 semaines</span>
+          <span class="chip">3 séances / semaine</span>
+        </div>
+      </div>
+
+      <!-- <article class="hero-card">
+        <div class="hero-card-label">Philosophie du plan</div>
+        <div class="hero-card-main">
+          <div>
+            <h2>Moins de violence, plus de constance</h2>
+            <p class="hero-metric">
+              On cherche un déficit calorique modéré + une activité cardio régulière,
+              sans transformer chaque séance en punition.
+            </p>
+            <div class="hero-badge">
+              <span class="hero-badge-dot"></span>
+              Séances accessibles &amp; répétables
+            </div>
+          </div>
+          <div class="hero-illustration"><span>Fat ↓</span></div>
+        </div>
+        <div class="hero-card-footer">
+          <span>Combine ce plan avec une alimentation cohérente et un sommeil solide.</span>
+          <div class="hero-progress"><span></span></div>
+        </div>
+      </article> -->
+    </section>
+
+    <!-- Types de séances -->
+    <section>
+      <h2 class="section-title">Types de séances utilisés</h2>
+      <div class="info-grid">
+        <div class="info-card">
+          <h3>Marche rapide</h3>
+          <p>
+            Marche dynamique où la respiration s’accélère mais reste contrôlée.
+            Idéale pour commencer ou pour les jours où tu es fatigué.
+          </p>
+        </div>
+        <div class="info-card">
+          <h3>Footing lent</h3>
+          <p>
+            Course très calme, parfois plus lente que ce que ton ego aimerait.  
+            C’est pourtant là que tu brûles beaucoup de calories sans te cramer.
+          </p>
+        </div>
+        <div class="info-card">
+          <h3>Accélérations courtes</h3>
+          <p>
+            15 à 30 secondes un peu plus rapides, suivies de marche ou footing très facile.
+            Juste assez pour stimuler le cardio, sans séance extrême.
+          </p>
+        </div>
+      </div>
+    </section>
+
+    <!-- Plan par blocs -->
+    <section style="margin-top: 32px;">
+      <h2 class="section-title">Déroulé du plan perte de poids</h2>
+
+      <div class="grid">
+        <!-- Semaines 1-2 -->
+        <article class="card">
+          <div class="card-body">
+            <h3 class="card-title">Semaines 1–2 · Mise en mouvement</h3>
+            <ul class="bullets-list">
+              <li><strong>Séance 1 :</strong> 30 min marche rapide.</li>
+              <li><strong>Séance 2 :</strong> 20 min footing très lent + 10 min marche.</li>
+              <li><strong>Séance 3 :</strong> 10 × (30 s jogging / 1 min marche).</li>
+            </ul>
+          </div>
+        </article>
+
+        <!-- Semaines 3-4 -->
+        <article class="card">
+          <div class="card-body">
+            <h3 class="card-title">Semaines 3–4 · Stabilisation</h3>
+            <ul class="bullets-list">
+              <li><strong>Séance 1 :</strong> 35–40 min marche rapide.</li>
+              <li><strong>Séance 2 :</strong> 25 min footing lent.</li>
+              <li><strong>Séance 3 :</strong> 12 × (30 s jogging / 1 min marche).</li>
+            </ul>
+          </div>
+        </article>
+
+        <!-- Semaines 5-6 -->
+        <article class="card">
+          <div class="card-body">
+            <h3 class="card-title">Semaines 5–6 · Montée légère</h3>
+            <ul class="bullets-list">
+              <li><strong>Séance 1 :</strong> 40 min marche rapide ou terrain vallonné doux.</li>
+              <li><strong>Séance 2 :</strong> 30 min footing lent.</li>
+              <li><strong>Séance 3 :</strong> 8 × (45 s un peu plus vite / 1 min 15 marche).</li>
+            </ul>
+          </div>
+        </article>
+
+        <!-- Semaines 7-8 -->
+        <article class="card">
+          <div class="card-body">
+            <h3 class="card-title">Semaines 7–8 · Consolider l’habitude</h3>
+            <ul class="bullets-list">
+              <li><strong>Séance 1 :</strong> 40–45 min marche ou footing très tranquille.</li>
+              <li><strong>Séance 2 :</strong> 30–35 min footing lent.</li>
+              <li><strong>Séance 3 :</strong> 10 × (45 s rapide / 1 min 15 lente).</li>
+            </ul>
+          </div>
+        </article>
+      </div>
+    </section>
+
+    <!-- Conseils perte de poids -->
+    <section style="margin-top: 32px;">
+      <h2 class="section-title">Conseils pour la perte de poids</h2>
+      <div class="info-grid">
+        <div class="info-card">
+          <h3>Ne compte pas uniquement sur le running</h3>
+          <p>
+            Le déficit calorique vient surtout de l’alimentation.  
+            Le running est un outil, pas une punition pour “compenser”.
+          </p>
+        </div>
+        <div class="info-card">
+          <h3>Surveille la fatigue</h3>
+          <p>
+            Si tu te réveilles épuisé plusieurs jours d’affilée, enlève une séance ou raccourcis-la.
+            La perte de poids se joue sur plusieurs semaines, pas sur une seule.
+          </p>
+        </div>
+        <div class="info-card">
+          <h3>Associer musculation &amp; running</h3>
+          <p>
+            2–3 séances muscu full body ou haut/bas + ce plan running = combo solide  
+            pour conserver du muscle tout en perdant du gras.
+          </p>
+        </div>
+      </div>
+    </section>
+
+    <section style="margin-top: 32px;">
+      <a href="running.html" class="btn-cta-full">← Retour à la section running</a>
+    </section>
+  </div>
+</main>
+
+<footer>
+  <div class="footer-inner">
+    <div class="footer-logo">BodyAtlas – Learn · Move · Evolve.</div>
+    <div class="footer-meta">© <span id="year"></span> BodyAtlas. Tous droits réservés.</div>
+  </div>
+</footer>
+
+<script>
+  document.getElementById('year').textContent = new Date().getFullYear();
+  const toggle = document.getElementById('menu-toggle');
+  const nav = document.getElementById('main-nav');
+  if (toggle && nav) {
+    toggle.addEventListener('click', () => {
+      toggle.classList.toggle('is-open');
+      nav.classList.toggle('is-open');
+    });
+  }
+</script>
+</body>
+</html>

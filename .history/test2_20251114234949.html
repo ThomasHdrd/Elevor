@@ -1,0 +1,255 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+    <meta charset="UTF-8">
+    <title>BodyAtlas – Musculation</title>
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+    <style>
+
+/* ————————————————————————————————————— */
+/* RESET */
+/* ————————————————————————————————————— */
+*, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
+img { max-width: 100%; display: block; }
+body { font-family: system-ui, sans-serif; background:#050810; color:#f7f7fb; }
+
+/* ————————————————————————————————————— */
+/* CONTAINER */
+/* ————————————————————————————————————— */
+.container { width:min(1120px, 100% - 2rem); margin:0 auto; }
+
+/* ————————————————————————————————————— */
+/* NAV */
+/* ————————————————————————————————————— */
+header {
+  backdrop-filter: blur(12px);
+  background: rgba(5,8,16,0.9);
+  position: sticky;
+  top: 0;
+  z-index: 20;
+  border-bottom:1px solid rgba(255,255,255,0.05);
+}
+.nav {
+  display:flex; justify-content:space-between;
+  padding:0.85rem 0; align-items:center;
+}
+.logo { font-weight:800; letter-spacing:0.12em; text-transform:uppercase; }
+.logo span { color:#4ade80; }
+
+/* ————————————————————————————————————— */
+/* HERO */
+/* ————————————————————————————————————— */
+.hero { padding:4rem 0 3rem; }
+.hero-title { font-size:2.5rem; margin-bottom:1rem; }
+.hero-subtitle { opacity:0.75; max-width:520px; margin-bottom:1.8rem; }
+.btn {
+  padding:0.7rem 1.3rem; border-radius:999px;
+  background:#4ade80; color:#05100b;
+  font-weight:600; text-transform:uppercase;
+  text-decoration:none; display:inline-block; margin-right:1rem;
+}
+
+/* ————————————————————————————————————— */
+/* SEARCH BAR (AJOUT) */
+/* ————————————————————————————————————— */
+.search-section {
+  margin:2.5rem 0;
+  background:rgba(57,255,136,0.06);
+  border:1px solid rgba(57,255,136,0.25);
+  padding:1.5rem;
+  border-radius:16px;
+}
+#search-input {
+  width:100%;
+  padding:0.9rem 1rem;
+  border-radius:999px;
+  border:1px solid rgba(255,255,255,0.08);
+  background:#070b14;
+  color:white;
+  font-size:1rem;
+}
+#search-input:focus {
+  border-color:#4ade80;
+}
+
+/* ————————————————————————————————————— */
+/* GRID CARDS */
+/* ————————————————————————————————————— */
+.grid-cards {
+  margin-top:2rem;
+  display:grid;
+  grid-template-columns:repeat(auto-fill, minmax(260px, 1fr));
+  gap:1.6rem;
+}
+.card {
+  background:#0b0f1a;
+  border-radius:16px;
+  overflow:hidden;
+  border:1px solid rgba(255,255,255,0.06);
+  transition:0.2s;
+}
+.card:hover { border-color:#4ade80; transform:translateY(-4px); }
+.card-title { margin:0.6rem 0; font-size:1.2rem; }
+.card-desc { font-size:0.9rem; opacity:0.7; }
+.btn-card { color:#4ade80; font-weight:600; text-decoration:none; }
+
+/* Hide for search */
+.hidden { display:none !important; }
+
+    </style>
+</head>
+
+<body>
+
+<header>
+  <div class="container nav">
+    <div class="logo">Body<span>Atlas</span></div>
+    <nav class="nav-links">
+      <a href="#">Accueil</a>
+      <a href="#">Programmes</a>
+      <a href="#" style="color:#4ade80;font-weight:600;">Musculation</a>
+      <a href="#">Running</a>
+    </nav>
+  </div>
+</header>
+
+<main>
+
+<!-- ——————————————————————————————————— -->
+<!-- HERO -->
+<!-- ——————————————————————————————————— -->
+<section class="hero">
+  <div class="container">
+      <h1 class="hero-title">Musculation – Map your muscles.<br><span>Build your strength.</span></h1>
+
+      <p class="hero-subtitle">
+        Explore les exercices par <strong>muscle</strong> ou <strong>équipement</strong>
+        et construis des séances cohérentes selon ton niveau.
+      </p>
+
+      <a href="#muscles" class="btn">Par muscle</a>
+      <a href="#equipements" class="btn" style="background:#0c1628;color:#4ade80;border:1px solid #4ade80;">
+        Par équipement
+      </a>
+  </div>
+</section>
+
+<!-- ——————————————————————————————————— -->
+<!-- SEARCH BAR (AJOUT) -->
+<!-- ——————————————————————————————————— -->
+<section class="search-section container">
+  <label for="search-input" style="opacity:0.7;">Rechercher un exercice, un muscle ou un équipement :</label>
+  <input id="search-input" type="text" placeholder="Ex: pectoraux, dos, haltères, poulie...">
+</section>
+
+<!-- ——————————————————————————————————— -->
+<!-- GRID PAR MUSCLE -->
+<!-- ——————————————————————————————————— -->
+<section id="muscles" class="container">
+
+  <h2 style="margin-bottom:1.2rem;">Exercices par muscle</h2>
+
+  <div class="grid-cards">
+
+    <article class="card" data-tags="pectoraux pecs poitrine">
+      <img src="images/musculation/pectoraux.jpg">
+      <div style="padding:1rem;">
+        <h3 class="card-title">Pectoraux</h3>
+        <p class="card-desc">Développés, écartés, incliné, décliné…</p>
+        <a href="exercices-pectoraux.html" class="btn-card">Voir les exercices →</a>
+      </div>
+    </article>
+
+    <article class="card" data-tags="dos dorsal tirage row">
+      <img src="images/musculation/dos.jpg">
+      <div style="padding:1rem;">
+        <h3 class="card-title">Dos</h3>
+        <p class="card-desc">Tractions, tirages, rowings, lombaires…</p>
+        <a href="exercices-dos.html" class="btn-card">Voir les exercices →</a>
+      </div>
+    </article>
+
+    <article class="card" data-tags="jambes jambes quadriceps ischios mollets">
+      <img src="images/musculation/jambes.jpg">
+      <div style="padding:1rem;">
+        <h3 class="card-title">Jambes</h3>
+        <p class="card-desc">Squats, fentes, presse…</p>
+        <a href="exercices-jambes.html" class="btn-card">Voir les exercices →</a>
+      </div>
+    </article>
+
+    <article class="card" data-tags="epaules deltoides epaule">
+      <img src="images/musculation/epaules.jpg">
+      <div style="padding:1rem;">
+        <h3 class="card-title">Épaules</h3>
+        <p class="card-desc">Développé militaire, élévations…</p>
+        <a href="exercices-epaules.html" class="btn-card">Voir les exercices →</a>
+      </div>
+    </article>
+
+  </div>
+</section>
+
+<!-- ——————————————————————————————————— -->
+<!-- GRID PAR ÉQUIPEMENT -->
+<!-- ——————————————————————————————————— -->
+<section id="equipements" class="container" style="margin-top:3rem;">
+  <h2 style="margin-bottom:1.2rem;">Exercices par équipement</h2>
+
+  <div class="grid-cards">
+
+    <article class="card" data-tags="haltere halteres dumbbell">
+      <img src="images/musculation/equipements/halteres.jpg">
+      <div style="padding:1rem;">
+        <h3 class="card-title">Haltères</h3>
+        <a href="exercices-halteres.html" class="btn-card">Voir les exercices →</a>
+      </div>
+    </article>
+
+    <article class="card" data-tags="bar barre barbell">
+      <img src="images/musculation/equipements/barre.jpg">
+      <div style="padding:1rem;">
+        <h3 class="card-title">Barre</h3>
+        <a href="exercices-barre.html" class="btn-card">Voir les exercices →</a>
+      </div>
+    </article>
+
+    <article class="card" data-tags="poulie cable cables">
+      <img src="images/musculation/equipements/poulies.jpg">
+      <div style="padding:1rem;">
+        <h3 class="card-title">Poulies & câbles</h3>
+        <a href="exercices-poulies.html" class="btn-card">Voir les exercices →</a>
+      </div>
+    </article>
+
+  </div>
+</section>
+
+</main>
+
+<!-- ——————————————————————————————————— -->
+<!-- SCRIPT DE RECHERCHE -->
+<!-- ——————————————————————————————————— -->
+<script>
+const search = document.getElementById("search-input");
+const cards = document.querySelectorAll(".card");
+
+search.addEventListener("input", () => {
+  const q = search.value.toLowerCase().trim();
+
+  cards.forEach(card => {
+    const title = card.querySelector(".card-title").textContent.toLowerCase();
+    const tags = card.dataset.tags.toLowerCase();
+
+    if(q === "" || title.includes(q) || tags.includes(q)) {
+      card.classList.remove("hidden");
+    } else {
+      card.classList.add("hidden");
+    }
+  });
+});
+</script>
+
+</body>
+</html>

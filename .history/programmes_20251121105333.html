@@ -1,0 +1,342 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+  <meta charset="UTF-8" />
+  <title>BodyAtlas – Programmes d'entraînement</title>
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <link rel="stylesheet" href="style.css" />
+</head>
+<body>
+  <!-- HEADER -->
+  <header>
+    <div class="header-inner">
+      <a href="index.html" class="logo">
+        <div class="logo-mark"><span>BA</span></div>
+        <div class="logo-text">BodyAtlas</div>
+      </a>
+
+      <nav id="main-nav">
+        <ul>
+          <li><a href="index.html">Accueil</a></li>
+          <li><a href="musculation.html">Musculation</a></li>
+          <li><a href="running.html">Running</a></li>
+          <li><a href="programmes.html" class="active">Programmes</a></li>
+        </ul>
+      </nav>
+
+      <button class="menu-toggle" id="menu-toggle" aria-label="Ouvrir le menu">
+        <span class="menu-bar"></span>
+        <span class="menu-bar"></span>
+        <span class="menu-bar"></span>
+      </button>
+
+      <div class="header-cta">
+        <button class="btn-small">Se connecter</button>
+        <button class="btn-small">Créer un compte</button>
+      </div>
+    </div>
+  </header>
+
+  <main>
+    <div class="shell">
+      <!-- HERO -->
+      <section class="hero">
+        <div>
+          <div class="hero-kicker">Programmes BodyAtlas</div>
+          <h1>
+            Des <span class="hero-highlight">programmes structurés</span>  
+            pour ne plus improviser tes séances.
+          </h1>
+          <p class="hero-sub">
+            Perte de poids, prise de masse, force, running, trail…  
+            BodyAtlas t’aide à organiser tes semaines pour progresser sans te cramer,
+            avec des plans clairs, lisibles et adaptés à ton temps dispo.
+          </p>
+
+          <div class="hero-tags">
+            <span class="chip">Musculation</span>
+            <span class="chip">Running</span>
+            <span class="chip">Objectifs précis</span>
+          </div>
+
+          <div style="display:flex;flex-wrap:wrap;gap:10px;margin-top:14px;">
+            <button class="btn-cta" onclick="document.getElementById('programmes-gratuits').scrollIntoView({behavior:'smooth'})">
+              <span>Voir les programmes gratuits</span>
+              <span class="icon">→</span>
+            </button>
+
+            <a href="bodyatlas-plus.html">
+              <button class="btn-cta btn-cta-secondary">
+                <span>Découvrir BodyAtlas+</span>
+              </button>
+            </a>
+          </div>
+        </div>
+
+        <!-- <article class="hero-card">
+          <div class="hero-card-label">Vue d’ensemble</div>
+          <div class="hero-card-main">
+            <div>
+              <h2>Un plan clair pour chaque objectif</h2>
+              <p class="hero-metric">
+                Tu choisis ton objectif, ton niveau et ton temps dispo.  
+                BodyAtlas te propose une structure semaine par semaine,
+                avec musculation + course qui se complètent.
+              </p>
+              <div class="hero-badge">
+                <span class="hero-badge-dot"></span>
+                Pensé pour les gens qui ont une vraie vie à côté de l’entraînement
+              </div>
+            </div>
+            <div class="hero-illustration">
+              <span>PLAN</span>
+            </div>
+          </div>
+          <div class="hero-card-footer">
+            <span>Commençons simple avec des <strong>plans guidés</strong>, puis BodyAtlas+ apportera la partie <strong>100% personnalisée</strong>.</span>
+            <div class="hero-progress">
+              <span></span>
+            </div>
+          </div>
+        </article> -->
+      </section>
+
+      <!-- PROGRAMMES GRATUITS -->
+      <section id="programmes-gratuits">
+        <h2 class="section-title">Programmes gratuits disponibles</h2>
+        <p class="section-caption">
+          Ces programmes sont utilisables dès maintenant. Chaque plan a sa page dédiée
+          avec le détail semaine par semaine et des conseils de récupération.
+        </p>
+
+        <div class="grid">
+          <!-- Perte de poids -->
+          <article class="card">
+            <div class="card-body">
+              <h3 class="card-title">Perte de poids</h3>
+              <p class="card-meta">
+                Combiner musculation, cardio et alimentation cohérente pour perdre du gras
+                en gardant un maximum de muscle. Séances modulables selon ton temps.
+              </p>
+              <div class="card-footer">
+                <div class="card-stats">
+                  <span class="pill">Full body ou haut/bas</span>
+                  <span class="pill">+ running léger</span>
+                </div>
+                <button class="btn-cta" disabled>
+                  <span>À venir</span>
+                  <span class="icon">…</span>
+                </button>
+              </div>
+            </div>
+          </article>
+
+          <!-- Prise de masse -->
+          <article class="card">
+            <div class="card-body">
+              <h3 class="card-title">Prise de masse</h3>
+              <p class="card-meta">
+                Programmes centrés sur la progression en charges, le volume musculaire
+                et une fréquence adaptée (2 à 5 séances / semaine).
+              </p>
+              <div class="card-footer">
+                <div class="card-stats">
+                  <span class="pill">Split intelligent</span>
+                  <span class="pill">Progression suivie</span>
+                </div>
+                <button class="btn-cta" disabled>
+                  <span>À venir</span>
+                  <span class="icon">…</span>
+                </button>
+              </div>
+            </div>
+          </article>
+
+          <!-- Force -->
+          <article class="card">
+            <div class="card-body">
+              <h3 class="card-title">Force & performances</h3>
+              <p class="card-meta">
+                Cycles simples pour améliorer tes barres de base (squat, développé couché,
+                soulevé de terre) sans complexité de powerlifter pro.
+              </p>
+              <div class="card-footer">
+                <div class="card-stats">
+                  <span class="pill">3–4 séances / semaine</span>
+                  <span class="pill">RPE & gestion fatigue</span>
+                </div>
+                <button class="btn-cta" disabled>
+                  <span>À venir</span>
+                  <span class="icon">…</span>
+                </button>
+              </div>
+            </div>
+          </article>
+
+          <!-- Running : plans déjà créés -->
+          <article class="card">
+            <div class="card-body">
+              <h3 class="card-title">Running – 5 & 10 km</h3>
+              <p class="card-meta">
+                Plans 5 km, 10 km progression, running & perte de poids,
+                trail court & côtes, semi-marathon et marathon.
+              </p>
+              <div class="card-footer">
+                <div class="card-stats">
+                  <span class="pill">5 km → marathon</span>
+                  <span class="pill">Compatible muscu</span>
+                </div>
+                <a href="running.html">
+                  <button class="btn-cta">
+                    <span>Voir les plans running</span>
+                    <span class="icon">→</span>
+                  </button>
+                </a>
+              </div>
+            </div>
+          </article>
+
+          <!-- À la maison -->
+          <article class="card">
+            <div class="card-body">
+              <h3 class="card-title">Entraînement à la maison</h3>
+              <p class="card-meta">
+                Programmes au poids du corps ou avec très peu de matériel
+                (haltères, élastiques). Parfait quand tu ne peux pas aller à la salle.
+              </p>
+              <div class="card-footer">
+                <div class="card-stats">
+                  <span class="pill">Peu de matériel</span>
+                  <span class="pill">Séances courtes</span>
+                </div>
+                <button class="btn-cta" disabled>
+                  <span>À venir</span>
+                  <span class="icon">…</span>
+                </button>
+              </div>
+            </div>
+          </article>
+        </div>
+      </section>
+
+      <!-- BODYATLAS+ (FUTUR PREMIUM) -->
+      <section id="bodyatlas-plus" style="margin-top: 36px;">
+        <h2 class="section-title">BodyAtlas+ Programmes (bientôt)</h2>
+        <p class="section-caption">
+          Une version plus puissante et poussée des programmes, pensée comme un coach
+          numérique complet. Cette section arrive plus tard, mais tu peux déjà voir
+          ce qu’elle proposera.
+        </p>
+
+        <div class="grid">
+          <!-- Personnalisation avancée -->
+          <article class="card">
+            <div class="card-body">
+              <h3 class="card-title">Programmes 100% personnalisés</h3>
+              <p class="card-meta">
+                Génération automatique de programmes en fonction de ton niveau,
+                de ton matériel, de ta fréquence d’entraînement et de tes préférences
+                (muscu, running, mix des deux, etc.).
+              </p>
+              <div class="card-footer">
+                <div class="card-stats">
+                  <span class="pill">Algorithme BodyAtlas</span>
+                  <span class="pill">Mises à jour auto</span>
+                </div>
+                <button class="btn-cta" disabled>
+                  <span>BodyAtlas+ · bientôt</span>
+                  <span class="icon">★</span>
+                </button>
+              </div>
+            </div>
+          </article>
+
+          <!-- Suivi de progression -->
+          <article class="card">
+            <div class="card-body">
+              <h3 class="card-title">Suivi & ajustements intelligents</h3>
+              <p class="card-meta">
+                Le programme s’adapte si tu rates une séance, si tu es plus fatigué que prévu
+                ou si tu progresses plus vite. Suggestions automatiques de deload,
+                de variations d’exercices et de volume.
+              </p>
+              <div class="card-footer">
+                <div class="card-stats">
+                  <span class="pill">Feedback RPE</span>
+                  <span class="pill">Ajustements dynamiques</span>
+                </div>
+                <button class="btn-cta" disabled>
+                  <span>BodyAtlas+ · bientôt</span>
+                  <span class="icon">★</span>
+                </button>
+              </div>
+            </div>
+          </article>
+
+          <!-- Contenu premium -->
+          <article class="card">
+            <div class="card-body">
+              <h3 class="card-title">Contenu premium & plans avancés</h3>
+              <p class="card-meta">
+                Cycles avancés force, plans hybrides (muscu + running),
+                préparation à des objectifs spécifiques (tests militaires, sports co, etc.)
+                avec fiches détaillées et vidéos dédiées.
+              </p>
+              <div class="card-footer">
+                <div class="card-stats">
+                  <span class="pill">Guides vidéo</span>
+                  <span class="pill">Objectifs spécifiques</span>
+                </div>
+                <button class="btn-cta" disabled>
+                  <span>BodyAtlas+ · bientôt</span>
+                  <span class="icon">★</span>
+                </button>
+              </div>
+            </div>
+          </article>
+        </div>
+
+        <p class="section-caption" style="margin-top:16px;">
+          Pour l’instant, tu peux déjà utiliser tous les <strong>plans gratuits</strong> BodyAtlas.  
+          Quand BodyAtlas+ sera prêt, cette page deviendra le centre pour gérer tes abonnements
+          et tes programmes personnalisés.
+        </p>
+      </section>
+
+      <!-- CTA -->
+      <section style="margin-top: 32px;">
+        <a href="running.html" class="btn-cta-full">
+          → Voir les plans running disponibles
+        </a>
+      </section>
+    </div>
+  </main>
+
+  <!-- FOOTER -->
+  <footer>
+    <div class="footer-inner">
+      <div class="footer-logo">
+        BodyAtlas – Learn · Move · Evolve.
+      </div>
+      <div class="footer-meta">
+        © <span id="year"></span> BodyAtlas. Tous droits réservés.
+      </div>
+    </div>
+  </footer>
+
+  <script>
+    // année auto
+    document.getElementById('year').textContent = new Date().getFullYear();
+
+    // menu mobile
+    const toggle = document.getElementById('menu-toggle');
+    const nav = document.getElementById('main-nav');
+    if (toggle && nav) {
+      toggle.addEventListener('click', () => {
+        toggle.classList.toggle('is-open');
+        nav.classList.toggle('is-open');
+      });
+    }
+  </script>
+</body>
+</html>

@@ -1,0 +1,1087 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+  <meta charset="UTF-8" />
+  <title>BodyAtlas - Musculation</title>
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <style>
+    :root {
+      --primary: #0C1F3F;
+      --accent: #00C2A8;
+      --secondary: #6FD0EB;
+      --neutral-dark: #1A1A1C;
+      --neutral-light: #F2F2F6;
+      --radius-lg: 18px;
+      --radius-sm: 10px;
+    }
+
+    * {
+      box-sizing: border-box;
+      margin: 0;
+      padding: 0;
+      font-family: system-ui, -apple-system, BlinkMacSystemFont, "SF Pro Text",
+        "Segoe UI", sans-serif;
+    }
+
+    body {
+      background: radial-gradient(circle at top left, #122a57 0, #020712 55%, #000 100%);
+      color: var(--neutral-light);
+      min-height: 100vh;
+    }
+
+    /* ---------- Layout général ---------- */
+    .page {
+      max-width: 1200px;
+      margin: 0 auto;
+      padding: 24px 16px 40px;
+    }
+
+    header {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      margin-bottom: 24px;
+    }
+
+    .logo {
+      display: flex;
+      align-items: center;
+      gap: 10px;
+    }
+
+    .logo-circle {
+      width: 36px;
+      height: 36px;
+      border-radius: 999px;
+      background: linear-gradient(135deg, var(--accent), var(--secondary));
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      font-weight: 800;
+      color: var(--primary);
+      font-size: 18px;
+    }
+
+    .logo-text {
+      display: flex;
+      flex-direction: column;
+      line-height: 1.1;
+    }
+
+    .logo-text span:first-child {
+      font-weight: 700;
+      letter-spacing: 0.12em;
+      font-size: 12px;
+      text-transform: uppercase;
+      color: var(--secondary);
+    }
+
+    .logo-text span:last-child {
+      font-size: 18px;
+      font-weight: 600;
+    }
+
+    nav {
+      display: flex;
+      align-items: center;
+      gap: 18px;
+      font-size: 14px;
+    }
+
+    nav a {
+      color: #c7d2ff;
+      text-decoration: none;
+      opacity: 0.8;
+      padding: 6px 10px;
+      border-radius: 999px;
+      transition: background 0.2s, opacity 0.2s, transform 0.15s;
+    }
+
+    nav a:hover {
+      background: rgba(111, 208, 235, 0.1);
+      opacity: 1;
+      transform: translateY(-1px);
+    }
+
+    .nav-cta {
+      background: var(--accent);
+      color: var(--primary);
+      font-weight: 600;
+      box-shadow: 0 0 0 1px rgba(0, 0, 0, 0.4);
+    }
+
+    .nav-cta:hover {
+      background: #10d1b7;
+    }
+
+    /* ---------- Hero ---------- */
+    .hero {
+      background: radial-gradient(circle at top left, var(--secondary) 0, #06142e 40%, #020712 80%);
+      border-radius: 24px;
+      padding: 22px 22px 20px;
+      display: grid;
+      grid-template-columns: minmax(0, 2fr) minmax(0, 1.4fr);
+      gap: 22px;
+      border: 1px solid rgba(111, 208, 235, 0.35);
+      box-shadow: 0 22px 50px rgba(0, 0, 0, 0.7);
+      margin-bottom: 26px;
+      position: relative;
+      overflow: hidden;
+    }
+
+    .hero::after {
+      content: "";
+      position: absolute;
+      width: 220px;
+      height: 220px;
+      border-radius: 999px;
+      background: radial-gradient(circle, rgba(0, 194, 168, 0.17), transparent 70%);
+      right: -40px;
+      top: -40px;
+      pointer-events: none;
+    }
+
+    .hero-main h1 {
+      font-size: clamp(24px, 3vw, 30px);
+      margin-bottom: 8px;
+    }
+
+    .hero-main h1 span {
+      color: var(--accent);
+    }
+
+    .hero-sub {
+      font-size: 14px;
+      max-width: 420px;
+      color: #e4f4ff;
+      opacity: 0.9;
+      margin-bottom: 16px;
+    }
+
+    .hero-tags {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 8px;
+      margin-bottom: 18px;
+    }
+
+    .tag {
+      font-size: 11px;
+      text-transform: uppercase;
+      letter-spacing: 0.14em;
+      padding: 5px 10px;
+      border-radius: 999px;
+      border: 1px solid rgba(111, 208, 235, 0.5);
+      color: var(--secondary);
+      background: rgba(3, 10, 24, 0.7);
+    }
+
+    .hero-buttons {
+      display: flex;
+      gap: 10px;
+      flex-wrap: wrap;
+    }
+
+    .btn {
+      border-radius: 999px;
+      padding: 9px 16px;
+      font-size: 13px;
+      border: none;
+      cursor: pointer;
+      display: inline-flex;
+      align-items: center;
+      gap: 6px;
+      transition: transform 0.16s ease, box-shadow 0.16s ease, background 0.16s ease, opacity 0.16s ease;
+      white-space: nowrap;
+    }
+
+    .btn-primary {
+      background: var(--accent);
+      color: var(--primary);
+      font-weight: 600;
+      box-shadow: 0 14px 30px rgba(0, 0, 0, 0.7);
+    }
+
+    .btn-primary:hover {
+      background: #10d1b7;
+      transform: translateY(-1px);
+    }
+
+    .btn-ghost {
+      background: transparent;
+      color: var(--secondary);
+      border: 1px solid rgba(111, 208, 235, 0.5);
+    }
+
+    .btn-ghost:hover {
+      background: rgba(0, 0, 0, 0.25);
+      transform: translateY(-1px);
+    }
+
+    .hero-aside {
+      border-radius: 18px;
+      background: rgba(3, 10, 24, 0.9);
+      padding: 14px 14px 12px;
+      border: 1px solid rgba(0, 0, 0, 0.6);
+      display: grid;
+      grid-template-columns: 1.3fr 1fr;
+      gap: 10px;
+      font-size: 12px;
+      position: relative;
+    }
+
+    .hero-aside::before {
+      content: "Musculation • Session du jour";
+      position: absolute;
+      top: -11px;
+      left: 14px;
+      font-size: 10px;
+      letter-spacing: 0.18em;
+      text-transform: uppercase;
+      color: rgba(201, 235, 255, 0.8);
+      background: rgba(5, 13, 33, 0.98);
+      padding: 2px 8px;
+      border-radius: 999px;
+      border: 1px solid rgba(111, 208, 235, 0.4);
+    }
+
+    .hero-aside-block {
+      background: radial-gradient(circle at top, #152a4a 0, #050915 80%);
+      border-radius: 14px;
+      padding: 10px 11px 9px;
+      border: 1px solid rgba(111, 208, 235, 0.25);
+    }
+
+    .hero-aside-title {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      margin-bottom: 6px;
+    }
+
+    .hero-aside-title span:first-child {
+      font-size: 11px;
+      text-transform: uppercase;
+      letter-spacing: 0.14em;
+      color: rgba(209, 233, 255, 0.9);
+    }
+
+    .hero-aside-title span.badge {
+      font-size: 10px;
+      padding: 3px 6px;
+      border-radius: 999px;
+      background: rgba(0, 194, 168, 0.1);
+      color: var(--accent);
+      border: 1px solid rgba(0, 194, 168, 0.6);
+    }
+
+    .hero-metric-main {
+      font-size: 24px;
+      font-weight: 700;
+      color: #ffffff;
+    }
+
+    .hero-metric-sub {
+      font-size: 11px;
+      color: #c7ddff;
+      opacity: 0.9;
+    }
+
+    .progress-bar {
+      margin-top: 8px;
+      width: 100%;
+      height: 6px;
+      border-radius: 999px;
+      background: rgba(6, 18, 42, 0.8);
+      overflow: hidden;
+      position: relative;
+    }
+
+    .progress-bar-fill {
+      width: 68%;
+      height: 100%;
+      border-radius: inherit;
+      background: linear-gradient(90deg, var(--accent), var(--secondary));
+      box-shadow: 0 0 14px rgba(0, 194, 168, 0.6);
+    }
+
+    .hero-aside-list {
+      font-size: 11px;
+      color: #d1e5ff;
+      display: grid;
+      gap: 4px;
+      margin-top: 4px;
+    }
+
+    .hero-aside-list span {
+      display: flex;
+      justify-content: space-between;
+      opacity: 0.9;
+    }
+
+    .hero-aside-list span strong {
+      font-weight: 600;
+    }
+
+    .hero-aside-small {
+      display: grid;
+      gap: 8px;
+    }
+
+    .pill-metric {
+      border-radius: 999px;
+      border: 1px solid rgba(111, 208, 235, 0.3);
+      padding: 7px 9px;
+      display: flex;
+      justify-content: space-between;
+      align-items: baseline;
+      background: rgba(3, 11, 27, 0.9);
+    }
+
+    .pill-label {
+      font-size: 10px;
+      text-transform: uppercase;
+      letter-spacing: 0.16em;
+      color: rgba(197, 219, 255, 0.86);
+    }
+
+    .pill-value {
+      font-size: 13px;
+      font-weight: 600;
+      color: #ffffff;
+    }
+
+    .pill-sub {
+      font-size: 10px;
+      color: rgba(180, 214, 255, 0.9);
+    }
+
+    /* ---------- Contenu principal ---------- */
+    .content {
+      display: grid;
+      grid-template-columns: minmax(0, 0.9fr) minmax(0, 2.2fr);
+      gap: 24px;
+    }
+
+    /* Filtres latéraux */
+    .sidebar {
+      background: radial-gradient(circle at top, #101d37 0, #050914 80%);
+      border-radius: var(--radius-lg);
+      padding: 16px 14px 14px;
+      border: 1px solid rgba(111, 208, 235, 0.25);
+      height: fit-content;
+      box-shadow: 0 14px 40px rgba(0, 0, 0, 0.7);
+    }
+
+    .sidebar h2 {
+      font-size: 16px;
+      margin-bottom: 4px;
+    }
+
+    .sidebar p {
+      font-size: 12px;
+      color: rgba(220, 235, 255, 0.85);
+      margin-bottom: 14px;
+    }
+
+    .filter-buttons {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 8px;
+      margin-bottom: 18px;
+    }
+
+    .filter-btn {
+      font-size: 11px;
+      letter-spacing: 0.08em;
+      text-transform: uppercase;
+      padding: 6px 10px;
+      border-radius: 999px;
+      border: 1px solid rgba(111, 208, 235, 0.4);
+      background: rgba(1, 7, 18, 0.85);
+      color: rgba(216, 236, 255, 0.92);
+      cursor: pointer;
+      transition: background 0.16s ease, transform 0.14s ease, border-color 0.16s ease, color 0.16s ease;
+    }
+
+    .filter-btn:hover {
+      background: rgba(0, 194, 168, 0.12);
+      transform: translateY(-1px);
+    }
+
+    .filter-btn.active {
+      background: var(--accent);
+      color: var(--primary);
+      border-color: var(--accent);
+      box-shadow: 0 11px 24px rgba(0, 194, 168, 0.35);
+    }
+
+    .sidebar-section-title {
+      font-size: 11px;
+      text-transform: uppercase;
+      letter-spacing: 0.16em;
+      color: rgba(189, 214, 255, 0.78);
+      margin-bottom: 6px;
+    }
+
+    .sidebar-stat {
+      display: flex;
+      justify-content: space-between;
+      align-items: baseline;
+      margin-bottom: 4px;
+      font-size: 12px;
+    }
+
+    .sidebar-stat span:first-child {
+      color: rgba(211, 226, 255, 0.9);
+    }
+
+    .sidebar-stat span:last-child {
+      color: var(--secondary);
+      font-weight: 600;
+    }
+
+    .divider {
+      border: none;
+      border-top: 1px dashed rgba(111, 208, 235, 0.35);
+      margin: 10px 0 12px;
+    }
+
+    .hint {
+      font-size: 11px;
+      color: rgba(193, 220, 255, 0.84);
+      margin-top: 4px;
+    }
+
+    /* Cards exercices */
+    .main {
+      display: flex;
+      flex-direction: column;
+      gap: 12px;
+    }
+
+    .main-header {
+      display: flex;
+      justify-content: space-between;
+      align-items: baseline;
+      gap: 10px;
+    }
+
+    .main-title {
+      font-size: 18px;
+      font-weight: 600;
+    }
+
+    .main-subtitle {
+      font-size: 12px;
+      color: rgba(211, 231, 255, 0.85);
+    }
+
+    .exercise-grid {
+      margin-top: 4px;
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(230px, 1fr));
+      gap: 14px;
+    }
+
+    .exercise-card {
+      background: radial-gradient(circle at top, #111c33 0, #050914 80%);
+      border-radius: var(--radius-lg);
+      padding: 12px 13px 11px;
+      border: 1px solid rgba(111, 208, 235, 0.25);
+      display: grid;
+      gap: 8px;
+      position: relative;
+      overflow: hidden;
+      cursor: pointer;
+      transition: transform 0.15s ease, box-shadow 0.15s ease, border-color 0.15s ease, background 0.2s ease;
+    }
+
+    .exercise-card::after {
+      content: "";
+      position: absolute;
+      width: 160px;
+      height: 160px;
+      border-radius: 999px;
+      background: radial-gradient(circle, rgba(0, 194, 168, 0.18), transparent 70%);
+      right: -60px;
+      top: -80px;
+      opacity: 0;
+      transition: opacity 0.2s ease;
+      pointer-events: none;
+    }
+
+    .exercise-card:hover {
+      transform: translateY(-2px);
+      box-shadow: 0 16px 40px rgba(0, 0, 0, 0.75);
+      border-color: rgba(0, 194, 168, 0.7);
+      background: radial-gradient(circle at top, #182643 0, #050914 80%);
+    }
+
+    .exercise-card:hover::after {
+      opacity: 1;
+    }
+
+    .exercise-header {
+      display: flex;
+      justify-content: space-between;
+      align-items: flex-start;
+      gap: 10px;
+    }
+
+    .exercise-name {
+      font-size: 14px;
+      font-weight: 600;
+    }
+
+    .exercise-muscle {
+      font-size: 11px;
+      text-transform: uppercase;
+      letter-spacing: 0.13em;
+      color: rgba(175, 211, 255, 0.88);
+      margin-top: 3px;
+    }
+
+    .exercise-level {
+      font-size: 10px;
+      padding: 3px 7px;
+      border-radius: 999px;
+      border: 1px solid rgba(0, 194, 168, 0.6);
+      color: var(--accent);
+      background: rgba(0, 194, 168, 0.12);
+      text-transform: uppercase;
+      letter-spacing: 0.14em;
+      white-space: nowrap;
+    }
+
+    .exercise-meta {
+      font-size: 11px;
+      color: rgba(200, 224, 255, 0.9);
+      display: flex;
+      flex-wrap: wrap;
+      gap: 8px;
+      margin-top: 2px;
+    }
+
+    .exercise-meta span {
+      opacity: 0.9;
+    }
+
+    .exercise-meta span::before {
+      content: "• ";
+      opacity: 0.6;
+    }
+
+    .exercise-footer {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      font-size: 11px;
+      color: rgba(188, 214, 255, 0.88);
+    }
+
+    .exercise-footer span {
+      display: flex;
+      align-items: center;
+      gap: 4px;
+    }
+
+    .badge-small {
+      font-size: 10px;
+      text-transform: uppercase;
+      letter-spacing: 0.16em;
+      padding: 3px 6px;
+      border-radius: 999px;
+      border: 1px solid rgba(111, 208, 235, 0.4);
+      background: rgba(0, 5, 16, 0.9);
+      color: rgba(208, 232, 255, 0.9);
+    }
+
+    .exercise-detail {
+      margin-top: 4px;
+      font-size: 11px;
+      color: rgba(207, 228, 255, 0.9);
+      line-height: 1.5;
+      display: none;
+    }
+
+    .exercise-card.open .exercise-detail {
+      display: block;
+    }
+
+    .exercise-card.open .badge-small {
+      border-color: var(--accent);
+      color: var(--accent);
+    }
+
+    .empty-message {
+      margin-top: 8px;
+      font-size: 12px;
+      color: rgba(211, 229, 255, 0.9);
+      display: none;
+    }
+
+    /* ---------- Responsive ---------- */
+    @media (max-width: 900px) {
+      .hero {
+        grid-template-columns: minmax(0, 1fr);
+      }
+      .hero-aside {
+        margin-top: 8px;
+      }
+      .content {
+        grid-template-columns: minmax(0, 1fr);
+      }
+      .sidebar {
+        order: -1;
+      }
+    }
+
+    @media (max-width: 600px) {
+      header {
+        flex-direction: column;
+        align-items: flex-start;
+        gap: 10px;
+      }
+      nav {
+        width: 100%;
+        justify-content: space-between;
+        flex-wrap: wrap;
+      }
+      .hero {
+        padding: 18px 14px 16px;
+      }
+    }
+  </style>
+</head>
+<body>
+  <div class="page">
+    <header>
+      <div class="logo">
+        <div class="logo-circle">B</div>
+        <div class="logo-text">
+          <span>BodyAtlas</span>
+          <span>Musculation</span>
+        </div>
+      </div>
+      <nav>
+        <a href="#">Tableau de bord</a>
+        <a href="#">Running</a>
+        <a href="#">Programmes</a>
+        <a href="#" class="nav-cta">Commencer la séance</a>
+      </nav>
+    </header>
+
+    <!-- Hero -->
+    <section class="hero">
+      <div class="hero-main">
+        <h1>Construis un <span>physique solide</span>, sans perdre de temps.</h1>
+        <p class="hero-sub">
+          BodyAtlas te propose une séance de musculation optimisée en fonction de tes objectifs et de ton niveau. 
+          Visualise les muscles ciblés, les séries, les temps de repos et la difficulté en un coup d’œil.
+        </p>
+
+        <div class="hero-tags">
+          <span class="tag">Pectoraux • Dos • Jambes</span>
+          <span class="tag">Séance full body</span>
+          <span class="tag">Durée ~ 65 min</span>
+        </div>
+
+        <div class="hero-buttons">
+          <button class="btn btn-primary" id="btnStart">
+            ▶ Lancer la séance guidée
+          </button>
+          <button class="btn btn-ghost" id="btnRandom">
+            🎲 Générer une variante
+          </button>
+        </div>
+      </div>
+
+      <aside class="hero-aside">
+        <div class="hero-aside-block">
+          <div class="hero-aside-title">
+            <span>Charge totale estimée</span>
+            <span class="badge">Hypertrophie</span>
+          </div>
+          <div class="hero-metric-main" id="metricVolume">8 750 kg</div>
+          <div class="hero-metric-sub">Volume cumulé sur la séance (tous exercices).</div>
+          <div class="progress-bar">
+            <div class="progress-bar-fill" id="volumeBar"></div>
+          </div>
+          <div class="hero-aside-list">
+            <span><strong>Séries totales</strong> <span id="metricSeries">24</span></span>
+            <span><strong>Exercices</strong> <span id="metricExercises">8</span></span>
+            <span><strong>Temps de repos moyen</strong> <span>75 s</span></span>
+          </div>
+        </div>
+
+        <div class="hero-aside-small">
+          <div class="pill-metric">
+            <div>
+              <div class="pill-label">Intensité perçue</div>
+              <div class="pill-value" id="metricRPE">7.5 / 10</div>
+            </div>
+            <div class="pill-sub">Idéal pour la progression sans sur-fatigue.</div>
+          </div>
+          <div class="pill-metric">
+            <div>
+              <div class="pill-label">Focus du jour</div>
+              <div class="pill-value">Pecs &amp; dos</div>
+            </div>
+            <div class="pill-sub">Accent sur les mouvements polyarticulaires.</div>
+          </div>
+        </div>
+      </aside>
+    </section>
+
+    <!-- Contenu principal -->
+    <section class="content">
+      <!-- Sidebar filtres -->
+      <aside class="sidebar">
+        <h2>Filtrer ta séance</h2>
+        <p>
+          Visualise uniquement les exercices qui t’intéressent et adapte la séance à ton matériel.
+        </p>
+
+        <div class="filter-buttons" id="filterButtons">
+          <button class="filter-btn active" data-filter="all">Tous</button>
+          <button class="filter-btn" data-filter="pectoraux">Pectoraux</button>
+          <button class="filter-btn" data-filter="dos">Dos</button>
+          <button class="filter-btn" data-filter="jambes">Jambes</button>
+          <button class="filter-btn" data-filter="epaules">Épaules</button>
+          <button class="filter-btn" data-filter="bras">Bras</button>
+        </div>
+
+        <div>
+          <div class="sidebar-section-title">Résumé rapide</div>
+          <div class="sidebar-stat">
+            <span>Muscles ciblés</span>
+            <span id="statMuscles">Full body</span>
+          </div>
+          <div class="sidebar-stat">
+            <span>Volume filtré</span>
+            <span id="statVolume">100 %</span>
+          </div>
+          <div class="sidebar-stat">
+            <span>Exercices visibles</span>
+            <span id="statCount">8</span>
+          </div>
+        </div>
+
+        <hr class="divider" />
+
+        <p class="hint">
+          Astuce : clique sur une carte d’exercice pour afficher un résumé technique rapide 
+          (position, trajectoire, consignes de sécurité).
+        </p>
+      </aside>
+
+      <!-- Liste exercices -->
+      <main class="main">
+        <div class="main-header">
+          <div>
+            <div class="main-title">Séance musculation du jour</div>
+            <div class="main-subtitle">
+              8 exercices · 24 séries · ~ 65 minutes · Objectif : prise de muscle globale.
+            </div>
+          </div>
+        </div>
+
+        <div class="exercise-grid" id="exerciseGrid">
+          <!-- Pectoraux -->
+          <article class="exercise-card" data-muscle="pectoraux">
+            <div class="exercise-header">
+              <div>
+                <div class="exercise-name">Développé couché barre</div>
+                <div class="exercise-muscle">Pectoraux • Triceps • Épaules</div>
+              </div>
+              <span class="exercise-level">Intermédiaire</span>
+            </div>
+            <div class="exercise-meta">
+              <span>4 séries</span>
+              <span>6–8 reps</span>
+              <span>Repos 120 s</span>
+            </div>
+            <div class="exercise-footer">
+              <span><strong>Polyarticulaire</strong></span>
+              <span class="badge-small">voir le détail</span>
+            </div>
+            <p class="exercise-detail">
+              Priorise la stabilité du dos (légère cambrure contrôlée), points d’appui solides, 
+              trajectoire en arc léger vers le bas des pectoraux. Concentre-toi sur la poussée des épaules 
+              vers le banc pour protéger les articulations.
+            </p>
+          </article>
+
+          <article class="exercise-card" data-muscle="pectoraux">
+            <div class="exercise-header">
+              <div>
+                <div class="exercise-name">Développé incliné haltères</div>
+                <div class="exercise-muscle">Pectoraux supérieurs</div>
+              </div>
+              <span class="exercise-level">Intermédiaire</span>
+            </div>
+            <div class="exercise-meta">
+              <span>3 séries</span>
+              <span>8–10 reps</span>
+              <span>Repos 90 s</span>
+            </div>
+            <div class="exercise-footer">
+              <span>Amplitude contrôlée</span>
+              <span class="badge-small">voir le détail</span>
+            </div>
+            <p class="exercise-detail">
+              Garde les omoplates serrées, descends les haltères sous la ligne des yeux 
+              et remonte sans verrouiller complètement les coudes. Idéal pour compléter le développé couché.
+            </p>
+          </article>
+
+          <!-- Dos -->
+          <article class="exercise-card" data-muscle="dos">
+            <div class="exercise-header">
+              <div>
+                <div class="exercise-name">Tractions pronation assistées</div>
+                <div class="exercise-muscle">Grand dorsal • Biceps</div>
+              </div>
+              <span class="exercise-level">Débutant</span>
+            </div>
+            <div class="exercise-meta">
+              <span>4 séries</span>
+              <span>6–8 reps</span>
+              <span>Repos 90 s</span>
+            </div>
+            <div class="exercise-footer">
+              <span>Focus scapulas</span>
+              <span class="badge-small">voir le détail</span>
+            </div>
+            <p class="exercise-detail">
+              Pense à « tirer les coudes vers les hanches ». 
+              Démarre chaque rep par une légère dépression des omoplates pour recruter pleinement le dos.
+            </p>
+          </article>
+
+          <article class="exercise-card" data-muscle="dos">
+            <div class="exercise-header">
+              <div>
+                <div class="exercise-name">Rowing barre buste penché</div>
+                <div class="exercise-muscle">Milieu du dos • Lombaires</div>
+              </div>
+              <span class="exercise-level">Intermédiaire</span>
+            </div>
+            <div class="exercise-meta">
+              <span>3 séries</span>
+              <span>8–10 reps</span>
+              <span>Repos 90 s</span>
+            </div>
+            <div class="exercise-footer">
+              <span>Charnière de hanche</span>
+              <span class="badge-small">voir le détail</span>
+            </div>
+            <p class="exercise-detail">
+              Garde le dos neutre, tronc gainé et barre proche des tibias. 
+              Tirez vers le nombril, sans à-coups, pour charger le dos plutôt que les bras.
+            </p>
+          </article>
+
+          <!-- Jambes -->
+          <article class="exercise-card" data-muscle="jambes">
+            <div class="exercise-header">
+              <div>
+                <div class="exercise-name">Squat guidé (Smith)</div>
+                <div class="exercise-muscle">Quadriceps • Fessiers</div>
+              </div>
+              <span class="exercise-level">Intermédiaire</span>
+            </div>
+            <div class="exercise-meta">
+              <span>4 séries</span>
+              <span>8–10 reps</span>
+              <span>Repos 120 s</span>
+            </div>
+            <div class="exercise-footer">
+              <span>Focus technique</span>
+              <span class="badge-small">voir le détail</span>
+            </div>
+            <p class="exercise-detail">
+              Place les pieds légèrement en avant pour soulager le bas du dos, 
+              garde les genoux alignés avec les pointes de pieds et descends au moins à la parallèle.
+            </p>
+          </article>
+
+          <article class="exercise-card" data-muscle="jambes">
+            <div class="exercise-header">
+              <div>
+                <div class="exercise-name">Presse à cuisses horizontale</div>
+                <div class="exercise-muscle">Quadriceps</div>
+              </div>
+              <span class="exercise-level">Tous niveaux</span>
+            </div>
+            <div class="exercise-meta">
+              <span>3 séries</span>
+              <span>10–12 reps</span>
+              <span>Repos 90 s</span>
+            </div>
+            <div class="exercise-footer">
+              <span>Volume sécuritaire</span>
+              <span class="badge-small">voir le détail</span>
+            </div>
+            <p class="exercise-detail">
+              Garde le bas du dos collé au dossier, ne verrouille pas complètement les genoux 
+              et ajuste l’écartement des pieds pour cibler davantage l’avant de la cuisse.
+            </p>
+          </article>
+
+          <!-- Épaules / Bras -->
+          <article class="exercise-card" data-muscle="epaules">
+            <div class="exercise-header">
+              <div>
+                <div class="exercise-name">Élévations latérales haltères</div>
+                <div class="exercise-muscle">Deltoïdes moyens</div>
+              </div>
+              <span class="exercise-level">Tous niveaux</span>
+            </div>
+            <div class="exercise-meta">
+              <span>3 séries</span>
+              <span>12–15 reps</span>
+              <span>Repos 60 s</span>
+            </div>
+            <div class="exercise-footer">
+              <span>Isolation contrôlée</span>
+              <span class="badge-small">voir le détail</span>
+            </div>
+            <p class="exercise-detail">
+              Légère inclinaison du buste, coudes menés en premier, montée jusqu’à l’horizontale 
+              sans balancer le poids. Idéal pour élargir la carrure.
+            </p>
+          </article>
+
+          <article class="exercise-card" data-muscle="bras">
+            <div class="exercise-header">
+              <div>
+                <div class="exercise-name">Curl biceps barre EZ</div>
+                <div class="exercise-muscle">Biceps brachial</div>
+              </div>
+              <span class="exercise-level">Tous niveaux</span>
+            </div>
+            <div class="exercise-meta">
+              <span>3 séries</span>
+              <span>10–12 reps</span>
+              <span>Repos 75 s</span>
+            </div>
+            <div class="exercise-footer">
+              <span>Tempo contrôlé</span>
+              <span class="badge-small">voir le détail</span>
+            </div>
+            <p class="exercise-detail">
+              Garde les coudes fixes le long du corps, remonte avec un tempo contrôlé 
+              et ralentis la descente pour maximiser le temps sous tension.
+            </p>
+          </article>
+        </div>
+
+        <p class="empty-message" id="emptyMessage">
+          Aucun exercice ne correspond à ce filtre pour l’instant. 
+          Essaie un autre groupe musculaire ou réinitialise sur “Tous”.
+        </p>
+      </main>
+    </section>
+  </div>
+
+  <script>
+    // ---------- Filtre des exercices ----------
+    const filterButtons = document.querySelectorAll(".filter-btn");
+    const exerciseCards = document.querySelectorAll(".exercise-card");
+    const statVolume = document.getElementById("statVolume");
+    const statCount = document.getElementById("statCount");
+    const statMuscles = document.getElementById("statMuscles");
+    const emptyMessage = document.getElementById("emptyMessage");
+
+    function updateFilter(filter) {
+      let visibleCount = 0;
+
+      exerciseCards.forEach(card => {
+        const muscle = card.getAttribute("data-muscle");
+        const shouldShow = filter === "all" || muscle === filter;
+
+        if (shouldShow) {
+          card.style.display = "";
+          visibleCount++;
+        } else {
+          card.style.display = "none";
+        }
+      });
+
+      // stats très simples pour la démo
+      const total = exerciseCards.length;
+      const ratio = total === 0 ? 0 : Math.round((visibleCount / total) * 100);
+      statVolume.textContent = ratio + " %";
+      statCount.textContent = visibleCount.toString();
+
+      const labelMap = {
+        all: "Full body",
+        pectoraux: "Pectoraux",
+        dos: "Dos",
+        jambes: "Jambes",
+        epaules: "Épaules",
+        bras: "Bras"
+      };
+      statMuscles.textContent = labelMap[filter] || "Full body";
+
+      emptyMessage.style.display = visibleCount === 0 ? "block" : "none";
+    }
+
+    filterButtons.forEach(btn => {
+      btn.addEventListener("click", () => {
+        filterButtons.forEach(b => b.classList.remove("active"));
+        btn.classList.add("active");
+        const filter = btn.getAttribute("data-filter");
+        updateFilter(filter);
+      });
+    });
+
+    // ---------- Détail des cartes (open/close) ----------
+    exerciseCards.forEach(card => {
+      card.addEventListener("click", (e) => {
+        // éviter conflit si on veut un bouton plus tard
+        if (e.target.closest(".badge-small") || e.currentTarget === card) {
+          card.classList.toggle("open");
+        }
+      });
+    });
+
+    // ---------- Mini interactions Hero ----------
+    const btnStart = document.getElementById("btnStart");
+    const btnRandom = document.getElementById("btnRandom");
+    const metricVolume = document.getElementById("metricVolume");
+    const volumeBar = document.getElementById("volumeBar");
+    const metricSeries = document.getElementById("metricSeries");
+    const metricExercises = document.getElementById("metricExercises");
+    const metricRPE = document.getElementById("metricRPE");
+
+    btnRandom.addEventListener("click", () => {
+      // petite variation aléatoire pour simuler un changement de séance
+      const baseVolume = 8000 + Math.round(Math.random() * 3000);
+      const baseSeries = 20 + Math.round(Math.random() * 8);
+      const baseExos = 6 + Math.round(Math.random() * 4);
+      const baseRPE = (6.5 + Math.random() * 2.5).toFixed(1);
+
+      metricVolume.textContent = baseVolume.toLocaleString("fr-FR") + " kg";
+      metricSeries.textContent = baseSeries.toString();
+      metricExercises.textContent = baseExos.toString();
+      metricRPE.textContent = baseRPE + " / 10";
+
+      const ratio = Math.max(40, Math.min(100, Math.round((baseVolume - 7000) / 70)));
+      volumeBar.style.width = ratio + "%";
+    });
+
+    btnStart.addEventListener("click", () => {
+      window.scrollTo({
+        top: document.querySelector(".content").offsetTop - 16,
+        behavior: "smooth"
+      });
+    });
+
+    // état initial
+    updateFilter("all");
+  </script>
+</body>
+</html>

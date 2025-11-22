@@ -1,0 +1,1430 @@
+* {
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+}
+
+body {
+    font-family: 'Montserrat', Arial, sans-serif;
+    background-color: #0D1B2A;
+    color: white;
+    line-height: 1.6;
+}
+
+
+
+/* NAV BAR */ 
+nav {
+  padding: 20px 40px;
+}
+
+.navbar {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+}
+
+.navbar img {
+  height: 25px;
+}
+
+.navbar ul {
+  position: absolute;
+  left: 50%;
+  transform: translateX(-50%);
+  display: flex;
+  list-style: none;
+  gap: 40px;
+}
+.navbar ul li a {
+  text-transform: uppercase;
+  position: relative;
+  color: white;  
+  padding: 10px 0;
+}
+
+.navbar ul li a::after {
+  content: '';
+  position: absolute;
+  bottom: 0;
+  left: 0;
+  height: 2px;
+  width: 0%;
+  background-color: #F29800; 
+  transition: width 0.3s ease-in-out;
+}
+.navbar ul li a:hover::after {
+  width: 100%;
+  transform: scale(1.1); 
+}
+
+.navbar ul li a span {
+  display: inline-block;
+  /* margin: 0 30px; */
+  transition: transform 0.3s ease, color 0.3s ease;
+}
+
+.navbar ul li a:hover span {
+  transform: scale(1.085); 
+  color: #F29800;
+}
+.navbar ul li a.active span {
+  color: #F29800;
+}
+
+.header-separator {
+  border: none;
+  height: 2px;
+  background-color: #ff9900;
+  width: 100%;
+  margin: 0;
+}
+
+/* --------------------------------------------------------------------------------------------------------- */
+/* LANDING PAGE */
+/* PRESENTATION SECTION */
+.presentation {
+  position: relative;
+  width: 100%;
+  height: 100vh;
+  display: flex;
+  align-items: center;
+  justify-content: flex-start;
+  background-color: black;
+  overflow: hidden;
+  padding-left: 60px;
+}
+
+.image-bg {
+  position: absolute;
+  width: 100%;
+  object-fit: cover;
+  filter: brightness(0.4);
+  top: 0;
+  left: 0;
+
+}
+
+.presentation-content {
+  z-index: 1;
+  max-width: 900px;
+}
+
+.presentation-content h1 {
+  font-size: 70px;
+  text-align: center;
+  line-height: 1.1;
+}
+
+.presentation-content .titre-orange {
+  color: #ff9900;
+}
+
+.texte {
+  font-size: 30px;
+  text-align: center;
+  margin-bottom: 200px;
+  margin-top: 20px;
+}
+
+.orange-box {
+  background-color: #ff9900;
+  color: black;
+  font-weight: bold;
+  text-align: center;
+  font-size: 35px;
+  text-transform: uppercase;
+  padding: 14px 22px;
+  margin-left: 110px;
+  border-radius: 8px;
+  line-height: 1.2;
+  max-width: 80%;
+}
+
+/* LANDING PAGE - GRID SECTION */
+.presentation-text {
+  text-align: justify;
+  font-size: 20px;
+  margin-top: 20px;
+  padding: 0 85px;
+}
+
+.presentation-mission {
+  text-align: justify;
+  font-size: 20px;
+  margin-top: 20px;
+  padding: 0 85px;
+}
+
+.presentation-mission li {
+  margin-left: 40px;
+  font-weight:200;
+}
+
+.muscle-grid {
+  display: flex;
+  justify-content: center;
+  gap: 25px;
+  flex-wrap: wrap;
+  padding: 40px 20px;
+}
+.chest-card, .back-card, .legs-card, .biceps-card, .triceps-card, .shoulders-card, .abs-card {
+  background-color: #0f0f0f;
+  border: 2px solid #ff9900;
+  border-radius: 10px;
+  text-align: center;
+  width: 180px;
+  box-shadow: 0 4px 12px rgba(0,0,0,0.3);
+  
+  width: 22%;
+}
+.chest-card img, .back-card img, .legs-card img, .biceps-card img, .triceps-card img, .shoulders-card img, .abs-card img {
+  padding: 20px;
+  width: 100%;
+  height: auto;
+  border-radius: 8px;
+}
+.chest-card h3, .back-card h3, .legs-card h3, .biceps-card h3, .triceps-card h3, .shoulders-card h3, .abs-card h3 {
+  color: white;
+  font-weight: lighter;
+  margin-bottom: 20px;
+  font-size: 40px;
+}
+
+.explorer-btn {
+  background-color: #ff9900;
+  color: black;
+  font-weight: bold;
+  font-size: 25px;
+  padding: 15px;
+  border: none;
+  border-radius: 8px;
+  display: flex;
+  justify-content: space-between; 
+  width: 90%; 
+  cursor: pointer;
+  margin: 25px auto;
+}
+.explorer-btn:hover {
+  background-color: #17171c;
+  color: #ff9900;
+  border: 2px solid #ff9900;
+  transform: scale(1.01);
+  transition: transform 0.3s ease;
+  text-decoration: none;
+}
+
+/* --------------------------------------------------------------------------------------------------------- */
+/* MUSCULATION PAGE */
+/* PECTORAUX - GLOBAL */
+.chest-presentation h2 {
+  text-align: center;
+  font-size: 50px;
+  color: #ff9900;
+}
+
+.chest-presentation p {
+  text-align: justify;
+  font-size: 18px;
+  padding: 10px 0;
+  color: #e0e8f5;
+}
+
+.chest-presentation {
+  text-align: justify;
+  font-size: 18px;
+  margin-top: 20px;
+  padding: 0 85px 40px 85px;
+  color: #e0e8f5;
+}
+.chest-presentation h3 {
+  font-size: 25px;
+  margin-top: 20px;
+}
+
+.chest-presentation li {
+  margin-left: 40px;
+  border-radius: 10px;
+  font-size: 18px;
+}
+
+.chest-presentation img {
+  display: block;
+  margin: 20px auto;
+  width: 35%;
+  border-radius: 5px;
+  border: 3px solid #ff9900;
+}
+.chest-presentation .image-instruction {
+  text-align: center;
+  font-size: 18px;
+  padding: 0;
+  color: #ff9900;
+  font-style: italic;
+}
+
+/* FAISCEAU */
+.zone-pectoraux-container, .zone-dos-container, .zone-biceps-container, .zone-triceps-container, .zone-abdos-container {
+  position: relative;
+  width: min(95vw, 600px);
+  margin: 0 auto 30px;
+}
+.zone-pectoraux-container p, .zone-dos-container p, .zone-biceps-container p, .zone-triceps-container p, .zone-abdos-container p, .zone-epaules-container p, .zone-jambes-container p {
+  text-align: center;
+  font-size: 16px;
+  color: #ff9900;
+  margin-top: 10px;
+}
+
+#img-pec, #img-dos, #img-biceps, #img-triceps, #img-abdos {
+  border: 4px solid #ff9900;
+  border-radius: 4px;
+  width: 100%;
+  height: auto;
+  display: block;
+}
+
+
+.zone-epaules-container, .zone-jambes-container {
+    text-align: center;
+}
+
+#img-epaules-avant, #img-epaules-arriere, #img-jambes-avant, #img-jambes-arriere {
+    display: inline-block;
+    height: auto;
+    margin: 0 10px;
+    width: 30%;
+    vertical-align: middle;
+    border: 3px solid #ff9900;
+}
+
+.pastilles {
+  display: flex;
+  justify-content: center;
+  gap: 125px;
+  margin-top: 50px;
+  margin-bottom: 30px;
+  border: none;
+  border-radius: 50%;
+  background: transparent;
+}
+
+.pastilles1 {
+  display: flex;
+  justify-content: center;
+  gap: 75px;
+  margin-top: 50px;
+  margin-bottom: 30px;
+  border: none;
+  border-radius: 50%;
+  background: transparent;
+}
+
+#pastille-haut, #pastille-rond, #pastille-longue-portion, #pastille-chef-medial, #pastille-oblique, #pastille-deltoide-anterieur, #pastille-quadriceps{
+  color: rgb(4, 142, 235);
+}
+#pastille-milieu, #pastille-grand-dorsal, #pastille-courte-portion, #pastille-chef-lateral, #pastille-superieur, #pastille-deltoide-moyen, #pastille-ischiojambiers{
+  color: rgb(255, 0, 0);
+}
+#pastille-bas, #pastille-trapeze, #pastille-brachial-radial, #pastille-chef-long, #pastille-inferieur, #pastille-deltoide-posterieur, #pastille-abducteurs{
+  color: rgb(48, 255, 6);
+}
+#pastille-lombaire, #pastille-brachial-anterieur, #pastille-adducteurs{
+  color: rgb(224, 202, 3);
+}
+#pastille-mollets{
+  color: rgb(255, 165, 0);
+}
+#pastille-fessiers{
+  color: rgb(174, 0, 255);
+}
+
+.pastille {
+  font-size: 25px;
+  opacity: 0.3;
+  transition: 0.3s ease;
+}
+.pastille.active {
+  opacity: 1;
+}
+
+
+/* CONTENU ZONE */
+.contenu-zone {
+  display: none;
+  margin: 15px;
+  color: #e0e8f5;
+  border-radius: 8px;
+  text-align: justify;
+}
+.contenu-zone h3 {
+  font-size: 24px;
+  color: #ff9900;
+  padding-left: 50px;
+}
+.contenu-zone ul {
+  margin-left: 70px;
+  margin-bottom: 15px;
+  font-size: 18px;
+}
+.contenu-zone h2 {
+  text-align: center;
+  margin-bottom: 20px;
+  font-weight: normal;
+}
+.contenu-zone .exercices-recommandes {
+  font-size: 40px;
+  color: #ff9900;
+}
+
+.contenu-zone p {
+  font-size: 18px;
+  padding: 0 50px;
+}
+
+.exercices-recommandes {
+  text-align: center;
+  color: #ff9900;
+}
+
+#exercices-haut-pectoraux {
+  display: flex;
+  flex-direction: column;
+  justify-content: center;
+  text-align: center;
+  position: relative;
+}
+
+.section-haut-pec-all {
+  margin-top: 2rem;
+  border-top: 1px solid #333;
+  padding-top: 1.5rem;
+}
+.section-haut-pec-all h3 { 
+  margin-bottom: 1rem; 
+  letter-spacing:.5px; 
+}
+
+
+
+
+/* Conteneur du filtre (fond foncé + arrondi) */
+.filtre-exo-haut {
+    display: flex;
+    align-items: center;
+    gap: 14px;
+    padding: 12px 18px;
+    border-radius: 16px;
+
+}
+
+/* Label "Difficulté" */
+.filtre-exo-haut > span {
+    font-size: 0.9rem;
+    color: var(--ba-muted, #9ca3af);
+    font-weight: 600;
+    letter-spacing: 0.2px;
+    white-space: nowrap;
+}
+
+/* Boutons pilules */
+.filtre-exo-haut .btn-filtre-haut {
+    --btn-color: var(--ba-accent, #6366f1); /* valeur par défaut = "Toutes" */
+
+    appearance: none;
+    border: 1px solid color-mix(in srgb, var(--btn-color) 45%, rgba(255,255,255,0.16));
+    background: color-mix(in srgb, var(--btn-color) 10%, #020617);
+    color: color-mix(in srgb, var(--btn-color) 70%, #e5e7eb);
+
+    border-radius: 999px;
+    padding: 0 16px;
+    height: 40px;
+    display: inline-flex;
+    align-items: center;
+    gap: 8px;
+
+    font-size: 0.9rem;
+    font-weight: 700;
+    letter-spacing: 0.2px;
+    cursor: pointer;
+    transition:
+        background 0.2s ease,
+        color 0.2s ease,
+        border-color 0.2s ease,
+        transform 0.06s ease,
+        box-shadow 0.2s ease;
+    position: relative;
+    isolation: isolate;
+}
+
+/* Petit rond coloré à gauche */
+.filtre-exo-haut .btn-filtre-haut::before {
+    content: "";
+    width: 8px;
+    height: 8px;
+    border-radius: 999px;
+    background: var(--btn-color);
+    box-shadow: 0 0 0 3px color-mix(in srgb, var(--btn-color) 25%, transparent);
+}
+
+/* Hover */
+.filtre-exo-haut .btn-filtre-haut:hover {
+    background: color-mix(in srgb, var(--btn-color) 25%, #000); /* assombrissement léger */
+    border-color: color-mix(in srgb, var(--btn-color) 55%, #000);
+    color: inherit; /* conserve la couleur du texte */
+}
+
+/* Active (bouton sélectionné) */
+.filtre-exo-haut .btn-filtre-haut.active {
+    color: #ffffff;
+    background: var(--btn-color);
+    border-color: transparent;
+    box-shadow: 0 6px 16px color-mix(in srgb, var(--btn-color) 35%, transparent);
+}
+.filtre-exo-haut .btn-filtre-haut.active::before {
+    background: #ffffff;
+    box-shadow: 0 0 0 3px color-mix(in srgb, #ffffff 30%, transparent);
+}
+
+/* Couleurs par difficulté (comme sur BarreDetails) */
+.filtre-exo-haut .btn-filtre-haut[data-filtre="tous"] {
+    --btn-color: #6366f1; /* violet */
+}
+.filtre-exo-haut .btn-filtre-haut[data-filtre="facile"] {
+    --btn-color: #16a34a; /* vert */
+}
+.filtre-exo-haut .btn-filtre-haut[data-filtre="intermediaire"] {
+    --btn-color: #f59e0b; /* orange */
+}
+.filtre-exo-haut .btn-filtre-haut[data-filtre="avance"] {
+    --btn-color: #ef4444; /* rouge */
+}
+
+/* Focus accessibilité */
+.filtre-exo-haut .btn-filtre-haut:focus-visible {
+    outline: none;
+    box-shadow: 0 0 0 3px color-mix(in srgb, var(--btn-color) 35%, transparent);
+}
+
+
+
+
+
+.btn-filtre-haut { 
+  background:#222;
+  color:#fff; 
+  border:1px solid #555;
+   padding:.4rem .75rem; 
+   cursor:pointer; 
+   border-radius:4px; 
+   font-size:.75rem; 
+   letter-spacing:.5px; 
+   transition:background .3s,color .3s,border-color .3s;
+  }
+.btn-filtre-haut.active, .btn-filtre-haut:hover { 
+  background:#ff9900; 
+  border-color:#ff9900;
+  color:#111;
+}
+.grille-exo-haut {
+  display: grid;
+  grid-template-columns: repeat(4, 1fr); /* ✅ 4 colonnes fixes */
+  gap: 25px; 
+  justify-items: center; 
+  align-items: start;
+  margin: 0 auto;
+  padding-bottom: 25px;
+  max-width: 95%; /* largeur max de la zone */
+  box-sizing: border-box;
+}
+.carte-exo-haut { 
+  background:#141414;
+  border:1px solid #242424;
+  border-radius:8px; 
+  padding: 15px; 
+  display:flex; 
+  flex-direction:column; 
+}
+.carte-exo-haut a { 
+  text-decoration:none; 
+  color:#eee;
+  display:flex;
+  flex-direction:column;
+  gap:.35rem; 
+  width:100%;
+}
+
+.titre-exo-haut { 
+  line-height:1.15;
+  min-height:2.1em;
+  font-size: 20px;
+  text-transform: uppercase;
+}
+.badge-diff { 
+  font-size: 13px;
+  padding: 5px;
+  border-radius:12px; 
+  text-transform: uppercase;
+}
+.diff-facile { 
+  background:#1e4022;
+  color:#5bff7d;
+  margin: 10px auto 10px auto; 
+}
+.diff-inter { 
+  background:#403a1e;
+  color:#ffc94d;
+  margin: 10px auto 10px auto; 
+}
+.diff-avance { 
+  background:#402121; 
+  color:#ff6d6d; 
+  margin: 10px auto 10px auto; 
+}
+.btn-acceder-exo {
+   background:#ff9900;
+   border:none;
+   padding:.4rem; 
+   border-radius:4px;
+   font-weight: 600; 
+   font-size: 15px; 
+   cursor:pointer; 
+   letter-spacing:.5px;
+   text-transform: uppercase;
+}
+.btn-acceder-exo:hover { 
+    background:#17171c; 
+    color:#ff9900; 
+    border:2px solid #ff9900;
+}
+.carte-exo-haut img { 
+  width:100%;
+  height:auto;
+  border-radius:4px; 
+}
+
+/* --------------------------------------------------------------------------------------------------------- */
+/* EXERCICES DETAILS PAGE - PRESENTATION */
+.exercices-presentation {
+  text-align: center;
+  padding: 20px;
+
+  color: white;
+}
+.exercices-presentation h2 {
+  text-align: center;
+  font-size: 50px;
+  color: #ff9900;
+  text-transform: uppercase;
+}
+
+.pastille-milieu {
+  text-align: center;
+  font-size: 20px;
+  color: red;
+  margin-bottom: 20px;
+}
+
+.tag{
+    padding:6px 10px;
+    border:1px solid #ff9900;
+    border-radius:999px;
+    background:#12141a;
+    color:#caccd4;
+    font-size: 16px;
+    margin-right: 8px;
+}
+.meta{
+    margin-bottom: 18px;
+}
+
+.exercices-presentation p {
+  text-align: left;
+  font-size: 18px;
+  padding: 5px 100px;
+  margin: 10px;
+}
+
+.exercice-card {
+  display: flex;
+  justify-content: center;
+  align-items: flex-start;
+  margin-top: 40px;
+  flex-wrap: wrap;
+  text-align: left;
+
+}
+
+.image-wrapper {
+  border: 2px solid #F29800;
+  border-radius: 5px;
+  padding: 5px;
+}
+
+.infos {
+  color: #ff9900;
+  font-size: 20px;
+  display: flex;
+  flex-direction: column;
+}
+
+.infos p {
+  padding: 4px 100px;
+  font-size: 22px;
+}
+
+.infos .categorie,
+.infos .materiel,
+.infos .niveau {
+  color: #F29800;
+
+}
+
+.infos i {
+  margin-right: 5px;
+}
+
+.niveau {
+  color: #F29800;
+  display: flex;
+  align-items: center;
+  gap: 8px;
+}
+
+.niveau i {
+  font-size: 18px;
+}
+
+
+.muscles-sollicites {
+  margin-top: 10px;
+}
+
+.muscles-sollicites .rond {
+  background-color: #F29800;
+  color: black;
+  font-weight: bold;
+  border-radius: 50%;
+  width: 20px;
+  height: 20px;
+  display: inline-flex;
+  justify-content: center;
+  font-size: 14.8px;
+  margin-right: 4px;
+}
+
+.favori-btn {
+  margin-top: 20px;
+  font-size: 20px;
+  background-color: #F29800;
+  font-weight: bold;
+  border: none;
+  border-radius: 5px;
+  padding: 10px 15px;
+  cursor: pointer;
+  transition: background-color 0.3s ease;
+  margin-left: 100px;
+  max-width: 380px;
+}
+
+.favori-btn:hover {
+  background-color: #17171c;
+  color: #F29800;
+  border: 2px solid #F29800;
+}
+
+.favori-btn i {
+  font-size: 20px;
+}
+
+.video-wrapper {
+    max-width: 960px;
+    width: 100%;
+    margin: 0 auto 40px auto;
+    padding: 10px;
+    border-radius: 12px;
+}
+.video-wrapper video {
+    width: 100%;
+    aspect-ratio: 16 / 9;
+    height: auto;
+    display: block;
+    background: #0b0c10;
+    border-radius: 12px;
+    object-fit: contain;
+}
+
+/* EXERCICES DETAILS PAGE - COMMENT FAIRE */
+.accordion {
+
+  color: white;
+  border-radius: 8px;
+  margin: 20px auto;
+  width: 90%;
+  max-width: 85%;
+  overflow: hidden;
+}
+
+.accordion-header {
+  background-color: #f29800;
+  color: black;
+  padding: 8px 10px;
+  font-size: 20px;
+  cursor: pointer;
+  display: flex;
+  justify-content: space-between;
+}
+
+.accordion-header i {
+  font-size: 40px;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  margin-right: 10px;
+}
+.accordion-header i.header {
+  transform: rotate(180deg);
+}
+
+.accordion-content {
+  max-height: 0;
+  overflow: hidden;
+  transition: max-height 0.2s ease, padding 0.2s ease;
+  padding: 0 20px;
+}
+
+.accordion-content.active {
+  max-height: 2000px;
+}
+
+
+.gif-container img {
+  width: 100%;
+  max-width: 500px;
+  display: block;
+  border: 4px solid black;
+}
+
+.gif-exercice {
+  width: 35%;
+  border-radius: 8px;
+  border: 2px solid #F29800;
+  display: block;
+  margin: 30px auto;
+}
+
+.etapes p {
+  margin: 20px 0;
+  color: white;
+  font-size: 18px;
+}
+
+.etape-titre {
+  color: #f29800;
+  font-weight: bold;
+  font-size: 25px;
+  margin-bottom: 5px;
+}
+
+/* EXERCICES DETAILS PAGE - VARIANTES */
+#variante-container {
+  display: flex;
+  flex-direction: row;
+  align-items: center;
+  gap: 30px;
+  max-height: 0;
+  overflow: hidden;
+}
+
+#variante-container.active {
+  padding: 25px 0;
+  max-height: 2000px;
+}
+
+.variantes {
+  display: flex;
+  gap: 40px;
+  padding: 15px;
+  background-color: #0f0f0f;
+  border: 2px solid #ff9900;
+  border-radius: 6px;
+  box-shadow: 0 4px 12px rgba(0,0,0,0.3);
+  width: 33%;
+}
+.variantes img {
+  width: 28%;
+  height: 28%;
+  border-radius: 4px;
+}
+.variantes h3 {
+  color: white;
+  font-weight: lighter;
+  font-size: 24px;
+  text-align: center;
+}
+
+.variantes button {
+  background-color: #ff9900;
+  color: black;
+  font-weight: bold;
+  font-size: 16px;
+  padding: 8px 6px;
+  border: none;
+  border-radius: 8px;
+  cursor: pointer;
+  text-decoration: none;
+  display: flex;
+  justify-content: center;
+  align-items: center;  
+  width: 100%;
+  margin-top: 10px;
+  transition: background-color 0.3s ease, color 0.3s ease, border 0.3s ease, transform 0.3s ease;
+}
+.variantes button:hover {
+  background-color: #17171c;
+  color: #ff9900;
+  border: 2px solid #ff9900;
+  transform: scale(1.01);
+  transition: transform 0.3s ease;
+  text-decoration: none;
+}
+
+
+/* ---------------------------------------------------------------------------------- */
+/* MUSCULATION PAGE */
+/* SEARCH BAR */
+.search-bar-container {
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    margin: 20px 0;
+}
+.search-bar {
+    display: flex;
+    border-radius: 5px;
+    border: 2px solid #ff9900;
+}
+.search-bar input[type="text"] {
+    border: none;
+    padding: 10px 15px;
+    outline: none;
+    font-size: 16px;
+    width: 500px;
+    color: white;
+    background-color: transparent;
+}
+.search-bar button {
+    border: none;
+    padding: 0 16px;
+    cursor: pointer;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    background-color: transparent;
+}
+.search-bar button svg {
+    width: 20px;
+    height: 20px;
+}
+
+/* FILTER BAR */
+
+
+/* PAR GROUPE MUSCULAIRE */
+.par-groupe-musculaire h1, .par-equipement h1 {
+  font-size: 40px;
+  color: #ff9900;
+  margin-left: 90px;
+  padding-top: 30px;
+}
+.muscle-grid-musculation {
+  display: flex;
+  justify-content: center;
+  gap: 25px;
+  flex-wrap: wrap;
+  padding: 5px 20px;
+}
+
+/* PAR EQUIPEMENTS */
+.muscle-grid-musculation {
+  display: flex;
+  justify-content: center;
+  gap: 25px;
+  flex-wrap: wrap;
+  padding: 40px 20px;
+}
+.barre-card, .haltere-card, .machine-card, .poids-corps-card, .poulie-card {
+  background-color: #0f0f0f;
+  border: 2px solid #ff9900;
+  border-radius: 10px;
+  text-align: center;
+  width: 180px;
+  box-shadow: 0 4px 12px rgba(0,0,0,0.3);
+  width: 22%;
+}
+.barre-card img, .haltere-card img, .machine-card img, .poids-corps-card img, .poulie-card img {
+  padding: 20px;
+  width: 100%;
+  height: auto;
+  border-radius: 8px;
+}
+.barre-card h3, .haltere-card h3, .poulie-card h3, .machine-card h3, .poids-corps-card h3 {
+  color: white;
+  font-weight: lighter;
+  margin-bottom: 20px;
+  font-size: 40px;
+}
+
+.explorer-btn {
+  background-color: #ff9900;
+  color: black;
+  font-weight: bold;
+  font-size: 25px;
+  padding: 15px;
+  border: none;
+  border-radius: 8px;
+  display: flex;
+  justify-content: space-between; 
+  width: 90%; 
+  cursor: pointer;
+  margin: 25px auto;
+}
+.explorer-btn:hover {
+  background-color: #17171c;
+  color: #ff9900;
+  border: 2px solid #ff9900;
+  transform: scale(1.01);
+  transition: transform 0.3s ease;
+  text-decoration: none;
+}
+/* ---------------------------------------------------------------------------------- */
+/* FAVORIS PAGE */
+.favori-card {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  background-color: #17171c;
+  border: 2px solid #ff9900;
+  width: 20%;
+  font-size: 18px;
+  padding: 15px;
+  margin: 30px;
+  border-radius: 8px;
+  margin-bottom: 10px;
+  color: white;
+  text-align: center;
+
+}
+.favori-img {
+  width: 80%;
+  height: auto;
+  margin-bottom: 10px;
+}
+.favori-link {
+  background-color: #ff9900;
+  color: black;
+  padding: 2px;
+  border-radius: 6px;
+  width: 90%;
+  text-decoration: none;
+  font-weight: bold;
+  font-size: 20px;
+  margin: 15px;
+
+}
+.favori-link:hover {
+  background-color: #17171c;
+  color: #ff9900;
+  border: 2px solid #ff9900;
+  transform: scale(1.01);
+  transition: transform 0.3s ease;
+  text-decoration: none;
+}
+
+.remove-btn {
+  background: crimson;
+  font-size: 16px;
+  width: 90%;
+  margin: 10px 0;
+  color: white;
+  border: none;
+  padding: 5px 10px;
+  border-radius: 6px;
+  cursor: pointer;
+}
+.remove-btn:hover {
+  background: darkred;
+  transform: scale(1.05);
+  transition: transform 0.3s ease;
+}
+
+
+/* ---------------------------------------------------------------------------------- */
+
+
+/* FOOTER */
+footer {
+  background-color: #0f0f0f;
+  color: white;
+  text-align: center;
+  padding: 20px;
+  position: relative;
+} 
+.footer-content {
+  display: flex;
+  justify-content: center;
+  margin-bottom: 10px;
+}
+.footer-logo {
+  height: 40px;
+}
+
+
+
+
+/* ----------------------------- RESPONSIVE DESIGN -------------------------- */
+.hamburger {
+    position:absolute;
+    top: 14px;
+    right: 16px;
+    width: 42px;
+    height: 42px;
+    border: 0;
+    background: transparent;
+    display: none;
+    align-items: center;
+    justify-content: center;
+    z-index: 1100;
+    cursor: pointer;
+}
+.hamburger span {
+    position: absolute;
+    width: 22px;
+    height: 2px;
+    background: #fff;
+    transition: transform .25s ease, opacity .2s ease, top .25s ease;
+}
+.hamburger span:nth-child(1) { 
+  top: 15px; 
+}
+.hamburger span:nth-child(2) { 
+  top: 20px;
+}
+.hamburger span:nth-child(3) { 
+  top: 25px; 
+}  
+
+.menu-backdrop {
+    position: fixed;
+    inset: 0;
+    background: rgba(0,0,0,.4);
+    backdrop-filter: blur(8px);
+    z-index: 1000;
+}
+
+@media (max-width: 800px) {
+    .hamburger { 
+      display: flex; 
+    }
+
+    .navbar ul {
+        display: none;
+    }
+    .navbar ul.open {
+        display: flex;
+        flex-direction: column;
+        position: fixed;
+        top: 0;
+        right: 0;
+        width: 100%;
+        padding: 84px 22px 22px;
+        background: rgba(0,0,0, 0.75);
+        box-shadow: -10px 0 28px rgba(0,0,0,.85);
+        z-index: 1050;
+    }
+    .navbar ul.open li a {
+        display: block;
+        padding: 12px 8px;
+        font-size: 18px;
+    }
+
+    .navbar ul {
+      gap: 0;
+    }
+    /* Separators between menu items */
+    .navbar ul.open li + li a {
+        border-top: 1px solid rgba(255,255,255,0.5);
+    }
+    body.no-scroll { overflow: hidden; }
+
+    /* ----------------------------------------------------------------- */
+    /* landing page */
+    .presentation-content h1 {
+      font-size: 40px;
+      text-align: center;
+    }
+    .texte {
+      font-size: 20px;
+      margin-bottom: 100px;
+      margin-top: 10px;
+    }
+    .orange-box {
+      font-size: 20px;
+      margin-left: 0;
+      max-width: 100%;
+      margin: 0 10px;
+    }
+    .presentation {
+      padding: 80px 20px 40px;
+      height: auto;
+      flex-direction: column;
+      justify-content: center;
+      align-items: center;
+      text-align: center;
+    }
+    .presentation-content {
+      max-width: 100%;
+      padding: 0 0 20px;
+    }
+    .image-bg {
+      object-fit: cover;
+      width: 100%;
+      height: 100%;
+      object-position: 100%;
+    }
+    .presentation-text {
+      font-size: 16px;
+      padding: 0 30px;
+    }
+    .presentation-mission {
+      font-size: 16px;
+      padding: 0 30px;
+    }
+    .presentation-mission li {
+      margin-left: 20px;
+      font-size: 16px;
+    }
+    .muscle-grid {
+      display: flex;
+      flex-direction: column;
+      align-items: stretch;
+      gap: 20px;
+      height: auto;
+      margin: 0 15px;
+    }
+    .muscle-grid > * {
+      width: 100% !important;
+      max-width: 100%;
+    }
+    
+    .chest-card, .back-card, .legs-card, .biceps-card, .triceps-card, .shoulders-card, .abs-card {
+      width: 40%;
+    }
+    .explorer-btn {
+      font-size: 20px;
+      padding: 10px;
+      margin: 15px auto;
+    }
+
+    /* ----------------------------------------------------------------- */
+    /* musculation page */
+    .search-bar-container {
+      flex-direction: column;
+      gap: 10px;
+      align-items: stretch;
+      margin: 20px 20px 0 20px;
+    }
+    .muscle-grid-musculation {
+      display: flex;
+      flex-direction: column;
+      align-items: stretch;
+      gap: 20px;
+      height: auto;
+      margin: 0 15px;
+      padding: 20px;
+    }
+    .muscle-grid-musculation > * {
+      width: 100% !important;
+      max-width: 100%;
+    }
+    .par-groupe-musculaire h1, .par-equipement h1 {
+      font-size: 19px;
+      margin-left: 0;
+      padding-top: 20px;
+      text-align: center;
+    } 
+    .barre-card, .haltere-card, .machine-card, .poids-corps-card, .poulie-card {
+      width: 40%;
+    }
+    .explorer-btn {
+      font-size: 20px;
+      padding: 10px;
+      margin: 15px auto;
+    }
+
+
+    /* ----------------------------------------------------------------- */
+    /* page pec details */
+    .chest-presentation {
+      padding: 0 20px 40px 20px;
+    }
+    .chest-presentation p { font-size: 14px; }
+    .chest-presentation h2 { font-size: 28px; }
+    .chest-presentation h3 { font-size: 20px; margin-top: 16px; }
+    .chest-presentation img
+     { width: 85%; }
+
+    .chest-presentation li { 
+      font-size: 14px; 
+      margin-left: 20px;
+    }
+
+    .zone-pectoraux-container, .zone-dos-container {
+      width: 100%;
+      max-width: 90%;
+      height: auto;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+
+    }
+    .zone-pectoraux-container img, .zone-dos-container img {
+      width: 80%;
+      height: auto;
+      display: block;
+      margin: 0 auto;
+    }
+
+    .pastilles {
+      gap: 10px;
+      margin: 20px;
+      display: flex;
+      justify-content: center;
+      flex-wrap: wrap;
+    }
+    .pastille { font-size: 23px; }
+
+    .contenu-zone h3 { 
+      font-size: 16px; 
+      padding-left: 10px; 
+      margin-bottom: 10px;
+    }
+    .contenu-zone ul { 
+      margin-left: 30px; 
+      font-size: 16px; 
+    }
+    .contenu-zone p { 
+      padding: 0 10px ;  
+      font-size: 16px; 
+    }
+    .contenu-zone .exercices-recommandes { font-size: 30px; }
+
+    #exercices-haut-pectoraux { padding: 0 10px; }
+
+    .section-haut-pec-all { padding-top: 1.25rem; }
+
+    .filtre-exo-haut {
+      display: flex;
+      flex-wrap: nowrap;        
+      white-space: nowrap;       
+      align-items: center;
+      justify-content: center;   
+      gap: 0.5rem;
+      padding: 0 10px;
+      margin: 0 0 1rem;
+      scrollbar-width: none;    
+    }
+
+    .filtre-exo-haut::-webkit-scrollbar {
+      display: none;             
+    }
+
+    .btn-filtre-haut {
+      flex: 0 0 auto;            
+      white-space: nowrap;
+    }
+
+
+    .grille-exo-haut {
+      grid-template-columns: repeat(2, 1fr);
+      gap: 16px;
+      max-width: 100%;
+      padding: 0 10px 25px;
+    }
+    .carte-exo-haut {
+      padding: 12px;
+      width: 105%;
+    }
+    .titre-exo-haut { font-size: 16px; min-height: 1.9em; }
+    .badge-diff { font-size: 11px; padding: 4px 8px; margin: 8px auto; }
+    .btn-acceder-exo { font-size: 13px; padding: .45rem; }
+
+    .exercices-presentation h2 { font-size: 38px; }
+    .exercices-presentation p { padding: 5px 22px; font-size: 16px; }
+
+    .exercice-card {
+      flex-direction: column;
+      align-items: center;
+      gap: 20px;
+    }
+    .image-wrapper { width: 85%; }
+    .infos { font-size: 16px; width: 100%; }
+    .infos p { padding: 4px 22px; font-size: 18px; }
+    .favori-btn {
+      margin-left: 0;
+      width: 90%;
+      font-size: 18px;
+    }
+
+    .video-wrapper {
+      padding: 4px;
+      margin: 0 0 30px;
+      width: 100%;
+    }
+
+    .accordion { 
+      width: 85%; 
+      max-width: 85%; 
+      margin: 10px25px;
+
+      align-items: center;
+    }
+    .accordion-header { 
+      font-size: 18px; 
+      padding: 6px 8px;
+    }
+    .accordion-header i { font-size: 30px; }
+    .accordion-content { padding: 0 14px; }
+
+    .gif-exercice { width: 85%; }
+
+    .etapes p { font-size: 16px; margin: 16px 0; }
+    .etape-titre { font-size: 22px; }
+
+    #variante-container {
+      flex-direction: column;
+      gap: 18px;
+    }
+    .variantes {
+      width: 100%;
+      gap: 18px;
+      padding: 14px;
+    }
+    .variantes img { width: 32%; height: auto; }
+    .variantes h3 { font-size: 20px; }
+    .variantes button { font-size: 14px; padding: 10px 8px; }
+
+    .muscles-sollicites .rond {
+      width: 22px;
+      height: 22px;
+      font-size: 14px;
+    }
+
+    .grille-exo-haut {
+      grid-template-columns: repeat(1, 1fr);
+    }
+
+    .guide-milieu-pec ul, .guide-bas-pec ul, .guide-haut-pec ul {
+      padding-right: 10px;
+    }
+}

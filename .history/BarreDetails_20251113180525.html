@@ -1,0 +1,491 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>EXERCICES À LA BARRE</title>
+    <link rel="stylesheet" href="style.css">
+</head>
+
+<body>
+
+<!-- NAV BAR -->
+<div>
+    <nav>
+        <div class="navbar">
+            <img src="img/logo_white.png" alt="Logo">
+            <ul>
+                <li><a href="index.html"><span>Accueil</span></a></li>
+                <li><a href="musculation.html" class="active"><span>Musculation</span></a></li>
+                <li><a href="programme.html"><span>Programme</span></a></li>
+                <li><a href="favoris.html"><span>Favoris</span></a></li>
+            </ul>
+        </div>
+    </nav>
+    <hr class="header-separator">
+</div>
+
+<!-- TITRE -->
+<section class="exercices-presentation">
+    <h2>Exercices à la barre</h2>
+    <p>Retrouvez ici tous les exercices réalisables <strong>avec une barre</strong> : mouvements de poussée, de tirage, de jambes, et plus encore. Filtrez selon votre niveau et vos objectifs.</p>
+</section>
+
+<!-- BARRE DE FILTRES -->
+<div class="wrap">
+<div class="filter-bar">
+
+    <div class="filter-group">
+        <label>Recherche</label>
+        <input type="text" id="searchInput" placeholder="Ex.: squat, dos, développé...">
+    </div>
+
+    <div class="filter-group">
+        <label>Groupe musculaire principal</label>
+        <div class="select-pill" id="filter-muscle">Tous</div>
+        <div class="pill-options" data-for="filter-muscle">
+            <button data-value="tous">Tous</button>
+            <button data-value="pectoraux">Pectoraux</button>
+            <button data-value="dos">Dos</button>
+            <button data-value="epaules">Épaules</button>
+            <button data-value="biceps">Biceps</button>
+            <button data-value="triceps">Triceps</button>
+            <button data-value="quadriceps">Quadriceps</button>
+            <button data-value="ischios">Ischios</button>
+            <button data-value="fessiers">Fessiers</button>
+            <button data-value="mollets">Mollets</button>
+        </div>
+    </div>
+
+    <div class="filter-group">
+        <label>Difficulté</label>
+        <div class="select-pill" id="filter-difficulty">Tous niveaux</div>
+        <div class="pill-options" data-for="filter-difficulty">
+            <button data-value="tous">Tous niveaux</button>
+            <button data-value="facile">Facile</button>
+            <button data-value="intermediaire">Intermédiaire</button>
+            <button data-value="avance">Avancé</button>
+        </div>
+    </div>
+
+    <div class="filter-group">
+        <label>Objectif</label>
+        <div class="select-pill" id="filter-goal">Tous</div>
+        <div class="pill-options" data-for="filter-goal">
+            <button data-value="tous">Tous</button>
+            <button data-value="force">Force</button>
+            <button data-value="hypertrophie">Hypertrophie</button>
+            <button data-value="endurance">Endurance</button>
+        </div>
+    </div>
+
+    <div class="filter-group">
+        <label>Tri</label>
+        <div class="select-pill" id="filter-sort">Pertinence</div>
+        <div class="pill-options" data-for="filter-sort">
+            <button data-value="pertinence">Pertinence</button>
+            <button data-value="a-z">A → Z</button>
+            <button data-value="z-a">Z → A</button>
+            <button data-value="diff-asc">Facile → Difficile</button>
+            <button data-value="diff-desc">Difficile → Facile</button>
+        </div>
+    </div>
+
+    <div class="filter-group">
+        <label>&nbsp;</label>
+        <button id="resetFilters" class="reset-btn">Réinitialiser</button>
+    </div>
+
+</div>
+</div>
+
+<!-- LISTE DES EXERCICES -->
+<div class="wrap">
+    <div class="grid" id="exerciseList">
+
+        <!-- 🟧 Développé couché -->
+        <article class="card"
+            data-name="developpe couche"
+            data-diff="intermediaire"
+            data-muscle="pectoraux"
+            data-goal="hypertrophie">
+            <h4>Développé couché barre</h4>
+            <p class="desc">Mouvement de poussée horizontal sollicitant les pectoraux, triceps et épaules.</p>
+        </article>
+
+        <!-- 🟧 Développé incliné -->
+        <article class="card"
+            data-name="developpe incline"
+            data-diff="intermediaire"
+            data-muscle="pectoraux"
+            data-goal="hypertrophie">
+            <h4>Développé incliné barre</h4>
+            <p class="desc">Cible efficacement le haut des pectoraux.</p>
+        </article>
+
+        <!-- 🟧 Développé militaire -->
+        <article class="card"
+            data-name="developpe militaire"
+            data-diff="intermediaire"
+            data-muscle="epaules"
+            data-goal="force">
+            <h4>Développé militaire</h4>
+            <p class="desc">Exercice clé pour le développement global des deltoïdes.</p>
+        </article>
+
+        <!-- 🟧 Barre au front -->
+        <article class="card"
+            data-name="barre front"
+            data-diff="intermediaire"
+            data-muscle="triceps"
+            data-goal="hypertrophie">
+            <h4>Barre au front</h4>
+            <p class="desc">Cible intensément les triceps avec une trajectoire stable.</p>
+        </article>
+
+        <!-- 🟧 Rowing pronation -->
+        <article class="card"
+            data-name="rowing pronation"
+            data-diff="intermediaire"
+            data-muscle="dos"
+            data-goal="hypertrophie">
+            <h4>Rowing barre pronation</h4>
+            <p class="desc">Épaissit le dos, renforce l’épaisseur du milieu et bas du dos.</p>
+        </article>
+
+        <!-- 🟧 Pendlay Row -->
+        <article class="card"
+            data-name="pendlay row"
+            data-diff="avance"
+            data-muscle="dos"
+            data-goal="force">
+            <h4>Pendlay Row</h4>
+            <p class="desc">Tirage explosif au sol ciblant le dos et les lombaires.</p>
+        </article>
+
+        <!-- 🟧 Soulevé de terre -->
+        <article class="card"
+            data-name="souleve de terre"
+            data-diff="avance"
+            data-muscle="ischios"
+            data-goal="force">
+            <h4>Soulevé de terre</h4>
+            <p class="desc">L’un des meilleurs exercices complets : dos, ischios, fessiers.</p>
+        </article>
+
+        <!-- 🟧 Soulevé roumain -->
+        <article class="card"
+            data-name="souleve roumain"
+            data-diff="intermediaire"
+            data-muscle="ischios"
+            data-goal="hypertrophie">
+            <h4>Soulevé de terre roumain (RDL)</h4>
+            <p class="desc">Exercice d’étirement profond pour les ischios et fessiers.</p>
+        </article>
+
+        <!-- 🟧 Squat barre arrière -->
+        <article class="card"
+            data-name="squat barre"
+            data-diff="intermediaire"
+            data-muscle="quadriceps"
+            data-goal="force">
+            <h4>Squat barre arrière</h4>
+            <p class="desc">Mouvement incontournable pour les cuisses et fessiers.</p>
+        </article>
+
+        <!-- 🟧 Front squat -->
+        <article class="card"
+            data-name="front squat"
+            data-diff="avance"
+            data-muscle="quadriceps"
+            data-goal="hypertrophie">
+            <h4>Front squat</h4>
+            <p class="desc">Plus ciblé sur les quadriceps, demande une bonne mobilité.</p>
+        </article>
+
+        <!-- 🟧 Hip thrust barre -->
+        <article class="card"
+            data-name="hip thrust"
+            data-diff="facile"
+            data-muscle="fessiers"
+            data-goal="hypertrophie">
+            <h4>Hip Thrust barre</h4>
+            <p class="desc">Le meilleur exercice pour cibler les fessiers directement.</p>
+        </article>
+
+        <!-- 🟧 Fentes barre -->
+        <article class="card"
+            data-name="fentes barre"
+            data-diff="intermediaire"
+            data-muscle="quadriceps"
+            data-goal="hypertrophie">
+            <h4>Fentes à la barre</h4>
+            <p class="desc">Renforce chaque jambe indépendamment.</p>
+        </article>
+
+        <!-- 🟧 Mollets debout barre -->
+        <article class="card"
+            data-name="mollets barre"
+            data-diff="facile"
+            data-muscle="mollets"
+            data-goal="hypertrophie">
+            <h4>Mollets debout à la barre</h4>
+            <p class="desc">Travail direct des mollets debout.</p>
+        </article>
+
+        <!-- 🟧 Curl barre -->
+        <article class="card"
+            data-name="curl barre"
+            data-diff="facile"
+            data-muscle="biceps"
+            data-goal="hypertrophie">
+            <h4>Curl à la barre</h4>
+            <p class="desc">Développement des biceps avec une trajectoire stricte.</p>
+        </article>
+
+    </div>
+</div>
+
+<!-- JS POUR LES FILTRES -->
+<script>
+function norm(s){ return s.toLowerCase().normalize('NFD').replace(/[\u0300-\u036f]/g,''); }
+
+const searchInput = document.getElementById("searchInput");
+const cards = Array.from(document.querySelectorAll("#exerciseList .card"));
+
+function applyFilters(){
+    const search = norm(searchInput.value);
+    const muscle = document.getElementById("filter-muscle").dataset.value || "tous";
+    const diff = document.getElementById("filter-difficulty").dataset.value || "tous";
+    const goal = document.getElementById("filter-goal").dataset.value || "tous";
+
+    cards.forEach(card => {
+        const name = norm(card.dataset.name);
+        const m = card.dataset.muscle;
+        const d = card.dataset.diff;
+        const g = card.dataset.goal;
+
+        const okName = name.includes(search);
+        const okMuscle = (muscle === "tous" || muscle === m);
+        const okDiff = (diff === "tous" || diff === d);
+        const okGoal = (goal === "tous" || goal === g);
+
+        card.style.display = okName && okMuscle && okDiff && okGoal ? "" : "none";
+    });
+}
+
+searchInput.addEventListener("input", applyFilters);
+
+document.querySelectorAll(".pill-options button").forEach(btn => {
+    btn.addEventListener("click", ()=>{
+        const value = btn.dataset.value;
+        const target = btn.parentElement.dataset.for;
+        const pill = document.getElementById(target);
+
+        pill.textContent = btn.textContent;
+        pill.dataset.value = value;
+
+        applyFilters();
+    });
+});
+
+document.getElementById("filter-sort").addEventListener("click", applyFilters);
+
+document.getElementById("resetFilters").addEventListener("click", () => {
+    searchInput.value = "";
+    document.getElementById("filter-muscle").dataset.value = "tous";
+    document.getElementById("filter-muscle").textContent = "Tous";
+
+    document.getElementById("filter-difficulty").dataset.value = "tous";
+    document.getElementById("filter-difficulty").textContent = "Tous niveaux";
+
+    document.getElementById("filter-goal").dataset.value = "tous";
+    document.getElementById("filter-goal").textContent = "Tous";
+
+    document.getElementById("filter-sort").dataset.value = "pertinence";
+    document.getElementById("filter-sort").textContent = "Pertinence";
+
+    cards.forEach(c => c.style.display = "");
+});
+
+document.addEventListener("click", e => {
+    if (!e.target.classList.contains("select-pill"))
+        document.querySelectorAll(".pill-options").forEach(p=>p.style.display="none");
+});
+
+document.querySelectorAll(".select-pill").forEach(p => {
+    p.addEventListener("click", ()=>{
+        let menu = document.querySelector(`.pill-options[data-for="${p.id}"]`);
+        document.querySelectorAll(".pill-options").forEach(x=>{
+            if(x!==menu) x.style.display="none";
+        });
+        menu.style.display = menu.style.display === "flex" ? "none" : "flex";
+    });
+});
+</script>
+
+<footer>
+    <div class="footer-content">
+        <img src="img/logo_white.png" class="footer-logo">
+    </div>
+    <p>&copy; 2025 BodyAtlas. Tous droits réservés.</p>
+</footer>
+
+</body>
+</html>
+
+
+<style>
+    /* ============================================================
+   BARRE DE FILTRES BODYATLAS – STYLE PREMIUM
+   ============================================================ */
+
+.filter-bar {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 22px;
+    padding: 20px 24px;
+    background: #10131c;
+    border: 1px solid #1e2230;
+    border-radius: 14px;
+    margin: 40px 0 30px 0;
+    align-items: flex-start;
+}
+
+.filter-group {
+    display: flex;
+    flex-direction: column;
+    min-width: 160px;
+    position: relative;
+}
+
+.filter-group label {
+    font-size: 13px;
+    color: #7d859c;
+    margin-bottom: 4px;
+}
+
+/* --- CHAMPS DE RECHERCHE --- */
+.filter-group input[type="text"] {
+    width: 250px;
+    padding: 10px 14px;
+    border-radius: 10px;
+    background: #141827;
+    border: 1px solid #2a3142;
+    font-size: 15px;
+    color: #d1d4dd;
+    transition: border .2s ease, background .2s ease;
+}
+
+.filter-group input[type="text"]:focus {
+    outline: none;
+    border-color: #ff9900;
+    background: #1a2031;
+}
+
+/* --- PILL PERSONNALISÉ (look = dropdown moderne) --- */
+.select-pill {
+    padding: 10px 14px;
+    background: #141827;
+    color: #d1d4dd;
+    border-radius: 10px;
+    border: 1px solid #2a3142;
+    cursor: pointer;
+    font-size: 15px;
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    transition: background .2s, border .2s, color .2s;
+    user-select: none;
+}
+
+.select-pill:hover {
+    background: #1a2031;
+    border-color: #ff9900;
+    color: white;
+}
+
+/* --- CONTENEUR DES OPTIONS --- */
+.pill-options {
+    display: none;
+    position: absolute;
+    top: 75px;
+    left: 0;
+    z-index: 20;
+    background: #0d0f17;
+    border: 1px solid #2a3142;
+    border-radius: 10px;
+    padding: 6px;
+    min-width: 180px;
+    box-shadow: 0 8px 20px rgba(0,0,0,0.35);
+}
+
+.pill-options button {
+    width: 100%;
+    text-align: left;
+    padding: 8px 12px;
+    background: transparent;
+    border: none;
+    border-radius: 6px;
+    font-size: 14px;
+    color: #c8ccd8;
+    cursor: pointer;
+    transition: background .2s, color .2s;
+}
+
+.pill-options button:hover {
+    background: #202738;
+    color: #ff9900;
+}
+
+/* --- BOUTON RÉINITIALISER --- */
+.reset-btn {
+    padding: 10px 14px;
+    border-radius: 10px;
+    background: #171d2a;
+    border: 1px solid #ff9900;
+    color: #ff9900;
+    font-weight: 500;
+    cursor: pointer;
+    transition: background .2s, color .2s, border .2s;
+}
+
+.reset-btn:hover {
+    background: #ff9900;
+    color: #141414;
+}
+
+/* ============================================================
+   RESPONSIVE
+   ============================================================ */
+
+@media (max-width: 900px) {
+    .filter-bar {
+        gap: 14px;
+    }
+    .filter-group input[type="text"] {
+        width: 100%;
+    }
+    .pill-options {
+        top: 70px;
+        left: 0;
+        width: 100%;
+    }
+}
+
+@media (max-width: 600px) {
+    .filter-bar {
+        flex-direction: column;
+    }
+    .filter-group {
+        width: 100%;
+    }
+    .select-pill {
+        width: 100%;
+    }
+    .filter-group input[type="text"] {
+        width: 100%;
+    }
+}
+
+</style>

@@ -1,0 +1,573 @@
+<!doctype html>
+<html lang="fr">
+<head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <title>Exercices à la barre — Catalogue</title>
+    <style>
+        :root {
+            --bg: #0f1221;
+            --panel: #171a2e;
+            --muted: #8c93b1;
+            --text: #e8ebff;
+            --accent: #6aa8ff;
+            --chip: #232746;
+            --ok: #3ddc97;
+        }
+        * { box-sizing: border-box; }
+        body {
+            margin: 0;
+            font-family: system-ui, -apple-system, Segoe UI, Roboto, Arial, sans-serif;
+            background: radial-gradient(1200px 800px at 20% -20%, #1b1f3b 0, #0f1221 60%);
+            color: var(--text);
+            line-height: 1.4;
+        }
+        header {
+            padding: 28px 20px 8px;
+            max-width: 1100px; margin: 0 auto;
+        }
+        header h1 {
+            margin: 0 0 8px;
+            font-size: 28px;
+            letter-spacing: 0.2px;
+        }
+        header p { margin: 0; color: var(--muted); }
+
+        .controls {
+            max-width: 1100px; margin: 16px auto 10px;
+            padding: 14px;
+            background: color-mix(in oklab, var(--panel) 85%, black 15%);
+            border: 1px solid #283057;
+            border-radius: 12px;
+            box-shadow: 0 10px 30px rgba(0,0,0,.35);
+        }
+        .controls .row {
+            display: grid;
+            gap: 10px;
+            grid-template-columns: 1.5fr repeat(4, 1fr) auto;
+        }
+        @media (max-width: 980px) {
+            .controls .row { grid-template-columns: 1fr 1fr; }
+        }
+        @media (max-width: 560px) {
+            .controls .row { grid-template-columns: 1fr; }
+        }
+        .field { display: grid; gap: 6px; }
+        label {
+            font-size: 12px;
+            color: var(--muted);
+            letter-spacing: .3px;
+        }
+        input[type="search"], select {
+            width: 100%;
+            padding: 10px 12px;
+            background: var(--chip);
+            color: var(--text);
+            border: 1px solid #2c345f;
+            border-radius: 10px;
+            appearance: none;
+            outline: none;
+        }
+        .btn {
+            align-self: end;
+            padding: 10px 14px;
+            border: 1px solid #2c345f;
+            background: linear-gradient(180deg, #1d2242, #171a2e);
+            color: var(--text);
+            border-radius: 10px;
+            cursor: pointer;
+            white-space: nowrap;
+        }
+        .btn.secondary {
+            background: transparent;
+        }
+
+        .meta {
+            max-width: 1100px; margin: 8px auto 0;
+            padding: 0 2px;
+            display: flex; gap: 12px; align-items: center; flex-wrap: wrap;
+            color: var(--muted);
+            font-size: 12px;
+        }
+        .chip {
+            padding: 4px 8px;
+            background: var(--chip);
+            border: 1px solid #2c345f;
+            border-radius: 999px;
+        }
+        .count { color: var(--ok); font-weight: 600; }
+
+        .grid {
+            max-width: 1100px; margin: 12px auto 40px; padding: 0 2px;
+            display: grid; gap: 12px;
+            grid-template-columns: repeat(3, minmax(0, 1fr));
+        }
+        @media (max-width: 980px) { .grid { grid-template-columns: repeat(2, 1fr); } }
+        @media (max-width: 640px) { .grid { grid-template-columns: 1fr; } }
+
+        .card {
+            background: linear-gradient(180deg, #171a2e, #151833);
+            border: 1px solid #283057;
+            border-radius: 14px;
+            overflow: hidden;
+            display: grid;
+            grid-template-rows: auto 1fr auto;
+            min-height: 130px;
+            transition: transform .15s ease, box-shadow .15s ease, border-color .15s ease;
+        }
+        .card:hover {
+            transform: translateY(-2px);
+            border-color: #3751a3;
+            box-shadow: 0 12px 28px rgba(18,24,58,.45);
+        }
+        .card h3 {
+            margin: 12px 12px 6px;
+            font-size: 16px;
+            letter-spacing: .2px;
+        }
+        .card p {
+            margin: 0 12px 10px;
+            color: var(--muted);
+            font-size: 13px;
+            min-height: 36px;
+        }
+        .tags {
+            display: flex; flex-wrap: wrap; gap: 6px;
+            padding: 0 10px 12px 10px;
+        }
+        .tag {
+            font-size: 11px;
+            padding: 4px 8px;
+            background: #222753;
+            border: 1px solid #2e3a7a;
+            border-radius: 999px;
+            color: #cdd6ff;
+        }
+        .empty {
+            max-width: 1100px; margin: 20px auto; padding: 14px;
+            border: 1px dashed #3b4475; border-radius: 12px;
+            color: var(--muted);
+            background: color-mix(in oklab, var(--panel) 80%, transparent);
+        }
+        noscript {
+            display: block;
+            max-width: 1100px; margin: 16px auto;
+            padding: 12px 14px;
+            border: 1px solid #5a3d3d;
+            background: #2a1a1a;
+            color: #ffcfcc;
+            border-radius: 10px;
+        }
+    </style>
+</head>
+<body>
+    <!-- Recommandation UX: filtrez par MUSCLE (principal) + DIFFICULTÉ, puis autorisez le tri (alphabétique, difficulté, groupe musculaire).
+             Cela répond aux 2 usages: "je veux cibler un muscle" et "je veux un niveau adapté".
+             Vous pouvez changer l’option par défaut via const DEFAULTS plus bas. -->
+    <header>
+        <h1>Exercices à la barre</h1>
+        <p>Filtrez par muscle et difficulté. Triez selon vos besoins.</p>
+    </header>
+
+    <section class="controls" aria-label="Filtres">
+        <div class="row">
+            <div class="field">
+                <label for="q">Recherche</label>
+                <input id="q" type="search" placeholder="Ex.: squat, dos, développé..." autocomplete="off" />
+            </div>
+
+            <div class="field">
+                <label for="muscle">Groupe musculaire principal</label>
+                <select id="muscle">
+                    <option value="">Tous</option>
+                    <option value="pectoraux">Pectoraux</option>
+                    <option value="dos">Dos</option>
+                    <option value="epaules">Épaules</option>
+                    <option value="biceps">Biceps</option>
+                    <option value="triceps">Triceps</option>
+                    <option value="quadriceps">Quadriceps</option>
+                    <option value="ischios">Ischios</option>
+                    <option value="fessiers">Fessiers</option>
+                    <option value="abdominaux">Abdominaux</option>
+                </select>
+            </div>
+
+            <div class="field">
+                <label for="niveau">Difficulté</label>
+                <select id="niveau">
+                    <option value="">Tous niveaux</option>
+                    <option value="debutant">Débutant</option>
+                    <option value="intermediaire">Intermédiaire</option>
+                    <option value="avance">Avancé</option>
+                </select>
+            </div>
+
+            <div class="field">
+                <label for="objectif">Objectif</label>
+                <select id="objectif">
+                    <option value="">Tous</option>
+                    <option value="force">Force</option>
+                    <option value="hypertrophie">Hypertrophie</option>
+                    <option value="endurance">Endurance</option>
+                    <option value="puissance">Puissance</option>
+                </select>
+            </div>
+
+            <div class="field">
+                <label for="tri">Tri</label>
+                <select id="tri">
+                    <option value="pertinence">Pertinence</option>
+                    <option value="alpha">Alphabétique (A→Z)</option>
+                    <option value="difficulteUp">Difficulté (facile→dur)</option>
+                    <option value="difficulteDown">Difficulté (dur→facile)</option>
+                    <option value="muscle">Groupe musculaire (A→Z)</option>
+                </select>
+            </div>
+
+            <button id="reset" class="btn secondary" type="button" title="Réinitialiser les filtres">Réinitialiser</button>
+        </div>
+    </section>
+
+    <div class="meta" aria-live="polite" aria-atomic="true">
+        <span class="chip">Tous les exercices utilisent une barre (barre olympique ou barre fixe).</span>
+        <span id="count" class="chip">Résultats: <span class="count">0</span></span>
+    </div>
+
+    <noscript>Activez JavaScript pour utiliser les filtres et le tri.</noscript>
+
+    <main id="grid" class="grid" aria-live="polite" aria-busy="false"></main>
+    <div id="empty" class="empty" hidden>Aucun exercice ne correspond. Essayez d’élargir les filtres.</div>
+
+    <script>
+        // Données (exemples). Ajoutez/modifiez librement.
+        const EXOS = [
+            {
+                id: "bench-plat",
+                nom: "Développé couché barre",
+                muscles: ["pectoraux","triceps","epaules"],
+                musclePrincipal: "pectoraux",
+                niveau: "debutant",
+                type: "polyarticulaire",
+                pattern: "push",
+                objectifs: ["force","hypertrophie"],
+                description: "Mouvement de base pour la chaîne de poussée horizontale.",
+                motsCles: ["bench press","dc","pectoraux","poussée"],
+            },
+            {
+                id: "bench-incline",
+                nom: "Développé incliné barre",
+                muscles: ["pectoraux","epaules","triceps"],
+                musclePrincipal: "pectoraux",
+                niveau: "intermediaire",
+                type: "polyarticulaire",
+                pattern: "push",
+                objectifs: ["hypertrophie","force"],
+                description: "Accent sur le haut des pectoraux et deltoïdes antérieurs.",
+                motsCles: ["incline bench","haut pecs"],
+            },
+            {
+                id: "ohp",
+                nom: "Développé militaire barre",
+                muscles: ["epaules","triceps","haut-dos"],
+                musclePrincipal: "epaules",
+                niveau: "intermediaire",
+                type: "polyarticulaire",
+                pattern: "push",
+                objectifs: ["force","hypertrophie"],
+                description: "Poussée verticale debout, gainage exigé.",
+                motsCles: ["overhead press","ohp","épaule"],
+            },
+            {
+                id: "row-barre",
+                nom: "Rowing barre penché",
+                muscles: ["dos","biceps","arriere-epaules"],
+                musclePrincipal: "dos",
+                niveau: "intermediaire",
+                type: "polyarticulaire",
+                pattern: "pull",
+                objectifs: ["hypertrophie","force"],
+                description: "Tirage horizontal pour le dos épais.",
+                motsCles: ["row","tirage","dos"],
+            },
+            {
+                id: "upright-row",
+                nom: "Tirage menton (barre)",
+                muscles: ["epaules","trapèzes","biceps"],
+                musclePrincipal: "epaules",
+                niveau: "intermediaire",
+                type: "polyarticulaire",
+                pattern: "pull",
+                objectifs: ["hypertrophie"],
+                description: "Tirage vertical, prise serrée à modérée.",
+                motsCles: ["upright row","menton"],
+            },
+            {
+                id: "squat-back",
+                nom: "Squat barre arrière",
+                muscles: ["quadriceps","fessiers","ischios"],
+                musclePrincipal: "quadriceps",
+                niveau: "intermediaire",
+                type: "polyarticulaire",
+                pattern: "squat",
+                objectifs: ["force","hypertrophie","puissance"],
+                description: "Le roi des mouvements pour bas du corps.",
+                motsCles: ["back squat","cuisses","jambes"],
+            },
+            {
+                id: "front-squat",
+                nom: "Front squat",
+                muscles: ["quadriceps","tronc","fessiers"],
+                musclePrincipal: "quadriceps",
+                niveau: "intermediaire",
+                type: "polyarticulaire",
+                pattern: "squat",
+                objectifs: ["force","hypertrophie"],
+                description: "Plus droit, plus quadriceps, forte demande de gainage.",
+                motsCles: ["squat avant","clean"],
+            },
+            {
+                id: "deadlift",
+                nom: "Soulevé de terre",
+                muscles: ["ischios","dos","fessiers"],
+                musclePrincipal: "ischios",
+                niveau: "intermediaire",
+                type: "polyarticulaire",
+                pattern: "hinge",
+                objectifs: ["force","puissance","hypertrophie"],
+                description: "Charnière de hanche lourde, dos et chaîne postérieure.",
+                motsCles: ["deadlift","terre","chaîne postérieure"],
+            },
+            {
+                id: "rdl",
+                nom: "Soulevé de terre roumain",
+                muscles: ["ischios","fessiers","dos"],
+                musclePrincipal: "ischios",
+                niveau: "intermediaire",
+                type: "polyarticulaire",
+                pattern: "hinge",
+                objectifs: ["hypertrophie","force"],
+                description: "Amplitude sur ischios, accent excentrique.",
+                motsCles: ["rdl","roumain","charnière"],
+            },
+            {
+                id: "hip-thrust",
+                nom: "Hip thrust barre",
+                muscles: ["fessiers","ischios","quadriceps"],
+                musclePrincipal: "fessiers",
+                niveau: "debutant",
+                type: "polyarticulaire",
+                pattern: "hinge",
+                objectifs: ["hypertrophie","force"],
+                description: "Extension de hanche ciblée pour les fessiers.",
+                motsCles: ["pont fessier","hanches"],
+            },
+            {
+                id: "curl-barre",
+                nom: "Curl barre",
+                muscles: ["biceps","avant-bras"],
+                musclePrincipal: "biceps",
+                niveau: "debutant",
+                type: "isolation",
+                pattern: "pull",
+                objectifs: ["hypertrophie","endurance"],
+                description: "Isolation des biceps à la barre droite ou EZ.",
+                motsCles: ["biceps","bras","curl"],
+            },
+            {
+                id: "skullcrusher",
+                nom: "Barre au front (triceps)",
+                muscles: ["triceps"],
+                musclePrincipal: "triceps",
+                niveau: "intermediaire",
+                type: "isolation",
+                pattern: "push",
+                objectifs: ["hypertrophie","endurance"],
+                description: "Extension de coude, longue portion du triceps.",
+                motsCles: ["skullcrusher","extension triceps"],
+            },
+            {
+                id: "pullup",
+                nom: "Tractions pronation (barre fixe)",
+                muscles: ["dos","biceps","tronc"],
+                musclePrincipal: "dos",
+                niveau: "avance",
+                type: "polyarticulaire",
+                pattern: "pull",
+                objectifs: ["force","hypertrophie","endurance"],
+                description: "Tirage vertical au poids du corps à la barre fixe.",
+                motsCles: ["pull-up","tractions","poids du corps","barre fixe"],
+            },
+        ];
+
+        const DIFF_ORDER = { debutant: 1, intermediaire: 2, avance: 3 };
+        const DEFAULTS = {
+            muscle: "",
+            niveau: "",
+            objectif: "",
+            tri: "pertinence",
+            q: ""
+        };
+
+        const el = {
+            grid: document.getElementById("grid"),
+            empty: document.getElementById("empty"),
+            count: document.getElementById("count").querySelector(".count"),
+            q: document.getElementById("q"),
+            muscle: document.getElementById("muscle"),
+            niveau: document.getElementById("niveau"),
+            objectif: document.getElementById("objectif"),
+            tri: document.getElementById("tri"),
+            reset: document.getElementById("reset"),
+        };
+
+        // Etat des filtres
+        const state = loadState();
+
+        // Init UI from state
+        el.q.value = state.q;
+        el.muscle.value = state.muscle;
+        el.niveau.value = state.niveau;
+        el.objectif.value = state.objectif;
+        el.tri.value = state.tri;
+
+        // Bind events
+        el.q.addEventListener("input", onChange);
+        el.muscle.addEventListener("change", onChange);
+        el.niveau.addEventListener("change", onChange);
+        el.objectif.addEventListener("change", onChange);
+        el.tri.addEventListener("change", onChange);
+        el.reset.addEventListener("click", () => {
+            Object.assign(state, DEFAULTS);
+            el.q.value = state.q;
+            el.muscle.value = state.muscle;
+            el.niveau.value = state.niveau;
+            el.objectif.value = state.objectif;
+            el.tri.value = state.tri;
+            onChange();
+        });
+
+        // First render
+        render();
+
+        function onChange() {
+            state.q = el.q.value.trim();
+            state.muscle = el.muscle.value;
+            state.niveau = el.niveau.value;
+            state.objectif = el.objectif.value;
+            state.tri = el.tri.value;
+            saveState(state);
+            render();
+        }
+
+        function render() {
+            const items = applyFilters(EXOS, state);
+            const sorted = applySort(items, state.tri, state.q, state.muscle);
+            el.count.textContent = String(sorted.length);
+            el.grid.setAttribute("aria-busy", "true");
+            el.grid.innerHTML = sorted.map(toCardHTML).join("");
+            el.grid.setAttribute("aria-busy", "false");
+            el.empty.hidden = sorted.length > 0;
+        }
+
+        function applyFilters(list, s) {
+            const q = s.q.toLowerCase();
+            return list.filter(x => {
+                if (s.muscle && x.musclePrincipal !== s.muscle) return false;
+                if (s.niveau && x.niveau !== s.niveau) return false;
+                if (s.objectif && !x.objectifs.includes(s.objectif)) return false;
+                if (q) {
+                    const hay = [
+                        x.nom, x.description,
+                        x.musclePrincipal,
+                        ...(x.motsCles || []),
+                        ...(x.muscles || [])
+                    ].join(" ").toLowerCase();
+                    if (!hay.includes(q)) return false;
+                }
+                return true;
+            });
+        }
+
+        function applySort(list, mode, q, muscle) {
+            const arr = [...list];
+            switch (mode) {
+                case "alpha":
+                    arr.sort((a,b) => norm(a.nom).localeCompare(norm(b.nom)));
+                    break;
+                case "difficulteUp":
+                    arr.sort((a,b) => DIFF_ORDER[a.niveau] - DIFF_ORDER[b.niveau] || norm(a.nom).localeCompare(norm(b.nom)));
+                    break;
+                case "difficulteDown":
+                    arr.sort((a,b) => DIFF_ORDER[b.niveau] - DIFF_ORDER[a.niveau] || norm(a.nom).localeCompare(norm(b.nom)));
+                    break;
+                case "muscle":
+                    arr.sort((a,b) => norm(a.musclePrincipal).localeCompare(norm(b.musclePrincipal)) || norm(a.nom).localeCompare(norm(b.nom)));
+                    break;
+                case "pertinence":
+                default:
+                    // Score simple: match recherche + match muscle + difficulté plus accessible en tête
+                    arr.sort((a,b) => score(b, q, muscle) - score(a, q, muscle) || norm(a.nom).localeCompare(norm(b.nom)));
+            }
+            return arr;
+        }
+
+        function score(item, q, muscle) {
+            let s = 0;
+            if (!q) s += 1; // neutre
+            else {
+                const hay = [item.nom, item.description, item.musclePrincipal, ...(item.motsCles||[])].join(" ").toLowerCase();
+                if (hay.includes(q.toLowerCase())) s += 4;
+                if (item.nom.toLowerCase().startsWith(q.toLowerCase())) s += 3;
+            }
+            if (muscle && item.musclePrincipal === muscle) s += 2;
+            // favoriser le niveau accessible quand tout est égal
+            s += (4 - DIFF_ORDER[item.niveau]) * 0.1;
+            return s;
+        }
+
+        function toCardHTML(x) {
+            const diffLabel = { debutant: "Débutant", intermediaire: "Intermédiaire", avance: "Avancé" }[x.niveau] || x.niveau;
+            return `
+                <article class="card" data-id="${x.id}" aria-label="${escapeHtml(x.nom)}">
+                    <h3>${escapeHtml(x.nom)}</h3>
+                    <p>${escapeHtml(x.description)}</p>
+                    <div class="tags">
+                        <span class="tag">Muscle: ${capitalize(x.musclePrincipal)}</span>
+                        <span class="tag">Niveau: ${diffLabel}</span>
+                        <span class="tag">${x.type === "isolation" ? "Isolation" : "Polyarticulaire"}</span>
+                        <span class="tag">Objectifs: ${x.objectifs.map(capitalize).join(", ")}</span>
+                    </div>
+                </article>
+            `;
+        }
+
+        function capitalize(s) { return (s||"").charAt(0).toUpperCase() + (s||"").slice(1); }
+        function norm(s) { return (s||"").toLocaleLowerCase("fr"); }
+        function escapeHtml(s) {
+            return String(s).replace(/[&<>"']/g, m => ({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[m]));
+        }
+
+        // Etat dans l'URL (hash) pour partage/persistance
+        function loadState() {
+            const fromHash = Object.fromEntries(new URLSearchParams(location.hash.slice(1)));
+            return {
+                q: fromHash.q ?? DEFAULTS.q,
+                muscle: fromHash.muscle ?? DEFAULTS.muscle,
+                niveau: fromHash.niveau ?? DEFAULTS.niveau,
+                objectif: fromHash.objectif ?? DEFAULTS.objectif,
+                tri: fromHash.tri ?? DEFAULTS.tri,
+            };
+        }
+        function saveState(s) {
+            const params = new URLSearchParams();
+            if (s.q) params.set("q", s.q);
+            if (s.muscle) params.set("muscle", s.muscle);
+            if (s.niveau) params.set("niveau", s.niveau);
+            if (s.objectif) params.set("objectif", s.objectif);
+            if (s.tri && s.tri !== DEFAULTS.tri) params.set("tri", s.tri);
+            const newHash = params.toString();
+            if (newHash !== location.hash.slice(1)) history.replaceState(null, "", "#" + newHash);
+        }
+    </script>
+</body>
+</html>

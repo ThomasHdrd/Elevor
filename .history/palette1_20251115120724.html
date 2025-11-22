@@ -1,0 +1,626 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+  <meta charset="UTF-8" />
+  <title>BodyAtlas – Pectoraux</title>
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <meta name="description" content="Atlas des pectoraux : rôle, anatomie, fonctions, conseils d’entraînement et liste d’exercices par faisceau (haut, milieu, bas) avec recherche." />
+  <style>
+    :root{
+      --bg:#0e0f13;
+      --panel:#151824;
+      --muted:#9aa3b2;
+      --text:#e9edf3;
+      --brand:#6ee7b7;
+      --brand-2:#60a5fa;
+      --accent:#f59e0b;
+      --danger:#ef4444;
+      --chip:#222636;
+      --card:#0f1320;
+      --stroke:#23283a;
+      --pill:#1b2030;
+      --focus:0 0 0 3px rgba(96,165,250,.35);
+      --radius:14px;
+      --radius-s:10px;
+      --radius-xs:8px;
+      --shadow:0 10px 30px rgba(0,0,0,.25);
+    }
+    *{box-sizing:border-box}
+    html,body{height:100%}
+    body{
+      margin:0;
+      font-family:Inter,system-ui,Segoe UI,Roboto,Helvetica,Arial,sans-serif;
+      background:linear-gradient(180deg,#0d1018, #0b0e15 30%, #0a0d14);
+      color:var(--text);
+      -webkit-font-smoothing:antialiased;
+      -moz-osx-font-smoothing:grayscale;
+    }
+    a{color:inherit;text-decoration:none}
+    img{max-width:100%;display:block}
+    .shell{max-width:1200px;margin:0 auto;padding:0 20px}
+    /* Header */
+    header{position:sticky;top:0;z-index:50;background:rgba(12,15,22,.7);backdrop-filter:blur(10px);border-bottom:1px solid var(--stroke)}
+    .header-inner{display:flex;align-items:center;justify-content:space-between;padding:14px 20px}
+    .logo{display:flex;align-items:center;gap:10px}
+    .logo-mark{width:36px;height:36px;border-radius:10px;background:linear-gradient(135deg,var(--brand),var(--brand-2));display:grid;place-items:center;color:#081018;font-weight:800}
+    nav ul{list-style:none;display:flex;gap:18px;padding:0;margin:0}
+    nav a{padding:8px 12px;border-radius:8px;color:var(--muted)}
+    nav a.active, nav a[aria-current="page"]{background:var(--chip);color:var(--text)}
+    .header-cta{display:flex;gap:10px}
+    .btn-small{padding:8px 12px;border-radius:8px;border:1px solid var(--stroke);background:#121626;color:var(--text);cursor:pointer}
+    .btn-small:hover{border-color:#2a3150}
+    /* Hero */
+    .hero{display:grid;grid-template-columns:1.2fr .8fr;gap:28px;align-items:center;padding:48px 0}
+    .hero h1{font-size:34px;margin:0 0 10px}
+    .hero .kicker{display:inline-block;margin-bottom:10px;color:var(--brand)}
+    .hero p{color:var(--muted);line-height:1.6;margin:0}
+    .chips{display:flex;flex-wrap:wrap;gap:8px;margin-top:14px}
+    .chip{background:var(--chip);color:#cbd5e1;border:1px solid var(--stroke);padding:6px 10px;border-radius:999px;font-size:12px}
+    .hero-card{background:linear-gradient(180deg,#11172a,#0f1424);border:1px solid var(--stroke);border-radius:var(--radius);padding:18px;box-shadow:var(--shadow)}
+    .hero-card h2{margin:0 0 6px;font-size:18px}
+    .hero-card p{margin:0;color:var(--muted);font-size:14px}
+    /* Sections */
+    .section{margin:26px 0;border:1px solid var(--stroke);background:var(--panel);border-radius:var(--radius);padding:18px}
+    .section h2{margin:0 0 8px;font-size:20px}
+    .section p,.section li{color:#c9cfdb}
+    .grid-2{display:grid;grid-template-columns:1fr 1fr;gap:16px}
+    @media (max-width:900px){.hero{grid-template-columns:1fr}.grid-2{grid-template-columns:1fr}}
+    /* Interactive atlas */
+    .atlas{margin:26px 0;display:grid;grid-template-columns:1fr 1.2fr;gap:22px;align-items:center}
+    @media (max-width:1000px){.atlas{grid-template-columns:1fr}}
+    .atlas-panel{background:var(--panel);border:1px solid var(--stroke);border-radius:var(--radius);padding:16px}
+    .atlas h3{margin:0 0 10px;font-size:18px}
+    .legend{display:flex;gap:8px;flex-wrap:wrap}
+    .legend .key{display:flex;align-items:center;gap:8px;background:var(--chip);border:1px solid var(--stroke);padding:6px 10px;border-radius:999px;font-size:12px;color:#cfd6e3;cursor:pointer}
+    .swatch{width:10px;height:10px;border-radius:2px;display:inline-block}
+    .swatch.haut{background:#60a5fa}
+    .swatch.milieu{background:#34d399}
+    .swatch.bas{background:#f59e0b}
+    .atlas-figure{background:linear-gradient(180deg,#0f1426,#0e1322);border:1px solid var(--stroke);border-radius:var(--radius);padding:12px;display:grid;place-items:center}
+    svg{max-width:400px;width:100%;height:auto}
+    .seg{stroke:#0a0d14;stroke-width:1.5;cursor:pointer;transition:all .2s ease}
+    .seg:hover{filter:brightness(1.15)}
+    .seg[aria-selected="true"]{stroke:#fff;stroke-width:2.2}
+    /* Toolbar + tabs */
+    .toolbar{display:flex;flex-wrap:wrap;gap:14px;align-items:center;justify-content:space-between;margin:22px 0}
+    .tab-group{display:flex;gap:8px;flex-wrap:wrap}
+    .tab{background:var(--chip);border:1px solid var(--stroke);color:#cfd6e3;padding:8px 12px;border-radius:10px;cursor:pointer}
+    .tab--active{background:linear-gradient(180deg,#1a2134,#171e30);border-color:#334062}
+    .search{position:relative;flex:1;min-width:220px;max-width:420px}
+    .search input{width:100%;background:#0f1426;border:1px solid var(--stroke);border-radius:10px;color:var(--text);padding:10px 34px 10px 36px}
+    .search .icon{position:absolute;left:10px;top:50%;transform:translateY(-50%);opacity:.7}
+    /* Panels + cards */
+    .panel{display:none}
+    .panel--active{display:block}
+    .panel-intro{color:var(--muted);margin:6px 0 14px}
+    .grid{display:grid;grid-template-columns:repeat(3,1fr);gap:14px}
+    @media (max-width:900px){.grid{grid-template-columns:repeat(2,1fr)}}
+    @media (max-width:600px){.grid{grid-template-columns:1fr}}
+    .card{background:var(--card);border:1px solid var(--stroke);border-radius:var(--radius-s);overflow:hidden;display:flex;flex-direction:column}
+    .card-image{position:relative;height:150px;overflow:hidden}
+    .card-image img{width:100%;height:100%;object-fit:cover;filter:saturate(1.05)}
+    .card-tag{position:absolute;left:10px;top:10px;background:rgba(0,0,0,.55);backdrop-filter:blur(4px);color:#fff;padding:4px 8px;border-radius:999px;font-size:12px;border:1px solid rgba(255,255,255,.12)}
+    .card-body{padding:12px}
+    .card-title{margin:0 0 6px;font-size:16px}
+    .card-meta{margin:0;color:#aeb7c7;font-size:13px}
+    .card-footer{display:flex;align-items:center;justify-content:space-between;gap:8px;padding:10px 12px;border-top:1px solid var(--stroke)}
+    .pill{background:var(--pill);border:1px solid var(--stroke);padding:4px 8px;border-radius:999px;color:#c9d3e4;font-size:12px}
+    .btn-cta{display:inline-flex;align-items:center;gap:8px;background:#11182b;border:1px solid #2a3150;color:#dbe6ff;padding:8px 10px;border-radius:10px}
+    .is-hidden{display:none!important}
+    /* Footer */
+    footer{margin-top:30px;border-top:1px solid var(--stroke);background:#0c111c}
+    .footer-inner{display:flex;align-items:center;justify-content:space-between;gap:16px;padding:18px 20px}
+    .footer-logo{color:#aeb7c7}
+    .footer-links{display:flex;gap:14px;flex-wrap:wrap}
+    .footer-links a{color:#93a0b5}
+  </style>
+</head>
+<body>
+  <!-- HEADER -->
+  <header>
+    <div class="header-inner shell">
+      <div class="logo">
+        <div class="logo-mark" aria-hidden="true"><span>BA</span></div>
+        <div class="logo-text" aria-label="BodyAtlas">BodyAtlas</div>
+      </div>
+      <nav aria-label="Navigation principale">
+        <ul>
+          <li><a href="#" aria-label="Accueil">Accueil</a></li>
+          <li><a href="#" aria-label="Programmes">Programmes</a></li>
+          <li><a href="musculation.html" class="active" aria-current="page">Musculation</a></li>
+          <li><a href="#" aria-label="Running">Running</a></li>
+          <li><a href="#" aria-label="À propos">À propos</a></li>
+        </ul>
+      </nav>
+      <div class="header-cta">
+        <button class="btn-small" type="button">Se connecter</button>
+        <button class="btn-small" type="button">Essai gratuit</button>
+      </div>
+    </div>
+  </header>
+
+  <!-- MAIN -->
+  <main class="shell">
+    <!-- HERO -->
+    <section class="hero" aria-labelledby="title-pecs">
+      <div>
+        <span class="kicker">Atlas musculaire</span>
+        <h1 id="title-pecs">Pectoraux</h1>
+        <p>
+          LES PECTORAUX — Les pectoraux figurent parmi les groupes musculaires les plus sollicités en musculation. Ils
+          jouent un rôle essentiel dans la force de poussée, la stabilité du tronc et interviennent dans de nombreux
+          gestes fonctionnels : pousser, soulever, lancer ou maintenir une posture.
+        </p>
+        <div class="chips" aria-label="Raccourcis">
+          <span class="chip">Haut (claviculaire)</span>
+          <span class="chip">Milieu (sternal)</span>
+          <span class="chip">Bas (abdominal)</span>
+        </div>
+      </div>
+      <aside class="hero-card" aria-label="Conseil rapide">
+        <h2>Angles = faisceaux</h2>
+        <p>Incliné cible le haut, plat le milieu, décliné ou angle bas + adduction vers le bas pour le bas de poitrine.</p>
+      </aside>
+    </section>
+
+    <!-- INFO SECTIONS -->
+    <section class="section grid-2" aria-label="Rôle et anatomie">
+      <div>
+        <h2>Rôle et anatomie</h2>
+        <p>Le grand pectoral se compose de trois zones fonctionnelles principales :</p>
+        <ul>
+          <li>Haut (chef claviculaire) — fibres orientées vers le haut et l’intérieur.</li>
+          <li>Milieu (chef sternal) — fibres transversales, volumétrie principale.</li>
+          <li>Bas (portion inférieure/abdominale) — fibres obliques vers le bas et l’intérieur.</li>
+        </ul>
+        <p>Le petit pectoral (profond) participe à la position de l’omoplate, impactant la ligne de poussée et le confort d’épaule.</p>
+      </div>
+      <div>
+        <h2>Fonction en mouvement</h2>
+        <ul>
+          <li>Adduction horizontale et flexion de l’épaule.</li>
+          <li>Rotation interne de l’humérus.</li>
+          <li>Co-contraction avec dentelé antérieur et deltoïdes pour stabiliser la scapula.</li>
+        </ul>
+      </div>
+    </section>
+
+    <section class="section grid-2" aria-label="En musculation et prévention">
+      <div>
+        <h2>En musculation</h2>
+        <ul>
+          <li>Amplitude contrôlée et trajectoire convergente = meilleure activation.</li>
+          <li>Choisir l’angle du banc pour diriger la tension vers le faisceau visé.</li>
+          <li>2–4 exercices/semaine par faisceau selon niveau, RPE 7–9, 8–16 reps courantes.</li>
+        </ul>
+      </div>
+      <div>
+        <h2>Prévention & équilibre</h2>
+        <ul>
+          <li>Prioriser la rotation externe/scapula mobile (travail du dos) pour éviter l’épaule enroulée.</li>
+          <li>Échauffement: rotations, élastiques, séries légères d’activation.</li>
+          <li>Éviter les amplitudes douloureuses; adapter la prise et l’angle.</li>
+        </ul>
+      </div>
+    </section>
+
+    <!-- ATLAS INTERACTIF -->
+    <section class="atlas" aria-label="Atlas interactif des pectoraux">
+      <div class="atlas-figure" aria-labelledby="atlas-title">
+        <h3 id="atlas-title" style="margin:6px 0 10px;opacity:.85">Cliquer une zone pour afficher les exercices</h3>
+        <!-- Simplified torso + chest segments -->
+        <svg viewBox="0 0 420 300" role="img" aria-label="Schéma des pectoraux avec zones cliquables">
+          <defs>
+            <linearGradient id="skin" x1="0" x2="0" y1="0" y2="1">
+              <stop offset="0" stop-color="#182032"/>
+              <stop offset="1" stop-color="#121a2b"/>
+            </linearGradient>
+          </defs>
+          <!-- Torso silhouette -->
+          <path d="M210,10c50,0,95,25,115,58c10,17,15,36,18,55c7,44-2,96-31,129c-24,27-60,36-102,36s-78-9-102-36c-29-33-38-85-31-129
+                   c3-19,8-38,18-55C115,35,160,10,210,10z" fill="url(#skin)" stroke="#22283b" stroke-width="2"/>
+          <!-- Mid sternum guide -->
+          <line x1="210" y1="60" x2="210" y2="180" stroke="#222a3f" stroke-dasharray="3 6"/>
+          <!-- Segments -->
+          <!-- Haut (claviculaire) -->
+          <path id="seg-haut" class="seg"
+                d="M210,65
+                   C185,62,165,60,140,70
+                   C130,74,120,82,118,90
+                   C116,100,125,110,138,118
+                   C155,128,175,132,210,134
+                   C245,132,265,128,282,118
+                   C295,110,304,100,302,90
+                   C300,82,290,74,280,70
+                   C255,60,235,62,210,65z"
+                fill="#1b3660" data-target="haut" aria-label="Haut des pectoraux" tabindex="0"/>
+          <!-- Milieu (sternal) -->
+          <path id="seg-milieu" class="seg"
+                d="M210,134
+                   C175,134,150,138,130,150
+                   C115,160,108,170,110,182
+                   C112,194,126,202,145,208
+                   C165,215,188,218,210,218
+                   C232,218,255,215,275,208
+                   C294,202,308,194,310,182
+                   C312,170,305,160,290,150
+                   C270,138,245,134,210,134z"
+                fill="#0f3b2c" data-target="milieu" aria-label="Milieu des pectoraux" tabindex="0"/>
+          <!-- Bas (abdominal) -->
+          <path id="seg-bas" class="seg"
+                d="M210,218
+                   C185,218,165,220,145,226
+                   C128,231,118,238,116,248
+                   C114,258,122,266,138,272
+                   C158,279,182,282,210,282
+                   C238,282,262,279,282,272
+                   C298,266,306,258,304,248
+                   C302,238,292,231,275,226
+                   C255,220,235,218,210,218z"
+                fill="#5a3b0b" data-target="bas" aria-label="Bas des pectoraux" tabindex="0"/>
+        </svg>
+        <div class="legend" style="margin-top:12px">
+          <button class="key" data-target="haut"><span class="swatch haut"></span> Haut (claviculaire)</button>
+          <button class="key" data-target="milieu"><span class="swatch milieu"></span> Milieu (sternal)</button>
+          <button class="key" data-target="bas"><span class="swatch bas"></span> Bas (inférieur)</button>
+        </div>
+      </div>
+
+      <div class="atlas-panel">
+        <h3>Exercices par faisceau</h3>
+        <div class="toolbar" aria-label="Onglets et recherche">
+          <div class="tab-group" role="tablist">
+            <button class="tab tab--active" role="tab" aria-selected="true" aria-controls="panel-haut" data-target="haut">Haut</button>
+            <button class="tab" role="tab" aria-selected="false" aria-controls="panel-milieu" data-target="milieu">Milieu</button>
+            <button class="tab" role="tab" aria-selected="false" aria-controls="panel-bas" data-target="bas">Bas</button>
+          </div>
+          <div class="search" role="search">
+            <span class="icon" aria-hidden="true">🔎</span>
+            <input id="search-input" type="search" placeholder="Rechercher (ex: incliné, câbles, dips…)" aria-label="Rechercher un exercice">
+          </div>
+        </div>
+
+        <!-- Panel: Haut -->
+        <section id="panel-haut" class="panel panel--active" role="tabpanel" aria-labelledby="tab-haut">
+          <p class="panel-intro">
+            Haut (chef claviculaire) — privilégier banc incliné léger (15–30°), trajectoires vers le haut et serrage en fin de mouvement.
+          </p>
+          <div class="grid">
+            <article class="card exercise-card" data-tags="haut incline barre developpe pectoraux claviculaire force">
+              <div class="card-image">
+                <img src="https://images.pexels.com/photos/3837781/pexels-photo-3837781.jpeg?auto=compress&cs=tinysrgb&w=800" alt="Développé incliné à la barre">
+                <span class="card-tag">Barre</span>
+              </div>
+              <div class="card-body">
+                <h4 class="card-title">Développé incliné (barre)</h4>
+                <p class="card-meta">Inclinaison 15–30°, prise moyenne. Accent sur chef claviculaire.</p>
+              </div>
+              <div class="card-footer">
+                <span class="pill">Polyarticulaire</span>
+                <a class="btn-cta" href="#">Fiche</a>
+              </div>
+            </article>
+
+            <article class="card exercise-card" data-tags="haut incline halteres developpe dumbbell amplitude">
+              <div class="card-image">
+                <img src="https://images.pexels.com/photos/6695778/pexels-photo-6695778.jpeg?auto=compress&cs=tinysrgb&w=800" alt="Développé incliné aux haltères">
+                <span class="card-tag">Haltères</span>
+              </div>
+              <div class="card-body">
+                <h4 class="card-title">Développé incliné (haltères)</h4>
+                <p class="card-meta">Amplitude accrue, convergence naturelle, rotation neutre possible.</p>
+              </div>
+              <div class="card-footer">
+                <span class="pill">Amplitude+</span>
+                <a class="btn-cta" href="#">Fiche</a>
+              </div>
+            </article>
+
+            <article class="card exercise-card" data-tags="haut incline fly ecartes halteres etirement">
+              <div class="card-image">
+                <img src="https://images.pexels.com/photos/1552104/pexels-photo-1552104.jpeg?auto=compress&cs=tinysrgb&w=800" alt="Écartés inclinés aux haltères">
+                <span class="card-tag">Haltères</span>
+              </div>
+              <div class="card-body">
+                <h4 class="card-title">Écartés inclinés (haltères)</h4>
+                <p class="card-meta">Isolation, bras semi-fléchis, focus étirement-press.</p>
+              </div>
+              <div class="card-footer">
+                <span class="pill">Isolation</span>
+                <a class="btn-cta" href="#">Fiche</a>
+              </div>
+            </article>
+
+            <article class="card exercise-card" data-tags="haut incline machine smith guidé developpe">
+              <div class="card-image">
+                <img src="https://images.pexels.com/photos/949132/pexels-photo-949132.jpeg?auto=compress&cs=tinysrgb&w=800" alt="Développé incliné guidé">
+                <span class="card-tag">Guidé</span>
+              </div>
+              <div class="card-body">
+                <h4 class="card-title">Développé incliné (guidé)</h4>
+                <p class="card-meta">Courbe stable, surcharge en sécurité, tempo contrôlé.</p>
+              </div>
+              <div class="card-footer">
+                <span class="pill">Stabilité</span>
+                <a class="btn-cta" href="#">Fiche</a>
+              </div>
+            </article>
+
+            <article class="card exercise-card" data-tags="haut pompes pieds surélevés poids du corps push up">
+              <div class="card-image">
+                <img src="https://images.pexels.com/photos/4397830/pexels-photo-4397830.jpeg?auto=compress&cs=tinysrgb&w=800" alt="Pompes pieds surélevés">
+                <span class="card-tag">Poids du corps</span>
+              </div>
+              <div class="card-body">
+                <h4 class="card-title">Pompes pieds surélevés</h4>
+                <p class="card-meta">Angle haut, gainage fort, trajectoire vers clavicule.</p>
+              </div>
+              <div class="card-footer">
+                <span class="pill">Accessibilité</span>
+                <a class="btn-cta" href="#">Fiche</a>
+              </div>
+            </article>
+          </div>
+        </section>
+
+        <!-- Panel: Milieu -->
+        <section id="panel-milieu" class="panel" role="tabpanel" aria-labelledby="tab-milieu">
+          <p class="panel-intro">
+            Milieu (chef sternal) — banc plat, trajectoire horizontale, convergence contrôlée, charge progressive.
+          </p>
+          <div class="grid">
+            <article class="card exercise-card" data-tags="milieu plat barre developpe couche power force">
+              <div class="card-image">
+                <img src="https://images.pexels.com/photos/1552103/pexels-photo-1552103.jpeg?auto=compress&cs=tinysrgb&w=800" alt="Développé couché barre">
+                <span class="card-tag">Barre</span>
+              </div>
+              <div class="card-body">
+                <h4 class="card-title">Développé couché (barre)</h4>
+                <p class="card-meta">Référence force/volume, prise adaptée à morphologie.</p>
+              </div>
+              <div class="card-footer">
+                <span class="pill">Polyarticulaire</span>
+                <a class="btn-cta" href="#">Fiche</a>
+              </div>
+            </article>
+
+            <article class="card exercise-card" data-tags="milieu plat halteres developpe dumbbell">
+              <div class="card-image">
+                <img src="https://images.pexels.com/photos/2261477/pexels-photo-2261477.jpeg?auto=compress&cs=tinysrgb&w=800" alt="Développé couché haltères">
+                <span class="card-tag">Haltères</span>
+              </div>
+              <div class="card-body">
+                <h4 class="card-title">Développé couché (haltères)</h4>
+                <p class="card-meta">Amplitude libre, rotation neutre possible, stress articulaire réduit.</p>
+              </div>
+              <div class="card-footer">
+                <span class="pill">Amplitude+</span>
+                <a class="btn-cta" href="#">Fiche</a>
+              </div>
+            </article>
+
+            <article class="card exercise-card" data-tags="milieu cable poulie cross over tension continue">
+              <div class="card-image">
+                <img src="https://images.pexels.com/photos/4164761/pexels-photo-4164761.jpeg?auto=compress&cs=tinysrgb&w=800" alt="Cross-over à la poulie">
+                <span class="card-tag">Poulies</span>
+              </div>
+              <div class="card-body">
+                <h4 class="card-title">Cross-over (poulies hauteur moyenne)</h4>
+                <p class="card-meta">Tension continue, adduction horizontale pure.</p>
+              </div>
+              <div class="card-footer">
+                <span class="pill">Isolation</span>
+                <a class="btn-cta" href="#">Fiche</a>
+              </div>
+            </article>
+
+            <article class="card exercise-card" data-tags="milieu machine chest press guidée">
+              <div class="card-image">
+                <img src="https://images.pexels.com/photos/949132/pexels-photo-949132.jpeg?auto=compress&cs=tinysrgb&w=800" alt="Chest press guidée">
+                <span class="card-tag">Guidé</span>
+              </div>
+              <div class="card-body">
+                <h4 class="card-title">Presse poitrine (machine)</h4>
+                <p class="card-meta">Courbe convergente, surcharge sécurisée, drop-sets faciles.</p>
+              </div>
+              <div class="card-footer">
+                <span class="pill">Convergence</span>
+                <a class="btn-cta" href="#">Fiche</a>
+              </div>
+            </article>
+
+            <article class="card exercise-card" data-tags="milieu pompes push up poids du corps">
+              <div class="card-image">
+                <img src="https://images.pexels.com/photos/4397830/pexels-photo-4397830.jpeg?auto=compress&cs=tinysrgb&w=800" alt="Pompes classiques">
+                <span class="card-tag">Poids du corps</span>
+              </div>
+              <div class="card-body">
+                <h4 class="card-title">Pompes (classiques)</h4>
+                <p class="card-meta">Ligne neutre, gainage, tempo contrôlé, variantes lestées.</p>
+              </div>
+              <div class="card-footer">
+                <span class="pill">Accessibilité</span>
+                <a class="btn-cta" href="#">Fiche</a>
+              </div>
+            </article>
+          </div>
+        </section>
+
+        <!-- Panel: Bas -->
+        <section id="panel-bas" class="panel" role="tabpanel" aria-labelledby="tab-bas">
+          <p class="panel-intro">
+            Bas (portion inférieure) — angle décliné/modéré, trajectoires haut→bas (câbles), dips buste penché.
+          </p>
+          <div class="grid">
+            <article class="card exercise-card" data-tags="bas decline barre developpe pectoraux inferieur">
+              <div class="card-image">
+                <img src="https://images.pexels.com/photos/1552242/pexels-photo-1552242.jpeg?auto=compress&cs=tinysrgb&w=800" alt="Développé décliné barre">
+                <span class="card-tag">Barre</span>
+              </div>
+              <div class="card-body">
+                <h4 class="card-title">Développé décliné (barre)</h4>
+                <p class="card-meta">Met l’accent sur les fibres inférieures, charge élevée possible.</p>
+              </div>
+              <div class="card-footer">
+                <span class="pill">Polyarticulaire</span>
+                <a class="btn-cta" href="#">Fiche</a>
+              </div>
+            </article>
+
+            <article class="card exercise-card" data-tags="bas dips pectoraux paralleles buste penche">
+              <div class="card-image">
+                <img src="https://images.pexels.com/photos/4793257/pexels-photo-4793257.jpeg?auto=compress&cs=tinysrgb&w=800" alt="Dips pectoraux">
+                <span class="card-tag">Poids du corps</span>
+              </div>
+              <div class="card-body">
+                <h4 class="card-title">Dips pectoraux</h4>
+                <p class="card-meta">Inclinaison du buste, amplitude contrôlée, adduction en fin de poussée.</p>
+              </div>
+              <div class="card-footer">
+                <span class="pill">Intensité</span>
+                <a class="btn-cta" href="#">Fiche</a>
+              </div>
+            </article>
+
+            <article class="card exercise-card" data-tags="bas cable poulie high to low fly tirage haut bas">
+              <div class="card-image">
+                <img src="https://images.pexels.com/photos/4164761/pexels-photo-4164761.jpeg?auto=compress&cs=tinysrgb&w=800" alt="High-to-low cable fly">
+                <span class="card-tag">Poulies</span>
+              </div>
+              <div class="card-body">
+                <h4 class="card-title">Écartés haut→bas (poulies)</h4>
+                <p class="card-meta">Trajectoire diagonale, pic de contraction en bas et au centre.</p>
+              </div>
+              <div class="card-footer">
+                <span class="pill">Tension continue</span>
+                <a class="btn-cta" href="#">Fiche</a>
+              </div>
+            </article>
+
+            <article class="card exercise-card" data-tags="bas decline halteres developpe dumbbell">
+              <div class="card-image">
+                <img src="https://images.pexels.com/photos/6695778/pexels-photo-6695778.jpeg?auto=compress&cs=tinysrgb&w=800" alt="Développé décliné haltères">
+                <span class="card-tag">Haltères</span>
+              </div>
+              <div class="card-body">
+                <h4 class="card-title">Développé décliné (haltères)</h4>
+                <p class="card-meta">Convergence libre, confort d’épaule, amplitude accrue.</p>
+              </div>
+              <div class="card-footer">
+                <span class="pill">Amplitude+</span>
+                <a class="btn-cta" href="#">Fiche</a>
+              </div>
+            </article>
+
+            <article class="card exercise-card" data-tags="bas pompes declinees pieds surélevés mains basses">
+              <div class="card-image">
+                <img src="https://images.pexels.com/photos/4397830/pexels-photo-4397830.jpeg?auto=compress&cs=tinysrgb&w=800" alt="Pompes déclinées">
+                <span class="card-tag">Poids du corps</span>
+              </div>
+              <div class="card-body">
+                <h4 class="card-title">Pompes déclinées</h4>
+                <p class="card-meta">Variation accessible, accent bas de poitrine avec trajectoire diagonale.</p>
+              </div>
+              <div class="card-footer">
+                <span class="pill">Accessibilité</span>
+                <a class="btn-cta" href="#">Fiche</a>
+              </div>
+            </article>
+          </div>
+        </section>
+      </div>
+    </section>
+  </main>
+
+  <!-- FOOTER -->
+  <footer>
+    <div class="footer-inner shell">
+      <div>
+        <div class="footer-logo">BodyAtlas · Learn. Move. Evolve.</div>
+        <div class="footer-links" aria-label="Liens secondaires">
+          <a href="#">Centre d’aide</a>
+          <a href="#">Contact</a>
+          <a href="#">Mentions légales</a>
+          <a href="#">Confidentialité</a>
+        </div>
+      </div>
+      <div class="footer-meta">© <span id="year"></span> BodyAtlas. Tous droits réservés.</div>
+    </div>
+  </footer>
+
+  <script>
+    // Helper: set active tab/panel
+    const setActive = (key) => {
+      // Tabs
+      document.querySelectorAll('.tab').forEach(t=>{
+        const on = t.dataset.target===key;
+        t.classList.toggle('tab--active', on);
+        t.setAttribute('aria-selected', on?'true':'false');
+      });
+      // Panels
+      document.querySelectorAll('.panel').forEach(p=>{
+        const on = p.id === 'panel-'+key;
+        p.classList.toggle('panel--active', on);
+      });
+      // Highlight on SVG
+      document.querySelectorAll('.seg').forEach(s=>{
+        const on = s.dataset.target===key;
+        s.setAttribute('aria-selected', on?'true':'false');
+        s.style.filter = on ? 'brightness(1.25)' : 'none';
+      });
+      // Clear search when switching
+      const input = document.getElementById('search-input');
+      if (input && input.value.trim().length) {
+        input.value='';
+        filterList('');
+      }
+    };
+
+    // Filter visible panel by query
+    const filterList = (q) => {
+      const active = document.querySelector('.panel.panel--active');
+      if(!active) return;
+      const terms = q.trim().toLowerCase().split(/\s+/).filter(Boolean);
+      active.querySelectorAll('.exercise-card').forEach(card=>{
+        const hay = (card.dataset.tags||'').toLowerCase();
+        const show = terms.every(t=>hay.includes(t));
+        card.classList.toggle('is-hidden', !show);
+      });
+    };
+
+    document.addEventListener('DOMContentLoaded', () => {
+      // Year
+      document.getElementById('year').textContent = new Date().getFullYear();
+
+      // Tabs click
+      document.querySelectorAll('.tab').forEach(tab=>{
+        tab.addEventListener('click', ()=>setActive(tab.dataset.target));
+      });
+
+      // Legend shortcuts
+      document.querySelectorAll('.legend .key').forEach(btn=>{
+        btn.addEventListener('click', ()=>setActive(btn.dataset.target));
+      });
+
+      // SVG segments click + keyboard
+      document.querySelectorAll('.seg').forEach(seg=>{
+        seg.addEventListener('click', ()=>setActive(seg.dataset.target));
+        seg.addEventListener('keydown', (e)=>{
+          if(e.key==='Enter' || e.key===' ') { e.preventDefault(); setActive(seg.dataset.target); }
+        });
+      });
+
+      // Search
+      const search = document.getElementById('search-input');
+      search.addEventListener('input', (e)=>filterList(e.target.value));
+
+      // Hash routing (#haut|#milieu|#bas)
+      const fromHash = (h=location.hash.replace('#','')) => {
+        if(['haut','milieu','bas'].includes(h)) setActive(h);
+      };
+      fromHash();
+      window.addEventListener('hashchange', ()=>fromHash());
+    });
+  </script>
+</body>
+</html>

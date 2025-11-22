@@ -1,0 +1,130 @@
+<html>
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>PECTORAUX</title>
+    <link rel="stylesheet" href="style.css">
+</head>
+
+<script>
+function showZone(zone) {
+  //Changer l’image affichée
+  document.getElementById('img-pec').src = `img/Muscle/Faisceau/pec/${zone}.png`;
+
+  //Cacher tous les contenus
+  document.querySelectorAll('.contenu-zone').forEach(el => el.style.display = 'none');
+
+  //Retirer la classe active des pastilles
+  document.querySelectorAll('.pastille').forEach(el => el.classList.remove('active'));
+
+  //Afficher le bon contenu + pastille
+  document.getElementById(`contenu-${zone}`).style.display = 'block';
+  document.getElementById(`pastille-${zone}`).classList.add('active');
+}
+</script>
+
+
+
+
+<body>
+    <!-- NAV BAR -->
+     <div>
+        <nav>
+            <div class="navbar">
+                <img src="img/logo_white.png" alt="Logo">
+                <ul>
+                    <li><a href="index.html"><span>Accueil</span></a></li>
+                    <li><a href="musculation.html"><span>Musculation</span></a></li>
+                    <li><a href="programme.html"><span>Programme</span></a></li>
+                    <li><a href="favoris.html"><span>Favoris</span></a></li>
+                </ul>
+            </div>
+        </nav>
+        <hr class="header-separator">
+    </div>
+
+    <!-- PRESENTATION -->
+    <div class="chest-presentation">
+        <h2>LES PECTORAUX</h2>
+        <p>Les pectoraux forment l’un des groupes musculaires les plus travaillés en musculation.
+            Ils jouent un rôle essentiel dans la force de poussée, la stabilité du tronc, et participent à de nombreux mouvements fonctionnels 
+            comme pousser, soulever, lancer ou maintenir une posture.
+        </p>
+        <ul>On distingue deux muscles principaux :
+            <li><strong style="color: #ff9900;">Le grand pectoral :</strong> le plus visible, en forme d’éventail. Il couvre la majeure partie de la poitrine.</li>
+            <li><strong style="color: #ff9900;">Le petit pectoral :</strong> plus profond, sous le grand pectoral. Il intervient dans la stabilisation de l’omoplate et la respiration.</li>
+        </ul>
+        <p>
+          Lors des exercices de musculation, on sollicite principalement le grand pectoral, mais selon l’angle et la technique utilisée, 
+          on peut cibler plus spécifiquement le haut, le milieu ou le bas du muscle.  
+        </p>
+    </div>
+
+    <!-- ZONES PECTORAUX -->
+    <div class="zone-pectoraux-container">
+        <img id="img-pec" src="img/Muscle/Faisceau/pec/pec.png" usemap="#pecmap" width="316" height="226" alt="Zones pectoraux">
+        <p>cliquez sur l'une des zones pour en savoir plus</p>
+
+
+        <!-- Overlays grises -->
+        <div id="overlay-haut" class="overlay-zone"></div>
+        <div id="overlay-milieu" class="overlay-zone"></div>
+        <div id="overlay-bas" class="overlay-zone"></div>
+
+        <!-- Map des zones -->
+        <map name="pecmap">
+            <area shape="poly" coords="104,94,88,101,72,109,56,134,55,117,68,92,82,77,105,72,127,69,145,74,152,82,156,103,136,95" onclick="showZone('haut')">
+            <area shape="poly" coords="164,102,191,95,216,94,230,99,248,113,262,127,258,108,242,81,217,73,195,70,178,72,167,85" onclick="showZone('haut')">
+            <area shape="poly" coords="56,133,73,108,107,93,143,97,157,101,158,121,156,138,135,148,104,152,86,152,60,147" onclick="showZone('milieu')">
+            <area shape="poly" coords="164,101,188,96,213,95,233,100,254,115,263,128,261,140,258,148,232,152,204,150,182,146,162,135" onclick="showZone('milieu')">
+            <area shape="poly" coords="58,147,79,151,103,151,134,149,156,137,155,157,142,167,121,171,99,173,78,170,68,159" onclick="showZone('bas')">
+            <area shape="poly" coords="164,136,183,145,204,151,227,152,257,147,251,162,236,172,215,175,196,170,179,167,168,158,163,146" onclick="showZone('bas')">
+        </map>
+    </div>
+
+    <!-- Pastilles + Contenu -->
+    <div class="pastilles">
+        <div id="pastille-haut" class="pastille">🟦 HAUT DU PECTORAL</div>
+        <div id="pastille-milieu" class="pastille">🟥 MILIEU DU PECTORAL</div>
+        <div id="pastille-bas" class="pastille">🟩 BAS DU PECTORAL</div>
+    </div>
+
+    <div class="contenu-zone" id="contenu-haut" style="display: none;">
+        <h3>Anatomie & Fonction</h3>
+        <p>Le faisceau sternal du grand pectoral représente la partie centrale et la plus massive du grand pectoral. 
+            Il prend naissance sur le sternum et les premières côtes, pour s’insérer aussi sur l’humérus.
+            Il est impliqué dans les mouvements de poussée horizontale, d’adduction et de convergence des bras vers l’avant.</p>
+
+        <h3>Rôle en musculation</h3>
+        <p>Le faisceau sternal est celui que l’on active le plus fréquemment, car il est directement sollicité dans les exercices les plus classiques comme le développé couché ou les pompes.
+            C’est lui qui donne le volume principal aux pectoraux, et qui permet d’avoir une poitrine massive et large. Une bonne activation de cette zone permet aussi de soulager les épaules, souvent trop engagées par erreur.</p>
+
+
+        <h3>Exercices recommandés</h3>
+        <div class="exercices-milieu-pec">
+            <div class="DC-barre">
+                <img src="img/Muscle/pec.png" alt="chest">
+                <h3 class="exercices-recommandes">Développé couché à la barre</h3>
+                <p class="difficulte">Facile</p>
+                <button class="details-btn" onclick="location.href='DC-barre-details.html'">
+                    <p class="text">+ DE DÉTAILS</p>
+                </button>
+            </div>
+        </div>
+    </div>
+
+    
+    <div id="contenu-milieu" class="contenu-zone">🟥 Contenu pour le <strong>milieu des pectoraux</strong></div>
+    <div id="contenu-bas" class="contenu-zone">🟩 Contenu pour le <strong>bas des pectoraux</strong></div>
+
+
+    <footer>
+        <div class="footer-content">
+            <img src="img/logo_white.png" alt="BodyAtlas logo" class="footer-logo">
+        </div>
+        <p>&copy; 2025 BodyAtlas. Tout droit réservés.</p>
+    </footer>
+    <script src="script.js"></script>
+</body>
+
+</html>

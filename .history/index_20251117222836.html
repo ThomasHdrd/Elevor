@@ -1,0 +1,421 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+    <meta charset="utf-8" />
+    <title>Elevor - Accueil</title>
+    <meta name="viewport" content="width=device-width,initial-scale=1" />
+    <meta name="description" content="Elevor - Solutions digitales pour accélérer votre croissance." />
+    <meta name="robots" content="index,follow" />
+    <link rel="icon" href="assets/favicon.png" />
+    <style>
+        :root {
+            --bg: #0f141b;
+            --bg-alt:#18212b;
+            --primary:#3fa9f5;
+            --accent:#ffb347;
+            --text:#e9eef4;
+            --muted:#9aa8b5;
+            --radius:12px;
+            --speed:.25s;
+        }
+        * { box-sizing:border-box; margin:0; padding:0; }
+        body {
+            font-family: system-ui,-apple-system,"Segoe UI",Roboto,Ubuntu,sans-serif;
+            background: var(--bg);
+            color: var(--text);
+            line-height:1.5;
+            -webkit-font-smoothing: antialiased;
+        }
+        a { color: var(--primary); text-decoration:none; }
+        a:hover { text-decoration:underline; }
+        header {
+            position:sticky; top:0; z-index:50;
+            background:rgba(15,20,27,.85); backdrop-filter: blur(8px);
+            border-bottom:1px solid #1f2933;
+        }
+        .wrap { max-width:1180px; margin:0 auto; padding:0 2rem; }
+        nav {
+            display:flex; align-items:center; justify-content:space-between;
+            min-height:70px;
+        }
+        .logo {
+            display:flex; align-items:center; gap:.6rem;
+            font-weight:600; font-size:1.15rem; letter-spacing:.5px;
+        }
+        .logo span {
+            background:linear-gradient(135deg,var(--primary),var(--accent));
+            -webkit-background-clip:text; color:transparent;
+        }
+        .menu { display:flex; gap:2.2rem; list-style:none; }
+        .menu a { font-size:.95rem; font-weight:500; padding:.4rem .2rem; position:relative; }
+        .menu a:after {
+            content:""; position:absolute; left:0; bottom:0;
+            height:2px; width:0; background:var(--primary);
+            transition:width var(--speed) ease;
+        }
+        .menu a:hover:after, .menu a:focus:after { width:100%; }
+        .cta-nav {
+            display:flex; gap:.9rem; align-items:center;
+        }
+        .btn {
+            --btn-bg: var(--primary);
+            cursor:pointer; border:none; font:inherit;
+            padding:.85rem 1.25rem; border-radius:var(--radius);
+            font-weight:600; letter-spacing:.4px;
+            background:var(--btn-bg); color:#081620;
+            box-shadow:0 4px 16px -4px rgba(63,169,245,.45);
+            transition: background var(--speed), transform var(--speed);
+        }
+        .btn.secondary {
+            --btn-bg: var(--bg-alt); color:var(--text);
+            box-shadow:0 4px 14px -4px rgba(0,0,0,.5);
+            border:1px solid #25313d;
+        }
+        .btn:hover { transform:translateY(-3px); }
+        .hero {
+            padding:7.5rem 0 4.5rem;
+            background:
+                radial-gradient(circle at 70% 20%,rgba(63,169,245,.25),transparent 60%),
+                linear-gradient(160deg,#121c26,#0f141b 55%);
+        }
+        .hero-grid { display:grid; gap:3.5rem; align-items:center; }
+        @media (min-width:860px) {
+            .hero-grid { grid-template-columns: 1.05fr 1fr; }
+        }
+        .hero h1 {
+            font-size:clamp(2.4rem,5vw,3.4rem);
+            line-height:1.07;
+            background:linear-gradient(135deg,var(--text) 0%, #9bbbd2 70%);
+            -webkit-background-clip:text; color:transparent;
+            margin-bottom:1.4rem;
+        }
+        .hero p { font-size:1.15rem; max-width:620px; color:var(--muted); margin-bottom:2.1rem; }
+        .tagline {
+            display:inline-flex; align-items:center; gap:.5rem;
+            font-size:.75rem; text-transform:uppercase;
+            letter-spacing:2px; font-weight:600;
+            background:rgba(63,169,245,.08); color:var(--primary);
+            padding:.55rem .9rem; border-radius:99px; margin-bottom:1.8rem;
+            border:1px solid rgba(63,169,245,.3);
+        }
+        .illustration {
+            position:relative; isolation:isolate;
+            background:linear-gradient(135deg,#18212b,#121c26);
+            border:1px solid #232f3a;
+            border-radius: clamp(18px,3vw,28px);
+            padding:2.2rem 2.4rem 2rem;
+            min-height:380px;
+            display:flex; flex-direction:column; justify-content:space-between;
+            overflow:hidden;
+        }
+        .illustration:before {
+            content:""; position:absolute; inset:0;
+            background:
+                radial-gradient(circle at 30% 85%,rgba(255,179,71,.25),transparent 70%),
+                radial-gradient(circle at 95% 10%,rgba(63,169,245,.25),transparent 60%);
+            opacity:.55; pointer-events:none;
+        }
+        .illu-title { font-size:.9rem; letter-spacing:1px; text-transform:uppercase; font-weight:600; color:var(--muted); margin-bottom:1rem; }
+        .illu-cards { display:grid; gap:1rem; }
+        .card {
+            background:#1c2732; border:1px solid #263642;
+            padding:1rem 1.1rem 1.05rem; border-radius:14px;
+            position:relative; overflow:hidden;
+        }
+        .card h3 { font-size:.85rem; letter-spacing:.5px; text-transform:uppercase; margin-bottom:.5rem; color:var(--primary); }
+        .card p { font-size:.8rem; color:#b7c4cf; }
+        .badge {
+            position:absolute; top:.8rem; right:.8rem;
+            font-size:.65rem; font-weight:700; letter-spacing:.5px;
+            padding:.35rem .55rem; background:var(--accent); color:#111;
+            border-radius:6px;
+        }
+        .features { padding:4.5rem 0 3.5rem; }
+        .features h2 { font-size:2.1rem; margin-bottom:2.2rem; }
+        .grid {
+            display:grid; gap:2rem;
+        }
+        @media (min-width:900px) {
+            .grid { grid-template-columns: repeat(3,1fr); }
+        }
+        .feat {
+            background:#18212b; border:1px solid #24313c;
+            padding:1.6rem 1.4rem 1.5rem; border-radius:18px;
+            display:flex; flex-direction:column; gap:.9rem;
+            position:relative; min-height:210px;
+            transition: border-color var(--speed), transform var(--speed);
+        }
+        .feat:hover { border-color:#2f4150; transform:translateY(-4px); }
+        .icon {
+            width:48px; height:48px; display:grid; place-items:center;
+            background:linear-gradient(135deg,var(--primary),var(--accent));
+            color:#07131c; font-size:1.15rem; font-weight:700;
+            border-radius:14px; box-shadow:0 6px 18px -6px rgba(63,169,245,.5);
+        }
+        .feat h3 { font-size:1.05rem; }
+        .feat p { font-size:.85rem; color:var(--muted); }
+        .cta-block {
+            margin-top:3.2rem; background:linear-gradient(135deg,#18212b,#121c26);
+            border:1px solid #23323d; border-radius:24px;
+            padding:2.6rem 2.2rem; display:flex; flex-direction:column; gap:1.4rem;
+        }
+        .cta-block strong { font-size:1.4rem; }
+        footer {
+            margin-top:4.5rem; padding:3.5rem 0 2.5rem;
+            background:#121c26; border-top:1px solid #1d2730;
+        }
+        .foot-grid {
+            display:grid; gap:2.5rem;
+        }
+        @media (min-width:800px) {
+            .foot-grid { grid-template-columns: 1.4fr .9fr .9fr .9fr; }
+        }
+        footer h4 { font-size:.95rem; text-transform:uppercase; letter-spacing:.6px; margin-bottom:1.1rem; color:#c1ced9; }
+        footer ul { list-style:none; display:flex; flex-direction:column; gap:.55rem; }
+        footer small { display:block; margin-top:2.2rem; font-size:.7rem; color:#566673; }
+        .newsletter input {
+            width:100%; padding:.8rem .9rem;
+            background:#1c2732; border:1px solid #273743;
+            border-radius:10px; color:var(--text); font:inherit;
+        }
+        .newsletter input:focus { outline:2px solid var(--primary); border-color:var(--primary); }
+        .newsletter button { margin-top:.8rem; width:100%; }
+    </style>
+</head>
+<body>
+    <header>
+        <div class="wrap">
+            <nav aria-label="Navigation principale">
+                <a href="#" class="logo" aria-label="Accueil Elevor">
+                    <svg width="34" height="34" viewBox="0 0 44 44" fill="none" aria-hidden="true">
+                        <rect x="2" y="2" width="40" height="40" rx="12" fill="url(#g)"/>
+                        <path d="M13 28.5L20.2 14h3.6l7.2 14.5H27l-1.2-3h-7.6l-1.2 3h-4zM21.9 18.2l-2.4 5.3h4.8l-2.4-5.3z" fill="#0f141b"/>
+                        <defs>
+                            <linearGradient id="g" x1="2" y1="2" x2="42" y2="42" gradientUnits="userSpaceOnUse">
+                                <stop stop-color="#3fa9f5"/><stop offset="1" stop-color="#ffb347"/>
+                            </linearGradient>
+                        </defs>
+                    </svg>
+                    <span>Elevor</span>
+                </a>
+                <ul class="menu" role="menubar">
+                    <li><a href="#" role="menuitem">Accueil</a></li>
+                    <li><a href="#services" role="menuitem">Services</a></li>
+                    <li><a href="#solutions" role="menuitem">Solutions</a></li>
+                    <li><a href="#apropos" role="menuitem">À propos</a></li>
+                    <li><a href="#blog" role="menuitem">Blog</a></li>
+                    <li><a href="#contact" role="menuitem">Contact</a></li>
+                </ul>
+                <div class="cta-nav">
+                    <a class="btn secondary" href="#demo">Démo</a>
+                    <a class="btn" href="#contact">Nous contacter</a>
+                </div>
+            </nav>
+        </div>
+    </header>
+
+    <main id="contenu">
+        <section class="hero">
+            <div class="wrap hero-grid">
+                <div>
+                    <div class="tagline" aria-label="Accroche">Innovation • Performance • Croissance</div>
+                    <h1>Accélérez votre transformation digitale avec Elevor</h1>
+                        <p>Nous concevons des solutions sur mesure pour automatiser, analyser et amplifier vos opérations. De l'architecture logicielle à l'expérience utilisateur, chaque détail est optimisé pour votre croissance durable.</p>
+                        <div style="display:flex; gap:1rem; flex-wrap:wrap;">
+                            <a href="#contact" class="btn" aria-label="Prendre contact maintenant">Commencer</a>
+                            <a href="#video" class="btn secondary" aria-label="Regarder la vidéo de présentation">Voir la vidéo</a>
+                        </div>
+                    <div style="margin-top:2.3rem; display:flex; gap:2rem; flex-wrap:wrap;">
+                        <div style="display:flex; flex-direction:column;">
+                            <strong style="font-size:1.4rem;">250+</strong>
+                            <span style="font-size:.75rem; letter-spacing:1px; color:var(--muted);">Projets livrés</span>
+                        </div>
+                        <div style="display:flex; flex-direction:column;">
+                            <strong style="font-size:1.4rem;">98%</strong>
+                            <span style="font-size:.75rem; letter-spacing:1px; color:var(--muted);">Satisfaction client</span>
+                        </div>
+                        <div style="display:flex; flex-direction:column;">
+                            <strong style="font-size:1.4rem;">+35%</strong>
+                            <span style="font-size:.75rem; letter-spacing:1px; color:var(--muted);">ROI moyen</span>
+                        </div>
+                    </div>
+                </div>
+                <div class="illustration" aria-label="Aperçu des modules">
+                    <div class="illu-title">Modules intelligents</div>
+                    <div class="illu-cards">
+                        <div class="card">
+                            <div class="badge">IA</div>
+                            <h3>Analyse prédictive</h3>
+                            <p>Anticipez la demande et optimisez vos ressources grâce à des modèles avancés.</p>
+                        </div>
+                        <div class="card">
+                            <h3>Automatisation</h3>
+                            <p>Simplifiez vos flux métiers et réduisez les temps de cycle critiques.</p>
+                        </div>
+                        <div class="card">
+                            <h3>Tableaux de bord</h3>
+                            <p>Visualisations unifiées pour une prise de décision éclairée en temps réel.</p>
+                        </div>
+                    </div>
+                    <div style="margin-top:1.2rem;">
+                        <a href="#solutions" class="btn secondary" style="width:100%; text-align:center;">Explorer les solutions</a>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <section id="services" class="features" aria-labelledby="titreservices">
+            <div class="wrap">
+                <h2 id="titreservices">Nos services clés</h2>
+                <div class="grid">
+                    <div class="feat">
+                        <div class="icon">UX</div>
+                        <h3>Design & Expérience</h3>
+                        <p>Conception centrée utilisateur pour maximiser engagement et conversion.</p>
+                    </div>
+                    <div class="feat">
+                        <div class="icon">Dev</div>
+                        <h3>Développement sur mesure</h3>
+                        <p>Applications robustes, scalables et sécurisées, adaptées à votre écosystème.</p>
+                    </div>
+                        <div class="feat">
+                            <div class="icon">Data</div>
+                            <h3>Data & Intelligence</h3>
+                            <p>Collecte, structuration et exploitation stratégique de vos données.</p>
+                        </div>
+                        <div class="feat">
+                            <div class="icon">Ops</div>
+                            <h3>Cloud & DevOps</h3>
+                            <p>Mise en place d'infrastructures élastiques et pipelines CI/CD fiables.</p>
+                        </div>
+                        <div class="feat">
+                            <div class="icon">Sec</div>
+                            <h3>Cybersécurité</h3>
+                            <p>Audit, durcissement, surveillance continue et conformité réglementaire.</p>
+                        </div>
+                        <div class="feat">
+                            <div class="icon">Opt</div>
+                            <h3>Optimisation continue</h3>
+                            <p>Amélioration itérative des performances techniques et fonctionnelles.</p>
+                        </div>
+                </div>
+                <div class="cta-block">
+                    <strong>Prêt à accélérer ?</strong>
+                    <p style="color:var(--muted); max-width:760px;">Discutons de vos objectifs et identifions rapidement les leviers à fort impact. Un diagnostic initial vous est offert.</p>
+                    <div style="display:flex; gap:1rem; flex-wrap:wrap;">
+                        <a href="#contact" class="btn">Planifier un appel</a>
+                        <a href="#demo" class="btn secondary">Voir une démo</a>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <section id="solutions" class="features" aria-labelledby="titresolutions">
+            <div class="wrap">
+                <h2 id="titresolutions">Solutions stratégiques</h2>
+                <div class="grid">
+                    <div class="feat">
+                        <div class="icon">ECom</div>
+                        <h3>Plateformes e-commerce</h3>
+                        <p>Moteurs de vente omnicanaux et intégrations ERP/CRM fluides.</p>
+                    </div>
+                    <div class="feat">
+                        <div class="icon">SaaS</div>
+                        <h3>Produits SaaS</h3>
+                        <p>Architecture modulaire multi-tenant, évolutive et sécurisée.</p>
+                    </div>
+                    <div class="feat">
+                        <div class="icon">Mob</div>
+                        <h3>Applications mobiles</h3>
+                        <p>Expériences natives ou cross-platform hautes performances.</p>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <section id="apropos" class="features" aria-labelledby="titrea">
+            <div class="wrap">
+                <h2 id="titrea">À propos</h2>
+                <p style="max-width:880px; color:var(--muted); font-size:1rem;">
+                    Elevor rassemble des experts en ingénierie, design, data et sécurité. Notre approche est guidée par la valeur métier et la sobriété technologique. Nous privilégions la qualité, la transparence et l'impact mesurable.
+                </p>
+            </div>
+        </section>
+
+        <section id="contact" class="features" aria-labelledby="titrecontact">
+            <div class="wrap">
+                <h2 id="titrecontact">Contact</h2>
+                <form action="#" method="post" style="display:grid; gap:1.2rem; max-width:640px;">
+                    <div style="display:grid; gap:.6rem;">
+                        <label for="nom">Nom</label>
+                        <input id="nom" name="nom" type="text" required placeholder="Votre nom" style="padding:.9rem .95rem; background:#18212b; border:1px solid #24313c; border-radius:10px; color:var(--text);" />
+                    </div>
+                    <div style="display:grid; gap:.6rem;">
+                        <label for="email">Email</label>
+                        <input id="email" name="email" type="email" required placeholder="vous@exemple.com" style="padding:.9rem .95rem; background:#18212b; border:1px solid #24313c; border-radius:10px; color:var(--text);" />
+                    </div>
+                    <div style="display:grid; gap:.6rem;">
+                        <label for="message">Message</label>
+                        <textarea id="message" name="message" rows="5" required placeholder="Décrivez vos besoins..." style="padding:.9rem .95rem; background:#18212b; border:1px solid #24313c; border-radius:10px; color:var(--text); resize:vertical;"></textarea>
+                    </div>
+                    <button class="btn" type="submit">Envoyer</button>
+                </form>
+            </div>
+        </section>
+    </main>
+
+    <footer>
+        <div class="wrap foot-grid">
+            <div>
+                <a href="#" class="logo" style="margin-bottom:1.4rem;">
+                    <svg width="30" height="30" viewBox="0 0 44 44" fill="none" aria-hidden="true">
+                        <rect x="2" y="2" width="40" height="40" rx="12" fill="url(#g2)"/>
+                        <path d="M13 28.5L20.2 14h3.6l7.2 14.5H27l-1.2-3h-7.6l-1.2 3h-4zM21.9 18.2l-2.4 5.3h4.8l-2.4-5.3z" fill="#0f141b"/>
+                        <defs>
+                            <linearGradient id="g2" x1="2" y1="2" x2="42" y2="42" gradientUnits="userSpaceOnUse">
+                                <stop stop-color="#3fa9f5"/><stop offset="1" stop-color="#ffb347"/>
+                            </linearGradient>
+                        </defs>
+                    </svg>
+                    <span>Elevor</span>
+                </a>
+                <p style="color:var(--muted); font-size:.85rem; max-width:300px;">Nous aidons les organisations ambitieuses à construire des écosystèmes numériques durables et performants.</p>
+            </div>
+            <div>
+                <h4>Ressources</h4>
+                <ul>
+                    <li><a href="#blog">Blog</a></li>
+                    <li><a href="#cas">Études de cas</a></li>
+                    <li><a href="#carriere">Carrières</a></li>
+                    <li><a href="#api">API</a></li>
+                </ul>
+            </div>
+            <div>
+                <h4>Entreprise</h4>
+                <ul>
+                    <li><a href="#apropos">À propos</a></li>
+                    <li><a href="#equipe">Équipe</a></li>
+                    <li><a href="#legal">Mentions légales</a></li>
+                    <li><a href="#rgpd">RGPD</a></li>
+                </ul>
+            </div>
+            <div class="newsletter">
+                <h4>Newsletter</h4>
+                <p style="color:var(--muted); font-size:.75rem; margin-bottom:.6rem;">Recevez nos analyses chaque mois.</p>
+                <form action="#" method="post">
+                    <label class="sr-only" for="news-email">Email</label>
+                    <input id="news-email" type="email" name="email" required placeholder="Email" />
+                    <button type="submit" class="btn" style="margin-top:.9rem;">S'inscrire</button>
+                </form>
+            </div>
+        </div>
+        <div class="wrap">
+            <small>© <span id="year"></span> Elevor. Tous droits réservés.</small>
+        </div>
+    </footer>
+
+    <script>
+        document.getElementById('year').textContent = new Date().getFullYear();
+    </script>
+</body>
+</html>

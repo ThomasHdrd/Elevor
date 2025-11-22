@@ -1,0 +1,365 @@
+<html>
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>DC Barre</title>
+    <link rel="stylesheet" href="../../style.css">
+    <script src="../../script.js" defer></script>
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.0/css/all.min.css">
+
+</head>
+
+<body>
+    <!-- NAV BAR -->
+     <div>
+        <nav>
+            <div class="navbar">
+                <img src="../../img/logo_white.png" alt="Logo">
+                <ul>
+                    <li><a href="../../index.html"><span>Accueil</span></a></li>
+                    <li><a href="../../musculation.html" class="active"><span>Musculation</span></a></li>
+                    <li><a href="../../programme.html"><span>Programme</span></a></li>
+                    <li><a href="../../favoris.html"><span>Favoris</span></a></li>
+                </ul>
+            </div>
+        </nav>
+        <hr class="header-separator">
+    </div>
+
+    <!-- Mobile hamburger menu -->
+    <button class="hamburger" aria-label="Ouvrir le menu" aria-controls="main-menu" aria-expanded="false">
+        <span></span><span></span><span></span>
+    </button>
+    <div class="menu-backdrop" hidden></div>
+
+    <style>
+    /* Hamburger button */
+    .hamburger {
+        position: fixed;
+        top: 14px;
+        right: 16px;
+        width: 42px;
+        height: 42px;
+        border: 0;
+        background: transparent;
+        display: none;
+        align-items: center;
+        justify-content: center;
+        z-index: 1100;
+        cursor: pointer;
+    }
+    .hamburger span {
+        position: absolute;
+        width: 22px;
+        height: 2px;
+        background: #fff;
+        transition: transform .25s ease, opacity .2s ease, top .25s ease;
+    }
+    .hamburger span:nth-child(1) { top: 15px; }
+    .hamburger span:nth-child(2) { top: 20px; }
+    .hamburger span:nth-child(3) { top: 25px; }
+    .hamburger.active span:nth-child(1) { top: 20px; transform: rotate(45deg); }
+    .hamburger.active span:nth-child(2) { opacity: 0; }
+    .hamburger.active span:nth-child(3) { top: 20px; transform: rotate(-45deg); }
+
+    /* Backdrop */
+    .menu-backdrop {
+        position: fixed;
+        inset: 0;
+        background: rgba(0,0,0,.5);
+        backdrop-filter: blur(1px);
+        z-index: 1000;
+    }
+
+    /* Mobile menu panel using existing .navbar ul */
+    @media (max-width: 800px) {
+        .hamburger { display: flex; }
+
+        .navbar ul {
+            display: none;
+        }
+        .navbar ul.open {
+            display: flex;
+            flex-direction: column;
+            gap: 8px;
+            position: fixed;
+            top: 0;
+            right: 0;
+            width: min(78vw, 360px);
+            height: 100dvh;
+            padding: 84px 22px 22px;
+            background: #0d0d0f;
+            box-shadow: -10px 0 28px rgba(0,0,0,.35);
+            z-index: 500;
+        }
+        .navbar ul.open li a {
+            display: block;
+            padding: 12px 8px;
+            font-size: 18px;
+        }
+        body.no-scroll { overflow: hidden; }
+    }
+    </style>
+
+    <script>
+    (() => {
+        const btn = document.querySelector('.hamburger');
+        const menu = document.querySelector('.navbar ul');
+        const backdrop = document.querySelector('.menu-backdrop');
+
+        if (!btn || !menu || !backdrop) return;
+
+        if (!menu.id) menu.id = 'main-menu';
+
+        const setOpen = (open) => {
+            btn.classList.toggle('active', open);
+            menu.classList.toggle('open', open);
+            btn.setAttribute('aria-expanded', String(open));
+            document.body.classList.toggle('no-scroll', open);
+            backdrop.hidden = !open;
+        };
+
+        btn.addEventListener('click', () => setOpen(!btn.classList.contains('active')));
+        backdrop.addEventListener('click', () => setOpen(false));
+        document.addEventListener('keydown', (e) => {
+            if (e.key === 'Escape') setOpen(false);
+        });
+
+        // Reset on resize to desktop
+        const mq = window.matchMedia('(min-width: 801px)');
+        mq.addEventListener('change', (e) => { if (e.matches) setOpen(false); });
+    })();
+    </script>
+
+    <!-- SECTION DE PRÉSENTATION -->
+    <div class="exercices-presentation">
+        <h2>Développé Couché à la Barre</h2>
+        <div class="pastille-milieu">🟥 MILIEU DU PECTORAL</div>
+            <div class="meta">
+                <span class="tag">Niveau : Débutant → Avancé</span>
+                <span class="tag">Matériel : Barre + banc + disques</span>
+                <span class="tag">Catégorie : Poussée</span>
+                <span class="tag">Mouvements : Multi-articulaire</span>
+                <span class="tag">Muscles sollicités : Pectoraux, Triceps, Deltoïdes antérieurs</span>
+            </div>
+            <p>Le développé couché à la barre est un incontournable de la musculation. Exercice de poussée horizontal facile à apprendre, il permet de développer la force, la masse musculaire et la puissance du haut du corps.</p>
+            <p>Allongé sur un banc, tu pousses une barre en ligne droite au-dessus de ta poitrine, en sollicitant plusieurs groupes musculaires à la fois.</p>
+     </div>
+    <!-- SECTION VIDÉO -->
+        <div class="video-wrapper" aria-label="Vidéo démonstration du développé couché à la barre">
+            <video controls preload="metadata" playsinline webkit-playsinline style="max-width:100%;height:auto;display:block" onclick="this.paused ? this.play() : this.pause();">
+            <source src="../../video/DeveloppeCoucheBarre.mp4" type="video/mp4" sound="off">
+            Votre navigateur ne supporte pas la lecture de vidéo HTML5.
+            </video>
+            <script>
+            const vid = document.querySelector('.video-wrapper video');
+            if (vid) {
+                vid.loop = true;
+            }
+            </script>
+        </div>
+    </div>
+
+    <!-- SECTION COMMENT FAIRE -->
+    <div class="accordion">
+        <div class="accordion-header" onclick="toggleAccordion(this)">
+            <h2>EXÉCUTION</h2>
+            <i class="fa-solid fa-caret-down"></i>
+        </div>
+
+        <div class="accordion-content">
+            <div class="gif-container">
+            <img src="/img/gif/DC-barre.gif" alt="GIF démonstration" class="gif-exercice">
+            </div>
+
+            <div class="etapes">
+            <p><span class="etape-titre">✔️ ÉTAPE 1 : INSTALLATION</span><br>
+            Allonge-toi sur le banc, les yeux alignés sous la barre.
+            Place les pieds bien à plat et ancrés dans le sol. Garde les fessiers collés au banc, dos légèrement cambré, et les omoplates serrées.</p>
+            <p><span class="etape-titre">✔️ ÉTAPE 2 : PRISE DE LA BARRE</span><br>
+            Saisis la barre avec une prise légèrement plus large que la largeur des épaules, paumes vers l’avant.</p>
+            <p><span class="etape-titre">✔️ ÉTAPE 3 : DÉVERROUILLAGE</span><br>
+            Décolle la barre du support en gardant les bras tendus, puis amène-la au-dessus de ta poitrine.</p>
+            <p><span class="etape-titre">✔️ ÉTAPE 4 : DESCENTE CONTRÔLÉE</span><br>
+            Descends lentement la barre jusqu’à ce qu’elle touche légèrement le bas de ta poitrine, coudes à environ 45° du corps.</p>
+            <p><span class="etape-titre">✔️ ÉTAPE 5 : POUSSÉE</span><br>
+           Pousse la barre vers le haut en tendant les bras, sans décoller les fesses ni cambrer excessivement le dos.</p>
+            <p><span class="etape-titre">✔️ ÉTAPE 6 : RÉPÉTITION</span><br>
+            Répète le mouvement pour le nombre de répétitions souhaité, puis repose la barre sur les supports.</p>
+            </div>
+        </div>  
+    </div>
+
+    <!-- SECTION ASTUCES -->
+    <div class="accordion">
+        <div class="accordion-header" onclick="toggleAccordion(this)">
+            <h2>ASTUCES</h2>
+            <i class="fa-solid fa-caret-down"></i>
+        </div>
+        <div class="accordion-content">
+            <div class="etapes">
+            <p>💡 Garde toujours les omoplates serrées pour plus de stabilité.</p>
+            <p>💡 Ne verrouille pas complètement les coudes en haut du mouvement pour éviter les blessures.</p>
+            <p>💡 Si tu débutes, commence avec une barre vide ou des poids légers pour maîtriser la technique.</p>
+            <p>💡 Pense à respirer correctement : inspire en descendant, expire en poussant.</p>
+            <p>💡 Si tu as des douleurs aux épaules, essaie de descendre moins bas ou de modifier ta prise.</p>
+            <p>💡 Pour plus de sécurité, utilise un partenaire pour t’assister.</p>
+            <p>💡 Évite de cambrer le dos excessivement pour prévenir les blessures.</p>
+            </div>
+        </div>  
+    </div>
+
+    <!-- SECTION ERREURS -->
+    <div class="accordion">
+        <div class="accordion-header" onclick="toggleAccordion(this)">
+            <h2>ERREURS À ÉVITER</h2>
+            <i class="fa-solid fa-caret-down"></i>
+        </div>
+        <div class="accordion-content">
+            <div class="etapes">
+            <p>❌ Écarter les coudes à 90° est un risque de blessure pour les épaules.</p>
+            <p>❌ Ne pas garder les omoplates serrées peut entraîner une instabilité.</p>
+            <p>❌ Descendre trop bas avec la barre peut mettre trop de pression sur les épaules.</p>
+            <p>❌ Faire rebondir la barre sur la poitrine est dangereux et inefficace.</p>  
+            </div>
+        </div>  
+    </div>
+
+    <!-- SECTION VARIANTES -->
+    <div class="accordion">
+        <div class="accordion-header" onclick="toggleAccordion(this)">
+            <h2>VARIANTES</h2>
+            <i class="fa-solid fa-caret-down"></i>
+        </div>
+        <div class="accordion-content" id="variante-container">
+            <div class="variantes">
+                <img src="../../img/Muscle/pec.png" alt="Variantes du développé couché" class="variante-card">
+                <div>
+                    <h3>Développé couché aux haltères</h3>
+                    <button>+ DE DÉTAILS</button>
+                </div>
+            </div>
+            <div class="variantes">
+                <img src="../../img/Muscle/pec.png" alt="Variantes du développé couché" class="variante-card">
+                <div>
+                    <h3>Développé couché aux haltères</h3>
+                    <button>+ DE DÉTAILS</button>
+                </div>
+            </div>
+            <div class="variantes">
+                <img src="../../img/Muscle/pec.png" alt="Variantes du développé couché" class="variante-card">
+                <div>
+                    <h3>Développé couché aux haltères</h3>
+                    <button>+ DE DÉTAILS</button>
+                </div>
+            </div>
+        </div>  
+    </div>
+
+    <footer>
+        <div class="footer-content">
+            <img src="../../img/logo_white.png" alt="BodyAtlas logo" class="footer-logo">
+        </div>
+        <p>&copy; 2025 BodyAtlas. Tout droit réservés.</p>
+    </footer>
+</body>
+
+</html>
+
+
+<style>
+@media (max-width: 600px) {
+
+    
+    .exercices-presentation {
+        padding: 0;
+        margin-top: 15px;
+
+    }
+    .exercices-presentation h2 {
+        font-size: 20px;
+    }
+    .exercices-presentation p {
+        font-size: 16px;
+        padding: 8px 25px;
+        text-align: justify;
+    }
+    .pastille-milieu {
+        padding: 3px 6px;
+        margin-bottom: 10px;
+    }
+
+    .meta {
+        display: grid;
+        grid-template-columns: repeat(2, 1fr);
+        gap: 8px;
+        justify-items: stretch;
+        margin: 0 30px;
+    }
+    .tag {
+        display: block;
+        width: 100%;
+        text-align: center;
+        font-size: 9.5px;
+        padding: 3px 5px;
+        margin: 0;
+        box-sizing: border-box;
+    }
+    .meta .tag:last-child {
+        grid-column: 1 / -1;
+    }
+
+    .video-wrapper {
+        position: relative;
+        width: 85%;
+        aspect-ratio: 9 / 16;
+        max-width: 420px;
+        margin: 10px auto 20px;
+        overflow: hidden;
+        border-radius: 14px;
+        background:#000;
+    }
+    .video-wrapper video {
+        position: absolute;
+        top: 50%;
+        left: 50%;
+        min-width: 100%;
+        min-height: 100%;
+        width: auto;
+        height: auto;
+        transform: translate(-50%, -50%);
+        object-fit: cover;
+        border: 0;
+    }
+
+    .accordion-content {
+        padding: 0;
+    }
+    .accordion-header {
+        font-size: 17px;
+    }
+
+    .etape-titre {
+        font-size: 16px;
+        margin-bottom: 6px;
+        margin-top: 10px;
+        max-width: none;
+    }
+
+    .etapes p {
+        font-size: 16px;
+        text-align: justify;
+    }
+
+    #variante-container {
+        display: flex;
+        flex-direction: column;
+        gap: 15px;
+    }
+
+    .variantes {
+        width: 100%;
+    }
+}
+
+</style>

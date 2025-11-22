@@ -1,0 +1,351 @@
+<!doctype html>
+<html lang="fr">
+<head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <title>Épaules — Détails | BodyAtlas</title>
+    <meta name="description" content="Détails des exercices pour les épaules (deltoïdes) avec une palette orange + bleu-vert inspirée des harmonies classiques." />
+    <style>
+        /* Palette inspirée de “A Dictionary of Color Combinations”
+             Orange + Bleu-vert profond + Marine + Crème + Ardoise */
+        :root{
+            /* Ajustez --orange si votre orange actuel diffère */
+            --orange: #F97316;           /* primaire */
+            --orange-600: #EA580C;       /* hover */
+            --orange-700: #C2410C;       /* focus/active */
+
+            --teal-deep: #155E75;        /* complément principal */
+            --navy: #1E3A8A;             /* complément secondaire (marine) */
+            --cream: #FFF7ED;            /* fond doux */
+            --slate: #64748B;            /* texte secondaire */
+            --ink: #0B1320;              /* texte principal */
+            --surface: #FFFFFF;          /* cartes */
+            --border: rgba(2,6,23,0.12); /* traits */
+            --shadow: 0 6px 24px rgba(2,6,23,0.1), 0 2px 8px rgba(2,6,23,0.06);
+            --radius: 14px;
+            --radius-sm: 10px;
+            --space: clamp(16px, 2.2vw, 28px);
+            --w: min(1120px, 92vw);
+        }
+
+        *{box-sizing:border-box}
+        html,body{height:100%}
+        body{
+            margin:0;
+            color:var(--ink);
+            background:linear-gradient(180deg, var(--cream), #FFF);
+            font:16px/1.55 system-ui,-apple-system,Segoe UI,Roboto,Ubuntu,"Helvetica Neue",Arial,"Noto Sans","Apple Color Emoji","Segoe UI Emoji",sans-serif;
+            -webkit-font-smoothing:antialiased;
+            -moz-osx-font-smoothing:grayscale;
+        }
+
+        a{color:var(--teal-deep); text-decoration:none}
+        a:hover{color:var(--navy); text-decoration:underline}
+
+        .container{width:var(--w); margin-inline:auto; padding-inline: clamp(8px, 1vw, 16px);}
+
+        header.site{
+            position:sticky; top:0; z-index:10;
+            backdrop-filter:saturate(1.2) blur(8px);
+            background:color-mix(in oklab, var(--cream) 88%, white);
+            border-bottom:1px solid var(--border);
+        }
+        .site-inner{
+            display:flex; align-items:center; justify-content:space-between;
+            padding:12px 0;
+        }
+        .brand{
+            display:flex; align-items:center; gap:10px; font-weight:700; letter-spacing:.2px;
+            color:var(--navy);
+        }
+        .brand-badge{
+            width:32px; height:32px; border-radius:10px;
+            background:linear-gradient(135deg, var(--orange), var(--teal-deep));
+            box-shadow:inset 0 0 0 2px rgba(255,255,255,.6), 0 4px 10px rgba(2,6,23,.15);
+        }
+        nav a{margin-left:16px; color:var(--slate)}
+        nav a.active{color:var(--ink); font-weight:600}
+
+        .hero{
+            background:
+                radial-gradient(1200px 300px at 20% -10%, color-mix(in oklab, var(--orange) 22%, transparent), transparent 60%),
+                radial-gradient(1200px 300px at 80% -10%, color-mix(in oklab, var(--teal-deep) 22%, transparent), transparent 60%),
+                linear-gradient(135deg, color-mix(in oklab, var(--cream) 86%, white), #FFFFFF);
+            border-bottom:1px solid var(--border);
+        }
+        .hero .wrap{
+            padding-block: clamp(40px, 8vw, 96px);
+            display:grid; gap:22px;
+        }
+        .eyebrow{
+            display:inline-flex; align-items:center; gap:10px;
+            padding:6px 12px; border-radius:999px;
+            background: color-mix(in oklab, var(--orange) 14%, white 86%);
+            color: color-mix(in oklab, var(--ink) 86%, black);
+            font-weight:600; font-size:14px;
+            border:1px solid color-mix(in oklab, var(--orange) 30%, var(--border));
+            width:max-content;
+        }
+        .eyebrow .dot{
+            width:8px; height:8px; border-radius:50%;
+            background:var(--orange);
+            box-shadow:0 0 0 4px color-mix(in oklab, var(--orange) 20%, transparent);
+        }
+        h1{
+            margin:0; font-size: clamp(28px, 4.4vw, 46px); line-height:1.12;
+            color:var(--ink);
+        }
+        .subtitle{
+            font-size: clamp(15px, 1.7vw, 18px);
+            color:var(--slate); max-width: 70ch;
+        }
+        .cta-row{display:flex; gap:12px; flex-wrap:wrap; margin-top:6px}
+
+        .btn{
+            display:inline-flex; align-items:center; gap:10px;
+            padding:12px 16px; border-radius:12px; border:1px solid transparent;
+            font-weight:600; cursor:pointer; text-decoration:none; transition:.2s ease;
+        }
+        .btn.primary{
+            background:var(--orange); color:white; border-color: color-mix(in oklab, var(--orange) 78%, black 22%);
+            box-shadow:var(--shadow);
+        }
+        .btn.primary:hover{background:var(--orange-600)}
+        .btn.primary:active{background:var(--orange-700)}
+        .btn.secondary{
+            background: color-mix(in oklab, var(--teal-deep) 14%, white);
+            color: var(--teal-deep);
+            border-color: color-mix(in oklab, var(--teal-deep) 42%, var(--border));
+        }
+        .btn.secondary:hover{
+            background: color-mix(in oklab, var(--teal-deep) 22%, white);
+            color: color-mix(in oklab, var(--teal-deep) 92%, black);
+        }
+
+        .section{padding-block: clamp(28px, 6vw, 72px);}
+        .grid{
+            display:grid; gap: clamp(16px, 2vw, 24px);
+            grid-template-columns: 1fr;
+        }
+        @media (min-width: 960px){
+            .grid-3{grid-template-columns: 1.2fr 1fr 1fr;}
+            .grid-2{grid-template-columns: 1fr 1fr;}
+        }
+
+        .card{
+            background:var(--surface);
+            border:1px solid var(--border);
+            border-radius:var(--radius);
+            box-shadow:var(--shadow);
+            padding: clamp(16px, 2vw, 22px);
+        }
+        .card h3{margin:0 0 8px 0; color:var(--navy)}
+        .meta{color:var(--slate); font-size:14px}
+
+        .tag{
+            display:inline-flex; align-items:center; gap:8px;
+            padding:6px 10px; border-radius:999px;
+            border:1px solid var(--border);
+            background: color-mix(in oklab, var(--cream) 70%, white);
+            color: color-mix(in oklab, var(--ink) 88%, black);
+            font-size:13px; font-weight:600;
+        }
+        .tag .swatch{
+            width:10px; height:10px; border-radius:2px; box-shadow:inset 0 0 0 1px rgba(2,6,23,.2);
+        }
+
+        ul.clean{margin:0; padding-left:18px}
+        li + li{margin-top:6px}
+
+        .exercise{
+            display:flex; gap:14px; align-items:flex-start; padding:10px; border-radius:var(--radius-sm);
+            border:1px dashed color-mix(in oklab, var(--border) 70%, var(--teal-deep) 8%);
+            background: color-mix(in oklab, var(--cream) 82%, white);
+        }
+        .exercise .icon{
+            width:40px; height:40px; flex:0 0 40px; border-radius:10px;
+            background: linear-gradient(135deg, color-mix(in oklab, var(--orange) 82%, var(--teal-deep)), var(--teal-deep));
+            display:grid; place-items:center; color:white; font-weight:700;
+            box-shadow: inset 0 0 0 1px rgba(255,255,255,.25), 0 6px 14px rgba(2,6,23,.15);
+        }
+
+        .highlight{
+            border-left:6px solid var(--teal-deep);
+            padding:12px 14px; background: color-mix(in oklab, var(--teal-deep) 8%, white);
+            border-radius:10px;
+        }
+
+        footer{
+            border-top:1px solid var(--border); padding:22px 0; color:var(--slate);
+            background: linear-gradient(180deg, #fff, color-mix(in oklab, var(--cream) 70%, #fff));
+        }
+    </style>
+</head>
+<body>
+    <header class="site">
+        <div class="container site-inner">
+            <div class="brand">
+                <span class="brand-badge" aria-hidden="true"></span>
+                <span>BodyAtlas</span>
+            </div>
+            <nav aria-label="Navigation principale">
+                <a href="./index.html">Accueil</a>
+                <a href="./Programmes.html">Programmes</a>
+                <a class="active" href="./EpaulesDetails.html" aria-current="page">Épaules</a>
+            </nav>
+        </div>
+    </header>
+
+    <section class="hero">
+        <div class="container wrap">
+            <span class="eyebrow"><span class="dot"></span> Zone: Haut du corps</span>
+            <h1>Épaules (Deltoïdes)</h1>
+            <p class="subtitle">
+                Renforcez les faisceaux antérieur, latéral et postérieur avec une sélection
+                d’exercices éprouvés. Palette: orange vif + bleu-vert profond + marine + crème
+                pour une interface contrastée et lisible.
+            </p>
+            <div class="cta-row">
+                <a class="btn primary" href="#exercices">Voir les exercices</a>
+                <a class="btn secondary" href="#conseils">Conseils & technique</a>
+            </div>
+        </div>
+    </section>
+
+    <main>
+        <section class="section">
+            <div class="container grid grid-3">
+                <article class="card">
+                    <h3>Muscles ciblés</h3>
+                    <p class="meta">Faisceaux principaux</p>
+                    <ul class="clean">
+                        <li>Deltoïde antérieur</li>
+                        <li>Deltoïde latéral</li>
+                        <li>Deltoïde postérieur</li>
+                        <li>Cuff (sus-épineux, infra-épineux, petit rond, subscapulaire)</li>
+                    </ul>
+                </article>
+
+                <article class="card">
+                    <h3>Palette de la page</h3>
+                    <p class="meta">Inspirée des harmonies complémentaires</p>
+                    <div style="display:flex; gap:10px; flex-wrap:wrap; margin-top:8px">
+                        <span class="tag"><span class="swatch" style="background: var(--orange)"></span>Orange #F97316</span>
+                        <span class="tag"><span class="swatch" style="background: var(--teal-deep)"></span>Bleu-vert #155E75</span>
+                        <span class="tag"><span class="swatch" style="background: var(--navy)"></span>Marine #1E3A8A</span>
+                        <span class="tag"><span class="swatch" style="background: var(--cream)"></span>Crème #FFF7ED</span>
+                        <span class="tag"><span class="swatch" style="background: var(--slate)"></span>Ardoise #64748B</span>
+                    </div>
+                    <p class="meta" style="margin-top:10px">
+                        Pour changer l’orange: modifiez --orange en tête du CSS.
+                    </p>
+                </article>
+
+                <article class="card">
+                    <h3>Astuce rapide</h3>
+                    <div class="highlight">
+                        Priorisez l’élévation latérale contrôlée pour la largeur d’épaule; gardez
+                        l’humérus en légère rotation interne neutre et le tronc stable.
+                    </div>
+                </article>
+            </div>
+        </section>
+
+        <section id="exercices" class="section" aria-labelledby="exos-title">
+            <div class="container">
+                <h2 id="exos-title" style="margin:0 0 14px 0; color:var(--navy)">Exercices populaires</h2>
+                <div class="grid grid-2">
+                    <article class="card">
+                        <div class="exercise">
+                            <div class="icon">DM</div>
+                            <div>
+                                <h3 style="margin:0 0 4px 0">Développé militaire</h3>
+                                <p class="meta">Barre ou haltères — 4×6–8 reps</p>
+                                <ul class="clean">
+                                    <li>Poitrine haute, fessiers serrés, trajectoire verticale.</li>
+                                    <li>Verrouillez en haut sans sur-extension lombaire.</li>
+                                </ul>
+                            </div>
+                        </div>
+                    </article>
+
+                    <article class="card">
+                        <div class="exercise">
+                            <div class="icon">EL</div>
+                            <div>
+                                <h3 style="margin:0 0 4px 0">Élévations latérales</h3>
+                                <p class="meta">Haltères — 3–4×10–15 reps</p>
+                                <ul class="clean">
+                                    <li>Coude mène le mouvement, poignet souple.</li>
+                                    <li>Amplitude 30°–90°, contrôle l’excentrique 2–3 s.</li>
+                                </ul>
+                            </div>
+                        </div>
+                    </article>
+
+                    <article class="card">
+                        <div class="exercise">
+                            <div class="icon">OI</div>
+                            <div>
+                                <h3 style="margin:0 0 4px 0">Oiseau (reverse fly)</h3>
+                                <p class="meta">Haltères/câbles — 3–4×12–15 reps</p>
+                                <ul class="clean">
+                                    <li>Scapulas en légère protraction, coude ouvert.</li>
+                                    <li>Évitez de tirer avec les trapèzes supérieurs.</li>
+                                </ul>
+                            </div>
+                        </div>
+                    </article>
+
+                    <article class="card">
+                        <div class="exercise">
+                            <div class="icon">AP</div>
+                            <div>
+                                <h3 style="margin:0 0 4px 0">Arnold press</h3>
+                                <p class="meta">Haltères — 3×8–12 reps</p>
+                                <ul class="clean">
+                                    <li>Rotation contrôlée, coude sous le poignet.</li>
+                                    <li>Amplitude sans douleur, rythme fluide.</li>
+                                </ul>
+                            </div>
+                        </div>
+                    </article>
+                </div>
+            </div>
+        </section>
+
+        <section id="conseils" class="section" aria-labelledby="tips-title">
+            <div class="container grid grid-2">
+                <article class="card">
+                    <h3 id="tips-title">Conseils de progression</h3>
+                    <ul class="clean">
+                        <li>Augmentez la charge ou le volume de 5–10% par 1–2 semaines.</li>
+                        <li>Placez un mouvement lourd en premier, isolation ensuite.</li>
+                        <li>2–3 séances/semaines suffisent pour progresser.</li>
+                    </ul>
+                </article>
+                <article class="card">
+                    <h3>Sécurité & mobilité</h3>
+                    <ul class="clean">
+                        <li>Échauffement: rotations externes légères (2×15).</li>
+                        <li>Amplitude sans douleur, respiration continue.</li>
+                        <li>Arrêtez en cas de pincement antérieur persistant.</li>
+                    </ul>
+                </article>
+            </div>
+        </section>
+    </main>
+
+    <footer>
+        <div class="container" style="display:flex; align-items:center; justify-content:space-between; gap:14px; flex-wrap:wrap">
+            <small>© <span id="y"></span> BodyAtlas</small>
+            <small>Palette: Orange #F97316, Bleu-vert #155E75, Marine #1E3A8A, Crème #FFF7ED</small>
+        </div>
+    </footer>
+
+    <script>
+        // Mise à jour automatique de l'année
+        document.getElementById('y').textContent = new Date().getFullYear();
+    </script>
+</body>
+</html>

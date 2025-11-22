@@ -1,0 +1,471 @@
+<html>
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>TRICEPS</title>
+    <link rel="stylesheet" href="style.css">
+    <script src="../../script.js" defer></script>
+</head>
+
+<script>
+function showZone(zone) {
+  // Changer l’image affichée
+  document.getElementById('img-triceps').src = `img/Muscle/Faisceau/triceps/${zone}.png`;
+
+  // Cacher tous les contenus
+  document.querySelectorAll('.contenu-zone').forEach(el => el.style.display = 'none');
+
+  // Retirer la classe active des pastilles
+  document.querySelectorAll('.pastille').forEach(el => el.classList.remove('active'));
+
+  // Afficher le bon contenu + pastille
+  document.getElementById(`contenu-${zone}`).style.display = 'block';
+  document.getElementById(`pastille-${zone}`).classList.add('active');
+}
+</script>
+
+<body>
+    <!-- NAV BAR -->
+     <div>
+        <nav>
+            <div class="navbar">
+                <img src="../../img/logo_white.png" alt="Logo">
+                <ul>
+                    <li><a href="../../index.html"><span>Accueil</span></a></li>
+                    <li><a href="../../musculation.html" class="active"><span>Musculation</span></a></li>
+                    <li><a href="../../programme.html"><span>Programme</span></a></li>
+                    <li><a href="../../favoris.html"><span>Favoris</span></a></li>
+                </ul>
+            </div>
+        </nav>
+        <hr class="header-separator">
+    </div>
+
+    <!-- Mobile hamburger menu -->
+    <button class="hamburger" aria-label="Ouvrir le menu" aria-controls="main-menu" aria-expanded="false">
+        <span></span><span></span><span></span>
+    </button>
+    <div class="menu-backdrop" hidden></div>
+
+    <!-- PRESENTATION -->
+    <div class="chest-presentation">
+        <h2>LES TRICEPS</h2>
+        <p>Le triceps brachial est le muscle principal de l’extension du coude. Composé de trois chefs (long, latéral, médial), il intervient dans la poussée, la stabilité du coude et contribue fortement à la masse du bras.</p>
+    
+        <h3><span style="color: #ff9900;">Rôle et anatomie</span></h3>
+        <p>
+            Le triceps s’attache sur l’humérus et la scapula (chef long) et se termine sur l’olécrâne de l’ulna.
+            Le <strong>chef long</strong> croise l’épaule et participe aussi à l’extension/adduction de l’humérus.
+        </p>
+        <ul class="key-list">
+            <li>
+                <strong style="color:#3b82f6;">Chef long :</strong>
+                plus interne et volumineux; mieux ciblé bras au-dessus de la tête (extensions overhead, barre au front en bras “derrière la tête”).
+            </li>
+            <li>
+                <strong style="color:#ef4444;">Chef latéral :</strong>
+                externe, donne le relief; très sollicité sur extensions à la poulie en pronation/neutre, dips et pompes serrées.
+            </li>
+            <li>
+                <strong style="color:#22c55e;">Chef médial :</strong>
+                profond, actif sur toute l’amplitude; accentué en charges modérées, prise supination et coudes serrés.
+            </li>
+        </ul>
+      
+        <h3><span style="color: #ff9900;">Fonction en mouvement</span></h3>
+        <p> Extension du coude (tous les chefs), stabilisation du coude en poussée, participation du chef long à l’extension et l’adduction de l’épaule. La position du bras (au-dessus de la tête, le long du corps) oriente la sollicitation des chefs.</p>
+   
+        <h3><span style="color: #ff9900;">En musculation</span></h3>
+        <p>
+            Varier l’angle de l’humérus par rapport au tronc pour répartir le travail :
+            <strong>au-dessus de la tête</strong> pour le chef long,
+            <strong>le long du corps</strong> pour le latéral/médial,
+            <strong>prise supination</strong> pour mieux recruter le médial.
+        </p>
+        <ul>
+            <li>Coudes fixes, près du corps; éviter l’ouverture excessive.</li>
+            <li>Poignets neutres, amplitude contrôlée, tempo stable.</li>
+            <li>Échauffer coudes/épaules; surveiller les tensions au tendon.</li>
+            <li>Équilibre: alterner charges lourdes et volumes contrôlés.</li>
+        </ul>
+    </div>
+
+    <!-- ZONES TRICEPS -->
+    <div class="zone-triceps-container">
+        <!-- Remplacez l’image et ajustez la map aux bons contours de votre visuel triceps -->
+        <img id="img-triceps" src="img/Muscle/Faisceau/triceps/triceps.png" usemap="#tricepsmap" width="600" height="430" alt="Zones triceps">
+        <p>cliquez sur l'une des zones pour en savoir plus</p>
+
+        <!-- Overlays grises -->
+        <div id="overlay-long" class="overlay-zone"></div>
+        <div id="overlay-lateral" class="overlay-zone"></div>
+        <div id="overlay-medial" class="overlay-zone"></div>
+
+        <!-- Map des zones (coords à adapter à votre image) -->
+        <map name="tricepsmap">
+            <!-- chef long -->
+            <area shape="poly" coords="107,122,110,139,114,153,116,162,112,178,107,190,100,206,93,214,80,220,66,226,56,226,50,224,53,212,57,202,61,192,65,182,69,173,76,162,85,151,96,139,102,130" onclick="showZoneDos('long')" alt="chef long gauche">
+            <area shape="poly" coords="348,124,353,134,361,141,371,148,377,156,381,165,389,181,392,193,397,211,403,231,391,227,383,223,369,216,359,208,353,198,346,183,343,175,339,157,346,144" onclick="showZone('lateral')" alt="chef long droite">
+
+            <!-- chef lateral -->
+            <area shape="poly" coords="106,126,100,135,88,149,78,158,74,165,66,182,59,196,55,210,52,223,48,230,41,237,36,227,33,217,35,205,37,190,39,175,44,161,50,147,58,133,67,127,78,122,90,119,104,117" onclick="showZoneDos('lateral')" alt="chef latéral gauche">
+            <area shape="poly" coords="348,126,351,118,366,119,379,122,388,127,398,134,407,147,413,162,417,179,419,194,420,206,423,212,426,219,424,230,415,243,412,232,403,230,397,211,392,191,387,177,379,158,369,148,356,137" onclick="showZone('lateral')" alt="chef latéral droite">
+
+            <!-- chef medial -->
+            <area shape="poly" coords="94,214,79,220,69,224,57,226,51,228,42,235,46,248,48,261,49,272,50,283,52,294,59,280,65,266,70,254,76,240,86,227" onclick="showZoneDos('medial')" alt="chef médial gauche">
+            <area shape="poly" coords="355,202,363,212,372,219,382,225,388,227,402,229,405,236,408,248,406,262,404,275,402,286,392,272,383,255,375,238,366,223,360,213" onclick="showZone('medial')" alt="chef médial droite">
+        </map>
+    </div>
+
+    <!-- Pastilles + Contenu -->
+    <div class="pastilles">
+        <div id="pastille-long" class="pastille">🟦 CHEF LONG</div>
+        <div id="pastille-lateral" class="pastille">🟥 CHEF LATÉRAL</div>
+        <div id="pastille-medial" class="pastille">🟩 CHEF MÉDIAL</div>
+    </div>
+
+    <!-- CHEF LONG -->
+    <div class="contenu-zone" id="contenu-long" style="display: none;">
+        <section class="guide-haut-pec"></section>
+            <p>Le chef long traverse l’épaule, très actif bras au-dessus de la tête. Il apporte l’épaisseur du bras vu de profil et stabilise l’épaule en poussée.</p>
+            <br>
+            <h3>Bienfaits</h3>
+            <ul>
+                <li>Volume global du bras et look “plein”</li>
+                <li>Stabilité de l’épaule en extension/adduction</li>
+                <li>Force en poussée verticale</li>
+            </ul>
+            
+            <h3>Repères techniques</h3>
+            <ul>
+                <li>Bras au-dessus de la tête, coudes serrés et fixes</li>
+                <li>Étirement contrôlé derrière la tête, pas de rebond</li>
+                <li>Poignets neutres, trajectoire fluide</li>
+            </ul>
+            
+            <h3>Erreurs fréquentes</h3>
+            <ul>
+                <li>Coudes qui s’ouvrent ou reculent</li>
+                <li>Amplitude écourtée ou à-coups en bas</li>
+                <li>Dos cambré excessif</li>
+            </ul>
+            
+            <h3>Signaux à surveiller</h3>
+            <ul>
+                <li>Tiraillement dans le tendon du coude: réduire la charge</li>
+                <li>Inconfort d’épaule: limiter l’étirement</li>
+            </ul>
+        </section>
+
+        <section class="exercices-recommandes">
+            <h3>TOUS LES EXERCICES CHEF LONG</h3>
+
+            <div class="filtre-exo-haut">
+                <span>Filtrer :</span>
+                <button type="button" data-filtre="tous" class="btn-filtre-haut active">Tous</button>
+                <button type="button" data-filtre="facile" class="btn-filtre-haut">Facile</button>
+                <button type="button" data-filtre="intermediaire" class="btn-filtre-haut">Intermédiaire</button>
+                <button type="button" data-filtre="avance" class="btn-filtre-haut">Avancé</button>
+            </div>
+
+            <div class="grille-exo-haut">
+                <article class="carte-exo-haut" data-difficulte="facile">
+                    <span class="titre-exo-haut">Extension overhead haltères</span>
+                    <img src="img/gif/triceps/overhead-extension-halteres.gif" alt="triceps">
+                    <span class="badge-diff diff-facile">Facile</span>
+                    <button type="button" class="btn-acceder-exo" onclick="location.href='triceps/ChefLong/ExtensionOverheadHalteres.html'">accéder a l'exercice</button>
+                </article>
+
+                <article class="carte-exo-haut" data-difficulte="intermediaire">
+                    <span class="titre-exo-haut">Extension overhead corde</span>
+                    <img src="img/gif/triceps/overhead-extension-corde.gif" alt="triceps">
+                    <span class="badge-diff diff-inter">Intermédiaire</span>
+                    <button type="button" class="btn-acceder-exo" onclick="location.href='triceps/ChefLong/ExtensionOverheadCorde.html'">accéder a l'exercice</button>
+                </article>
+
+                <article class="carte-exo-haut" data-difficulte="intermediaire"></article>
+                    <span class="titre-exo-haut">Barre au front (EZ)</span>
+                    <img src="img/gif/triceps/barre-au-front.gif" alt="triceps">
+                    <span class="badge-diff diff-inter">Intermédiaire</span>
+                    <button type="button" class="btn-acceder-exo" onclick="location.href='triceps/ChefLong/BarreAuFront.html'">accéder a l'exercice</button>
+                </article>
+
+                <article class="carte-exo-haut" data-difficulte="facile"></article>
+                    <span class="titre-exo-haut">Extension unilatérale overhead</span>
+                    <img src="img/gif/triceps/overhead-unilateral.gif" alt="triceps">
+                    <span class="badge-diff diff-facile">Facile</span>
+                    <button type="button" class="btn-acceder-exo" onclick="location.href='triceps/ChefLong/ExtensionOverheadUnilaterale.html'">accéder a l'exercice</button>
+                </article>
+
+                <article class="carte-exo-haut" data-difficulte="intermediaire"></article>
+                    <span class="titre-exo-haut">Skull crusher incliné</span>
+                    <img src="img/gif/triceps/skull-crusher-incline.gif" alt="triceps">
+                    <span class="badge-diff diff-inter">Intermédiaire</span>
+                    <button type="button" class="btn-acceder-exo" onclick="location.href='triceps/ChefLong/SkullCrusherIncline.html'">accéder a l'exercice</button>
+                </article>
+            </div>
+        </section>
+
+        <script>
+        (function() {
+            const boutons = document.querySelectorAll('#contenu-long .btn-filtre-haut');
+            const cartes = document.querySelectorAll('#contenu-long .carte-exo-haut');
+            boutons.forEach(b => b.addEventListener('click', () => {
+                boutons.forEach(x => x.classList.remove('active'));
+                b.classList.add('active');
+                const f = b.dataset.filtre;
+                cartes.forEach(c => { c.style.display = (f === 'tous' || c.dataset.difficulte === f) ? '' : 'none'; });
+            }));
+        })();
+        </script>
+    </div>
+
+    <!-- CHEF LATERAL -->
+    <div class="contenu-zone" id="contenu-lateral" style="display: none;">
+        <section class="guide-milieu-pec"></section>
+            <p>Le chef latéral donne l’aspect “découpé” externe du bras. Il répond bien aux extensions en pronation/neutre, charges modérées à lourdes, amplitude complète.</p>
+            <br>
+            <h3>Bienfaits</h3>
+            <ul>
+                <li>Relief externe du bras</li>
+                <li>Puissance en poussée et verrouillage</li>
+                <li>Transfert sur pompes serrées et dips</li>
+            </ul>
+
+            <h3>Repères techniques</h3>
+            <ul>
+                <li>Poulie haute, prise barre droite/pronation ou corde</li>
+                <li>Coudes soudés aux flancs, épaules fixes</li>
+                <li>Extension complète sans projeter le buste</li>
+            </ul>
+
+            <h3>Erreurs fréquentes</h3>
+            <ul>
+                <li>Épaules qui avancent, dos qui se balance</li>
+                <li>Coudes qui s’éloignent du corps</li>
+                <li>Amplitude partielle uniquement en bas</li>
+            </ul>
+
+            <h3>Signaux à surveiller</h3>
+            <ul>
+                <li>Douleur au coude: réduire charge, tempo contrôlé</li>
+            </ul>
+        </section>
+
+        <section class="exercices-recommandes">
+            <h3>TOUS LES EXERCICES CHEF LATÉRAL</h3>
+
+            <div class="filtre-exo-haut">
+                <span>Filtrer :</span>
+                <button type="button" data-filtre="tous" class="btn-filtre-haut active">Tous</button>
+                <button type="button" data-filtre="facile" class="btn-filtre-haut">Facile</button>
+                <button type="button" data-filtre="intermediaire" class="btn-filtre-haut">Intermédiaire</button>
+                <button type="button" data-filtre="avance" class="btn-filtre-haut">Avancé</button>
+            </div>
+
+            <div class="grille-exo-haut"></div>
+                <article class="carte-exo-haut" data-difficulte="facile"></article>
+                    <span class="titre-exo-haut">Extension à la poulie barre pronation</span>
+                    <img src="img/gif/triceps/pushdown-barre.gif" alt="triceps">
+                    <span class="badge-diff diff-facile">Facile</span>
+                    <button type="button" class="btn-acceder-exo" onclick="location.href='triceps/ChefLateral/PushdownBarrePronation.html'">accéder a l'exercice</button>
+                </article>
+
+                <article class="carte-exo-haut" data-difficulte="intermediaire">
+                    <span class="titre-exo-haut">Extension corde (écart en bas)</span>
+                    <img src="img/gif/triceps/pushdown-corde.gif" alt="triceps">
+                    <span class="badge-diff diff-inter">Intermédiaire</span>
+                    <button type="button" class="btn-acceder-exo" onclick="location.href='triceps/ChefLateral/PushdownCorde.html'">accéder a l'exercice</button>
+                </article>
+
+                <article class="carte-exo-haut" data-difficulte="facile">
+                    <span class="titre-exo-haut">Kickback haltère</span>
+                    <img src="img/gif/triceps/kickback-haltere.gif" alt="triceps">
+                    <span class="badge-diff diff-facile">Facile</span>
+                    <button type="button" class="btn-acceder-exo" onclick="location.href='triceps/ChefLateral/KickbackHaltere.html'">accéder a l'exercice</button>
+                </article>
+
+                <article class="carte-exo-haut" data-difficulte="intermediaire"></article>
+                    <span class="titre-exo-haut">Dips triceps (buste droit)</span>
+                    <img src="img/gif/triceps/dips-triceps.gif" alt="triceps">
+                    <span class="badge-diff diff-inter">Intermédiaire</span>
+                    <button type="button" class="btn-acceder-exo" onclick="location.href='triceps/ChefLateral/DipsTriceps.html'">accéder a l'exercice</button>
+                </article>
+
+                <article class="carte-exo-haut" data-difficulte="intermediaire">
+                    <span class="titre-exo-haut">Pompes serrées</span>
+                    <img src="img/gif/triceps/pompes-serrees.gif" alt="triceps">
+                    <span class="badge-diff diff-inter">Intermédiaire</span>
+                    <button type="button" class="btn-acceder-exo" onclick="location.href='triceps/ChefLateral/PompesSerrees.html'">accéder a l'exercice</button>
+                </article>
+            </div>
+        </section>
+
+        <script>
+        (function() {
+            const boutons = document.querySelectorAll('#contenu-lateral .btn-filtre-haut');
+            const cartes = document.querySelectorAll('#contenu-lateral .carte-exo-haut');
+            boutons.forEach(b => b.addEventListener('click', () => {
+                boutons.forEach(x => x.classList.remove('active'));
+                b.classList.add('active');
+                const f = b.dataset.filtre;
+                cartes.forEach(c => { c.style.display = (f === 'tous' || c.dataset.difficulte === f) ? '' : 'none'; });
+            }));
+        })();
+        </script>
+    </div>
+
+    <!-- CHEF MEDIAL -->
+    <div class="contenu-zone" id="contenu-medial" style="display: none;">
+        <section class="guide-bas-pec">
+            <p>Le chef médial, profond, travaille sur toute l’amplitude et stabilise le coude. Accentuez-le avec des prises en supination et des charges modérées.</p>
+            <br>
+
+            <h3>Bienfaits</h3>
+            <ul>
+                <li>Stabilité et santé du coude</li>
+                <li>Finition du bras en extension complète</li>
+                <li>Transfert sur tous les mouvements de poussée</li>
+            </ul>
+
+            <h3>Repères techniques</h3>
+            <ul>
+                <li>Prise supination (barre V inversée/barre droite), coudes serrés</li>
+                <li>Amplitude complète, tempo contrôlé</li>
+                <li>Épaules basses, tronc gainé</li>
+            </ul>
+
+            <h3>Erreurs fréquentes</h3>
+            <ul>
+                <li>Élan du buste ou épaules en avant</li>
+                <li>Poignets cassés</li>
+                <li>Trajectoire saccadée</li>
+            </ul>
+
+            <h3>Signaux à surveiller</h3>
+            <ul>
+                <li>Picotements au coude: réduire charge, augmenter échauffement</li>
+            </ul>
+        </section>
+
+        <section class="exercices-recommandes"></section>
+            <h3>TOUS LES EXERCICES CHEF MÉDIAL</h3>
+
+            <div class="filtre-exo-haut">
+                <span>Filtrer :</span>
+                <button type="button" data-filtre="tous" class="btn-filtre-haut active">Tous</button>
+                <button type="button" data-filtre="facile" class="btn-filtre-haut">Facile</button>
+                <button type="button" data-filtre="intermediaire" class="btn-filtre-haut">Intermédiaire</button>
+                <button type="button" data-filtre="avance" class="btn-filtre-haut">Avancé</button>
+            </div>
+
+            <div class="grille-exo-haut"></div>
+                <article class="carte-exo-haut" data-difficulte="facile"></article>
+                    <span class="titre-exo-haut">Pushdown supination (reverse grip)</span>
+                    <img src="img/gif/triceps/pushdown-supination.gif" alt="triceps">
+                    <span class="badge-diff diff-facile">Facile</span>
+                    <button type="button" class="btn-acceder-exo" onclick="location.href='triceps/ChefMedial/PushdownSupination.html'">accéder a l'exercice</button>
+                </article>
+
+                <article class="carte-exo-haut" data-difficulte="intermediaire">
+                    <span class="titre-exo-haut">Extension corde coudes serrés</span>
+                    <img src="img/gif/triceps/pushdown-corde-serre.gif" alt="triceps">
+                    <span class="badge-diff diff-inter">Intermédiaire</span>
+                    <button type="button" class="btn-acceder-exo" onclick="location.href='triceps/ChefMedial/PushdownCordeSerre.html'">accéder a l'exercice</button>
+                </article>
+
+                <article class="carte-exo-haut" data-difficulte="facile">
+                    <span class="titre-exo-haut">Extension élastique reverse</span>
+                    <img src="img/gif/triceps/elastic-reverse.gif" alt="triceps">
+                    <span class="badge-diff diff-facile">Facile</span>
+                    <button type="button" class="btn-acceder-exo" onclick="location.href='triceps/ChefMedial/ExtensionElasticReverse.html'">accéder a l'exercice</button>
+                </article>
+
+                <article class="carte-exo-haut" data-difficulte="intermediaire">
+                    <span class="titre-exo-haut">Développé couché serré</span>
+                    <img src="img/gif/triceps/developpe-couche-serre.gif" alt="triceps">
+                    <span class="badge-diff diff-inter">Intermédiaire</span>
+                    <button type="button" class="btn-acceder-exo" onclick="location.href='triceps/ChefMedial/DeveloppeCoucheSerre.html'">accéder a l'exercice</button>
+                </article>
+            </div>
+        </section>
+
+        <script>
+        (function() {
+            const boutons = document.querySelectorAll('#contenu-medial .btn-filtre-haut');
+            const cartes = document.querySelectorAll('#contenu-medial .carte-exo-haut');
+            boutons.forEach(b => b.addEventListener('click', () => {
+                boutons.forEach(x => x.classList.remove('active'));
+                b.classList.add('active');
+                const f = b.dataset.filtre;
+                cartes.forEach(c => { c.style.display = (f === 'tous' || c.dataset.difficulte === f) ? '' : 'none'; });
+            }));
+        })();
+        </script>
+    </div>
+
+    <footer>
+        <div class="footer-content">
+            <img src="img/logo_white.png" alt="BodyAtlas logo" class="footer-logo">
+        </div>
+        <p>&copy; 2025 BodyAtlas. Tout droit réservés.</p>
+    </footer>
+</body>
+
+</html>
+
+<!-- Responsive Image Map -->
+<script>
+(function () {
+    const img = document.getElementById('img-triceps');
+    if (!img) return;
+
+    // Ensure overlays don't block taps
+    document.querySelectorAll('.overlay-zone').forEach(el => {
+        el.style.pointerEvents = 'none';
+    });
+
+    const map = document.querySelector('map[name="tricepsmap"]');
+    const areas = map ? Array.from(map.querySelectorAll('area')) : [];
+
+    // Make areas tappable on mobile (need href) and prevent navigation
+    areas.forEach(a => {
+        if (!a.hasAttribute('href')) a.setAttribute('href', '#');
+        a.addEventListener('click', e => e.preventDefault(), { passive: false });
+    });
+
+    // Responsive image map
+    const baseW = parseInt(img.getAttribute('width'), 10) || img.naturalWidth || img.clientWidth;
+    const baseH = parseInt(img.getAttribute('height'), 10) || img.naturalHeight || img.clientHeight;
+    const originalCoords = areas.map(a => (a.coords || '').split(',').map(Number));
+
+    function resizeMap() {
+        const w = img.clientWidth;
+        const h = img.clientHeight;
+        if (!w || !h || !baseW || !baseH) return;
+        const rx = w / baseW;
+        const ry = h / baseH;
+        areas.forEach((a, i) => {
+            const oc = originalCoords[i];
+            if (!oc || !oc.length) return;
+            const scaled = oc.map((n, idx) => Math.round(n * (idx % 2 ? ry : rx)));
+            a.coords = scaled.join(',');
+        });
+    }
+
+    if (img.complete) resizeMap();
+    else img.addEventListener('load', resizeMap, { once: true });
+
+    window.addEventListener('resize', resizeMap);
+    window.addEventListener('orientationchange', resizeMap);
+
+    // Re-run resize when zone image changes
+    if (typeof window.showZone === 'function') {
+        const originalShowZone = window.showZone;
+        window.showZone = function (zone) {
+            originalShowZone(zone);
+            requestAnimationFrame(resizeMap);
+        };
+    }
+})();
+</script>

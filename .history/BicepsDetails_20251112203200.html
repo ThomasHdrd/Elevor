@@ -1,0 +1,525 @@
+<html>
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>BICEPS</title>
+    <link rel="stylesheet" href="style.css">
+    <script src="../../script.js" defer></script>
+</head>
+
+<script>
+(() => {
+  const IMG_ID = 'img-biceps';
+  const MAP_NAME = 'bicepsmap';
+  const BASE = 'img/Muscle/Faisceau/biceps';
+
+  // fichiers attendus
+  const ZONES = {
+    'longue-portion':     `${BASE}/longue_portion.png`,     // bleu
+    'courte-portion':     `${BASE}/courte_portion.png`,     // rouge
+    'brachial-radial':    `${BASE}/brachial_radial.png`,    // vert
+    'brachial-anterieur': `${BASE}/brachial_anterieur.png`, // jaune
+  };
+
+  // --- Précharge les images pour éviter le flash ---
+  Object.values(ZONES).forEach(src => { const i = new Image(); i.src = src; });
+
+  // --- Recalcule la map selon la taille de l'image ---
+  function scaleMap(img, map) {
+    const natW = img.naturalWidth || 600;
+    const natH = img.naturalHeight || 600;
+    const curW = img.clientWidth;
+    const curH = img.clientHeight;
+    const sx = curW / natW, sy = curH / natH;
+
+    map.querySelectorAll('area').forEach(area => {
+      if (!area.dataset.origCoords) area.dataset.origCoords = area.coords;
+      const orig = area.dataset.origCoords.split(',').map(Number);
+      area.coords = orig.map((v, i) => Math.round(v * (i % 2 ? sy : sx))).join(',');
+    });
+  }
+
+  function initResponsiveMap() {
+    const img = document.getElementById(IMG_ID);
+    const map = document.querySelector(`map[name="${MAP_NAME}"]`);
+    if (!img || !map) return;
+
+    const doScale = () => scaleMap(img, map);
+    if (img.complete) doScale(); else img.addEventListener('load', doScale, { once: true });
+    window.addEventListener('resize', doScale);
+
+    // Quand on change l'image (longue-portion, etc.), rescales après chargement
+    const obs = new MutationObserver(() => {
+      if (img.complete) doScale();
+      else img.addEventListener('load', doScale, { once: true });
+    });
+    obs.observe(img, { attributes: true, attributeFilter: ['src'] });
+  }
+
+  // --- Switch de zone ---
+  window.showZoneBiceps = function showZoneBiceps(zone) {
+    const img = document.getElementById(IMG_ID);
+
+    // 1) changer l’image (si zone connue)
+    if (ZONES[zone]) img.src = ZONES[zone];
+
+    // 2) cacher tous les contenus
+    document.querySelectorAll('.contenu-zone').forEach(el => el.style.display = 'none');
+
+    // 3) retirer l’état actif des pastilles
+    document.querySelectorAll('.pastilles-biceps .pastille').forEach(el => {
+      el.classList.remove('active');
+      el.setAttribute('aria-pressed', 'false');
+    });
+
+    // 4) afficher le bon contenu + activer la pastille
+    const panel = document.getElementById(`contenu-${zone}`);
+    if (panel) panel.style.display = 'block';
+    const chip = document.getElementById(`pastille-${zone}`);
+    if (chip) {
+      chip.classList.add('active');
+      chip.setAttribute('aria-pressed', 'true');
+      chip.focus({ preventScroll: true });
+    }
+  };
+
+  // --- Init listeners (mobile + clavier) ---
+  document.addEventListener('DOMContentLoaded', () => {
+    // Support tactile
+    document.querySelectorAll('.pastilles-biceps .pastille').forEach(btn => {
+      btn.addEventListener('touchstart', e => { e.preventDefault(); btn.click(); }, { passive: false });
+      // Accessibilité clavier (Enter/Space)
+      btn.addEventListener('keydown', e => {
+        if (e.key === 'Enter' || e.key === ' ') { e.preventDefault(); btn.click(); }
+      });
+    });
+
+    initResponsiveMap();
+
+    // Option : zone par défaut au chargement
+    // showZoneBiceps('longue-portion');
+  });
+})();
+</script>
+
+<body>
+    <!-- NAV BAR -->
+     <div>
+        <nav>
+            <div class="navbar">
+                <img src="../../img/logo_white.png" alt="Logo">
+                <ul>
+                    <li><a href="../../index.html"><span>Accueil</span></a></li>
+                    <li><a href="../../musculation.html" class="active"><span>Musculation</span></a></li>
+                    <li><a href="../../programme.html"><span>Programme</span></a></li>
+                    <li><a href="../../favoris.html"><span>Favoris</span></a></li>
+                </ul>
+            </div>
+        </nav>
+        <hr class="header-separator">
+    </div>
+
+    <!-- Mobile hamburger menu -->
+    <button class="hamburger" aria-label="Ouvrir le menu" aria-controls="main-menu" aria-expanded="false">
+        <span></span><span></span><span></span>
+    </button>
+    <div class="menu-backdrop" hidden></div>
+
+    <!-- PRESENTATION -->
+    <div class="chest-presentation">
+        <h2>LES BICEPS</h2>
+        <p>Le complexe du biceps regroupe la longue portion et la courte portion du biceps brachial, assistées par le brachial antérieur et le brachial radial.
+           Ensemble, ils fléchissent le coude, contribuent à la supination et stabilisent l’articulation du coude/épaule.
+        </p>
+
+        <h3><span style="color: #ff9900;">Rôle et anatomie</span></h3>
+        <p>
+            Le biceps brachial possède deux chefs : la <strong>longue portion</strong> (tendon au-dessus de la glène) et la <strong>courte portion</strong> (apophyse coracoïde).
+            En profondeur, le <strong>brachial antérieur</strong> est un fléchisseur puissant du coude quelle que soit la rotation de l’avant-bras.
+            Le <strong>brachial radial</strong> (brachio-radial) sur l’avant-bras aide surtout en prise neutre/pronée.
+        </p>
+        <ul class="key-list"></ul>
+            <li><strong style="color:#3b82f6;">Longue portion :</strong> chef latéral du biceps, contribue à la largeur “externe” et à la supination; plus sollicitée bras en arrière du buste.</li>
+            <li><strong style="color:#ef4444;">Courte portion :</strong> chef médial, apporte l’épaisseur “interne”; plus sollicitée bras en avant/prise large.</li>
+            <li><strong style="color:#eab308;">Brachial antérieur :</strong> sous le biceps, augmente l’épaisseur du bras; actif en prise neutre/pronée.</li>
+            <li><strong style="color:#22c55e;">Brachial radial :</strong> avant-bras, fort en flexion coude prise neutre/pronée, utile pour la force de tirage.</li>
+        </ul>
+
+        <h3><span style="color: #ff9900;">Fonction en mouvement</span></h3>
+        <p>
+            Flexion du coude, supination de l’avant-bras et légère flexion de l’épaule.
+            L’orientation du coude/poignet et la position du bras par rapport au tronc changent le recrutement des chefs.
+        </p>
+
+        <h3><span style="color: #ff9900;">En musculation</span></h3>
+        <p>
+            Variez la prise et la position du bras pour cibler chaque zone :
+            <strong>bras en arrière/prise serrée supination</strong> pour la <em>longue portion</em>,
+            <strong>bras en avant/prise large</strong> pour la <em>courte portion</em>,
+            <strong>prise neutre</strong> pour le <em>brachial antérieur</em>,
+            <strong>prise pronée</strong> pour le <em>brachial radial</em>.
+        </p>
+        <ul>
+            <li>Épaule calme, coude stable sous le poignet.</li>
+            <li>Amplitude contrôlée, supination active en haut si ciblage biceps.</li>
+            <li>Éviter l’élan; tempo régulier et charge adaptée.</li>
+        </ul>
+    </div>
+
+    <!-- ZONES BICEPS -->
+    <div class="zone-biceps-container">
+      <!-- image par défaut = biceps neutre (gris) -->
+      <img id="img-biceps" src="img/Muscle/Faisceau/biceps/biceps.png" usemap="#bicepsmap" alt="Zones des biceps">
+
+      <p>cliquez sur une zone pour en savoir plus</p>
+
+      <!-- map cliquable (coords à adapter à votre image biceps.png) -->
+      <map name="bicepsmap">
+        <!-- Longue portion (BLEU) -->
+        <area shape="poly"
+              coords="190,110, 205,100, 225,95, 245,98, 258,108, 265,125, 265,150, 258,168, 245,180, 228,185, 210,180, 198,168, 192,150"
+              onclick="showZoneBiceps('longue-portion')"
+              alt="Longue portion (bleu)">
+
+        <!-- Courte portion (ROUGE) -->
+        <area shape="poly"
+              coords="135,115, 150,105, 170,100, 185,105, 195,118, 198,135, 196,155, 187,170, 172,178, 155,176, 142,165, 135,150"
+              onclick="showZoneBiceps('courte-portion')"
+              alt="Courte portion (rouge)">
+
+        <!-- Brachial antérieur (JAUNE) -->
+        <area shape="poly"
+              coords="205,190, 220,195, 235,205, 245,220, 245,240, 235,255, 220,265, 205,268, 192,262, 182,248, 180,230, 188,210"
+              onclick="showZoneBiceps('brachial-anterieur')"
+              alt="Brachial antérieur (jaune)">
+
+        <!-- Brachial radial (VERT) -->
+        <area shape="poly"
+              coords="255,245, 270,250, 288,260, 300,275, 302,295, 295,312, 280,325, 262,330, 245,325, 235,312, 233,295, 242,270"
+              onclick="showZoneBiceps('brachial-radial')"
+              alt="Brachial radial (vert)">
+      </map>
+    </div>
+
+    <!-- PASTILLES -->
+    <div class="pastilles pastilles-biceps">
+      <div id="pastille-longue-portion" class="pastille" onclick="showZoneBiceps('longue-portion')">🟦 LONGUE PORTION</div>
+      <div id="pastille-courte-portion" class="pastille" onclick="showZoneBiceps('courte-portion')">🟥 COURTE PORTION</div>
+      <div id="pastille-brachial-radial" class="pastille" onclick="showZoneBiceps('brachial-radial')">🟩 BRACHIAL RADIAL</div>
+      <div id="pastille-brachial-anterieur" class="pastille" onclick="showZoneBiceps('brachial-anterieur')">🟨 BRACHIAL ANTÉRIEUR</div>
+    </div>
+
+    <!-- CONTENUS PAR ZONE -->
+
+    <!-- LONGUE PORTION -->
+    <div class="contenu-zone" id="contenu-longue-portion" style="display: none;">
+      <section class="guide-longue-portion">
+        <p>
+          La longue portion (chef latéral) contribue à la largeur externe du biceps et à la supination.
+          Elle est davantage sollicitée quand le bras est placé en arrière du buste ou avec une prise plus serrée.
+        </p>
+        <br>
+        <h3>Repères techniques</h3>
+        <ul>
+          <li>Bras légèrement en arrière, cage ouverte, coude fixe.</li>
+          <li>Supination active en haut, contraction volontaire.</li>
+          <li>Amplitude contrôlée sans élan du buste.</li>
+        </ul>
+      </section>
+
+      <section id="exercices-longue-portion" class="exercices-recommandes"></section>
+        <h3>TOUS LES EXERCICES LONGUE PORTION</h3>
+
+        <div class="filtre-exo-haut">
+          <span>Filtrer :</span>
+          <button type="button" data-filtre="tous" class="btn-filtre-haut active">Tous</button>
+          <button type="button" data-filtre="facile" class="btn-filtre-haut">Facile</button>
+          <button type="button" data-filtre="intermediaire" class="btn-filtre-haut">Intermédiaire</button>
+          <button type="button" data-filtre="avance" class="btn-filtre-haut">Avancé</button>
+        </div>
+
+        <div class="grille-exo-haut">
+          <article class="carte-exo-haut" data-difficulte="intermediaire">
+            <span class="titre-exo-haut">Curl incliné (haltères, supination)</span>
+            <img src="img/gif/biceps/curl-incline-halteres.gif" alt="curl incliné haltères">
+            <span class="badge-diff diff-inter">Intermédiaire</span>
+            <button type="button" class="btn-acceder-exo" onclick="location.href='biceps/LonguePortion/CurlInclineHalteres.html'">accéder a l'exercice</button>
+          </article>
+
+          <article class="carte-exo-haut" data-difficulte="intermediaire">
+            <span class="titre-exo-haut">Curl à la poulie derrière le corps</span>
+            <img src="img/gif/biceps/curl-derriere-corps-poulie.gif" alt="curl derrière le corps poulie">
+            <span class="badge-diff diff-inter">Intermédiaire</span>
+            <button type="button" class="btn-acceder-exo" onclick="location.href='biceps/LonguePortion/CurlDerriereCorpsPoulie.html'">accéder a l'exercice</button>
+          </article>
+
+          <article class="carte-exo-haut" data-difficulte="facile">
+            <span class="titre-exo-haut">Curl barre EZ (prise serrée)</span>
+            <img src="img/gif/biceps/curl-ez-serre.gif" alt="curl EZ prise serrée">
+            <span class="badge-diff diff-facile">Facile</span>
+            <button type="button" class="btn-acceder-exo" onclick="location.href='biceps/LonguePortion/CurlEZSerre.html'">accéder a l'exercice</button>
+          </article>
+
+          <article class="carte-exo-haut" data-difficulte="intermediaire">
+            <span class="titre-exo-haut">Drag curl (barre)</span>
+            <img src="img/gif/biceps/drag-curl.gif" alt="drag curl barre">
+            <span class="badge-diff diff-inter">Intermédiaire</span>
+            <button type="button" class="btn-acceder-exo" onclick="location.href='biceps/LonguePortion/DragCurl.html'">accéder a l'exercice</button>
+          </article>
+        </div>
+      </section>
+    </div>
+
+    <script>
+    (function() {
+      const section = document.getElementById('exercices-longue-portion');
+      if (!section) return;
+      const boutons = section.querySelectorAll('.btn-filtre-haut');
+      const cartes = section.querySelectorAll('.carte-exo-haut');
+      boutons.forEach(b => b.addEventListener('click', () => {
+        boutons.forEach(x => x.classList.remove('active'));
+        b.classList.add('active');
+        const f = b.dataset.filtre;
+        cartes.forEach(c => {
+          c.style.display = (f === 'tous' || c.dataset.difficulte === f) ? '' : 'none';
+        });
+      }));
+    })();
+    </script>
+
+    <!-- COURTE PORTION -->
+    <div class="contenu-zone" id="contenu-courte-portion" style="display: none;">
+      <section class="guide-courte-portion">
+        <p>
+          La courte portion (chef médial) apporte de l’épaisseur sur l’intérieur du biceps.
+          Elle est mise en avant avec les bras en avant du corps, prises plus larges, ou sur pupitre.
+        </p>
+        <br>
+        <h3>Repères techniques</h3>
+        <ul>
+          <li>Coude stable, éviter de “casser” le poignet.</li>
+          <li>Monter sans projection des épaules en avant.</li>
+          <li>Contrôle du bas du mouvement pour préserver les tendons.</li>
+        </ul>
+      </section>
+
+      <section id="exercices-courte-portion" class="exercices-recommandes">
+        <h3>TOUS LES EXERCICES COURTE PORTION</h3>
+
+        <div class="filtre-exo-haut">
+          <span>Filtrer :</span>
+          <button type="button" data-filtre="tous" class="btn-filtre-haut active">Tous</button>
+          <button type="button" data-filtre="facile" class="btn-filtre-haut">Facile</button>
+          <button type="button" data-filtre="intermediaire" class="btn-filtre-haut">Intermédiaire</button>
+          <button type="button" data-filtre="avance" class="btn-filtre-haut">Avancé</button>
+        </div>
+
+        <div class="grille-exo-haut">
+          <article class="carte-exo-haut" data-difficulte="facile">
+            <span class="titre-exo-haut">Curl pupitre (EZ)</span>
+            <img src="img/gif/biceps/curl-pupitre-ez.gif" alt="curl pupitre EZ">
+            <span class="badge-diff diff-facile">Facile</span>
+            <button type="button" class="btn-acceder-exo" onclick="location.href='biceps/CourtePortion/CurlPupitreEZ.html'">accéder a l'exercice</button>
+          </article>
+
+          <article class="carte-exo-haut" data-difficulte="intermediaire">
+            <span class="titre-exo-haut">Curl barre (prise large)</span>
+            <img src="img/gif/biceps/curl-barre-prise-large.gif" alt="curl barre prise large">
+            <span class="badge-diff diff-inter">Intermédiaire</span>
+            <button type="button" class="btn-acceder-exo" onclick="location.href='biceps/CourtePortion/CurlBarrePriseLarge.html'">accéder a l'exercice</button>
+          </article>
+
+          <article class="carte-exo-haut" data-difficulte="intermediaire">
+            <span class="titre-exo-haut">Curl haut poulie (pose double biceps)</span>
+            <img src="img/gif/biceps/curl-haut-poulie.gif" alt="curl haut à la poulie">
+            <span class="badge-diff diff-inter">Intermédiaire</span>
+            <button type="button" class="btn-acceder-exo" onclick="location.href='biceps/CourtePortion/CurlHautPoulie.html'">accéder a l'exercice</button>
+          </article>
+
+          <article class="carte-exo-haut" data-difficulte="avance">
+            <span class="titre-exo-haut">Curl barre guidée (strict)</span>
+            <img src="img/gif/biceps/curl-smith.gif" alt="curl barre guidée strict">
+            <span class="badge-diff diff-avance">Avancé</span>
+            <button type="button" class="btn-acceder-exo" onclick="location.href='biceps/CourtePortion/CurlSmithStrict.html'">accéder a l'exercice</button>
+          </article>
+        </div>
+      </section>
+    </div>
+
+    <script>
+    (function() {
+      const section = document.getElementById('exercices-courte-portion');
+      if (!section) return;
+      const boutons = section.querySelectorAll('.btn-filtre-haut');
+      const cartes = section.querySelectorAll('.carte-exo-haut');
+      boutons.forEach(b => b.addEventListener('click', () => {
+        boutons.forEach(x => x.classList.remove('active'));
+        b.classList.add('active');
+        const f = b.dataset.filtre;
+        cartes.forEach(c => {
+          c.style.display = (f === 'tous' || c.dataset.difficulte === f) ? '' : 'none';
+        });
+      }));
+    })();
+    </script>
+
+    <!-- BRACHIAL ANTÉRIEUR -->
+    <div class="contenu-zone" id="contenu-brachial-anterieur" style="display: none;">
+      <section class="guide-brachial-anterieur">
+        <p>
+          Le brachial antérieur, sous le biceps, est un fléchisseur puissant du coude quelles que soient la prise et la rotation.
+          Il épaissit visuellement le bras et répond bien aux prises neutres.
+        </p>
+        <br>
+        <h3>Repères techniques</h3>
+        <ul>
+          <li>Prise neutre, trajectoire verticale, coude sous le poignet.</li>
+          <li>Pas d’élan; maintien du poignet neutre.</li>
+          <li>Temps sous tension en bas pour un meilleur recrutement.</li>
+        </ul>
+      </section>
+
+      <section id="exercices-brachial-anterieur" class="exercices-recommandes">
+        <h3>TOUS LES EXERCICES BRACHIAL ANTÉRIEUR</h3>
+
+        <div class="filtre-exo-haut">
+          <span>Filtrer :</span>
+          <button type="button" data-filtre="tous" class="btn-filtre-haut active">Tous</button>
+          <button type="button" data-filtre="facile" class="btn-filtre-haut">Facile</button>
+          <button type="button" data-filtre="intermediaire" class="btn-filtre-haut">Intermédiaire</button>
+          <button type="button" data-filtre="avance" class="btn-filtre-haut">Avancé</button>
+        </div>
+
+        <div class="grille-exo-haut">
+          <article class="carte-exo-haut" data-difficulte="facile">
+            <span class="titre-exo-haut">Hammer curl (haltères)</span>
+            <img src="img/gif/biceps/hammer-curl-halteres.gif" alt="hammer curl haltères">
+            <span class="badge-diff diff-facile">Facile</span>
+            <button type="button" class="btn-acceder-exo" onclick="location.href='biceps/BrachialAnterieur/HammerCurlHalteres.html'">accéder a l'exercice</button>
+          </article>
+
+          <article class="carte-exo-haut" data-difficulte="intermediaire">
+            <span class="titre-exo-haut">Hammer à la poulie (corde)</span>
+            <img src="img/gif/biceps/hammer-curl-poulie.gif" alt="hammer curl poulie corde">
+            <span class="badge-diff diff-inter">Intermédiaire</span>
+            <button type="button" class="btn-acceder-exo" onclick="location.href='biceps/BrachialAnterieur/HammerCurlPoulie.html'">accéder a l'exercice</button>
+          </article>
+
+          <article class="carte-exo-haut" data-difficulte="intermediaire">
+            <span class="titre-exo-haut">Curl marteau incliné</span>
+            <img src="img/gif/biceps/hammer-incline.gif" alt="curl marteau incliné">
+            <span class="badge-diff diff-inter">Intermédiaire</span>
+            <button type="button" class="btn-acceder-exo" onclick="location.href='biceps/BrachialAnterieur/HammerIncline.html'">accéder a l'exercice</button>
+          </article>
+
+          <article class="carte-exo-haut" data-difficulte="avance">
+            <span class="titre-exo-haut">Zottman curl</span>
+            <img src="img/gif/biceps/zottman-curl.gif" alt="zottman curl">
+            <span class="badge-diff diff-avance">Avancé</span>
+            <button type="button" class="btn-acceder-exo" onclick="location.href='biceps/BrachialAnterieur/ZottmanCurl.html'">accéder a l'exercice</button>
+          </article>
+        </div>
+      </section>
+    </div>
+
+    <script>
+    (function() {
+      const section = document.getElementById('exercices-brachial-anterieur');
+      if (!section) return;
+      const boutons = section.querySelectorAll('.btn-filtre-haut');
+      const cartes = section.querySelectorAll('.carte-exo-haut');
+      boutons.forEach(b => b.addEventListener('click', () => {
+        boutons.forEach(x => x.classList.remove('active'));
+        b.classList.add('active');
+        const f = b.dataset.filtre;
+        cartes.forEach(c => {
+          c.style.display = (f === 'tous' || c.dataset.difficulte === f) ? '' : 'none';
+        });
+      }));
+    })();
+    </script>
+
+    <!-- BRACHIAL RADIAL -->
+    <div class="contenu-zone" id="contenu-brachial-radial" style="display: none;">
+      <section class="guide-brachial-radial">
+        <p>
+          Le brachial radial (brachio-radial) est très sollicité en prise neutre ou pronée.
+          Utile pour le développement de la force de l’avant-bras et la stabilité du coude.
+        </p>
+        <br>
+        <h3>Repères techniques</h3>
+        <ul>
+          <li>Prise pronée/neutre, poignet aligné, coude près du corps.</li>
+          <li>Contrôle de l’excentrique, pas d’oscillation.</li>
+          <li>Utiliser des charges modérées et un volume suffisant.</li>
+        </ul>
+      </section>
+
+      <section id="exercices-brachial-radial" class="exercices-recommandes">
+        <h3>TOUS LES EXERCICES BRACHIAL RADIAL</h3>
+
+        <div class="filtre-exo-haut">
+          <span>Filtrer :</span>
+          <button type="button" data-filtre="tous" class="btn-filtre-haut active">Tous</button>
+          <button type="button" data-filtre="facile" class="btn-filtre-haut">Facile</button>
+          <button type="button" data-filtre="intermediaire" class="btn-filtre-haut">Intermédiaire</button>
+          <button type="button" data-filtre="avance" class="btn-filtre-haut">Avancé</button>
+        </div>
+
+        <div class="grille-exo-haut">
+          <article class="carte-exo-haut" data-difficulte="facile">
+            <span class="titre-exo-haut">Curl inversé (barre EZ)</span>
+            <img src="img/gif/biceps/curl-inverse-ez.gif" alt="curl inversé barre EZ">
+            <span class="badge-diff diff-facile">Facile</span>
+            <button type="button" class="btn-acceder-exo" onclick="location.href='biceps/BrachialRadial/CurlInverseEZ.html'">accéder a l'exercice</button>
+          </article>
+
+          <article class="carte-exo-haut" data-difficulte="intermediaire">
+            <span class="titre-exo-haut">Curl inversé à la poulie</span>
+            <img src="img/gif/biceps/curl-inverse-poulie.gif" alt="curl inversé à la poulie">
+            <span class="badge-diff diff-inter">Intermédiaire</span>
+            <button type="button" class="btn-acceder-exo" onclick="location.href='biceps/BrachialRadial/CurlInversePoulie.html'">accéder a l'exercice</button>
+          </article>
+
+          <article class="carte-exo-haut" data-difficulte="intermediaire">
+            <span class="titre-exo-haut">Hammer curl (corde, lourd)</span>
+            <img src="img/gif/biceps/hammer-curl-corde.gif" alt="hammer curl corde">
+            <span class="badge-diff diff-inter">Intermédiaire</span>
+            <button type="button" class="btn-acceder-exo" onclick="location.href='biceps/BrachialRadial/HammerCordeLourd.html'">accéder a l'exercice</button>
+          </article>
+
+          <article class="carte-exo-haut" data-difficulte="avance">
+            <span class="titre-exo-haut">Curl barre pronation (strict)</span>
+            <img src="img/gif/biceps/curl-barre-pronation.gif" alt="curl barre pronation">
+            <span class="badge-diff diff-avance">Avancé</span>
+            <button type="button" class="btn-acceder-exo" onclick="location.href='biceps/BrachialRadial/CurlBarrePronation.html'">accéder a l'exercice</button>
+          </article>
+        </div>
+      </section>
+    </div>
+
+    <script>
+    (function () {
+      const section = document.getElementById('exercices-brachial-radial');
+      if (!section) return;
+      const boutons = section.querySelectorAll('.btn-filtre-haut');
+      const cartes = section.querySelectorAll('.carte-exo-haut');
+      boutons.forEach(b => b.addEventListener('click', () => {
+        boutons.forEach(x => x.classList.remove('active'));
+        b.classList.add('active');
+        const f = b.dataset.filtre;
+        cartes.forEach(c => {
+          c.style.display = (f === 'tous' || c.dataset.difficulte === f) ? '' : 'none';
+        });
+      }));
+    })();
+    </script>
+
+    <footer>
+        <div class="footer-content">
+            <img src="img/logo_white.png" alt="BodyAtlas logo" class="footer-logo">
+        </div>
+        <p>&copy; 2025 BodyAtlas. Tout droit réservés.</p>
+    </footer>
+</body>
+</html>

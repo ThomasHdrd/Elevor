@@ -1,0 +1,296 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+  <meta charset="UTF-8">
+  <title>BodyAtlas – Pectoraux</title>
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+  <style>
+    /* ===========================================
+       PALETTE ET STYLES GLOBAUX
+    ============================================ */
+    :root {
+      --color-primary: #0C1F3F;
+      --color-accent: #00C2A8;
+      --color-secondary: #6FD0EB;
+      --color-neutral-dark: #1A1A1C;
+      --color-neutral-light: #F2F2F6;
+      --color-bg: #070E1F;
+      --color-text: #F9FAFF;
+
+      --radius-md: 12px;
+      --radius-lg: 18px;
+      --transition-fast: 0.2s ease-out;
+    }
+
+    body {
+      background: radial-gradient(circle at top left, #142848 0, var(--color-bg) 55%);
+      color: var(--color-text);
+      margin: 0;
+      font-family: system-ui, sans-serif;
+    }
+
+    img {
+      max-width: 100%;
+      display: block;
+    }
+
+    /* ===========================================
+       HEADER
+    ============================================ */
+    header {
+      position: sticky;
+      top: 0;
+      background: rgba(4, 9, 26, 0.95);
+      backdrop-filter: blur(14px);
+      border-bottom: 1px solid rgba(255,255,255,0.08);
+      z-index: 20;
+    }
+    .header-inner {
+      max-width: 1400px;
+      padding: 14px 20px;
+      margin: 0 auto;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+    }
+    nav ul {
+      display: flex;
+      list-style: none;
+      gap: 20px;
+    }
+    nav a {
+      color: #cbd5f5;
+      text-decoration: none;
+      padding: 6px 10px;
+    }
+    nav a.active {
+      background: rgba(111,208,235,0.15);
+      border-radius: 999px;
+      color: var(--color-secondary);
+    }
+
+    /* ===========================================
+       CONTAINER
+    ============================================ */
+    .shell {
+      max-width: 1400px;
+      margin: 0 auto;
+      padding: 40px 20px;
+    }
+
+    h1 {
+      margin-bottom: 10px;
+      font-size: 36px;
+    }
+
+    .subtitle {
+      margin-bottom: 26px;
+      font-size: 15px;
+      color: #d1e2ff;
+    }
+
+    /* ===========================================
+       IMAGE MAP – ZONES PECTORAUX
+    ============================================ */
+    .zone-pectoraux-container {
+      position: relative;
+      margin: 0 auto;
+      text-align: center;
+      width: 620px;
+    }
+
+    .zone-pectoraux-container p {
+      margin-top: 10px;
+      font-size: 14px;
+      color: #98b4d8;
+    }
+
+    /* Superpositions grises sur zones */
+    .overlay-zone {
+      position: absolute;
+      background: rgba(255,255,255,0.12);
+      border-radius: 8px;
+      pointer-events: none;
+      opacity: 0;
+      transition: opacity 0.25s ease-out;
+    }
+
+    /* Zones spécifiques */
+    #overlay-haut  { top:  80px; left: 100px; width: 400px; height: 110px; }
+    #overlay-milieu{ top: 170px; left: 100px; width: 400px; height: 110px; }
+    #overlay-bas   { top: 260px; left: 100px; width: 400px; height: 110px; }
+
+    .overlay-zone.active {
+      opacity: 0.45;
+    }
+
+    /* ===========================================
+       SECTIONS D’EXERCICES
+    ============================================ */
+    .section {
+      margin-top: 40px;
+      padding: 20px;
+      border-radius: var(--radius-lg);
+      background: rgba(255,255,255,0.03);
+      border: 1px solid rgba(255,255,255,0.05);
+      display: none;
+    }
+
+    .section.active {
+      display: block;
+    }
+
+    .exercise-card {
+      background: rgba(0,0,0,0.25);
+      border: 1px solid rgba(255,255,255,0.1);
+      border-radius: var(--radius-md);
+      padding: 16px;
+      margin-bottom: 14px;
+    }
+
+    .exercise-card h3 {
+      margin: 0 0 6px 0;
+    }
+
+    /* ===========================================
+       FOOTER
+    ============================================ */
+    footer {
+      margin-top: 60px;
+      background: #020617;
+      border-top: 1px solid rgba(255,255,255,0.06);
+    }
+    .footer-inner {
+      max-width: 1400px;
+      margin: 0 auto;
+      padding: 20px;
+      font-size: 13px;
+      color: #8fa0bf;
+    }
+  </style>
+</head>
+
+<body>
+
+<header>
+  <div class="header-inner">
+    <div class="logo"> BODYATLAS </div>
+    <nav>
+      <ul>
+        <li><a href="index.html">Accueil</a></li>
+        <li><a href="#">Programmes</a></li>
+        <li><a href="musculation.html" class="active">Musculation</a></li>
+        <li><a href="#">Running</a></li>
+      </ul>
+    </nav>
+  </div>
+</header>
+
+<div class="shell">
+
+  <h1>Pectoraux – Anatomie & exercices</h1>
+  <div class="subtitle">
+    Cliquez sur une zone du muscle pour afficher les exercices correspondants.
+  </div>
+
+  <!-- ZONES PECTORAUX -->
+  <div class="zone-pectoraux-container">
+
+    <img id="img-pec" src="img/Muscle/Faisceau/pec/pec.png" usemap="#pecmap"
+         width="600" height="430" alt="Zones pectoraux">
+
+    <p>cliquez sur l'une des zones pour en savoir plus</p>
+
+    <!-- Overlays -->
+    <div id="overlay-haut" class="overlay-zone"></div>
+    <div id="overlay-milieu" class="overlay-zone"></div>
+    <div id="overlay-bas" class="overlay-zone"></div>
+
+    <!-- MAP -->
+    <map name="pecmap">
+      <!-- Haut -->
+      <area shape="poly" coords="108,246,111,212,136,169,161,147,198,138,244,136,275,143,289,160,294,194,246,182,196,181,164,192,139,214"
+            onclick="showZone('haut')">
+      <area shape="poly" coords="309,197,314,164,322,146,348,138,370,135,412,138,448,147,470,168,486,196,502,240,500,248,468,216,444,193,415,182,368,182,332,185"
+            onclick="showZone('haut')">
+
+      <!-- Milieu -->
+      <area shape="poly" coords="104,256,111,270,132,286,168,292,206,289,246,284,278,270,298,258,295,194,252,182,212,180,190,180,166,191,134,215,109,241"
+            onclick="showZone('milieu')">
+      <area shape="poly" coords="311,195,310,258,332,274,364,283,394,288,434,294,462,290,482,281,494,269,500,247,462,210,436,188,414,180,364,180,331,182"
+            onclick="showZone('milieu')">
+
+      <!-- Bas -->
+      <area shape="poly" coords="126,298,142,319,170,329,209,332,248,325,282,314,296,291,297,258,269,272,240,285,194,290,157,290,134,285,111,270"
+            onclick="showZone('bas')">
+      <area shape="poly" coords="305,253,310,286,321,310,341,317,374,325,416,331,444,325,467,314,484,292,494,270,477,279,456,292,428,292,384,286,346,276,328,270"
+            onclick="showZone('bas')">
+    </map>
+  </div>
+
+  <!-- =========================
+       SECTIONS PAR FAISCEAU
+       ========================= -->
+
+  <!-- HAUT -->
+  <section id="zone-haut" class="section">
+    <h2>Faisceau supérieur (haut des pectoraux)</h2>
+
+    <div class="exercise-card"><h3>Développé incliné barre</h3></div>
+    <div class="exercise-card"><h3>Développé incliné haltères</h3></div>
+    <div class="exercise-card"><h3>Écartés inclinés haltères</h3></div>
+    <div class="exercise-card"><h3>Press machine inclinée</h3></div>
+  </section>
+
+  <!-- MILIEU -->
+  <section id="zone-milieu" class="section">
+    <h2>Faisceau moyen (milieu des pectoraux)</h2>
+
+    <div class="exercise-card"><h3>Développé couché barre</h3></div>
+    <div class="exercise-card"><h3>Développé couché haltères</h3></div>
+    <div class="exercise-card"><h3>Pec Deck / Butterfly</h3></div>
+    <div class="exercise-card"><h3>Écartés poulie vis-à-vis</h3></div>
+  </section>
+
+  <!-- BAS -->
+  <section id="zone-bas" class="section">
+    <h2>Faisceau inférieur (bas des pectoraux)</h2>
+
+    <div class="exercise-card"><h3>Développé décliné barre</h3></div>
+    <div class="exercise-card"><h3>Développé décliné haltères</h3></div>
+    <div class="exercise-card"><h3>Dips (buste penché)</h3></div>
+    <div class="exercise-card"><h3>Câbles bas → haut (cross-over)</h3></div>
+  </section>
+
+</div>
+
+<footer>
+  <div class="footer-inner">
+    © 2025 BodyAtlas – Pectoraux.  
+  </div>
+</footer>
+
+<script>
+  // Réinitialise tout
+  function clearAll() {
+    document.querySelectorAll(".overlay-zone").forEach(z => z.classList.remove("active"));
+    document.querySelectorAll(".section").forEach(s => s.classList.remove("active"));
+  }
+
+  // Affiche une zone
+  function showZone(zone) {
+    clearAll();
+
+    document.getElementById("overlay-" + zone).classList.add("active");
+    document.getElementById("zone-" + zone).classList.add("active");
+
+    // Scroll vers la section
+    setTimeout(() => {
+      document.getElementById("zone-" + zone).scrollIntoView({ behavior: "smooth" });
+    }, 200);
+  }
+</script>
+
+</body>
+</html>

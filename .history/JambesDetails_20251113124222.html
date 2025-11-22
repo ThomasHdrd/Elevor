@@ -1,0 +1,754 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>JAMBES</title>
+    <link rel="stylesheet" href="style.css">
+    <script src="../../script.js" defer></script>
+</head>
+
+<script>
+(() => {
+    const BASE = 'img/muscle/faisceau/jambes';
+
+    // Images spécifiques par zone et par vue
+    const ZONE_IMAGES = {
+        'quadriceps': {
+            avant:   `${BASE}/quadriceps.png`,
+            // pas d'image arrière spécifique
+        },
+        'ischiojambiers': {
+            // pas d'image avant spécifique
+            arriere: `${BASE}/ischiojambiers.png`,
+        },
+        'fessiers': {
+            // pas d'image avant spécifique
+            arriere: `${BASE}/fessiers.png`,
+        },
+        'mollets': {
+            // principalement arrière
+            arriere: `${BASE}/mollets.png`,
+        },
+        'adducteurs': {
+            avant:   `${BASE}/adducteurs_avant.png`,
+            arriere: `${BASE}/adducteurs_arriere.png`,
+        },
+        'abducteurs': {
+            avant:   `${BASE}/abducteurs_avant.png`,
+            arriere: `${BASE}/abducteurs_arriere.png`,
+        },
+    };
+
+    // Fallbacks génériques (chargés pour éviter flash)
+    const GENERIC = {
+        'quadriceps':      `${BASE}/jambe_quadriceps.png`,
+        'ischiojambiers':  `${BASE}/jambe_ischiojambiers.png`,
+        'fessiers':        `${BASE}/jambe_fessiers.png`,
+        'mollets':         `${BASE}/jambe_mollet.png`,
+        'adducteurs':      `${BASE}/jambe_adducteurs.png`,
+        'abducteurs':      `${BASE}/jambe_abducteurs.png`,
+    };
+    Object.values(GENERIC).forEach(src => { const i = new Image(); i.src = src; });
+
+    // Redimensionne une map selon la taille actuelle de l'image
+    function scaleMap(img, map) {
+        const natW = img.naturalWidth || img.width;
+        const natH = img.naturalHeight || img.height;
+        const curW = img.clientWidth;
+        const curH = img.clientHeight;
+        if (!natW || !natH || !curW || !curH) return;
+
+        const sx = curW / natW, sy = curH / natH;
+        map.querySelectorAll('area').forEach(area => {
+            if (!area.dataset.origCoords) area.dataset.origCoords = area.coords;
+            const orig = area.dataset.origCoords.split(',').map(Number);
+            area.coords = orig.map((v, i) => Math.round(v * (i % 2 ? sy : sx))).join(',');
+        });
+    }
+
+    // Initialise le redimensionnement pour TOUTES les images mappées (avant + arrière)
+    function initResponsiveMaps() {
+        const imgs = Array.from(document.querySelectorAll('.zone-jambes-container img[usemap]'));
+        imgs.forEach(img => {
+            if (!img.dataset.defaultSrc) img.dataset.defaultSrc = img.getAttribute('src');
+
+            const mapName = (img.useMap || '').replace('#', '');
+            const map = document.querySelector(`map[name="${mapName}"]`);
+            if (!map) return;
+
+            const doScale = () => scaleMap(img, map);
+            if (img.complete) doScale(); else img.addEventListener('load', doScale, { once: true });
+            window.addEventListener('resize', doScale);
+
+            // Rescale après changement de src
+            const obs = new MutationObserver(() => {
+                if (img.complete) doScale();
+                else img.addEventListener('load', doScale, { once: true });
+            });
+            obs.observe(img, { attributes: true, attributeFilter: ['src'] });
+        });
+    }
+
+    // Applique une zone à une image donnée, avec fallback si l'image spécifique n'existe pas
+    function setZoneOnImg(img, zone) {
+        const view = img.dataset.view === 'arriere' ? 'arriere' : 'avant';
+        const conf = ZONE_IMAGES[zone] || {};
+
+        if (!img.dataset.defaultSrc) {
+            img.dataset.defaultSrc = img.getAttribute('src');
+        }
+
+        // Si la zone n'a pas d'image pour cette vue → on remet la base par défaut
+        img.src = conf[view] || img.dataset.defaultSrc;
+    }
+
+    window.showZoneJambes = function showZoneJambes(zone) {
+        // Met à jour les DEUX images (avant + arrière)
+        document
+          .querySelectorAll('.zone-jambes-container img[usemap]')
+          .forEach(img => setZoneOnImg(img, zone));
+
+        // Contenus
+        document.querySelectorAll('.contenu-zone').forEach(el => el.style.display = 'none');
+        const panel = document.getElementById(`contenu-${zone}`);
+        if (panel) panel.style.display = 'block';
+
+        // Pastilles
+        document.querySelectorAll('.pastilles-jambes .pastille').forEach(el => {
+            el.classList.remove('active');
+            el.setAttribute('aria-pressed', 'false');
+        });
+        const chip = document.getElementById(`pastille-${zone}`);
+        if (chip) {
+            chip.classList.add('active');
+            chip.setAttribute('aria-pressed', 'true');
+        }
+    };
+
+    // Listeners pastilles + init maps
+    document.addEventListener('DOMContentLoaded', () => {
+        document.querySelectorAll('.pastilles-jambes .pastille').forEach(btn => {
+            btn.addEventListener('touchstart', e => { e.preventDefault(); btn.click(); }, { passive: false });
+            btn.addEventListener('keydown', e => {
+                if (e.key === 'Enter' || e.key === ' ') { e.preventDefault(); btn.click(); }
+            });
+        });
+        initResponsiveMaps();
+    });
+})();
+</script>
+
+<body>
+    <!-- NAV BAR -->
+    <div>
+        <nav>
+            <div class="navbar">
+                <img src="../../img/logo_white.png" alt="Logo">
+                <ul>
+                    <li><a href="../../index.html"><span>Accueil</span></a></li>
+                    <li><a href="../../musculation.html" class="active"><span>Musculation</span></a></li>
+                    <li><a href="../../programme.html"><span>Programme</span></a></li>
+                    <li><a href="../../favoris.html"><span>Favoris</span></a></li>
+                </ul>
+            </div>
+        </nav>
+        <hr class="header-separator">
+    </div>
+
+    <!-- Mobile hamburger menu -->
+    <button class="hamburger" aria-label="Ouvrir le menu" aria-controls="main-menu" aria-expanded="false">
+        <span></span><span></span><span></span>
+    </button>
+    <div class="menu-backdrop" hidden></div>
+
+    <!-- PRÉSENTATION -->
+    <div class="chest-presentation">
+        <h2>LES JAMBES</h2>
+        <p>Les membres inférieurs regroupent plusieurs groupes musculaires majeurs et complémentaires: <strong>quadriceps</strong> (face antérieure de la cuisse), <strong>ischiojambiers</strong> (arrière de cuisse), <strong>fessiers</strong>, <strong>mollets</strong>, <strong>adducteurs</strong> (intérieur de cuisse) et <strong>abducteurs</strong> (faisceaux latéraux hanche/cuisse).</p>
+
+        <h3><span style="color: #ff9900;">Rôle et anatomie</span></h3>
+        <ul>
+          <li><strong style="color:#3b82f6;">Quadriceps (bleu):</strong> extension du genou, stabilisation à la descente et aux poussées.</li>
+          <li><strong style="color:#ef4444;">Ischiojambiers (rouge):</strong> flexion du genou et extension de hanche, contrôle en charnière.</li>
+          <li><strong style="color:#8b5cf6;">Fessiers (violet):</strong> extension/abduction/rotation de hanche, puissance et posture.</li>
+          <li><strong style="color:#f59e0b;">Mollets (orange):</strong> flexion plantaire, propulsion et stabilité cheville.</li>
+          <li><strong style="color:#eab308;">Adducteurs (jaune):</strong> adduction/assistance squat, stabilité du bassin.</li>
+          <li><strong style="color:#22c55e;">Abducteurs (vert):</strong> abduction/stabilité genou-hanche, contrôle valgus.</li>
+        </ul>
+
+        <h3><span style="color: #ff9900;">En musculation</span></h3>
+        <ul>
+          <li>Quadriceps: squats, presses, fentes.</li>
+          <li>Ischios: hip hinge, leg curl, good mornings.</li>
+          <li>Fessiers: hip thrust, fentes, ponts.</li>
+          <li>Mollets: extensions debout/assises, presse mollets.</li>
+          <li>Adducteurs: machine, sumo, poulie.</li>
+          <li>Abducteurs: machine, bandes, poulie.</li>
+        </ul>
+    </div>
+
+    <!-- ZONES JAMBES -->
+    <div class="zone-jambes-container">
+      <!-- défaut: vue avant -->
+      <img id="img-jambes-avant" data-view="avant" src="img/muscle/faisceau/jambes/jambe_avant.png" usemap="#jambesmap-avant" alt="Zones des jambes (avant)">
+      <img id="img-jambes-arriere" data-view="arriere" src="img/muscle/faisceau/jambes/jambe_arriere.png" usemap="#jambesmap-arriere" alt="Zones des jambes (arrière)">
+
+      <p>cliquez sur une zone pour en savoir plus</p>
+
+      <!-- MAP AVANT -->
+      <map name="jambesmap-avant">
+        <!-- Quadriceps (BLEU) -->
+        <area shape="poly" coords="187,72,191,83,193,91,190,107,191,114,186,120,189,131,190,139,189,150,189,156,192,183,196,201,198,221,198,233,192,253,189,260,186,274,179,285,168,288,160,288,151,282,145,271,140,258,139,249,134,244,127,246,122,255,112,258,106,254,100,237,96,215,97,191,99,162,105,138,114,113,123,90,126,79,133,54,140,18,153,35,167,51,179,61" onclick="showZoneJambes('quadriceps')" alt="Quadriceps gauche">
+        <area shape="poly" coords="310,21,302,32,291,42,279,54,271,66,260,85,262,100,269,122,264,135,263,158,261,172,259,195,257,214,257,234,262,249,264,263,267,275,275,285,286,289,297,285,305,275,309,265,308,257,315,247,323,232,323,242,326,252,330,263,339,262,347,254,354,235,356,211,355,174,348,142,333,101,324,85,325,69,320,51,317,35" onclick="showZoneJambes('quadriceps')" alt="Quadriceps droit">
+
+        <!-- Adducteurs (JAUNE) -->
+        <area shape="poly" coords="184,66,189,77,192,84,193,98,191,111,185,121,190,136,189,148,188,159,193,179,196,198,197,233,205,219,214,202,217,182,220,155,220,127,213,117,206,100,200,88" onclick="showZoneJambes('adducteurs')" alt="Adducteurs gauche">
+        <area shape="poly" coords="272,63,260,87,261,100,269,118,265,134,264,148,261,166,259,186,257,219,256,232,245,213,239,194,236,175,234,157,233,136,237,123,245,112,252,93,260,75" onclick="showZoneJambes('adducteurs')" alt="Adducteurs droit">
+      </map>
+
+      <!-- MAP ARRIÈRE -->
+      <map name="jambesmap-arriere">
+        <!-- Ischiojambiers (ROUGE) -->
+        <area shape="poly" coords="170,125,160,150,152,175,146,200,143,230,142,260,143,290,147,320,152,345,160,360,170,370,180,360,186,340,190,315,193,285,194,255,192,225,188,195,183,170,176,145" onclick="showZoneJambes('ischiojambiers')" alt="Ischiojambiers gauche">
+        <area shape="poly" coords="275,125,282,147,289,170,294,195,298,225,300,255,299,285,296,315,292,340,286,360,276,370,266,360,258,345,254,320,250,290,249,260,250,230,253,200,259,175,267,150" onclick="showZoneJambes('ischiojambiers')" alt="Ischiojambiers droit">
+
+        <!-- Fessiers (VIOLET) -->
+        <area shape="poly" coords="155,95,140,110,130,125,126,145,128,165,138,180,152,188,168,190,182,185,190,170,188,150,180,130,168,110" onclick="showZoneJambes('fessiers')" alt="Fessier gauche">
+        <area shape="poly" coords="292,95,305,110,315,125,319,145,317,165,307,180,293,188,277,190,263,185,255,170,257,150,265,130,277,110" onclick="showZoneJambes('fessiers')" alt="Fessier droit">
+
+        <!-- Mollets (ORANGE) -->
+        <area shape="poly" coords="165,360,155,380,150,400,148,420,150,440,155,460,165,475,178,480,188,470,192,455,194,435,193,415,190,395,182,375" onclick="showZoneJambes('mollets')" alt="Mollet gauche">
+        <area shape="poly" coords="280,360,290,380,296,400,298,420,296,440,291,460,281,475,268,480,258,470,254,455,252,435,253,415,256,395,264,375" onclick="showZoneJambes('mollets')" alt="Mollet droit">
+
+        <!-- Abducteurs arrière (VERT) -->
+        <area shape="poly" coords="146,160,140,180,136,205,134,230,134,255,136,275,140,295,148,310,156,300,160,280,161,255,160,230,158,205,153,180" onclick="showZoneJambes('abducteurs')" alt="Abducteurs gauche arrière">
+        <area shape="poly" coords="304,160,310,180,314,205,316,230,316,255,314,275,310,295,302,310,294,300,290,280,289,255,290,230,292,205,297,180" onclick="showZoneJambes('abducteurs')" alt="Abducteurs droit arrière">
+
+        <!-- Adducteurs arrière (JAUNE) -->
+        <area shape="poly" coords="186,165,178,190,173,215,170,240,170,265,172,285,176,300,184,305,190,295,194,275,195,250,194,225,192,205" onclick="showZoneJambes('adducteurs')" alt="Adducteurs gauche arrière">
+        <area shape="poly" coords="258,165,266,190,271,214,274,240,274,265,272,285,268,300,260,305,254,295,250,275,249,250,250,225,252,205" onclick="showZoneJambes('adducteurs')" alt="Adducteurs droit arrière">
+      </map>
+    </div>
+
+    <!-- PASTILLES -->
+    <div class="pastilles pastilles-jambes">
+      <div id="pastille-quadriceps" class="pastille" onclick="showZoneJambes('quadriceps')">🟦 QUADRICEPS</div>
+      <div id="pastille-ischiojambiers" class="pastille" onclick="showZoneJambes('ischiojambiers')">🟥 ISCHIOJAMBIERS</div>
+      <div id="pastille-fessiers" class="pastille" onclick="showZoneJambes('fessiers')">🟪 FESSIERS</div>
+      <div id="pastille-mollets" class="pastille" onclick="showZoneJambes('mollets')">🟧 MOLLETS</div>
+      <div id="pastille-adducteurs" class="pastille" onclick="showZoneJambes('adducteurs')">🟨 ADDUCTEURS</div>
+      <div id="pastille-abducteurs" class="pastille" onclick="showZoneJambes('abducteurs')">🟩 ABDUCTEURS</div>
+    </div>
+
+    <!-- CONTENUS PAR ZONE -->
+
+    <!-- QUADRICEPS -->
+    <div class="contenu-zone" id="contenu-quadriceps" style="display:none;">
+      <section class="guide-quadriceps">
+        <p>Les quadriceps étendent le genou et stabilisent la jambe lors des poussées. Mieux ciblés avec trajectoires contrôlées et genoux dans l’axe des orteils.</p>
+        <br>
+        <h3>Bienfaits</h3>
+        <ul>
+          <li>Puissance en squat, presse et montées.</li>
+          <li>Stabilité du genou et performance sportive.</li>
+          <li>Développement harmonieux de la cuisse.</li>
+        </ul>
+        <h3>Repères techniques</h3>
+        <ul>
+          <li>Genoux suivent les orteils, ancrage pied complet.</li>
+          <li>Tronc gainé, tempo maîtrisé.</li>
+          <li>Amplitude tolérée sans douleur.</li>
+        </ul>
+        <h3>Erreurs fréquentes</h3>
+        <ul>
+          <li>Effondrement des genoux (valgus).</li>
+          <li>Charge trop lourde, perte de contrôle.</li>
+          <li>Talons qui décollent.</li>
+        </ul>
+        <h3>Signaux à surveiller</h3>
+        <ul>
+          <li>Douleurs rotuliennes: réduire l’amplitude, ajuster la charge.</li>
+        </ul>
+      </section>
+
+      <section id="exercices-quadriceps" class="exercices-recommandes">
+        <h3>TOUS LES EXERCICES QUADRICEPS</h3>
+        <div class="filtre-exo-haut">
+          <span>Filtrer :</span>
+          <button type="button" data-filtre="tous" class="btn-filtre-haut active">Tous</button>
+          <button type="button" data-filtre="facile" class="btn-filtre-haut">Facile</button>
+          <button type="button" data-filtre="intermediaire" class="btn-filtre-haut">Intermédiaire</button>
+          <button type="button" data-filtre="avance" class="btn-filtre-haut">Avancé</button>
+        </div>
+
+        <div class="grille-exo-haut">
+          <article class="carte-exo-haut" data-difficulte="intermediaire">
+            <span class="titre-exo-haut">Squat à la barre</span>
+            <img src="img/gif/jambes/squat-barre.gif" alt="squat barre">
+            <span class="badge-diff diff-inter">Intermédiaire</span>
+            <button type="button" class="btn-acceder-exo" onclick="location.href='jambes/Quadriceps/SquatBarre.html'">accéder a l'exercice</button>
+          </article>
+
+          <article class="carte-exo-haut" data-difficulte="facile">
+            <span class="titre-exo-haut">Presse à cuisses</span>
+            <img src="img/gif/jambes/presse-cuisses.gif" alt="presse à cuisses">
+            <span class="badge-diff diff-facile">Facile</span>
+            <button type="button" class="btn-acceder-exo" onclick="location.href='jambes/Quadriceps/PresseCuisses.html'">accéder a l'exercice</button>
+          </article>
+
+          <article class="carte-exo-haut" data-difficulte="intermediaire">
+            <span class="titre-exo-haut">Fentes marchées</span>
+            <img src="img/gif/jambes/fentes-marchees.gif" alt="fentes marchées">
+            <span class="badge-diff diff-inter">Intermédiaire</span>
+            <button type="button" class="btn-acceder-exo" onclick="location.href='jambes/Quadriceps/FentesMarchees.html'">accéder a l'exercice</button>
+          </article>
+
+          <article class="carte-exo-haut" data-difficulte="avance">
+            <span class="titre-exo-haut">Hack squat</span>
+            <img src="img/gif/jambes/hack-squat.gif" alt="hack squat">
+            <span class="badge-diff diff-avance">Avancé</span>
+            <button type="button" class="btn-acceder-exo" onclick="location.href='jambes/Quadriceps/HackSquat.html'">accéder a l'exercice</button>
+          </article>
+        </div>
+      </section>
+    </div>
+
+    <script>
+    (function() {
+      const section = document.getElementById('exercices-quadriceps');
+      if (!section) return;
+      const boutons = section.querySelectorAll('.btn-filtre-haut');
+      const cartes = section.querySelectorAll('.carte-exo-haut');
+      boutons.forEach(b => b.addEventListener('click', () => {
+        boutons.forEach(x => x.classList.remove('active'));
+        b.classList.add('active');
+        const f = b.dataset.filtre;
+        cartes.forEach(c => { c.style.display = (f === 'tous' || c.dataset.difficulte === f) ? '' : 'none'; });
+      }));
+    })();
+    </script>
+
+    <!-- ISCHIOJAMBIERS -->
+    <div class="contenu-zone" id="contenu-ischiojambiers" style="display:none;">
+      <section class="guide-ischiojambiers">
+        <p>Les ischiojambiers fléchissent le genou et étendent la hanche, essentiels pour la vitesse, la charnière et la prévention des blessures.</p>
+        <br>
+        <h3>Bienfaits</h3>
+        <ul>
+          <li>Puissance en hip hinge et sprint.</li>
+          <li>Protection du genou, stabilité postérieure.</li>
+        </ul>
+        <h3>Repères techniques</h3>
+        <ul>
+          <li>Hanche en charnière, dos neutre.</li>
+          <li>Contrôle excentrique, amplitude tolérée.</li>
+        </ul>
+        <h3>Erreurs fréquentes</h3>
+        <ul>
+          <li>Arrondir le dos, charge trop lourde.</li>
+          <li>Trajectoire trop “genou”, perte du hinge.</li>
+        </ul>
+        <h3>Signaux à surveiller</h3>
+        <ul>
+          <li>Tiraillements derrière cuisse: réduire ROM/charge.</li>
+        </ul>
+      </section>
+
+      <section id="exercices-ischiojambiers" class="exercices-recommandes">
+        <h3>TOUS LES EXERCICES ISCHIOJAMBIERS</h3>
+        <div class="filtre-exo-haut">
+          <span>Filtrer :</span>
+          <button type="button" data-filtre="tous" class="btn-filtre-haut active">Tous</button>
+          <button type="button" data-filtre="facile" class="btn-filtre-haut">Facile</button>
+          <button type="button" data-filtre="intermediaire" class="btn-filtre-haut">Intermédiaire</button>
+          <button type="button" data-filtre="avance" class="btn-filtre-haut">Avancé</button>
+        </div>
+
+        <div class="grille-exo-haut">
+          <article class="carte-exo-haut" data-difficulte="facile">
+            <span class="titre-exo-haut">Leg curl allongé</span>
+            <img src="img/gif/jambes/leg-curl-allonge.gif" alt="leg curl allongé">
+            <span class="badge-diff diff-facile">Facile</span>
+            <button type="button" class="btn-acceder-exo" onclick="location.href='jambes/Ischiojambiers/LegCurlAllonge.html'">accéder a l'exercice</button>
+          </article>
+
+          <article class="carte-exo-haut" data-difficulte="intermediaire">
+            <span class="titre-exo-haut">Leg curl assis</span>
+            <img src="img/gif/jambes/leg-curl-assis.gif" alt="leg curl assis">
+            <span class="badge-diff diff-inter">Intermédiaire</span>
+            <button type="button" class="btn-acceder-exo" onclick="location.href='jambes/Ischiojambiers/LegCurlAssis.html'">accéder a l'exercice</button>
+          </article>
+
+          <article class="carte-exo-haut" data-difficulte="intermediaire">
+            <span class="titre-exo-haut">Soulevé de terre jambes tendues</span>
+            <img src="img/gif/jambes/sdt-jambes-tendues.gif" alt="soulevé de terre jambes tendues">
+            <span class="badge-diff diff-inter">Intermédiaire</span>
+            <button type="button" class="btn-acceder-exo" onclick="location.href='jambes/Ischiojambiers/SDTJambesTendues.html'">accéder a l'exercice</button>
+          </article>
+
+          <article class="carte-exo-haut" data-difficulte="avance">
+            <span class="titre-exo-haut">Nordic curl</span>
+            <img src="img/gif/jambes/nordic-curl.gif" alt="nordic curl">
+            <span class="badge-diff diff-avance">Avancé</span>
+            <button type="button" class="btn-acceder-exo" onclick="location.href='jambes/Ischiojambiers/NordicCurl.html'">accéder a l'exercice</button>
+          </article>
+        </div>
+      </section>
+    </div>
+
+    <script>
+    (function() {
+      const section = document.getElementById('exercices-ischiojambiers');
+      if (!section) return;
+      const boutons = section.querySelectorAll('.btn-filtre-haut');
+      const cartes = section.querySelectorAll('.carte-exo-haut');
+      boutons.forEach(b => b.addEventListener('click', () => {
+        boutons.forEach(x => x.classList.remove('active'));
+        b.classList.add('active');
+        const f = b.dataset.filtre;
+        cartes.forEach(c => { c.style.display = (f === 'tous' || c.dataset.difficulte === f) ? '' : 'none'; });
+      }));
+    })();
+    </script>
+
+    <!-- FESSIERS -->
+    <div class="contenu-zone" id="contenu-fessiers" style="display:none;">
+      <section class="guide-fessiers">
+        <p>Les fessiers génèrent l’extension de hanche et stabilisent le bassin. Indispensables pour la puissance et la posture.</p>
+        <br>
+        <h3>Bienfaits</h3>
+        <ul>
+          <li>Puissance en sprint/saut/levées.</li>
+          <li>Stabilité lombaire et du genou.</li>
+        </ul>
+        <h3>Repères techniques</h3>
+        <ul>
+          <li>Rétroversion neutre, bassin stable.</li>
+          <li>Trajectoires contrôlées, squeeze en haut.</li>
+        </ul>
+        <h3>Erreurs fréquentes</h3>
+        <ul>
+          <li>Arche excessive du dos.</li>
+          <li>Amplitude forcée douloureuse.</li>
+        </ul>
+        <h3>Signaux à surveiller</h3>
+        <ul>
+          <li>Pointes lombaires: ajuster range/charge.</li>
+        </ul>
+      </section>
+
+      <section id="exercices-fessiers" class="exercices-recommandes">
+        <h3>TOUS LES EXERCICES FESSIERS</h3>
+        <div class="filtre-exo-haut">
+          <span>Filtrer :</span>
+          <button type="button" data-filtre="tous" class="btn-filtre-haut active">Tous</button>
+          <button type="button" data-filtre="facile" class="btn-filtre-haut">Facile</button>
+          <button type="button" data-filtre="intermediaire" class="btn-filtre-haut">Intermédiaire</button>
+          <button type="button" data-filtre="avance" class="btn-filtre-haut">Avancé</button>
+        </div>
+
+        <div class="grille-exo-haut">
+          <article class="carte-exo-haut" data-difficulte="intermediaire">
+            <span class="titre-exo-haut">Hip thrust (barre)</span>
+            <img src="img/gif/jambes/hip-thrust-barre.gif" alt="hip thrust barre">
+            <span class="badge-diff diff-inter">Intermédiaire</span>
+            <button type="button" class="btn-acceder-exo" onclick="location.href='jambes/Fessiers/HipThrustBarre.html'">accéder a l'exercice</button>
+          </article>
+
+          <article class="carte-exo-haut" data-difficulte="facile">
+            <span class="titre-exo-haut">Glute bridge</span>
+            <img src="img/gif/jambes/glute-bridge.gif" alt="glute bridge">
+            <span class="badge-diff diff-facile">Facile</span>
+            <button type="button" class="btn-acceder-exo" onclick="location.href='jambes/Fessiers/GluteBridge.html'">accéder a l'exercice</button>
+          </article>
+
+          <article class="carte-exo-haut" data-difficulte="intermediaire">
+            <span class="titre-exo-haut">Fente bulgare</span>
+            <img src="img/gif/jambes/fente-bulgare.gif" alt="fente bulgare">
+            <span class="badge-diff diff-inter">Intermédiaire</span>
+            <button type="button" class="btn-acceder-exo" onclick="location.href='jambes/Fessiers/FenteBulgare.html'">accéder a l'exercice</button>
+          </article>
+
+          <article class="carte-exo-haut" data-difficulte="avance">
+            <span class="titre-exo-haut">Kickback à la poulie</span>
+            <img src="img/gif/jambes/kickback-poulie.gif" alt="kickback poulie">
+            <span class="badge-diff diff-avance">Avancé</span>
+            <button type="button" class="btn-acceder-exo" onclick="location.href='jambes/Fessiers/KickbackPoulie.html'">accéder a l'exercice</button>
+          </article>
+        </div>
+      </section>
+    </div>
+
+    <script>
+    (function() {
+      const section = document.getElementById('exercices-fessiers');
+      if (!section) return;
+      const boutons = section.querySelectorAll('.btn-filtre-haut');
+      const cartes = section.querySelectorAll('.carte-exo-haut');
+      boutons.forEach(b => b.addEventListener('click', () => {
+        boutons.forEach(x => x.classList.remove('active'));
+        b.classList.add('active');
+        const f = b.dataset.filtre;
+        cartes.forEach(c => { c.style.display = (f === 'tous' || c.dataset.difficulte === f) ? '' : 'none'; });
+      }));
+    })();
+    </script>
+
+    <!-- MOLLETS -->
+    <div class="contenu-zone" id="contenu-mollets" style="display:none;">
+      <section class="guide-mollets">
+        <p>Les mollets assurent la propulsion et la stabilité de cheville. Travail régulier en amplitude confortable et cycles de reps variés.</p>
+        <br>
+        <h3>Bienfaits</h3>
+        <ul>
+          <li>Propulsion et rebond améliorés.</li>
+          <li>Stabilité en squat, marche et course.</li>
+        </ul>
+        <h3>Repères techniques</h3>
+        <ul>
+          <li>Pied complet ancré, montée pleine, contrôle en bas.</li>
+          <li>Genou fléchi pour soléaire, tendu pour gastrocnémien.</li>
+        </ul>
+        <h3>Erreurs fréquentes</h3>
+        <ul>
+          <li>À-coups, amplitude tronquée systématique.</li>
+          <li>Charge excessive sans contrôle.</li>
+        </ul>
+        <h3>Signaux à surveiller</h3>
+        <ul>
+          <li>Tension tendineuse: réduire volume/pliométrie.</li>
+        </ul>
+      </section>
+
+      <section id="exercices-mollets" class="exercices-recommandes">
+        <h3>TOUS LES EXERCICES MOLLETS</h3>
+        <div class="filtre-exo-haut">
+          <span>Filtrer :</span>
+          <button type="button" data-filtre="tous" class="btn-filtre-haut active">Tous</button>
+          <button type="button" data-filtre="facile" class="btn-filtre-haut">Facile</button>
+          <button type="button" data-filtre="intermediaire" class="btn-filtre-haut">Intermédiaire</button>
+          <button type="button" data-filtre="avance" class="btn-filtre-haut">Avancé</button>
+        </div>
+
+        <div class="grille-exo-haut">
+          <article class="carte-exo-haut" data-difficulte="facile">
+            <span class="titre-exo-haut">Mollets debout (machine)</span>
+            <img src="img/gif/jambes/calf-raise-debout.gif" alt="mollets debout machine">
+            <span class="badge-diff diff-facile">Facile</span>
+            <button type="button" class="btn-acceder-exo" onclick="location.href='jambes/Mollets/MolletsDebout.html'">accéder a l'exercice</button>
+          </article>
+
+          <article class="carte-exo-haut" data-difficulte="facile">
+            <span class="titre-exo-haut">Mollets assis</span>
+            <img src="img/gif/jambes/calf-raise-assis.gif" alt="mollets assis">
+            <span class="badge-diff diff-facile">Facile</span>
+            <button type="button" class="btn-acceder-exo" onclick="location.href='jambes/Mollets/MolletsAssis.html'">accéder a l'exercice</button>
+          </article>
+
+          <article class="carte-exo-haut" data-difficulte="intermediaire">
+            <span class="titre-exo-haut">Mollets à la presse</span>
+            <img src="img/gif/jambes/calf-press.gif" alt="mollets à la presse">
+            <span class="badge-diff diff-inter">Intermédiaire</span>
+            <button type="button" class="btn-acceder-exo" onclick="location.href='jambes/Mollets/MolletsPresse.html'">accéder a l'exercice</button>
+          </article>
+
+          <article class="carte-exo-haut" data-difficulte="avance">
+            <span class="titre-exo-haut">Donkey calf raise</span>
+            <img src="img/gif/jambes/donkey-calf-raise.gif" alt="donkey calf raise">
+            <span class="badge-diff diff-avance">Avancé</span>
+            <button type="button" class="btn-acceder-exo" onclick="location.href='jambes/Mollets/DonkeyCalfRaise.html'">accéder a l'exercice</button>
+          </article>
+        </div>
+      </section>
+    </div>
+
+    <script>
+    (function() {
+      const section = document.getElementById('exercices-mollets');
+      if (!section) return;
+      const boutons = section.querySelectorAll('.btn-filtre-haut');
+      const cartes = section.querySelectorAll('.carte-exo-haut');
+      boutons.forEach(b => b.addEventListener('click', () => {
+        boutons.forEach(x => x.classList.remove('active'));
+        b.classList.add('active');
+        const f = b.dataset.filtre;
+        cartes.forEach(c => { c.style.display = (f === 'tous' || c.dataset.difficulte === f) ? '' : 'none'; });
+      }));
+    })();
+    </script>
+
+    <!-- ADDUCTEURS -->
+    <div class="contenu-zone" id="contenu-adducteurs" style="display:none;">
+      <section class="guide-adducteurs">
+        <p>Les adducteurs rapprochent la cuisse et stabilisent bassin/genou, utiles dans les squats et mouvements latéraux.</p>
+        <br>
+        <h3>Bienfaits</h3>
+        <ul>
+          <li>Stabilité du bassin et du genou.</li>
+          <li>Assistance dans les squats larges/sumo.</li>
+        </ul>
+        <h3>Repères techniques</h3>
+        <ul>
+          <li>Pied ancré, genou suit l’orteil.</li>
+          <li>Contrôle sans douleur à l’aine.</li>
+        </ul>
+        <h3>Erreurs fréquentes</h3>
+        <ul>
+          <li>Genou qui rentre, perte d’alignement.</li>
+          <li>Amplitude douloureuse non maîtrisée.</li>
+        </ul>
+        <h3>Signaux à surveiller</h3>
+        <ul>
+          <li>Tiraillement adducteur: réduire ROM/volume.</li>
+        </ul>
+      </section>
+
+      <section id="exercices-adducteurs" class="exercices-recommandes">
+        <h3>TOUS LES EXERCICES ADDUCTEURS</h3>
+        <div class="filtre-exo-haut">
+          <span>Filtrer :</span>
+          <button type="button" data-filtre="tous" class="btn-filtre-haut active">Tous</button>
+          <button type="button" data-filtre="facile" class="btn-filtre-haut">Facile</button>
+          <button type="button" data-filtre="intermediaire" class="btn-filtre-haut">Intermédiaire</button>
+          <button type="button" data-filtre="avance" class="btn-filtre-haut">Avancé</button>
+        </div>
+
+        <div class="grille-exo-haut">
+          <article class="carte-exo-haut" data-difficulte="facile">
+            <span class="titre-exo-haut">Machine adducteurs</span>
+            <img src="img/gif/jambes/machine-adducteurs.gif" alt="machine adducteurs">
+            <span class="badge-diff diff-facile">Facile</span>
+            <button type="button" class="btn-acceder-exo" onclick="location.href='jambes/Adducteurs/MachineAdducteurs.html'">accéder a l'exercice</button>
+          </article>
+
+          <article class="carte-exo-haut" data-difficulte="intermediaire">
+            <span class="titre-exo-haut">Adduction à la poulie</span>
+            <img src="img/gif/jambes/adduction-poulie.gif" alt="adduction poulie">
+            <span class="badge-diff diff-inter">Intermédiaire</span>
+            <button type="button" class="btn-acceder-exo" onclick="location.href='jambes/Adducteurs/AdductionPoulie.html'">accéder a l'exercice</button>
+          </article>
+
+          <article class="carte-exo-haut" data-difficulte="intermediaire">
+            <span class="titre-exo-haut">Sumo squat</span>
+            <img src="img/gif/jambes/sumo-squat.gif" alt="sumo squat">
+            <span class="badge-diff diff-inter">Intermédiaire</span>
+            <button type="button" class="btn-acceder-exo" onclick="location.href='jambes/Adducteurs/SumoSquat.html'">accéder a l'exercice</button>
+          </article>
+
+          <article class="carte-exo-haut" data-difficulte="avance">
+            <span class="titre-exo-haut">Cossack squat</span>
+            <img src="img/gif/jambes/cossack-squat.gif" alt="cossack squat">
+            <span class="badge-diff diff-avance">Avancé</span>
+            <button type="button" class="btn-acceder-exo" onclick="location.href='jambes/Adducteurs/CossackSquat.html'">accéder a l'exercice</button>
+          </article>
+        </div>
+      </section>
+    </div>
+
+    <script>
+    (function() {
+      const section = document.getElementById('exercices-adducteurs');
+      if (!section) return;
+      const boutons = section.querySelectorAll('.btn-filtre-haut');
+      const cartes = section.querySelectorAll('.carte-exo-haut');
+      boutons.forEach(b => b.addEventListener('click', () => {
+        boutons.forEach(x => x.classList.remove('active'));
+        b.classList.add('active');
+        const f = b.dataset.filtre;
+        cartes.forEach(c => { c.style.display = (f === 'tous' || c.dataset.difficulte === f) ? '' : 'none'; });
+      }));
+    })();
+    </script>
+
+    <!-- ABDUCTEURS -->
+    <div class="contenu-zone" id="contenu-abducteurs" style="display:none;">
+      <section class="guide-abducteurs">
+        <p>Les abducteurs écartent la cuisse et stabilisent le genou/hanche, vitaux pour l’alignement et la prévention du valgus.</p>
+        <br>
+        <h3>Bienfaits</h3>
+        <ul>
+          <li>Contrôle latéral et stabilité dynamique.</li>
+          <li>Prévention des douleurs genou/hanche.</li>
+        </ul>
+        <h3>Repères techniques</h3>
+        <ul>
+          <li>Hanche stable, bassin à l’horizontale.</li>
+          <li>Mouvement contrôlé, pas d’élan.</li>
+        </ul>
+        <h3>Erreurs fréquentes</h3>
+        <ul>
+          <li>Compensation par le bas du dos.</li>
+          <li>Amplitude au-delà du contrôle.</li>
+        </ul>
+        <h3>Signaux à surveiller</h3>
+        <ul>
+          <li>Douleurs latérales: réduire charge/ROM.</li>
+        </ul>
+      </section>
+
+      <section id="exercices-abducteurs" class="exercices-recommandes">
+        <h3>TOUS LES EXERCICES ABDUCTEURS</h3>
+        <div class="filtre-exo-haut">
+          <span>Filtrer :</span>
+          <button type="button" data-filtre="tous" class="btn-filtre-haut active">Tous</button>
+          <button type="button" data-filtre="facile" class="btn-filtre-haut">Facile</button>
+          <button type="button" data-filtre="intermediaire" class="btn-filtre-haut">Intermédiaire</button>
+          <button type="button" data-filtre="avance" class="btn-filtre-haut">Avancé</button>
+        </div>
+
+        <div class="grille-exo-haut">
+          <article class="carte-exo-haut" data-difficulte="facile">
+            <span class="titre-exo-haut">Machine abducteurs</span>
+            <img src="img/gif/jambes/machine-abducteurs.gif" alt="machine abducteurs">
+            <span class="badge-diff diff-facile">Facile</span>
+            <button type="button" class="btn-acceder-exo" onclick="location.href='jambes/Abducteurs/MachineAbducteurs.html'">accéder a l'exercice</button>
+          </article>
+
+          <article class="carte-exo-haut" data-difficulte="facile">
+            <span class="titre-exo-haut">Marche latérale (bande)</span>
+            <img src="img/gif/jambes/band-lateral-walk.gif" alt="marche latérale bande">
+            <span class="badge-diff diff-facile">Facile</span>
+            <button type="button" class="btn-acceder-exo" onclick="location.href='jambes/Abducteurs/MarcheLateraleBande.html'">accéder a l'exercice</button>
+          </article>
+
+          <article class="carte-exo-haut" data-difficulte="intermediaire">
+            <span class="titre-exo-haut">Abduction à la poulie</span>
+            <img src="img/gif/jambes/abduction-poulie.gif" alt="abduction poulie">
+            <span class="badge-diff diff-inter">Intermédiaire</span>
+            <button type="button" class="btn-acceder-exo" onclick="location.href='jambes/Abducteurs/AbductionPoulie.html'">accéder a l'exercice</button>
+          </article>
+
+          <article class="carte-exo-haut" data-difficulte="avance">
+            <span class="titre-exo-haut">Abduction latérale au sol</span>
+            <img src="img/gif/jambes/side-lying-hip-abduction.gif" alt="abduction latérale au sol">
+            <span class="badge-diff diff-avance">Avancé</span>
+            <button type="button" class="btn-acceder-exo" onclick="location.href='jambes/Abducteurs/AbductionLateralSol.html'">accéder a l'exercice</button>
+          </article>
+        </div>
+      </section>
+    </div>
+
+    <script>
+    (function() {
+      const section = document.getElementById('exercices-abducteurs');
+      if (!section) return;
+      const boutons = section.querySelectorAll('.btn-filtre-haut');
+      const cartes = section.querySelectorAll('.carte-exo-haut');
+      boutons.forEach(b => b.addEventListener('click', () => {
+        boutons.forEach(x => x.classList.remove('active'));
+        b.classList.add('active');
+        const f = b.dataset.filtre;
+        cartes.forEach(c => { c.style.display = (f === 'tous' || c.dataset.difficulte === f) ? '' : 'none'; });
+      }));
+    })();
+    </script>
+
+    <footer>
+        <div class="footer-content">
+            <img src="img/logo_white.png" alt="BodyAtlas logo" class="footer-logo">
+        </div>
+        <p>&copy; 2025 BodyAtlas. Tout droit réservés.</p>
+    </footer>
+</body>
+</html></div></section>

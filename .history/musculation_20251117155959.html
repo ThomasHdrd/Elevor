@@ -1,0 +1,444 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+  <meta charset="UTF-8" />
+  <title>BodyAtlas – Musculation</title>
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <link rel="stylesheet" href="style.css" />
+  <script src="script.js" defer></script>
+</head>
+
+<body>
+  <!-- ===== HEADER ===== -->
+<header>
+  <div class="header-inner">
+    <div class="logo">
+      <div class="logo-mark"><span>BA</span></div>
+      <div class="logo-text">BodyAtlas</div>
+    </div>
+
+    <!-- Bouton hamburger (mobile) -->
+    <button class="menu-toggle" type="button"
+            aria-label="Ouvrir le menu"
+            aria-expanded="false"
+            aria-controls="main-nav">
+      <span class="menu-bar"></span>
+      <span class="menu-bar"></span>
+      <span class="menu-bar"></span>
+    </button>
+
+    <nav id="main-nav" aria-label="Navigation principale">
+      <ul>
+        <li><a href="index.html" aria-label="Accueil">Accueil</a></li>
+        <li><a href="musculation.html" class="active" aria-current="page">Musculation</a></li>
+        <li><a href="#" aria-label="Running">Running</a></li>
+        <li><a href="#" aria-label="À propos">À propos</a></li>
+      </ul>
+    </nav>
+
+    <div class="header-cta">
+      <button class="btn-small" type="button">Se connecter</button>
+      <button class="btn-small" type="button">Essai gratuit</button>
+    </div>
+  </div>
+</header>
+
+
+  <!-- ===== MAIN ===== -->
+  <main>
+    <div class="shell">
+
+      <!-- HERO -->
+      <section class="hero">
+        <div>
+          <h1>
+            TOUS LES EXERCICES<span class="hero-highlight"> PAR MUSCLE</span> ET <span class="hero-highlight">PAR ÉQUIPEMENT</span>
+          </h1>
+          <p class="hero-sub">
+            Explore les mouvements clés, visualise les muscles ciblés et accède à la fiche détaillée de chaque exercice.
+            Conçu pour t’aider à construire des séances efficaces et intelligentes.
+          </p>
+
+          <div class="hero-tags">
+            <span class="chip">Pectoraux</span>
+            <span class="chip">Dos</span>
+            <span class="chip">Épaules</span>
+            <span class="chip">Jambes</span>
+            <span class="chip">Triceps &amp; biceps</span>
+            <span class="chip">Abdominaux</span>
+          </div>
+        </div>
+
+        <!-- <aside class="hero-card" aria-label="Aperçu de progression">
+          <div class="hero-card-label">BodyAtlas • Musculation</div>
+          <div class="hero-card-main">
+            <div>
+              <h2>Plan musculaire complet</h2>
+              <p class="hero-metric">Classe les exercices par groupe musculaire, niveau et matériel disponible.</p>
+              <div class="hero-badge">
+                <span class="hero-badge-dot"></span>
+                <span>Progression guidée</span>
+              </div>
+            </div>
+
+            <div class="hero-illustration" aria-hidden="true">
+              <span>3D</span>
+            </div>
+          </div>
+          <div class="hero-card-footer">
+            <span>Atlas d’exercices complété</span>
+            <div class="hero-progress"><span></span></div>
+            <span>72%</span>
+          </div>
+        </aside> -->
+      </section>
+
+      <!-- TOOLBAR -->
+      <section class="toolbar" aria-label="Options d’affichage">
+        <div class="tab-group" role="tablist">
+          <button class="tab tab--active" role="tab" aria-selected="true" data-target="by-muscle">
+            Par muscle
+          </button>
+          <button class="tab" role="tab" aria-selected="false" data-target="by-equipment">
+            Par équipement
+          </button>
+        </div>
+
+        <div class="search" role="search">
+          <span class="search-icon">🔍</span>
+          <input
+            type="search"
+            id="search-input"
+            placeholder="Rechercher un exercice (ex : développé couché)"
+            aria-label="Rechercher un exercice" />
+        </div>
+      </section>
+
+      <!-- ===== VIEW: BY MUSCLE ===== -->
+      <section id="by-muscle" class="view view--active" aria-label="Exercices par muscle">
+        <h2 class="section-title">Muscles principaux</h2>
+        <p class="section-caption">
+          Choisis un groupe musculaire pour accéder à tous ses exercices et variantes :
+          barres, haltères, machines, poids du corps, et plus.
+        </p>
+
+        <div class="grid" id="grid-muscle">
+          <!-- PECTORAUX -->
+          <article class="card" data-tags="pectoraux pecs poitrine poitrine developpe couche machine incline barre halteres">
+            <div class="card-image">
+              <img src="https://images.pexels.com/photos/3837781/pexels-photo-3837781.jpeg?auto=compress&cs=tinysrgb&w=1000"
+                   alt="Illustration d’un exercice de pectoraux en salle de musculation" />
+              <span class="card-tag">Pectoraux</span>
+            </div>
+            <div class="card-body">
+              <h3 class="card-title">Pectoraux – Milieu &amp; haut de poitrine</h3>
+              <p class="card-meta">
+                Développé couché, incliné, écartés, variations haltères, guidées et poids du corps.
+              </p>
+              <div class="card-footer">
+                <div class="card-stats">
+                  <span class="pill">12+ exercices</span>
+                  <span class="pill">Débutant → avancé</span>
+                </div>
+                <a href="PectorauxDetails.html" class="btn-cta">
+                  <span class="icon">⟶</span> Voir la fiche
+                </a>
+              </div>
+            </div>
+          </article>
+
+          <!-- DOS -->
+          <article class="card" data-tags="dos dos large tractions row rowing tirage barre poulie lombaires">
+            <div class="card-image">
+              <img src="https://images.pexels.com/photos/16300776/pexels-photo-16300776.jpeg?_gl=1*mob8wn*_ga*MTY3OTk2NjU4OS4xNzYzMzcyOTEy*_ga_8JE65Q40S6*czE3NjMzNzI5MTIkbzEkZzEkdDE3NjMzNzMzOTQkajU3JGwwJGgw"
+               alt="Illustration d’un exercice de dos avec barre" />
+              <span class="card-tag">Dos</span>
+            </div>
+            <div class="card-body">
+              <h3 class="card-title">Dos – Largeur &amp; épaisseur</h3>
+              <p class="card-meta">
+                Tractions, tirages poulie, rowings, extensions lombaires pour un dos complet.
+              </p>
+              <div class="card-footer">
+                <div class="card-stats">
+                  <span class="pill">15+ exercices</span>
+                  <span class="pill">Barre &amp; poulie</span>
+                </div>
+                <a href="dos.html" class="btn-cta">
+                  <span class="icon">⟶</span> Voir la fiche
+                </a>
+              </div>
+            </div>
+          </article>
+
+          <!-- EPAULES -->
+          <article class="card" data-tags="epaules deltoides epaules lateral militaire overhead presse elevation oiseau">
+            <div class="card-image">
+              <img src="https://images.pexels.com/photos/7289370/pexels-photo-7289370.jpeg?_gl=1*7w0c8p*_ga*MTY3OTk2NjU4OS4xNzYzMzcyOTEy*_ga_8JE65Q40S6*czE3NjMzOTAyNDYkbzIkZzEkdDE3NjMzOTA1ODIkajE1JGwwJGgw"
+                   alt="Illustration d’un exercice pour les épaules" 
+                   style="object-position: center 45%;"/>
+              <span class="card-tag">Épaules</span>
+            </div>
+            <div class="card-body">
+              <h3 class="card-title">Épaules – Deltoïdes complets</h3>
+              <p class="card-meta">
+                Presses verticales, élévations latérales, oiseau, travail des trois faisceaux.
+              </p>
+              <div class="card-footer">
+                <div class="card-stats">
+                  <span class="pill">10+ exercices</span>
+                  <span class="pill">Prévention blessures</span>
+                </div>
+                <a href="epaules.html" class="btn-cta">
+                  <span class="icon">⟶</span> Voir la fiche
+                </a>
+              </div>
+            </div>
+          </article>
+
+          <!-- JAMBES -->
+          <article class="card" data-tags="jambes cuisses quadriceps ischios fessiers squat presse fente hack squat mollets">
+            <div class="card-image">
+              <img src="https://images.pexels.com/photos/136404/pexels-photo-136404.jpeg?_gl=1*bkt4ml*_ga*MTY3OTk2NjU4OS4xNzYzMzcyOTEy*_ga_8JE65Q40S6*czE3NjMzOTAyNDYkbzIkZzEkdDE3NjMzOTA3NDIkajMzJGwwJGgw"
+                   alt="Illustration d’un exercice de jambes à la presse" 
+                   style="object-position: center 30%; transform: scale(1.2);"/>
+              <span class="card-tag">Jambes</span>
+            </div>
+            <div class="card-body">
+              <h3 class="card-title">Jambes – Quadriceps, ischios, fessiers</h3>
+              <p class="card-meta">
+                Squat, presse, fentes, hip thrust et mollets debout/assise pour un bas du corps complet.
+              </p>
+              <div class="card-footer">
+                <div class="card-stats">
+                  <span class="pill">18+ exercices</span>
+                  <span class="pill">Force &amp; volume</span>
+                </div>
+                <a href="jambes.html" class="btn-cta">
+                  <span class="icon">⟶</span> Voir la fiche
+                </a>
+              </div>
+            </div>
+          </article>
+
+          <!-- BRAS -->
+          <article class="card" data-tags="bras biceps triceps curl barre curl haltere extension poulie dips">
+            <div class="card-image">
+              <img src="https://images.pexels.com/photos/5327571/pexels-photo-5327571.jpeg?_gl=1*5syn8p*_ga*MTY3OTk2NjU4OS4xNzYzMzcyOTEy*_ga_8JE65Q40S6*czE3NjMzOTAyNDYkbzIkZzEkdDE3NjMzOTExNDckajU0JGwwJGgw"
+                   alt="Illustration d’un exercice pour les bras" />
+              <span class="card-tag">Bras</span>
+            </div>
+            <div class="card-body">
+              <h3 class="card-title">Bras – Biceps &amp; triceps</h3>
+              <p class="card-meta">
+                Curls, extensions poulie, dips et variantes pour cibler chaque chef musculaire.
+              </p>
+              <div class="card-footer">
+                <div class="card-stats">
+                  <span class="pill">14+ exercices</span>
+                  <span class="pill">Isolation ciblée</span>
+                </div>
+                <a href="bras.html" class="btn-cta">
+                  <span class="icon">⟶</span> Voir la fiche
+                </a>
+              </div>
+            </div>
+          </article>
+
+          <!-- ABDOMINAUX -->
+          <article class="card" data-tags="abdominaux abdos gainage core planche crunch relevé de jambes">
+            <div class="card-image">
+              <img src="https://images.pexels.com/photos/5128466/pexels-photo-5128466.jpeg?_gl=1*xqejpj*_ga*MTY3OTk2NjU4OS4xNzYzMzcyOTEy*_ga_8JE65Q40S6*czE3NjMzOTAyNDYkbzIkZzEkdDE3NjMzOTEyMjMkajYwJGwwJGgw"
+                   alt="Illustration d’un exercice de gainage pour les abdominaux" 
+                   style="object-position: center 45%;"/>
+              <span class="card-tag">Abdominaux</span>
+            </div>
+            <div class="card-body">
+              <h3 class="card-title">Abdominaux</h3>
+              <p class="card-meta">
+                Gainage, crunchs, relevés de jambes et rotations pour construire un tronc solide.
+              </p>
+              <div class="card-footer">
+                <div class="card-stats">
+                  <span class="pill">10+ exercices</span>
+                  <span class="pill">Poids du corps</span>
+                </div>
+                <a href="abdos.html" class="btn-cta">
+                  <span class="icon">⟶</span> Voir la fiche
+                </a>
+              </div>
+            </div>
+          </article>
+        </div>
+      </section>
+
+      <!-- ===== VIEW: BY EQUIPMENT ===== -->
+      <section id="by-equipment" class="view" aria-label="Exercices par équipement" hidden>
+        <h2 class="section-title">Équipement disponible</h2>
+        <p class="section-caption">
+          Commence par ce que tu as sous la main : barre, haltères, machines guidées ou simple poids du corps.
+          BodyAtlas te propose les meilleurs exercices pour chaque configuration.
+        </p>
+
+        <div class="grid" id="grid-equipment">
+          <!-- BARRE LIBRE -->
+          <article class="card" data-tags="barre libre developpe couché squat rowing soulevé terre">
+            <div class="card-image">
+              <img src="https://images.pexels.com/photos/1552103/pexels-photo-1552103.jpeg?auto=compress&cs=tinysrgb&w=1000"
+                   alt="Barre de musculation chargée sur un rack" />
+              <span class="card-tag">Barre libre</span>
+            </div>
+            <div class="card-body">
+              <h3 class="card-title">Barre libre</h3>
+              <p class="card-meta">
+                Exercices polyarticulaires lourds : développé couché, squat, rowing, soulevé de terre, overhead press.
+              </p>
+              <div class="card-footer">
+                <div class="card-stats">
+                  <span class="pill">Force maximale</span>
+                </div>
+                <a href="equipement-barre.html" class="btn-cta">
+                  <span class="icon">⟶</span> Voir les exercices
+                </a>
+              </div>
+            </div>
+          </article>
+
+          <!-- HALTÈRES -->
+          <article class="card" data-tags="halteres haltere unilatéral dumbbell flye curl press fente">
+            <div class="card-image">
+              <img src="https://images.pexels.com/photos/4164761/pexels-photo-4164761.jpeg?auto=compress&cs=tinysrgb&w=1000"
+                   alt="Rangée d’haltères dans une salle de sport" />
+              <span class="card-tag">Haltères</span>
+            </div>
+            <div class="card-body">
+              <h3 class="card-title">Haltères</h3>
+              <p class="card-meta">
+                Travail unilatéral, amplitude optimisée et corrections des déséquilibres musculaires.
+              </p>
+              <div class="card-footer">
+                <div class="card-stats">
+                  <span class="pill">Polyvalence maximale</span>
+                </div>
+                <a href="equipement-haltere.html" class="btn-cta">
+                  <span class="icon">⟶</span> Voir les exercices
+                </a>
+              </div>
+            </div>
+          </article>
+
+          <!-- MACHINES GUIDÉES -->
+          <article class="card" data-tags="machine guidée presse tirage poulie leg extension pec deck">
+            <div class="card-image">
+              <img src="https://images.pexels.com/photos/949132/pexels-photo-949132.jpeg?auto=compress&cs=tinysrgb&w=1000"
+                   alt="Machines guidées dans une salle de musculation" />
+              <span class="card-tag">Machines guidées</span>
+            </div>
+            <div class="card-body">
+              <h3 class="card-title">Machines guidées</h3>
+              <p class="card-meta">
+                Idéal pour les débutants, la sécurité et l’isolation précise d’un muscle sans gérer l’équilibre.
+              </p>
+              <div class="card-footer">
+                <div class="card-stats">
+                  <span class="pill">Contrôle &amp; sécurité</span>
+                </div>
+                <a href="equipement-machines.html" class="btn-cta">
+                  <span class="icon">⟶</span> Voir les exercices
+                </a>
+              </div>
+            </div>
+          </article>
+
+          <!-- POIDS DU CORPS -->
+          <article class="card" data-tags="poids du corps maison street workout pompe traction squat fente">
+            <div class="card-image">
+              <img src="https://images.pexels.com/photos/4397830/pexels-photo-4397830.jpeg?auto=compress&cs=tinysrgb&w=1000"
+                   alt="Athlète réalisant des exercices au poids du corps" />
+              <span class="card-tag">Poids du corps</span>
+            </div>
+            <div class="card-body">
+              <h3 class="card-title">Poids du corps</h3>
+              <p class="card-meta">
+                Pompes, tractions, dips, squats, gainage… entraînement minimaliste mais ultra efficace, en salle ou à la maison.
+              </p>
+              <div class="card-footer">
+                <div class="card-stats">
+                  <span class="pill">Sans matériel</span>
+                </div>
+                <a href="equipement-poids-du-corps.html" class="btn-cta">
+                  <span class="icon">⟶</span> Voir les exercices
+                </a>
+              </div>
+            </div>
+          </article>
+
+          <!-- KETTLEBELLS -->
+          <article class="card" data-tags="kettlebell swing goblet snatch clean">
+            <div class="card-image">
+              <img src="https://images.pexels.com/photos/3927387/pexels-photo-3927387.jpeg?auto=compress&cs=tinysrgb&w=1000"
+                   alt="Kettlebell posée au sol dans une salle d’entraînement" />
+              <span class="card-tag">Kettlebells</span>
+            </div>
+            <div class="card-body">
+              <h3 class="card-title">Kettlebells</h3>
+              <p class="card-meta">
+                Swings, goblet squat, snatch et clean pour le développement de la puissance et du cardio.
+              </p>
+              <div class="card-footer">
+                <div class="card-stats">
+                  <span class="pill">Puissance &amp; explosivité</span>
+                </div>
+                <a href="equipement-kettlebell.html" class="btn-cta">
+                  <span class="icon">⟶</span> Voir les exercices
+                </a>
+              </div>
+            </div>
+          </article>
+
+          <!-- CABLE / POULIE -->
+          <article class="card" data-tags="poulie cable tirage extension triceps cross over">
+            <div class="card-image">
+              <img src="https://images.pexels.com/photos/4164761/pexels-photo-4164761.jpeg?auto=compress&cs=tinysrgb&w=1000"
+                   alt="Station à poulies dans une salle de sport" />
+              <span class="card-tag">Poulies &amp; câbles</span>
+            </div>
+            <div class="card-body">
+              <h3 class="card-title">Stations à poulies</h3>
+              <p class="card-meta">
+                Tension continue idéale pour les finitions : cross-over, tirage triceps, biceps, deltoïdes postérieurs.
+              </p>
+              <div class="card-footer">
+                <div class="card-stats">
+                  <span class="pill">Tension continue</span>
+                </div>
+                <a href="equipement-poulies.html" class="btn-cta">
+                  <span class="icon">⟶</span> Voir les exercices
+                </a>
+              </div>
+            </div>
+          </article>
+        </div>
+      </section>
+    </div>
+  </main>
+
+  <!-- ===== FOOTER ===== -->
+  <footer>
+    <div class="footer-inner">
+      <div>
+        <div class="footer-logo">BodyAtlas · Learn. Move. Evolve.</div>
+        <div class="footer-links" aria-label="Liens secondaires">
+          <a href="#">Centre d’aide</a>
+          <a href="#">Contact</a>
+          <a href="#">Mentions légales</a>
+          <a href="#">Confidentialité</a>
+        </div>
+      </div>
+      <div class="footer-meta">
+        <div>© <span id="year"></span> BodyAtlas. Tous droits réservés.</div>
+      </div>
+    </div>
+  </footer>
+</body>
+</html>

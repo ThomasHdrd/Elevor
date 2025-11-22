@@ -1,0 +1,529 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+  <meta charset="UTF-8" />
+  <title>BodyAtlas – Musculation</title>
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+
+  <!-- Styles de base pour la page musculation -->
+  <style>
+    :root {
+      --bg: #050509;
+      --bg-section: #0c0f17;
+      --card-bg: #151925;
+      --accent: #4fd1c5;
+      --accent-soft: rgba(79, 209, 197, 0.14);
+      --text: #f5f7ff;
+      --text-muted: #a3aac2;
+      --radius-xl: 20px;
+    }
+
+    body {
+      margin: 0;
+      font-family: system-ui, -apple-system, BlinkMacSystemFont, "Segoe UI", sans-serif;
+      background: radial-gradient(circle at top left, #1b2340 0, #050509 52%);
+      color: var(--text);
+    }
+
+    .page-wrapper {
+      max-width: 1200px;
+      margin: 0 auto;
+      padding: 32px 16px 64px;
+    }
+
+    header.muscu-header {
+      text-align: center;
+      margin-bottom: 40px;
+    }
+
+    .muscu-header h1 {
+      font-size: 2.6rem;
+      margin-bottom: 8px;
+      letter-spacing: 0.06em;
+      text-transform: uppercase;
+    }
+
+    .muscu-header p {
+      margin: 0;
+      color: var(--text-muted);
+      font-size: 0.98rem;
+    }
+
+    .muscu-header span.highlight {
+      color: var(--accent);
+      font-weight: 600;
+    }
+
+    .sections-wrapper {
+      display: flex;
+      flex-direction: column;
+      gap: 40px;
+    }
+
+    @media (min-width: 900px) {
+      .sections-wrapper {
+        flex-direction: row;
+        align-items: flex-start;
+      }
+    }
+
+    section.muscu-section {
+      flex: 1;
+      background: linear-gradient(145deg, rgba(255,255,255,0.03), rgba(0,0,0,0.6));
+      border-radius: 24px;
+      padding: 24px 20px 28px;
+      border: 1px solid rgba(255,255,255,0.04);
+      backdrop-filter: blur(18px);
+      box-shadow: 0 18px 40px rgba(0, 0, 0, 0.55);
+    }
+
+    .muscu-section h2 {
+      font-size: 1.4rem;
+      margin-top: 0;
+      margin-bottom: 4px;
+      display: inline-flex;
+      align-items: center;
+      gap: 8px;
+    }
+
+    .muscu-section h2::before {
+      content: "";
+      display: inline-block;
+      width: 18px;
+      height: 18px;
+      border-radius: 999px;
+      background: radial-gradient(circle at 30% 20%, #ffffff 0, var(--accent) 55%, transparent 60%);
+      box-shadow: 0 0 16px rgba(79, 209, 197, 0.7);
+    }
+
+    .muscu-section p.section-subtitle {
+      margin: 0 0 18px;
+      color: var(--text-muted);
+      font-size: 0.9rem;
+    }
+
+    /* Grid vignettes */
+    .cards-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(170px, 1fr));
+      gap: 16px;
+    }
+
+    .muscu-card {
+      background: var(--card-bg);
+      border-radius: var(--radius-xl);
+      overflow: hidden;
+      border: 1px solid rgba(255,255,255,0.06);
+      display: flex;
+      flex-direction: column;
+      min-height: 220px;
+      position: relative;
+      isolation: isolate;
+    }
+
+    .muscu-card::before {
+      content: "";
+      position: absolute;
+      inset: 0;
+      background: radial-gradient(circle at top, rgba(79, 209, 197, 0.18), transparent 60%);
+      opacity: 0;
+      transition: opacity 0.25s ease;
+      z-index: -1;
+    }
+
+    .muscu-card:hover::before {
+      opacity: 1;
+    }
+
+    .muscu-card img {
+      width: 100%;
+      height: 110px;
+      object-fit: cover;
+      display: block;
+      filter: saturate(1.2);
+    }
+
+    .muscu-card-body {
+      padding: 10px 12px 14px;
+      display: flex;
+      flex-direction: column;
+      gap: 4px;
+      flex: 1;
+    }
+
+    .muscu-card-title {
+      font-size: 1rem;
+      font-weight: 600;
+      margin: 0;
+    }
+
+    .muscu-card-tagline {
+      margin: 0;
+      font-size: 0.8rem;
+      color: var(--text-muted);
+    }
+
+    .muscu-card-footer {
+      margin-top: auto;
+      padding: 0 12px 12px;
+    }
+
+    .cta-button {
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      gap: 6px;
+      padding: 7px 12px;
+      font-size: 0.8rem;
+      border-radius: 999px;
+      border: 1px solid var(--accent);
+      background: var(--accent-soft);
+      color: var(--accent);
+      text-decoration: none;
+      text-transform: uppercase;
+      letter-spacing: 0.08em;
+      font-weight: 600;
+      cursor: pointer;
+      transition: transform 0.18s ease, box-shadow 0.18s ease, background 0.18s ease;
+      width: 100%;
+      text-align: center;
+    }
+
+    .cta-button span.arrow {
+      font-size: 0.9em;
+      translate: 0;
+      transition: translate 0.18s ease;
+    }
+
+    .cta-button:hover {
+      transform: translateY(-1px);
+      background: rgba(79, 209, 197, 0.2);
+      box-shadow: 0 10px 24px rgba(0,0,0,0.55);
+    }
+
+    .cta-button:hover .arrow {
+      translate: 2px 0;
+    }
+
+    /* Badge section label (par muscle / par équipement) */
+    .section-label {
+      display: inline-flex;
+      align-items: center;
+      gap: 6px;
+      padding: 2px 10px;
+      border-radius: 999px;
+      font-size: 0.73rem;
+      text-transform: uppercase;
+      letter-spacing: 0.16em;
+      border: 1px solid rgba(255,255,255,0.15);
+      color: var(--text-muted);
+      margin-bottom: 8px;
+    }
+
+    .section-label-dot {
+      width: 6px;
+      height: 6px;
+      border-radius: 999px;
+      background: var(--accent);
+    }
+
+  </style>
+</head>
+<body>
+  <div class="page-wrapper">
+    <header class="muscu-header">
+      <h1>Musculation</h1>
+      <p>
+        Explore tous les <span class="highlight">exercices BodyAtlas</span> :
+        par groupe musculaire ou par type d’équipement, pour construire des séances plus intelligentes.
+      </p>
+    </header>
+
+    <div class="sections-wrapper">
+
+      <!-- SECTION PAR MUSCLE -->
+      <section class="muscu-section" id="par-muscle">
+        <div class="section-label">
+          <span class="section-label-dot"></span>
+          Par muscle
+        </div>
+        <h2>Exercices par muscle</h2>
+        <p class="section-subtitle">
+          Choisis un groupe musculaire pour voir tous les exercices associés, les variantes et les consignes techniques.
+        </p>
+
+        <div class="cards-grid">
+          <!-- Pectoraux -->
+          <article class="muscu-card">
+            <img src="images/musculation/pectoraux.jpg" alt="Exercices pour les pectoraux" />
+            <div class="muscu-card-body">
+              <h3 class="muscu-card-title">Pectoraux</h3>
+              <p class="muscu-card-tagline">Développés, écartés, variantes barre et haltères.</p>
+            </div>
+            <div class="muscu-card-footer">
+              <a class="cta-button" href="musculation-pectoraux.html">
+                Voir les exercices
+                <span class="arrow">➜</span>
+              </a>
+            </div>
+          </article>
+
+          <!-- Dos -->
+          <article class="muscu-card">
+            <img src="images/musculation/dos.jpg" alt="Exercices pour le dos" />
+            <div class="muscu-card-body">
+              <h3 class="muscu-card-title">Dos</h3>
+              <p class="muscu-card-tagline">Tractions, tirages, rowings pour un dos complet.</p>
+            </div>
+            <div class="muscu-card-footer">
+              <a class="cta-button" href="musculation-dos.html">
+                Voir les exercices
+                <span class="arrow">➜</span>
+              </a>
+            </div>
+          </article>
+
+          <!-- Épaules -->
+          <article class="muscu-card">
+            <img src="images/musculation/epaules.jpg" alt="Exercices pour les épaules" />
+            <div class="muscu-card-body">
+              <h3 class="muscu-card-title">Épaules</h3>
+              <p class="muscu-card-tagline">Faisceaux antérieur, latéral et postérieur.</p>
+            </div>
+            <div class="muscu-card-footer">
+              <a class="cta-button" href="musculation-epaules.html">
+                Voir les exercices
+                <span class="arrow">➜</span>
+              </a>
+            </div>
+          </article>
+
+          <!-- Biceps -->
+          <article class="muscu-card">
+            <img src="images/musculation/biceps.jpg" alt="Exercices pour les biceps" />
+            <div class="muscu-card-body">
+              <h3 class="muscu-card-title">Biceps</h3>
+              <p class="muscu-card-tagline">Curl barre, haltères, incliné, marteau, etc.</p>
+            </div>
+            <div class="muscu-card-footer">
+              <a class="cta-button" href="musculation-biceps.html">
+                Voir les exercices
+                <span class="arrow">➜</span>
+              </a>
+            </div>
+          </article>
+
+          <!-- Triceps -->
+          <article class="muscu-card">
+            <img src="images/musculation/triceps.jpg" alt="Exercices pour les triceps" />
+            <div class="muscu-card-body">
+              <h3 class="muscu-card-title">Triceps</h3>
+              <p class="muscu-card-tagline">Extensions, dips, variantes poulie et libre.</p>
+            </div>
+            <div class="muscu-card-footer">
+              <a class="cta-button" href="musculation-triceps.html">
+                Voir les exercices
+                <span class="arrow">➜</span>
+              </a>
+            </div>
+          </article>
+
+          <!-- Jambes / Quadriceps -->
+          <article class="muscu-card">
+            <img src="images/musculation/jambes.jpg" alt="Exercices pour les jambes" />
+            <div class="muscu-card-body">
+              <h3 class="muscu-card-title">Jambes &amp; Quadriceps</h3>
+              <p class="muscu-card-tagline">Squat, presse, fentes, hack squat et plus.</p>
+            </div>
+            <div class="muscu-card-footer">
+              <a class="cta-button" href="musculation-jambes.html">
+                Voir les exercices
+                <span class="arrow">➜</span>
+              </a>
+            </div>
+          </article>
+
+          <!-- Fessiers / Ischios -->
+          <article class="muscu-card">
+            <img src="images/musculation/fessiers.jpg" alt="Exercices pour les fessiers et ischios" />
+            <div class="muscu-card-body">
+              <h3 class="muscu-card-title">Fessiers &amp; Ischios</h3>
+              <p class="muscu-card-tagline">Hip thrust, soulevés de terre, leg curl…</p>
+            </div>
+            <div class="muscu-card-footer">
+              <a class="cta-button" href="musculation-fessiers-ischios.html">
+                Voir les exercices
+                <span class="arrow">➜</span>
+              </a>
+            </div>
+          </article>
+
+          <!-- Abdominaux -->
+          <article class="muscu-card">
+            <img src="images/musculation/abdos.jpg" alt="Exercices pour les abdominaux" />
+            <div class="muscu-card-body">
+              <h3 class="muscu-card-title">Abdominaux</h3>
+              <p class="muscu-card-tagline">Gainage, crunch, relevés de jambes &amp; variantes.</p>
+            </div>
+            <div class="muscu-card-footer">
+              <a class="cta-button" href="musculation-abdominaux.html">
+                Voir les exercices
+                <span class="arrow">➜</span>
+              </a>
+            </div>
+          </article>
+
+          <!-- Mollets -->
+          <article class="muscu-card">
+            <img src="images/musculation/mollets.jpg" alt="Exercices pour les mollets" />
+            <div class="muscu-card-body">
+              <h3 class="muscu-card-title">Mollets</h3>
+              <p class="muscu-card-tagline">Extensions debout, assises et unilatérales.</p>
+            </div>
+            <div class="muscu-card-footer">
+              <a class="cta-button" href="musculation-mollets.html">
+                Voir les exercices
+                <span class="arrow">➜</span>
+              </a>
+            </div>
+          </article>
+        </div>
+      </section>
+
+      <!-- SECTION PAR ÉQUIPEMENT -->
+      <section class="muscu-section" id="par-equipement">
+        <div class="section-label">
+          <span class="section-label-dot"></span>
+          Par équipement
+        </div>
+        <h2>Exercices par équipement</h2>
+        <p class="section-subtitle">
+          Pas accès à tout le matériel ? Filtre les exercices en fonction de ce que tu as réellement sous la main.
+        </p>
+
+        <div class="cards-grid">
+          <!-- Poids du corps -->
+          <article class="muscu-card">
+            <img src="images/equipement/poids-du-corps.jpg" alt="Exercices au poids du corps" />
+            <div class="muscu-card-body">
+              <h3 class="muscu-card-title">Poids du corps</h3>
+              <p class="muscu-card-tagline">Exercices sans matériel, à faire partout.</p>
+            </div>
+            <div class="muscu-card-footer">
+              <a class="cta-button" href="equipement-poids-du-corps.html">
+                Voir les exercices
+                <span class="arrow">➜</span>
+              </a>
+            </div>
+          </article>
+
+          <!-- Haltères -->
+          <article class="muscu-card">
+            <img src="images/equipement/halteres.jpg" alt="Exercices avec haltères" />
+            <div class="muscu-card-body">
+              <h3 class="muscu-card-title">Haltères</h3>
+              <p class="muscu-card-tagline">Idéal à la maison ou en salle.</p>
+            </div>
+            <div class="muscu-card-footer">
+              <a class="cta-button" href="equipement-halteres.html">
+                Voir les exercices
+                <span class="arrow">➜</span>
+              </a>
+            </div>
+          </article>
+
+          <!-- Barre libre -->
+          <article class="muscu-card">
+            <img src="images/equipement/barre.jpg" alt="Exercices avec barre" />
+            <div class="muscu-card-body">
+              <h3 class="muscu-card-title">Barre</h3>
+              <p class="muscu-card-tagline">Exercices polyarticulaires lourds et efficaces.</p>
+            </div>
+            <div class="muscu-card-footer">
+              <a class="cta-button" href="equipement-barre.html">
+                Voir les exercices
+                <span class="arrow">➜</span>
+              </a>
+            </div>
+          </article>
+
+          <!-- Machines guidées -->
+          <article class="muscu-card">
+            <img src="images/equipement/machines.jpg" alt="Exercices sur machines guidées" />
+            <div class="muscu-card-body">
+              <h3 class="muscu-card-title">Machines guidées</h3>
+              <p class="muscu-card-tagline">Sécurité et isolement musculaire ciblé.</p>
+            </div>
+            <div class="muscu-card-footer">
+              <a class="cta-button" href="equipement-machines.html">
+                Voir les exercices
+                <span class="arrow">➜</span>
+              </a>
+            </div>
+          </article>
+
+          <!-- Poulies & câbles -->
+          <article class="muscu-card">
+            <img src="images/equipement/poulies.jpg" alt="Exercices à la poulie" />
+            <div class="muscu-card-body">
+              <h3 class="muscu-card-title">Poulies &amp; câbles</h3>
+              <p class="muscu-card-tagline">Tension continue et amplitude contrôlée.</p>
+            </div>
+            <div class="muscu-card-footer">
+              <a class="cta-button" href="equipement-poulies.html">
+                Voir les exercices
+                <span class="arrow">➜</span>
+              </a>
+            </div>
+          </article>
+
+          <!-- Kettlebells -->
+          <article class="muscu-card">
+            <img src="images/equipement/kettlebell.jpg" alt="Exercices avec kettlebell" />
+            <div class="muscu-card-body">
+              <h3 class="muscu-card-title">Kettlebells</h3>
+              <p class="muscu-card-tagline">Travail explosif, force &amp; cardio.</p>
+            </div>
+            <div class="muscu-card-footer">
+              <a class="cta-button" href="equipement-kettlebell.html">
+                Voir les exercices
+                <span class="arrow">➜</span>
+              </a>
+            </div>
+          </article>
+
+          <!-- Élastiques -->
+          <article class="muscu-card">
+            <img src="images/equipement/elastiques.jpg" alt="Exercices avec bandes élastiques" />
+            <div class="muscu-card-body">
+              <h3 class="muscu-card-title">Bandes élastiques</h3>
+              <p class="muscu-card-tagline">Résistance progressive, idéal en mobilité.</p>
+            </div>
+            <div class="muscu-card-footer">
+              <a class="cta-button" href="equipement-elastiques.html">
+                Voir les exercices
+                <span class="arrow">➜</span>
+              </a>
+            </div>
+          </article>
+
+          <!-- Smith Machine -->
+          <article class="muscu-card">
+            <img src="images/equipement/smith.jpg" alt="Exercices à la Smith Machine" />
+            <div class="muscu-card-body">
+              <h3 class="muscu-card-title">Smith Machine</h3>
+              <p class="muscu-card-tagline">Guidage vertical pour plus de stabilité.</p>
+            </div>
+            <div class="muscu-card-footer">
+              <a class="cta-button" href="equipement-smith.html">
+                Voir les exercices
+                <span class="arrow">➜</span>
+              </a>
+            </div>
+          </article>
+        </div>
+      </section>
+    </div>
+  </div>
+</body>
+</html>

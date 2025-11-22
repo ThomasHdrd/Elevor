@@ -1,0 +1,533 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+  <meta charset="UTF-8" />
+  <title>BodyAtlas – Musculation</title>
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <link rel="stylesheet" href="musculation.css" />
+</head>
+<body>
+  <header class="ba-header">
+    <div class="ba-header-inner">
+      <h1>Musculation</h1>
+      <p>Explore les exercices par <strong>muscle</strong> ou par <strong>équipement</strong> pour construire ton programme.</p>
+    </div>
+  </header>
+
+  <main class="ba-main">
+    <!-- Barre de recherche -->
+    <section class="ba-search-section">
+      <label for="search-input">Rechercher un muscle ou un équipement :</label>
+      <input
+        type="text"
+        id="search-input"
+        placeholder="Ex : pectoraux, haltères, dos..."
+      />
+    </section>
+
+    <!-- Section : Par muscle -->
+    <section class="ba-section" id="section-muscles">
+      <div class="ba-section-header">
+        <h2>Exercices par muscle</h2>
+        <p>Choisis un groupe musculaire pour voir tous les exercices associés.</p>
+      </div>
+
+      <div class="ba-grid">
+        <!-- Pectoraux -->
+        <article
+          class="ba-card exercise-card"
+          data-type="muscle"
+          data-tags="pectoraux pecs poitrine haut des pectoraux milieu bas"
+        >
+          <div class="ba-card-image">
+            <img src="images/musculation/muscles/pectoraux.jpg" alt="Exercices pectoraux" />
+          </div>
+          <div class="ba-card-content">
+            <h3>Pectoraux</h3>
+            <p>Développés, écartés, pompes et variantes pour travailler toute la poitrine.</p>
+            <a href="musculation-pectoraux.html" class="ba-btn-cta">Voir les exercices</a>
+          </div>
+        </article>
+
+        <!-- Dos -->
+        <article
+          class="ba-card exercise-card"
+          data-type="muscle"
+          data-tags="dos dorsal tirage rowing haut du dos lombaires"
+        >
+          <div class="ba-card-image">
+            <img src="images/musculation/muscles/dos.jpg" alt="Exercices dos" />
+          </div>
+          <div class="ba-card-content">
+            <h3>Dos</h3>
+            <p>Tractions, rowings, tirages horizontaux et verticaux pour un dos complet.</p>
+            <a href="musculation-dos.html" class="ba-btn-cta">Voir les exercices</a>
+          </div>
+        </article>
+
+        <!-- Épaules -->
+        <article
+          class="ba-card exercise-card"
+          data-type="muscle"
+          data-tags="epaules deltoides epaule deltoide anterieur lateral posterieur"
+        >
+          <div class="ba-card-image">
+            <img src="images/musculation/muscles/epaules.jpg" alt="Exercices épaules" />
+          </div>
+          <div class="ba-card-content">
+            <h3>Épaules</h3>
+            <p>Développés, élévations et tirages pour les deltoïdes antérieurs, latéraux et postérieurs.</p>
+            <a href="musculation-epaules.html" class="ba-btn-cta">Voir les exercices</a>
+          </div>
+        </article>
+
+        <!-- Bras -->
+        <article
+          class="ba-card exercise-card"
+          data-type="muscle"
+          data-tags="bras biceps triceps avant bras"
+        >
+          <div class="ba-card-image">
+            <img src="images/musculation/muscles/bras.jpg" alt="Exercices bras" />
+          </div>
+          <div class="ba-card-content">
+            <h3>Bras</h3>
+            <p>Curls, extensions et variations pour biceps, triceps et avant-bras.</p>
+            <a href="musculation-bras.html" class="ba-btn-cta">Voir les exercices</a>
+          </div>
+        </article>
+
+        <!-- Jambes -->
+        <article
+          class="ba-card exercise-card"
+          data-type="muscle"
+          data-tags="jambes quadriceps ischios fessiers mollets cuisses"
+        >
+          <div class="ba-card-image">
+            <img src="images/musculation/muscles/jambes.jpg" alt="Exercices jambes" />
+          </div>
+          <div class="ba-card-content">
+            <h3>Jambes</h3>
+            <p>Squats, fentes, presses et plus pour des jambes solides.</p>
+            <a href="musculation-jambes.html" class="ba-btn-cta">Voir les exercices</a>
+          </div>
+        </article>
+
+        <!-- Abdominaux -->
+        <article
+          class="ba-card exercise-card"
+          data-type="muscle"
+          data-tags="abdos abdominaux core ceinture abdominale gainage"
+        >
+          <div class="ba-card-image">
+            <img src="images/musculation/muscles/abdos.jpg" alt="Exercices abdominaux" />
+          </div>
+          <div class="ba-card-content">
+            <h3>Abdominaux</h3>
+            <p>Crunchs, relevés de jambes, gainage et variations pour renforcer le core.</p>
+            <a href="musculation-abdos.html" class="ba-btn-cta">Voir les exercices</a>
+          </div>
+        </article>
+      </div>
+    </section>
+
+    <!-- Section : Par équipement -->
+    <section class="ba-section" id="section-equipements">
+      <div class="ba-section-header">
+        <h2>Exercices par équipement</h2>
+        <p>Filtre les exercices en fonction du matériel disponible.</p>
+      </div>
+
+      <div class="ba-grid">
+        <!-- Haltères -->
+        <article
+          class="ba-card exercise-card"
+          data-type="equipement"
+          data-tags="halteres dumbbells haltere"
+        >
+          <div class="ba-card-image">
+            <img src="images/musculation/equipements/halteres.jpg" alt="Exercices avec haltères" />
+          </div>
+          <div class="ba-card-content">
+            <h3>Haltères</h3>
+            <p>Exercices polyvalents pour tout le corps avec haltères.</p>
+            <a href="musculation-halteres.html" class="ba-btn-cta">Voir les exercices</a>
+          </div>
+        </article>
+
+        <!-- Barre -->
+        <article
+          class="ba-card exercise-card"
+          data-type="equipement"
+          data-tags="barre bar barbell developpe couche squat souleve de terre"
+        >
+          <div class="ba-card-image">
+            <img src="images/musculation/equipements/barre.jpg" alt="Exercices à la barre" />
+          </div>
+          <div class="ba-card-content">
+            <h3>Barre</h3>
+            <p>Squats, développés, soulevés pour les principaux mouvements polyarticulaires.</p>
+            <a href="musculation-barre.html" class="ba-btn-cta">Voir les exercices</a>
+          </div>
+        </article>
+
+        <!-- Machines guidées -->
+        <article
+          class="ba-card exercise-card"
+          data-type="equipement"
+          data-tags="machines machine presse hack squat chest press"
+        >
+          <div class="ba-card-image">
+            <img src="images/musculation/equipements/machines.jpg" alt="Exercices sur machines guidées" />
+          </div>
+          <div class="ba-card-content">
+            <h3>Machines guidées</h3>
+            <p>Travail sécurisé et guidé pour isoler les muscles.</p>
+            <a href="musculation-machines.html" class="ba-btn-cta">Voir les exercices</a>
+          </div>
+        </article>
+
+        <!-- Poulies / Câbles -->
+        <article
+          class="ba-card exercise-card"
+          data-type="equipement"
+          data-tags="poulies cables cable cross over tirage poulie"
+        >
+          <div class="ba-card-image">
+            <img src="images/musculation/equipements/poulies.jpg" alt="Exercices à la poulie" />
+          </div>
+          <div class="ba-card-content">
+            <h3>Poulies & câbles</h3>
+            <p>Contrôle de la tension continue pour un travail précis.</p>
+            <a href="musculation-poulies.html" class="ba-btn-cta">Voir les exercices</a>
+          </div>
+        </article>
+
+        <!-- Poids du corps -->
+        <article
+          class="ba-card exercise-card"
+          data-type="equipement"
+          data-tags="poids du corps au poids du corps street workout pompes tractions"
+        >
+          <div class="ba-card-image">
+            <img src="images/musculation/equipements/poids-du-corps.jpg" alt="Exercices au poids du corps" />
+          </div>
+          <div class="ba-card-content">
+            <h3>Poids du corps</h3>
+            <p>Exercices sans matériel : pompes, tractions, dips, squats.</p>
+            <a href="musculation-poids-du-corps.html" class="ba-btn-cta">Voir les exercices</a>
+          </div>
+        </article>
+
+        <!-- Élastiques -->
+        <article
+          class="ba-card exercise-card"
+          data-type="equipement"
+          data-tags="elastiques bandes resistance bands"
+        >
+          <div class="ba-card-image">
+            <img src="images/musculation/equipements/elastiques.jpg" alt="Exercices avec élastiques" />
+          </div>
+          <div class="ba-card-content">
+            <h3>Élastiques</h3>
+            <p>Bandes de résistance pour la mobilité, la rééducation et le renfo.</p>
+            <a href="musculation-elastiques.html" class="ba-btn-cta">Voir les exercices</a>
+          </div>
+        </article>
+      </div>
+    </section>
+  </main>
+
+  <script src="musculation.js"></script>
+</body>
+</html>
+
+
+<style>
+  :root {
+  --ba-bg: #05060a;
+  --ba-bg-soft: #11131a;
+  --ba-card-bg: #151823;
+  --ba-accent: #39ff88;
+  --ba-accent-soft: rgba(57, 255, 136, 0.18);
+  --ba-text: #f8f9ff;
+  --ba-text-muted: #a2a6c3;
+  --ba-border: #232633;
+  --ba-radius-lg: 18px;
+  --ba-shadow-soft: 0 18px 45px rgba(0, 0, 0, 0.45);
+  --ba-transition: all 0.2s ease-out;
+}
+
+*,
+*::before,
+*::after {
+  box-sizing: border-box;
+}
+
+body {
+  margin: 0;
+  font-family: system-ui, -apple-system, BlinkMacSystemFont, "SF Pro Text",
+    "Segoe UI", Roboto, sans-serif;
+  background: radial-gradient(circle at top, #151926 0, #05060a 55%);
+  color: var(--ba-text);
+}
+
+/* HEADER */
+.ba-header {
+  padding: 2.5rem 1.5rem 1.75rem;
+  border-bottom: 1px solid rgba(255, 255, 255, 0.06);
+  backdrop-filter: blur(18px);
+  position: sticky;
+  top: 0;
+  z-index: 10;
+  background: linear-gradient(
+    to bottom,
+    rgba(5, 6, 10, 0.95),
+    rgba(5, 6, 10, 0.75),
+    transparent
+  );
+}
+
+.ba-header-inner {
+  max-width: 1120px;
+  margin: 0 auto;
+}
+
+.ba-header h1 {
+  font-size: clamp(2.2rem, 3vw, 2.6rem);
+  margin: 0 0 0.4rem;
+  letter-spacing: 0.08em;
+  text-transform: uppercase;
+}
+
+.ba-header p {
+  margin: 0;
+  max-width: 480px;
+  font-size: 0.95rem;
+  color: var(--ba-text-muted);
+}
+
+/* MAIN LAYOUT */
+.ba-main {
+  max-width: 1120px;
+  margin: 0 auto;
+  padding: 1.5rem;
+}
+
+/* SEARCH */
+.ba-search-section {
+  margin-bottom: 1.75rem;
+  padding: 1.4rem 1.3rem;
+  border-radius: var(--ba-radius-lg);
+  background: linear-gradient(
+    135deg,
+    rgba(57, 255, 136, 0.06),
+    rgba(40, 45, 65, 0.9)
+  );
+  border: 1px solid rgba(57, 255, 136, 0.18);
+}
+
+.ba-search-section label {
+  display: block;
+  font-size: 0.85rem;
+  text-transform: uppercase;
+  letter-spacing: 0.12em;
+  color: var(--ba-text-muted);
+  margin-bottom: 0.4rem;
+}
+
+#search-input {
+  width: 100%;
+  padding: 0.7rem 0.9rem;
+  border-radius: 999px;
+  border: 1px solid rgba(255, 255, 255, 0.06);
+  background: rgba(3, 4, 8, 0.75);
+  color: var(--ba-text);
+  font-size: 0.95rem;
+  outline: none;
+  transition: var(--ba-transition);
+}
+
+#search-input::placeholder {
+  color: rgba(162, 166, 195, 0.75);
+}
+
+#search-input:focus {
+  border-color: var(--ba-accent);
+  box-shadow: 0 0 0 1px rgba(57, 255, 136, 0.3);
+}
+
+/* SECTIONS */
+.ba-section {
+  margin-bottom: 2.75rem;
+}
+
+.ba-section-header h2 {
+  font-size: 1.4rem;
+  margin: 0 0 0.3rem;
+}
+
+.ba-section-header p {
+  margin: 0 0 1.2rem;
+  font-size: 0.9rem;
+  color: var(--ba-text-muted);
+}
+
+/* GRID */
+.ba-grid {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(230px, 1fr));
+  gap: 1.3rem;
+}
+
+/* CARD */
+.ba-card {
+  background: radial-gradient(circle at top left, #20253a 0, #090b11 70%);
+  border-radius: var(--ba-radius-lg);
+  border: 1px solid rgba(255, 255, 255, 0.04);
+  overflow: hidden;
+  box-shadow: var(--ba-shadow-soft);
+  display: flex;
+  flex-direction: column;
+  min-height: 100%;
+  transform: translateY(0) scale(1);
+  transition: var(--ba-transition);
+  position: relative;
+}
+
+.ba-card::before {
+  content: "";
+  position: absolute;
+  inset: 0;
+  background: radial-gradient(
+    circle at top right,
+    rgba(57, 255, 136, 0.14),
+    transparent 55%
+  );
+  opacity: 0;
+  transition: var(--ba-transition);
+  pointer-events: none;
+}
+
+.ba-card:hover {
+  transform: translateY(-4px) scale(1.01);
+  border-color: rgba(57, 255, 136, 0.35);
+  box-shadow: 0 22px 55px rgba(0, 0, 0, 0.55);
+}
+
+.ba-card:hover::before {
+  opacity: 1;
+}
+
+/* CARD IMAGE */
+.ba-card-image {
+  position: relative;
+  padding-top: 58%;
+  overflow: hidden;
+}
+
+.ba-card-image img {
+  position: absolute;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  filter: saturate(1.15) contrast(1.02);
+  transition: var(--ba-transition);
+}
+
+.ba-card:hover .ba-card-image img {
+  transform: scale(1.04);
+}
+
+/* CARD CONTENT */
+.ba-card-content {
+  padding: 1rem 1rem 1.1rem;
+  display: flex;
+  flex-direction: column;
+  gap: 0.6rem;
+}
+
+.ba-card-content h3 {
+  margin: 0;
+  font-size: 1.05rem;
+}
+
+.ba-card-content p {
+  margin: 0;
+  font-size: 0.88rem;
+  color: var(--ba-text-muted);
+}
+
+/* CTA BUTTON */
+.ba-btn-cta {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  margin-top: 0.4rem;
+  padding: 0.55rem 0.9rem;
+  border-radius: 999px;
+  font-size: 0.85rem;
+  font-weight: 600;
+  text-decoration: none;
+  text-transform: uppercase;
+  letter-spacing: 0.12em;
+  border: 1px solid var(--ba-accent);
+  color: var(--ba-accent);
+  background: rgba(57, 255, 136, 0.06);
+  transition: var(--ba-transition);
+}
+
+.ba-btn-cta:hover {
+  background: var(--ba-accent);
+  color: #020308;
+  box-shadow: 0 0 22px rgba(57, 255, 136, 0.5);
+}
+
+/* UTILITAIRES */
+.exercise-card.hidden {
+  display: none !important;
+}
+
+/* RESPONSIVE */
+@media (max-width: 768px) {
+  .ba-header {
+    padding: 1.8rem 1.2rem 1.2rem;
+  }
+
+  .ba-main {
+    padding: 1.2rem;
+  }
+
+  .ba-search-section {
+    padding: 1.1rem 1rem;
+  }
+}
+  
+</style>
+
+
+<script>
+    // Filtre simple sur tous les exercices (muscles + équipements)
+const searchInput = document.getElementById("search-input");
+const cards = document.querySelectorAll(".exercise-card");
+
+if (searchInput) {
+  searchInput.addEventListener("input", () => {
+    const query = searchInput.value.toLowerCase().trim();
+
+    cards.forEach((card) => {
+      const title = card.querySelector("h3")?.textContent.toLowerCase() || "";
+      const tags = card.getAttribute("data-tags")?.toLowerCase() || "";
+
+      const matches =
+        query === "" ||
+        title.includes(query) ||
+        tags.includes(query);
+
+      card.classList.toggle("hidden", !matches);
+    });
+  });
+}
+
+</script>

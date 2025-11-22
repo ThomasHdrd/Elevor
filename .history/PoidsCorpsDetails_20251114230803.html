@@ -1,0 +1,396 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+    <meta charset="UTF-8"/>
+    <meta name="viewport" content="width=device-width,initial-scale=1.0"/>
+    <title>EXERCICES AU POIDS DU CORPS</title>
+    <link rel="stylesheet" href="style.css"/>
+    <script src="script.js" defer></script>
+</head>
+<body>
+    <!-- NAV BAR -->
+    <div>
+        <nav>
+            <div class="navbar">
+                <img src="../../img/logo_white.png" alt="Logo">
+                <ul>
+                    <li><a href="../../index.html"><span>Accueil</span></a></li>
+                    <li><a href="../../musculation.html" class="active"><span>Musculation</span></a></li>
+                    <li><a href="../../programme.html"><span>Programme</span></a></li>
+                    <li><a href="../../favoris.html"><span>Favoris</span></a></li>
+                </ul>
+            </div>
+        </nav>
+        <hr class="header-separator">
+    </div>
+
+    <!-- Mobile hamburger menu -->
+    <button class="hamburger" aria-label="Ouvrir le menu" aria-controls="main-menu" aria-expanded="false">
+        <span></span><span></span><span></span>
+    </button>
+    <div class="menu-backdrop" hidden></div>
+
+    <!-- PRESENTATION -->
+    <div class="chest-presentation">
+        <h2>EXERCICES AU POIDS DU CORPS</h2>
+        <p>
+            Tous les exercices réalisables sans matériel (ou très minimal). Filtrez par difficulté et groupe musculaire,
+            recherchez par nom puis appliquez un tri selon vos besoins.
+        </p>
+    </div>
+
+    <!-- EXERCICES POIDS DU CORPS -->
+    <section id="exercices-poids-corps" class="exercices-recommandes">
+        <h2>TOUS LES EXERCICES AU POIDS DU CORPS</h2>
+
+        <div id="filtres-poids-corps" class="exo-toolbar">
+            <!-- Ligne 1 : recherche -->
+            <div class="exo-toolbar-row exo-toolbar-row-top">
+                <div class="exo-toolbar-group exo-toolbar-group-full">
+                    <input type="search" id="search-exo" placeholder="Rechercher un exercice (nom, groupe)..." aria-label="Rechercher un exercice"/>
+                </div>
+            </div>
+
+            <!-- Ligne 2 -->
+            <div class="exo-toolbar-row exo-toolbar-row-main">
+                <!-- Difficulté -->
+                <div class="exo-toolbar-group">
+                    <label>Difficulté</label>
+                    <div class="exo-diff-pills">
+                        <button type="button" data-filtre="tous" class="btn-filtre-haut active">Toutes</button>
+                        <button type="button" data-filtre="facile" class="btn-filtre-haut">Facile</button>
+                        <button type="button" data-filtre="intermediaire" class="btn-filtre-haut">Intermédiaire</button>
+                        <button type="button" data-filtre="avance" class="btn-filtre-haut">Avancé</button>
+                    </div>
+                </div>
+
+                <!-- Groupe -->
+                <div class="exo-toolbar-group">
+                    <label for="filtre-groupe">Groupe musculaire</label>
+                    <select id="filtre-groupe" aria-label="Filtrer par groupe musculaire">
+                        <option value="tous">Tous</option>
+                        <option value="pectoraux">Pectoraux</option>
+                        <option value="dos">Dos</option>
+                        <option value="epaules">Épaules</option>
+                        <option value="biceps">Biceps</option>
+                        <option value="triceps">Triceps</option>
+                        <option value="quadriceps">Quadriceps</option>
+                        <option value="ischios">Ischios</option>
+                        <option value="fessiers">Fessiers</option>
+                        <option value="mollets">Mollets</option>
+                        <option value="abdominaux">Abdominaux</option>
+                        <option value="lombaires">Lombaires</option>
+                        <option value="trapezes">Trapèzes</option>
+                        <option value="avant-bras">Avant-bras</option>
+                    </select>
+                </div>
+
+                <!-- Tri -->
+                <div class="exo-toolbar-group">
+                    <label for="tri-select">Tri</label>
+                    <select id="tri-select" aria-label="Trier les exercices">
+                        <option value="az">A → Z</option>
+                        <option value="za">Z → A</option>
+                        <option value="groupe">Groupe musculaire</option>
+                    </select>
+                </div>
+
+                <!-- Reset -->
+                <div class="exo-toolbar-group exo-toolbar-reset">
+                    <label>&nbsp;</label>
+                    <button type="button" id="btn-reset-filtres" class="reset-btn-orange">Réinitialiser</button>
+                </div>
+            </div>
+
+            <!-- Ligne 3 : compteur -->
+            <div class="exo-toolbar-meta">
+                <span id="exo-count">0 exercice</span>
+            </div>
+        </div>
+
+        <!-- Grille -->
+        <div id="grille-poids-corps" class="grille-materiel">
+
+            <!-- PECTORaux -->
+            <article class="carte-exo-haut" data-difficulte="facile" data-groupe="pectoraux" data-nom="Pompes classiques">
+                <span class="titre-exo-haut">Pompes classiques</span>
+                <img src="img/gif/poidscorps/pectoraux/pompes-classiques.gif" alt="pompes classiques">
+                <div><span class="badge-cible">Pectoraux</span><span class="badge-diff diff-facile">Facile</span></div>
+                <button type="button" class="btn-acceder-exo" onclick="location.href='poidscorps/Pectoraux/PompesClassiques.html'">accéder a l'exercice</button>
+            </article>
+            <article class="carte-exo-haut" data-difficulte="facile" data-groupe="pectoraux" data-nom="Pompes inclinées">
+                <span class="titre-exo-haut">Pompes inclinées</span>
+                <img src="img/gif/poidscorps/pectoraux/pompes-incline.gif" alt="pompes inclinées">
+                <div><span class="badge-cible">Pectoraux</span><span class="badge-diff diff-facile">Facile</span></div>
+                <button type="button" class="btn-acceder-exo" onclick="location.href='poidscorps/Pectoraux/PompesInclinees.html'">accéder a l'exercice</button>
+            </article>
+            <article class="carte-exo-haut" data-difficulte="intermediaire" data-groupe="pectoraux" data-nom="Pompes déclinées">
+                <span class="titre-exo-haut">Pompes déclinées</span>
+                <img src="img/gif/poidscorps/pectoraux/pompes-decline.gif" alt="pompes déclinées">
+                <div><span class="badge-cible">Pectoraux</span><span class="badge-diff diff-inter">Intermédiaire</span></div>
+                <button type="button" class="btn-acceder-exo" onclick="location.href='poidscorps/Pectoraux/PompesDeclinees.html'">accéder a l'exercice</button>
+            </article>
+            <article class="carte-exo-haut" data-difficulte="intermediaire" data-groupe="pectoraux" data-nom="Pompes diamant">
+                <span class="titre-exo-haut">Pompes diamant</span>
+                <img src="img/gif/poidscorps/pectoraux/pompes-diamant.gif" alt="pompes diamant">
+                <div><span class="badge-cible">Pectoraux</span><span class="badge-diff diff-inter">Intermédiaire</span></div>
+                <button type="button" class="btn-acceder-exo" onclick="location.href='poidscorps/Pectoraux/PompesDiamant.html'">accéder a l'exercice</button>
+            </article>
+            <article class="carte-exo-haut" data-difficulte="avance" data-groupe="pectoraux" data-nom="Pompes pseudo planche">
+                <span class="titre-exo-haut">Pompes pseudo planche</span>
+                <img src="img/gif/poidscorps/pectoraux/pseudo-planche-pushup.gif" alt="pompes pseudo planche">
+                <div><span class="badge-cible">Pectoraux</span><span class="badge-diff diff-avance">Avancé</span></div>
+                <button type="button" class="btn-acceder-exo" onclick="location.href='poidscorps/Pectoraux/PompesPseudoPlanche.html'">accéder a l'exercice</button>
+            </article>
+
+            <!-- DOS -->
+            <article class="carte-exo-haut" data-difficulte="intermediaire" data-groupe="dos" data-nom="Tractions pronation">
+                <span class="titre-exo-haut">Tractions pronation</span>
+                <img src="img/gif/poidscorps/dos/tractions-pronation.gif" alt="tractions pronation">
+                <div><span class="badge-cible">Dos</span><span class="badge-diff diff-inter">Intermédiaire</span></div>
+                <button type="button" class="btn-acceder-exo" onclick="location.href='poidscorps/Dos/TractionsPronation.html'">accéder a l'exercice</button>
+            </article>
+            <article class="carte-exo-haut" data-difficulte="intermediaire" data-groupe="dos" data-nom="Tractions supination">
+                <span class="titre-exo-haut">Tractions supination</span>
+                <img src="img/gif/poidscorps/dos/tractions-supination.gif" alt="tractions supination">
+                <div><span class="badge-cible">Dos</span><span class="badge-diff diff-inter">Intermédiaire</span></div>
+                <button type="button" class="btn-acceder-exo" onclick="location.href='poidscorps/Dos/TractionsSupination.html'">accéder a l'exercice</button>
+            </article>
+            <article class="carte-exo-haut" data-difficulte="avance" data-groupe="dos" data-nom="Tractions large prise">
+                <span class="titre-exo-haut">Tractions large prise</span>
+                <img src="img/gif/poidscorps/dos/tractions-large.gif" alt="tractions large prise">
+                <div><span class="badge-cible">Dos</span><span class="badge-diff diff-avance">Avancé</span></div>
+                <button type="button" class="btn-acceder-exo" onclick="location.href='poidscorps/Dos/TractionsLarge.html'">accéder a l'exercice</button>
+            </article>
+            <article class="carte-exo-haut" data-difficulte="facile" data-groupe="dos" data-nom="Rowing inversé">
+                <span class="titre-exo-haut">Rowing inversé</span>
+                <img src="img/gif/poidscorps/dos/rowing-inverse.gif" alt="rowing inversé">
+                <div><span class="badge-cible">Dos</span><span class="badge-diff diff-facile">Facile</span></div>
+                <button type="button" class="btn-acceder-exo" onclick="location.href='poidscorps/Dos/RowingInverse.html'">accéder a l'exercice</button>
+            </article>
+
+            <!-- EPAULES -->
+            <article class="carte-exo-haut" data-difficulte="intermediaire" data-groupe="epaules" data-nom="Pike push-up">
+                <span class="titre-exo-haut">Pike push-up</span>
+                <img src="img/gif/poidscorps/epaules/pike-pushup.gif" alt="pike push-up">
+                <div><span class="badge-cible">Épaules</span><span class="badge-diff diff-inter">Intermédiaire</span></div>
+                <button type="button" class="btn-acceder-exo" onclick="location.href='poidscorps/Epaules/PikePushUp.html'">accéder a l'exercice</button>
+            </article>
+            <article class="carte-exo-haut" data-difficulte="avance" data-groupe="epaules" data-nom="Handstand push-up">
+                <span class="titre-exo-haut">Handstand push-up</span>
+                <img src="img/gif/poidscorps/epaules/handstand-pushup.gif" alt="handstand push-up">
+                <div><span class="badge-cible">Épaules</span><span class="badge-diff diff-avance">Avancé</span></div>
+                <button type="button" class="btn-acceder-exo" onclick="location.href='poidscorps/Epaules/HandstandPushUp.html'">accéder a l'exercice</button>
+            </article>
+            <article class="carte-exo-haut" data-difficulte="facile" data-groupe="epaules" data-nom="Y-T-W au sol">
+                <span class="titre-exo-haut">Y-T-W au sol</span>
+                <img src="img/gif/poidscorps/epaules/ytw-sol.gif" alt="Y T W au sol">
+                <div><span class="badge-cible">Épaules</span><span class="badge-diff diff-facile">Facile</span></div>
+                <button type="button" class="btn-acceder-exo" onclick="location.href='poidscorps/Epaules/YTWSol.html'">accéder a l'exercice</button>
+            </article>
+
+            <!-- BICEPS -->
+            <article class="carte-exo-haut" data-difficulte="intermediaire" data-groupe="biceps" data-nom="Chin-ups">
+                <span class="titre-exo-haut">Chin-ups</span>
+                <img src="img/gif/poidscorps/biceps/chinup.gif" alt="chin-ups">
+                <div><span class="badge-cible">Biceps</span><span class="badge-diff diff-inter">Intermédiaire</span></div>
+                <button type="button" class="btn-acceder-exo" onclick="location.href='poidscorps/Biceps/ChinUps.html'">accéder a l'exercice</button>
+            </article>
+
+            <!-- TRICEPS -->
+            <article class="carte-exo-haut" data-difficulte="intermediaire" data-groupe="triceps" data-nom="Dips parallèles">
+                <span class="titre-exo-haut">Dips parallèles</span>
+                <img src="img/gif/poidscorps/triceps/dips-paralleles.gif" alt="dips parallèles">
+                <div><span class="badge-cible">Triceps</span><span class="badge-diff diff-inter">Intermédiaire</span></div>
+                <button type="button" class="btn-acceder-exo" onclick="location.href='poidscorps/Triceps/DipsParalleles.html'">accéder a l'exercice</button>
+            </article>
+            <article class="carte-exo-haut" data-difficulte="facile" data-groupe="triceps" data-nom="Dips banc">
+                <span class="titre-exo-haut">Dips banc</span>
+                <img src="img/gif/poidscorps/triceps/dips-banc.gif" alt="dips banc">
+                <div><span class="badge-cible">Triceps</span><span class="badge-diff diff-facile">Facile</span></div>
+                <button type="button" class="btn-acceder-exo" onclick="location.href='poidscorps/Triceps/DipsBanc.html'">accéder a l'exercice</button>
+            </article>
+            <article class="carte-exo-haut" data-difficulte="facile" data-groupe="triceps" data-nom="Pompes triceps">
+                <span class="titre-exo-haut">Pompes triceps</span>
+                <img src="img/gif/poidscorps/triceps/pompes-triceps.gif" alt="pompes triceps">
+                <div><span class="badge-cible">Triceps</span><span class="badge-diff diff-facile">Facile</span></div>
+                <button type="button" class="btn-acceder-exo" onclick="location.href='poidscorps/Triceps/PompesTriceps.html'">accéder a l'exercice</button>
+            </article>
+
+            <!-- QUADRICEPS -->
+            <article class="carte-exo-haut" data-difficulte="facile" data-groupe="quadriceps" data-nom="Squat poids du corps">
+                <span class="titre-exo-haut">Squat (poids du corps)</span>
+                <img src="img/gif/poidscorps/jambes/squat-pdc.gif" alt="squat poids du corps">
+                <div><span class="badge-cible">Quadriceps</span><span class="badge-diff diff-facile">Facile</span></div>
+                <button type="button" class="btn-acceder-exo" onclick="location.href='poidscorps/Jambes/SquatPDC.html'">accéder a l'exercice</button>
+            </article>
+            <article class="carte-exo-haut" data-difficulte="intermediaire" data-groupe="quadriceps" data-nom="Squat sautés">
+                <span class="titre-exo-haut">Squat sautés</span>
+                <img src="img/gif/poidscorps/jambes/squat-saute.gif" alt="squat sautés">
+                <div><span class="badge-cible">Quadriceps</span><span class="badge-diff diff-inter">Intermédiaire</span></div>
+                <button type="button" class="btn-acceder-exo" onclick="location.href='poidscorps/Jambes/SquatSaute.html'">accéder a l'exercice</button>
+            </article>
+            <article class="carte-exo-haut" data-difficulte="avance" data-groupe="quadriceps" data-nom="Pistol squat">
+                <span class="titre-exo-haut">Pistol squat</span>
+                <img src="img/gif/poidscorps/jambes/pistol-squat.gif" alt="pistol squat">
+                <div><span class="badge-cible">Quadriceps</span><span class="badge-diff diff-avance">Avancé</span></div>
+                <button type="button" class="btn-acceder-exo" onclick="location.href='poidscorps/Jambes/PistolSquat.html'">accéder a l'exercice</button>
+            </article>
+            <article class="carte-exo-haut" data-difficulte="facile" data-groupe="quadriceps" data-nom="Fentes marchées">
+                <span class="titre-exo-haut">Fentes marchées</span>
+                <img src="img/gif/poidscorps/jambes/fentes-marchees.gif" alt="fentes marchées">
+                <div><span class="badge-cible">Quadriceps</span><span class="badge-diff diff-facile">Facile</span></div>
+                <button type="button" class="btn-acceder-exo" onclick="location.href='poidscorps/Jambes/FentesMarchees.html'">accéder a l'exercice</button>
+            </article>
+
+            <!-- ISCHIOS -->
+            <article class="carte-exo-haut" data-difficulte="facile" data-groupe="ischios" data-nom="Good morning au poids du corps">
+                <span class="titre-exo-haut">Good morning (pdc)</span>
+                <img src="img/gif/poidscorps/jambes/good-morning-pdc.gif" alt="good morning au poids du corps">
+                <div><span class="badge-cible">Ischios</span><span class="badge-diff diff-facile">Facile</span></div>
+                <button type="button" class="btn-acceder-exo" onclick="location.href='poidscorps/Jambes/GoodMorningPDC.html'">accéder a l'exercice</button>
+            </article>
+            <article class="carte-exo-haut" data-difficulte="intermediaire" data-groupe="ischios" data-nom="Leg curl glissé">
+                <span class="titre-exo-haut">Leg curl glissé</span>
+                <img src="img/gif/poidscorps/jambes/leg-curl-glisse.gif" alt="leg curl glissé">
+                <div><span class="badge-cible">Ischios</span><span class="badge-diff diff-inter">Intermédiaire</span></div>
+                <button type="button" class="btn-acceder-exo" onclick="location.href='poidscorps/Jambes/LegCurlGlisse.html'">accéder a l'exercice</button>
+            </article>
+            <article class="carte-exo-haut" data-difficulte="avance" data-groupe="ischios" data-nom="Nordic curl assisté">
+                <span class="titre-exo-haut">Nordic curl assisté</span>
+                <img src="img/gif/poidscorps/jambes/nordic-curl.gif" alt="nordic curl assisté">
+                <div><span class="badge-cible">Ischios</span><span class="badge-diff diff-avance">Avancé</span></div>
+                <button type="button" class="btn-acceder-exo" onclick="location.href='poidscorps/Jambes/NordicCurlAssiste.html'">accéder a l'exercice</button>
+            </article>
+
+            <!-- FESSIERS -->
+            <article class="carte-exo-haut" data-difficulte="facile" data-groupe="fessiers" data-nom="Pont fessier">
+                <span class="titre-exo-haut">Pont fessier</span>
+                <img src="img/gif/poidscorps/jambes/pont-fessier.gif" alt="pont fessier">
+                <div><span class="badge-cible">Fessiers</span><span class="badge-diff diff-facile">Facile</span></div>
+                <button type="button" class="btn-acceder-exo" onclick="location.href='poidscorps/Fessiers/PontFessier.html'">accéder a l'exercice</button>
+            </article>
+            <article class="carte-exo-haut" data-difficulte="intermediaire" data-groupe="fessiers" data-nom="Hip thrust unijamb">
+                <span class="titre-exo-haut">Hip thrust unijamb</span>
+                <img src="img/gif/poidscorps/jambes/hip-thrust-unijamb.gif" alt="hip thrust unijamb">
+                <div><span class="badge-cible">Fessiers</span><span class="badge-diff diff-inter">Intermédiaire</span></div>
+                <button type="button" class="btn-acceder-exo" onclick="location.href='poidscorps/Fessiers/HipThrustUnijamb.html'">accéder a l'exercice</button>
+            </article>
+            <article class="carte-exo-haut" data-difficulte="facile" data-groupe="fessiers" data-nom="Fire hydrant">
+                <span class="titre-exo-haut">Fire hydrant</span>
+                <img src="img/gif/poidscorps/jambes/fire-hydrant.gif" alt="fire hydrant">
+                <div><span class="badge-cible">Fessiers</span><span class="badge-diff diff-facile">Facile</span></div>
+                <button type="button" class="btn-acceder-exo" onclick="location.href='poidscorps/Fessiers/FireHydrant.html'">accéder a l'exercice</button>
+            </article>
+
+            <!-- MOLLETS -->
+            <article class="carte-exo-haut" data-difficulte="facile" data-groupe="mollets" data-nom="Extensions mollets">
+                <span class="titre-exo-haut">Extensions mollets</span>
+                <img src="img/gif/poidscorps/mollets/extensions-mollets.gif" alt="extensions mollets">
+                <div><span class="badge-cible">Mollets</span><span class="badge-diff diff-facile">Facile</span></div>
+                <button type="button" class="btn-acceder-exo" onclick="location.href='poidscorps/Mollets/ExtensionsMollets.html'">accéder a l'exercice</button>
+            </article>
+            <article class="carte-exo-haut" data-difficulte="intermediaire" data-groupe="mollets" data-nom="Mollets unijamb">
+                <span class="titre-exo-haut">Mollets unijamb</span>
+                <img src="img/gif/poidscorps/mollets/mollets-unijamb.gif" alt="mollets unijamb">
+                <div><span class="badge-cible">Mollets</span><span class="badge-diff diff-inter">Intermédiaire</span></div>
+                <button type="button" class="btn-acceder-exo" onclick="location.href='poidscorps/Mollets/MolletsUnijamb.html'">accéder a l'exercice</button>
+            </article>
+
+            <!-- ABDOMINAUX -->
+            <article class="carte-exo-haut" data-difficulte="facile" data-groupe="abdominaux" data-nom="Crunch">
+                <span class="titre-exo-haut">Crunch</span>
+                <img src="img/gif/poidscorps/abdos/crunch.gif" alt="crunch">
+                <div><span class="badge-cible">Abdominaux</span><span class="badge-diff diff-facile">Facile</span></div>
+                <button type="button" class="btn-acceder-exo" onclick="location.href='poidscorps/Abdominaux/Crunch.html'">accéder a l'exercice</button>
+            </article>
+            <article class="carte-exo-haut" data-difficulte="facile" data-groupe="abdominaux" data-nom="Planche">
+                <span class="titre-exo-haut">Planche</span>
+                <img src="img/gif/poidscorps/abdos/planche.gif" alt="planche">
+                <div><span class="badge-cible">Abdominaux</span><span class="badge-diff diff-facile">Facile</span></div>
+                <button type="button" class="btn-acceder-exo" onclick="location.href='poidscorps/Abdominaux/Planche.html'">accéder a l'exercice</button>
+            </article>
+            <article class="carte-exo-haut" data-difficulte="facile" data-groupe="abdominaux" data-nom="Planche latérale">
+                <span class="titre-exo-haut">Planche latérale</span>
+                <img src="img/gif/poidscorps/abdos/planche-laterale.gif" alt="planche latérale">
+                <div><span class="badge-cible">Abdominaux</span><span class="badge-diff diff-facile">Facile</span></div>
+                <button type="button" class="btn-acceder-exo" onclick="location.href='poidscorps/Abdominaux/PlancheLaterale.html'">accéder a l'exercice</button>
+            </article>
+            <article class="carte-exo-haut" data-difficulte="intermediaire" data-groupe="abdominaux" data-nom="V-ups">
+                <span class="titre-exo-haut">V-ups</span>
+                <img src="img/gif/poidscorps/abdos/v-ups.gif" alt="v-ups">
+                <div><span class="badge-cible">Abdominaux</span><span class="badge-diff diff-inter">Intermédiaire</span></div>
+                <button type="button" class="btn-acceder-exo" onclick="location.href='poidscorps/Abdominaux/VUps.html'">accéder a l'exercice</button>
+            </article>
+            <article class="carte-exo-haut" data-difficulte="intermediaire" data-groupe="abdominaux" data-nom="Hollow hold">
+                <span class="titre-exo-haut">Hollow hold</span>
+                <img src="img/gif/poidscorps/abdos/hollow-hold.gif" alt="hollow hold">
+                <div><span class="badge-cible">Abdominaux</span><span class="badge-diff diff-inter">Intermédiaire</span></div>
+                <button type="button" class="btn-acceder-exo" onclick="location.href='poidscorps/Abdominaux/HollowHold.html'">accéder a l'exercice</button>
+            </article>
+            <article class="carte-exo-haut" data-difficulte="avance" data-groupe="abdominaux" data-nom="Dragon flag">
+                <span class="titre-exo-haut">Dragon flag</span>
+                <img src="img/gif/poidscorps/abdos/dragon-flag.gif" alt="dragon flag">
+                <div><span class="badge-cible">Abdominaux</span><span class="badge-diff diff-avance">Avancé</span></div>
+                <button type="button" class="btn-acceder-exo" onclick="location.href='poidscorps/Abdominaux/DragonFlag.html'">accéder a l'exercice</button>
+            </article>
+
+            <!-- LOMBAIRES -->
+            <article class="carte-exo-haut" data-difficulte="facile" data-groupe="lombaires" data-nom="Superman">
+                <span class="titre-exo-haut">Superman</span>
+                <img src="img/gif/poidscorps/lombaires/superman.gif" alt="superman">
+                <div><span class="badge-cible">Lombaires</span><span class="badge-diff diff-facile">Facile</span></div>
+                <button type="button" class="btn-acceder-exo" onclick="location.href='poidscorps/Lombaires/Superman.html'">accéder a l'exercice</button>
+            </article>
+            <article class="carte-exo-haut" data-difficulte="facile" data-groupe="lombaires" data-nom="Extension au sol">
+                <span class="titre-exo-haut">Extension au sol</span>
+                <img src="img/gif/poidscorps/lombaires/extension-sol.gif" alt="extension au sol">
+                <div><span class="badge-cible">Lombaires</span><span class="badge-diff diff-facile">Facile</span></div>
+                <button type="button" class="btn-acceder-exo" onclick="location.href='poidscorps/Lombaires/ExtensionSol.html'">accéder a l'exercice</button>
+            </article>
+            <article class="carte-exo-haut" data-difficulte="intermediaire" data-groupe="lombaires" data-nom="Planche inversée">
+                <span class="titre-exo-haut">Planche inversée</span>
+                <img src="img/gif/poidscorps/lombaires/planche-inversee.gif" alt="planche inversée">
+                <div><span class="badge-cible">Lombaires</span><span class="badge-diff diff-inter">Intermédiaire</span></div>
+                <button type="button" class="btn-acceder-exo" onclick="location.href='poidscorps/Lombaires/PlancheInversee.html'">accéder a l'exercice</button>
+            </article>
+
+            <!-- TRAPEZES -->
+            <article class="carte-exo-haut" data-difficulte="facile" data-groupe="trapezes" data-nom="Traction scapulaire suspendu">
+                <span class="titre-exo-haut">Traction scapulaire</span>
+                <img src="img/gif/poidscorps/trapezes/traction-scapulaire.gif" alt="traction scapulaire">
+                <div><span class="badge-cible">Trapèzes</span><span class="badge-diff diff-facile">Facile</span></div>
+                <button type="button" class="btn-acceder-exo" onclick="location.href='poidscorps/Trapezes/TractionScapulaire.html'">accéder a l'exercice</button>
+            </article>
+            <article class="carte-exo-haut" data-difficulte="intermediaire" data-groupe="trapezes" data-nom="Shrug scapulaire barre fixe">
+                <span class="titre-exo-haut">Shrug scapulaire pendu</span>
+                <img src="img/gif/poidscorps/trapezes/shrug-suspendu.gif" alt="shrug scapulaire pendu">
+                <div><span class="badge-cible">Trapèzes</span><span class="badge-diff diff-inter">Intermédiaire</span></div>
+                <button type="button" class="btn-acceder-exo" onclick="location.href='poidscorps/Trapezes/ShrugScapulaireSuspendu.html'">accéder a l'exercice</button>
+            </article>
+
+            <!-- AVANT-BRAS -->
+            <article class="carte-exo-haut" data-difficulte="intermediaire" data-groupe="avant-bras" data-nom="Suspension barre">
+                <span class="titre-exo-haut">Suspension barre</span>
+                <img src="img/gif/poidscorps/avant-bras/suspension-barre.gif" alt="suspension barre">
+                <div><span class="badge-cible">Avant-bras</span><span class="badge-diff diff-inter">Intermédiaire</span></div>
+                <button type="button" class="btn-acceder-exo" onclick="location.href='poidscorps/AvantBras/SuspensionBarre.html'">accéder a l'exercice</button>
+            </article>
+            <article class="carte-exo-haut" data-difficulte="avance" data-groupe="avant-bras" data-nom="Support sur doigts">
+                <span class="titre-exo-haut">Support sur doigts</span>
+                <img src="img/gif/poidscorps/avant-bras/support-doigts.gif" alt="support sur doigts">
+                <div><span class="badge-cible">Avant-bras</span><span class="badge-diff diff-avance">Avancé</span></div>
+                <button type="button" class="btn-acceder-exo" onclick="location.href='poidscorps/AvantBras/SupportDoigts.html'">accéder a l'exercice</button>
+            </article>
+
+        </div>
+    </section>
+
+    <footer>
+        <div class="footer-content">
+            <img src="img/logo_white.png" alt="BodyAtlas logo" class="footer-logo">
+        </div>
+        <p>&copy; 2025 BodyAtlas. Tout droit réservés.</p>
+    </footer>
+</body>
+</html>

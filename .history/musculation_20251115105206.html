@@ -1,0 +1,204 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+<meta charset="UTF-8" />
+<title>Musculation - Exercices par Muscle et Équipement</title>
+<meta name="viewport" content="width=device-width,initial-scale=1" />
+<style>
+:root {
+    --bg:#0f1115; --card:#1d232a; --accent:#e63946; --accent2:#457b9d; --text:#f1f5f9; --muted:#94a3b8;
+    --radius:14px;
+}
+* { box-sizing:border-box; margin:0; padding:0; }
+body { font-family:system-ui,-apple-system,Segoe UI,Roboto,sans-serif; background:var(--bg); color:var(--text); line-height:1.4; }
+h1,h2 { font-weight:600; letter-spacing:.5px; }
+a { color:inherit; text-decoration:none; }
+header { padding:3rem 1.5rem 2rem; text-align:center; }
+header h1 { font-size:clamp(2rem,6vw,3.2rem); margin-bottom:.75rem; }
+header p { max-width:680px; margin:0 auto; color:var(--muted); }
+.section { padding:2.5rem 1.25rem; max-width:1250px; margin:0 auto; }
+.section h2 { margin-bottom:1.25rem; font-size:1.9rem; }
+.grid { display:grid; gap:1.25rem; grid-template-columns:repeat(auto-fill,minmax(210px,1fr)); }
+.card {
+    position:relative; background:var(--card); border-radius:var(--radius); overflow:hidden;
+    display:flex; flex-direction:column; min-height:260px; isolation:isolate;
+    box-shadow:0 8px 24px -8px rgba(0,0,0,.5);
+    transition:.35s cubic-bezier(.4,.4,.2,1);
+}
+.card::before {
+    content:""; position:absolute; inset:0;
+    background:linear-gradient(145deg,rgba(255,255,255,.06),transparent 45%);
+    pointer-events:none;
+}
+.card:hover { transform:translateY(-6px); box-shadow:0 18px 38px -14px rgba(0,0,0,.65); }
+.card img {
+    width:100%; height:140px; object-fit:cover;
+    filter:saturate(1.05) contrast(1.05);
+}
+.card-content { padding:0.85rem 0.95rem 1.1rem; display:flex; flex-direction:column; gap:.6rem; flex:1; }
+.card h3 { font-size:1.05rem; line-height:1.2; }
+.tags { display:flex; flex-wrap:wrap; gap:.4rem; }
+.tag {
+    font-size:.65rem; letter-spacing:.5px; text-transform:uppercase;
+    padding:.25rem .5rem; border-radius:40px; background:rgba(255,255,255,.08); color:var(--muted);
+}
+.cta {
+    margin-top:auto; display:inline-flex; align-items:center; gap:.55rem;
+    background:var(--accent); color:#fff; font-weight:600; font-size:.8rem;
+    padding:.55rem .85rem; border-radius:8px; letter-spacing:.5px; text-transform:uppercase;
+    box-shadow:0 4px 14px -4px rgba(230,57,70,.6); transition:.3s;
+}
+.card:hover .cta { background:var(--accent2); box-shadow:0 4px 14px -4px rgba(69,123,157,.6); }
+footer { padding:3rem 1.5rem 4rem; text-align:center; font-size:.75rem; color:var(--muted); }
+@media (prefers-reduced-motion:reduce) {
+    .card,.card:hover { transition:none; transform:none; }
+}
+</style>
+</head>
+<body>
+<header>
+    <h1>Musculation</h1>
+    <p>Explorez les exercices classés par groupe musculaire puis par type d’équipement pour structurer vos séances efficacement.</p>
+</header>
+
+<section class="section" id="par-muscle">
+    <h2>Exercices par Muscle</h2>
+    <div class="grid">
+        <article class="card">
+            <img src="images/muscles/pectoraux.jpg" alt="Exercice pectoraux" loading="lazy" />
+            <div class="card-content">
+                <h3>Pectoraux</h3>
+                <div class="tags">
+                    <span class="tag">Force</span><span class="tag">Volume</span>
+                </div>
+                <a class="cta" href="muscles/pectoraux.html" aria-label="Voir exercices pectoraux">Voir exercices →</a>
+            </div>
+        </article>
+        <article class="card">
+            <img src="images/muscles/dos.jpg" alt="Exercice dos" loading="lazy" />
+            <div class="card-content">
+                <h3>Dos</h3>
+                <div class="tags">
+                    <span class="tag">Traction</span><span class="tag">Épaisseur</span>
+                </div>
+                <a class="cta" href="muscles/dos.html" aria-label="Voir exercices dos">Voir exercices →</a>
+            </div>
+        </article>
+        <article class="card">
+            <img src="images/muscles/epaules.jpg" alt="Exercice épaules" loading="lazy" />
+            <div class="card-content">
+                <h3>Épaules</h3>
+                <div class="tags">
+                    <span class="tag">Deltoïdes</span><span class="tag">Stabilité</span>
+                </div>
+                <a class="cta" href="muscles/epaules.html" aria-label="Voir exercices épaules">Voir exercices →</a>
+            </div>
+        </article>
+        <article class="card">
+            <img src="images/muscles/bras.jpg" alt="Exercice bras" loading="lazy" />
+            <div class="card-content">
+                <h3>Bras</h3>
+                <div class="tags">
+                    <span class="tag">Biceps</span><span class="tag">Triceps</span>
+                </div>
+                <a class="cta" href="muscles/bras.html" aria-label="Voir exercices bras">Voir exercices →</a>
+            </div>
+        </article>
+        <article class="card">
+            <img src="images/muscles/jambes.jpg" alt="Exercice jambes" loading="lazy" />
+            <div class="card-content">
+                <h3>Jambes</h3>
+                <div class="tags">
+                    <span class="tag">Quadriceps</span><span class="tag">Chaîne Post.</span>
+                </div>
+                <a class="cta" href="muscles/jambes.html" aria-label="Voir exercices jambes">Voir exercices →</a>
+            </div>
+        </article>
+        <article class="card">
+            <img src="images/muscles/abdominaux.jpg" alt="Exercice abdominaux" loading="lazy" />
+            <div class="card-content">
+                <h3>Abdominaux</h3>
+                <div class="tags">
+                    <span class="tag">Core</span><span class="tag">Gainage</span>
+                </div>
+                <a class="cta" href="muscles/abdominaux.html" aria-label="Voir exercices abdominaux">Voir exercices →</a>
+            </div>
+        </article>
+    </div>
+</section>
+
+<section class="section" id="par-equipement">
+    <h2>Exercices par Équipement</h2>
+    <div class="grid">
+        <article class="card">
+            <img src="images/equipements/halteres.jpg" alt="Exercices avec haltères" loading="lazy" />
+            <div class="card-content">
+                <h3>Haltères</h3>
+                <div class="tags">
+                    <span class="tag">Libre</span><span class="tag">Unilatéral</span>
+                </div>
+                <a class="cta" href="equipements/halteres.html" aria-label="Voir exercices haltères">Voir exercices →</a>
+            </div>
+        </article>
+        <article class="card">
+            <img src="images/equipements/barre.jpg" alt="Exercices avec barre" loading="lazy" />
+            <div class="card-content">
+                <h3>Barre</h3>
+                <div class="tags">
+                    <span class="tag">Charge</span><span class="tag">Polyartic.</span>
+                </div>
+                <a class="cta" href="equipements/barre.html" aria-label="Voir exercices barre">Voir exercices →</a>
+            </div>
+        </article>
+        <article class="card">
+            <img src="images/equipements/machine.jpg" alt="Exercices sur machine" loading="lazy" />
+            <div class="card-content">
+                <h3>Machines</h3>
+                <div class="tags">
+                    <span class="tag">Guidé</span><span class="tag">Isolation</span>
+                </div>
+                <a class="cta" href="equipements/machines.html" aria-label="Voir exercices machines">Voir exercices →</a>
+            </div>
+        </article>
+        <article class="card">
+            <img src="images/equipements/poids-corps.jpg" alt="Exercices au poids du corps" loading="lazy" />
+            <div class="card-content">
+                <h3>Poids du Corps</h3>
+                <div class="tags">
+                    <span class="tag">Mobilité</span><span class="tag">Contrôle</span>
+                </div>
+                <a class="cta" href="equipements/poids-corps.html" aria-label="Voir exercices poids du corps">Voir exercices →</a>
+            </div>
+        </article>
+        <article class="card">
+            <img src="images/equipements/kettlebell.jpg" alt="Exercices kettlebell" loading="lazy" />
+            <div class="card-content">
+                <h3>Kettlebell</h3>
+                <div class="tags">
+                    <span class="tag">Puissance</span><span class="tag">Explosif</span>
+                </div>
+                <a class="cta" href="equipements/kettlebell.html" aria-label="Voir exercices kettlebell">Voir exercices →</a>
+            </div>
+        </article>
+        <article class="card">
+            <img src="images/equipements/elastique.jpg" alt="Exercices avec bande élastique" loading="lazy" />
+            <div class="card-content">
+                <h3>Bandes Élastiques</h3>
+                <div class="tags">
+                    <span class="tag">Activation</span><span class="tag">Résistance</span>
+                </div>
+                <a class="cta" href="equipements/bandes-elastiques.html" aria-label="Voir exercices bandes élastiques">Voir exercices →</a>
+            </div>
+        </article>
+    </div>
+</section>
+
+<footer>
+    © <span id="year"></span> Musculation. Tous droits réservés.
+</footer>
+
+<script>
+document.getElementById('year').textContent = new Date().getFullYear();
+</script>
+</body>
+</html>

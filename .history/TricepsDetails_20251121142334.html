@@ -1,0 +1,663 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+  <meta charset="UTF-8">
+  <title>BodyAtlas – Dos</title>
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <link rel="stylesheet" href="style.css">
+  <link rel="icon" type="image/png" href="img/favicon.png">
+  <script src="script.js" defer></script>
+</head>
+
+<script>
+/* PAGE DOS – DÉTAILS MUSCLES DU DOS (chef long / chef latéral / chef médial) */
+
+document.addEventListener('DOMContentLoaded', () => {
+  const ZONES = ['long', 'lateral', 'medial'];
+
+  function clearZones() {
+    // Reset overlays
+    ZONES.forEach(z => {
+      const ov = document.getElementById('overlay-' + z);
+      if (ov) ov.classList.remove('dim');
+    });
+
+    // Reset sections
+    document.querySelectorAll('.zone-detail').forEach(s => s.classList.remove('active'));
+
+    // Reset légendes
+    document.querySelectorAll('.legend-item').forEach(l => {
+      l.classList.remove('active');
+      l.style.opacity = '0.4';
+    });
+  }
+
+  window.showZone = function(zone) {
+    const img = document.getElementById("img-dos");
+
+    // Mise à jour de l’image selon la zone
+    img.src = `img/Muscle/Faisceau/dos/${zone}.png`;
+
+    // Gestion des légendes actives/inactives
+    document.querySelectorAll(".legend-item").forEach(item => {
+      item.classList.remove("active");
+      item.style.opacity = "0.4"; // gris
+    });
+
+    const activeLegend = document.querySelector(`.legend-item[data-zone="${zone}"]`);
+    if (activeLegend) {
+      activeLegend.classList.add("active");
+      activeLegend.style.opacity = "1";
+    }
+
+    // Gestion des sections (chef long, latéral, médial)
+    document.querySelectorAll(".zone-detail").forEach(sec =>
+      sec.classList.remove("active")
+    );
+
+    const activeSection = document.getElementById(`zone-${zone}`);
+    if (activeSection) activeSection.classList.add("active");
+  }
+
+  // Légendes cliquables
+  document.querySelectorAll('.legend-item').forEach(item => {
+    const zone = item.dataset.zone;
+    item.addEventListener('click', () => showZone(zone));
+  });
+});
+</script>
+
+<body>
+
+ <!-- ===== HEADER ===== -->
+<header>
+  <div class="header-inner">
+    <div class="logo">
+      <div class="logo-mark"><span>BA</span></div>
+      <div class="logo-text">BodyAtlas</div>
+    </div>
+
+    <!-- Bouton hamburger (mobile) -->
+    <button class="menu-toggle" type="button"
+            aria-label="Ouvrir le menu"
+            aria-expanded="false"
+            aria-controls="main-nav">
+      <span class="menu-bar"></span>
+      <span class="menu-bar"></span>
+      <span class="menu-bar"></span>
+    </button>
+
+    <nav id="main-nav" aria-label="Navigation principale">
+      <ul>
+        <li><a href="index.html" aria-label="Accueil">Accueil</a></li>
+        <li><a href="musculation.html" class="active" aria-current="page">Musculation</a></li>
+        <li><a href="running.html" aria-label="Running">Running</a></li>
+        <li><a href="#" aria-label="Programmes">Programmes</a></li>
+      </ul>
+    </nav>
+
+    <div class="header-cta">
+      <button class="btn-small" type="button">Se connecter</button>
+      <button class="btn-small" type="button">Essai gratuit</button>
+    </div>
+  </div>
+</header>
+
+
+<main class="shell">
+
+  <!-- INTRO DOS -->
+  <section>
+    <h1>LE DOS</h1>
+    <p class="lead">
+      Le dos regroupe plusieurs chaînes musculaires essentielles à la posture, à la protection de la colonne
+      vertébrale et à la force de tirage. Un dos fort et équilibré améliore la stabilité globale, la performance
+      sportive et réduit le risque de douleurs lombaires ou cervicales.
+    </p>
+
+    <div class="info-grid">
+      <article class="info-card">
+        <h3>Rôle &amp; anatomie</h3>
+        <p>
+          Le dos comprend notamment le grand dorsal, les trapèzes, les rhomboïdes et les érecteurs du rachis.
+          On peut distinguer un <strong>chef long</strong> (chaîne longitudinale le long de la colonne), un
+          <strong>chef latéral</strong> (grand dorsal, externalisation de la largeur) et un
+          <strong>chef médial</strong> (zone centrale entre les omoplates).
+        </p>
+      </article>
+
+      <article class="info-card">
+        <h3>Fonction en mouvement</h3>
+        <p>
+          Les muscles du dos interviennent dans les mouvements de tirage vertical et horizontal, l’extension du
+          tronc, la rotation contrôlée et la stabilisation des épaules. Ils travaillent en synergie avec les
+          biceps, les avant-bras et la sangle abdominale.
+        </p>
+      </article>
+
+      <article class="info-card">
+        <h3>En musculation</h3>
+        <p>
+          Tractions, tirages verticaux, rowings, extensions lombaires et exercices unilatéraux permettent de
+          développer largeur, épaisseur et contrôle musculaire. Un bon programme combine tirages lourds,
+          travail d’endurance et renforcement postural.
+        </p>
+      </article>
+
+      <article class="info-card">
+        <h3>Prévention &amp; posture</h3>
+        <p>
+          Un dos solide aide à lutter contre l’enroulement des épaules, la tête projetée vers l’avant et les
+          lombalgies. L’association d’un travail de renforcement du dos et de mobilité thoracique est clé pour
+          une bonne posture au quotidien.
+        </p>
+      </article>
+    </div>
+  </section>
+
+  <!-- ZONES & IMAGE DOS -->
+  <section>
+    <h2 class="zone-block-title">Zones musculaires du dos</h2>
+    <p class="zone-block-sub">
+      Cliquez sur une zone du dos pour afficher les informations détaillées et la liste d’exercices associés :
+      <strong>chef long</strong> <span style="color:#1fbf5a;">(vert)</span>,
+      <strong>chef latéral</strong> <span style="color:#e63946;">(rouge)</span> et
+      <strong>chef médial</strong> <span style="color:#3b82f6;">(bleu)</span>.
+    </p>
+
+    <div class="zone-pectoraux-container">
+      <!-- Image principale du dos -->
+      <img id="img-dos"
+           src="img/Muscle/Faisceau/dos/dos.png"
+           usemap="#dosmap"
+           width="600"
+           height="430"
+           alt="Zones musculaires du dos">
+
+      <p>Cliquez sur une zone musculaire pour afficher les informations et exercices correspondants.</p>
+
+      <!-- Overlays cliquables (adapter les positions en CSS/HTML selon ton visuel de dos) -->
+      <div id="overlay-long"   class="overlay-zone" onclick="showZone('long')"></div>
+      <div id="overlay-lateral" class="overlay-zone" onclick="showZone('lateral')"></div>
+      <div id="overlay-medial"  class="overlay-zone" onclick="showZone('medial')"></div>
+
+      <!-- MAP (coordonnées à adapter à ton image de dos) -->
+      <map name="dosmap">
+        <!-- Chef long -->
+        <area shape="poly"
+              coords="110,120,120,90,145,60,180,45,230,40,285,45,325,60,350,90,365,120,365,320,340,360,300,390,250,400,200,390,160,360,130,320"
+              onclick="showZone('long')">
+
+        <!-- Chef latéral gauche -->
+        <area shape="poly"
+              coords="60,150,80,120,110,100,145,95,160,110,165,140,165,230,150,260,120,285,90,290,70,270,60,240"
+              onclick="showZone('lateral')">
+
+        <!-- Chef latéral droit -->
+        <area shape="poly"
+              coords="415,150,400,120,370,100,335,95,320,110,315,140,315,230,330,260,360,285,390,290,410,270,420,240"
+              onclick="showZone('lateral')">
+
+        <!-- Chef médial (zone entre les omoplates) -->
+        <area shape="poly"
+              coords="190,110,220,90,260,90,290,110,295,220,280,255,260,280,220,280,200,255,190,220"
+              onclick="showZone('medial')">
+      </map>
+    </div>
+
+    <div class="zone-legend">
+      <div class="legend-item" data-zone="long">
+        <!-- vert -->
+        <span class="legend-color legend-long"></span> <span>CHEF LONG (vert)</span>
+      </div>
+      <div class="legend-item" data-zone="lateral">
+        <!-- rouge -->
+        <span class="legend-color legend-lateral"></span> <span>CHEF LATÉRAL (rouge)</span>
+      </div>
+      <div class="legend-item" data-zone="medial">
+        <!-- bleu -->
+        <span class="legend-color legend-medial"></span> <span>CHEF MÉDIAL (bleu)</span>
+      </div>
+    </div>
+
+  </section>
+
+  <!-- ====== DÉTAILS PAR ZONE ====== -->
+
+  <!-- CHEF LONG -->
+  <section id="zone-long" class="zone-detail">
+    <h2>Chef long du dos (chaîne longitudinale)</h2>
+    <p class="zone-intro">
+      Le chef long du dos regroupe les muscles disposés le long de la colonne (érecteurs du rachis) ainsi que
+      certaines portions du grand dorsal. Il joue un rôle majeur dans l’extension du tronc, la stabilité de la
+      colonne vertébrale et le maintien d’une posture droite.
+    </p>
+
+    <div class="zone-columns">
+      <div class="zone-col">
+        <h4>Bienfaits</h4>
+        <ul>
+          <li>Renforce le maintien de la colonne vertébrale.</li>
+          <li>Améliore la posture et réduit le risque de lombalgies.</li>
+          <li>Augmente la capacité à soulever des charges en toute sécurité.</li>
+        </ul>
+      </div>
+
+      <div class="zone-col">
+        <h4>Repères techniques</h4>
+        <ul>
+          <li>Conserver la colonne neutre (éviter l’hyperextension).</li>
+          <li>Engager les abdominaux comme « ceinture » protectrice.</li>
+          <li>Privilégier une amplitude contrôlée plutôt que la charge maximale.</li>
+        </ul>
+      </div>
+
+      <div class="zone-col">
+        <h4>Erreurs fréquentes</h4>
+        <ul>
+          <li>Cambrure excessive en fin de mouvement.</li>
+          <li>Rebond ou « à-coups » au niveau des lombaires.</li>
+          <li>Négligence de la phase excentrique (descente trop rapide).</li>
+        </ul>
+      </div>
+
+      <div class="zone-col">
+        <h4>Signaux à surveiller</h4>
+        <ul>
+          <li>Douleur vive dans le bas du dos : réduire la charge immédiatement.</li>
+          <li>Sensation de compression ou de pincement dans les lombaires.</li>
+          <li>Fatigue posturale rapide en position debout : revoir le renforcement global.</li>
+        </ul>
+      </div>
+    </div>
+
+    <div class="tools-row">
+      <label>Exercices du chef long</label>
+      <div class="chips" data-zone="long">
+        <button class="chip chip--all active" data-diff="all">
+          <span class="chip-dot"></span> Toutes
+        </button>
+        <button class="chip chip--easy" data-diff="facile">
+          <span class="chip-dot"></span> Facile
+        </button>
+        <button class="chip chip--mid" data-diff="intermediaire">
+          <span class="chip-dot"></span> Intermédiaire
+        </button>
+        <button class="chip chip--hard" data-diff="avance">
+          <span class="chip-dot"></span> Avancé
+        </button>
+      </div>
+      <div class="search-bar">
+        <span class="search-icon">🔍</span>
+        <input type="search" placeholder="Rechercher un exercice (nom, groupe…)" data-search="long">
+      </div>
+    </div>
+
+    <div class="ex-grid" data-grid="long">
+      <!-- Exemple d’exercices chef long -->
+      <article class="card" data-diff="intermediaire" data-tags="souleve de terre deadlift">
+        <div class="card-image-details">
+          <img src="img/gif/dos/deadlift-classique.gif"
+               alt="Illustration du soulevé de terre"
+               style="object-position:center 40%;" />
+        </div>
+        <div class="card-body">
+          <h2 class="card-title-2">Soulevé de terre classique</h2>
+          <div class="tag-line card-tags">
+            <span class="badge badge-diff-mid">Intermédiaire</span>
+            <span class="badge">Barre libre</span>
+          </div>
+          <a href="Dos/ChefLong/SouleveDeTerreClassique.html" class="btn-cta-full">
+            <span class="icon">⟶</span> Voir la fiche
+          </a>
+        </div>
+      </article>
+
+      <article class="card" data-diff="facile" data-tags="extension lombaire banc roman chair back extension">
+        <div class="card-image-details">
+          <img src="img/gif/dos/extension-lombaire.gif"
+               alt="Illustration d’une extension lombaire"
+               style="object-position:center 40%;" />
+        </div>
+        <div class="card-body">
+          <h2 class="card-title-2">Extensions lombaires</h2>
+          <div class="tag-line card-tags">
+            <span class="badge badge-diff-easy">Facile</span>
+            <span class="badge">Banc</span>
+          </div>
+          <a href="Dos/ChefLong/ExtensionsLombaires.html" class="btn-cta-full">
+            <span class="icon">⟶</span> Voir la fiche
+          </a>
+        </div>
+      </article>
+
+      <article class="card" data-diff="intermediaire" data-tags="good morning barre good-morning">
+        <div class="card-image-details">
+          <img src="img/gif/dos/good-morning-barre.gif"
+               alt="Illustration d’un good morning barre"
+               style="object-position:center 40%;" />
+        </div>
+        <div class="card-body">
+          <h2 class="card-title-2">Good morning barre</h2>
+          <div class="tag-line card-tags">
+            <span class="badge badge-diff-mid">Intermédiaire</span>
+            <span class="badge">Barre libre</span>
+          </div>
+          <a href="Dos/ChefLong/GoodMorningBarre.html" class="btn-cta-full">
+            <span class="icon">⟶</span> Voir la fiche
+          </a>
+        </div>
+      </article>
+    </div>
+  </section>
+
+  <!-- CHEF LATÉRAL -->
+  <section id="zone-lateral" class="zone-detail">
+    <h2>Chef latéral du dos (largeur – grand dorsal)</h2>
+    <p class="zone-intro">
+      Le chef latéral du dos correspond principalement au grand dorsal et aux muscles qui donnent la largeur
+      en « V ». Il est fortement sollicité dans les tirages verticaux (tractions, tirage poulie haute) et certains
+      rowings avec les coudes proches du buste.
+    </p>
+
+    <div class="zone-columns">
+      <div class="zone-col">
+        <h4>Bienfaits</h4>
+        <ul>
+          <li>Donne l’aspect en « V » du buste (taille visuellement plus fine).</li>
+          <li>Améliore la force de tirage vertical (tractions, escalade, sport de combat).</li>
+          <li>Participe à la stabilité de l’épaule en position suspendue.</li>
+        </ul>
+      </div>
+
+      <div class="zone-col">
+        <h4>Repères techniques</h4>
+        <ul>
+          <li>Conserver la poitrine sortie et les épaules basses.</li>
+          <li>Penser à tirer les coudes vers les hanches plutôt que la barre vers le visage.</li>
+          <li>Contrôler le retour (phase excentrique) pour garder la tension dans le dos.</li>
+        </ul>
+      </div>
+
+      <div class="zone-col">
+        <h4>Erreurs fréquentes</h4>
+        <ul>
+          <li>Remonter les épaules vers les oreilles (perte d’activation du grand dorsal).</li>
+          <li>Se balancer ou tirer uniquement avec les bras.</li>
+          <li>Amplitude réduite et verrouillage trop brutal en bas du mouvement.</li>
+        </ul>
+      </div>
+
+      <div class="zone-col">
+        <h4>Signaux à surveiller</h4>
+        <ul>
+          <li>Douleurs aux coudes ou aux biceps (charge trop lourde, technique imprécise).</li>
+          <li>Tension dans le haut du trapèze au lieu du dos latéral.</li>
+          <li>Perte de sensation de tirage dans les dorsaux : revoir la trajectoire.</li>
+        </ul>
+      </div>
+    </div>
+
+    <div class="tools-row">
+      <label>Exercices du chef latéral</label>
+      <div class="chips" data-zone="lateral">
+        <button class="chip chip--all active" data-diff="all">
+          <span class="chip-dot"></span> Toutes
+        </button>
+        <button class="chip chip--easy" data-diff="facile">
+          <span class="chip-dot"></span> Facile
+        </button>
+        <button class="chip chip--mid" data-diff="intermediaire">
+          <span class="chip-dot"></span> Intermédiaire
+        </button>
+        <button class="chip chip--hard" data-diff="avance">
+          <span class="chip-dot"></span> Avancé
+        </button>
+      </div>
+
+      <div class="search-bar">
+        <span class="search-icon">🔍</span>
+        <input type="search" placeholder="Rechercher un exercice (nom, groupe…)" data-search="lateral">
+      </div>
+    </div>
+
+    <div class="ex-grid" data-grid="lateral">
+      <article class="card" data-diff="intermediaire" data-tags="tractions pronation pull-ups">
+        <div class="card-image-details">
+          <img src="img/gif/dos/tractions-pronation.gif"
+               alt="Illustration de tractions pronation"
+               style="object-position:center 10%;" />
+        </div>
+        <div class="card-body">
+          <h2 class="card-title-2">Tractions pronation</h2>
+          <div class="tag-line card-tags">
+            <span class="badge badge-diff-mid">Intermédiaire</span>
+            <span class="badge">Poids du corps</span>
+          </div>
+          <a href="Dos/ChefLateral/TractionsPronation.html" class="btn-cta-full">
+            <span class="icon">⟶</span> Voir la fiche
+          </a>
+        </div>
+      </article>
+
+      <article class="card" data-diff="facile" data-tags="tirage vertical poulie haute lat pulldown tirage-vertical">
+        <div class="card-image-details">
+          <img src="img/gif/dos/tirage-vertical-large.gif"
+               alt="Illustration d’un tirage vertical à la poulie"
+               style="object-position:center 25%;" />
+        </div>
+        <div class="card-body">
+          <h2 class="card-title-2">Tirage vertical poulie haute</h2>
+          <div class="tag-line card-tags">
+            <span class="badge badge-diff-easy">Facile</span>
+            <span class="badge">Poulie</span>
+          </div>
+          <a href="Dos/ChefLateral/TirageVerticalPoulieHaute.html" class="btn-cta-full">
+            <span class="icon">⟶</span> Voir la fiche
+          </a>
+        </div>
+      </article>
+
+      <article class="card" data-diff="intermediaire" data-tags="rowing unilaterale haltere rowing-unilateral">
+        <div class="card-image-details">
+          <img src="img/gif/dos/rowing-halteres-unilateral.gif"
+               alt="Illustration d’un rowing unilatéral haltère"
+               style="object-position:center 40%;" />
+        </div>
+        <div class="card-body">
+          <h2 class="card-title-2">Rowing unilatéral haltère</h2>
+          <div class="tag-line card-tags">
+            <span class="badge badge-diff-mid">Intermédiaire</span>
+            <span class="badge">Haltères</span>
+          </div>
+          <a href="Dos/ChefLateral/RowingUnilateralHaltere.html" class="btn-cta-full">
+            <span class="icon">⟶</span> Voir la fiche
+          </a>
+        </div>
+      </article>
+
+      <article class="card" data-diff="facile" data-tags="pullover haltere poulie pullover">
+        <div class="card-image-details">
+          <img src="img/gif/dos/pullover-haltere.gif"
+               alt="Illustration d’un pullover pour le dos"
+               style="object-position:center 30%;" />
+        </div>
+        <div class="card-body">
+          <h2 class="card-title-2">Pullover haltère</h2>
+          <div class="tag-line card-tags">
+            <span class="badge badge-diff-easy">Facile</span>
+            <span class="badge">Haltères</span>
+          </div>
+          <a href="Dos/ChefLateral/PulloverHaltere.html" class="btn-cta-full">
+            <span class="icon">⟶</span> Voir la fiche
+          </a>
+        </div>
+      </article>
+    </div>
+  </section>
+
+  <!-- CHEF MÉDIAL -->
+  <section id="zone-medial" class="zone-detail">
+    <h2>Chef médial du dos (épaisseur – zone inter-scapulaire)</h2>
+    <p class="zone-intro">
+      Le chef médial du dos correspond aux muscles situés entre les omoplates (rhomboïdes, trapèze moyen et inférieur),
+      responsables de la rétraction et de la stabilisation des scapulas. Il donne de l’épaisseur au dos et joue un
+      rôle majeur dans la posture.
+    </p>
+
+    <div class="zone-columns">
+      <div class="zone-col">
+        <h4>Bienfaits</h4>
+        <ul>
+          <li>Améliore l’alignement épaules / colonne vertébrale.</li>
+          <li>Renforce la stabilité scapulaire pour tous les mouvements de poussée et de tirage.</li>
+          <li>Augmente l’épaisseur et le relief du milieu du dos.</li>
+        </ul>
+      </div>
+
+      <div class="zone-col">
+        <h4>Repères techniques</h4>
+        <ul>
+          <li>Penser à « rapprocher les omoplates » à chaque tirage.</li>
+          <li>Maintenir les épaules basses, loin des oreilles.</li>
+          <li>Ne pas sur-archer le bas du dos pour compenser.</li>
+        </ul>
+      </div>
+
+      <div class="zone-col">
+        <h4>Erreurs fréquentes</h4>
+        <ul>
+          <li>Ne tirer qu’avec les bras sans mouvement d’omoplates.</li>
+          <li>Arrondir le haut du dos en fin de série.</li>
+          <li>Monter les épaules vers les oreilles (trop de trapèze supérieur).</li>
+        </ul>
+      </div>
+
+      <div class="zone-col">
+        <h4>Signaux à surveiller</h4>
+        <ul>
+          <li>Douleurs entre les omoplates ou dans la nuque.</li>
+          <li>Crampes rapides dans l’arrière des épaules.</li>
+          <li>Impression de « ne rien sentir » dans le dos : revoir la technique.</li>
+        </ul>
+      </div>
+    </div>
+
+    <div class="tools-row">
+      <label>Exercices du chef médial</label>
+      <div class="chips" data-zone="medial">
+        <button class="chip chip--all active" data-diff="all">
+          <span class="chip-dot"></span> Toutes
+        </button>
+        <button class="chip chip--easy" data-diff="facile">
+          <span class="chip-dot"></span> Facile
+        </button>
+        <button class="chip chip--mid" data-diff="intermediaire">
+          <span class="chip-dot"></span> Intermédiaire
+        </button>
+        <button class="chip chip--hard" data-diff="avance">
+          <span class="chip-dot"></span> Avancé
+        </button>
+      </div>
+
+      <div class="search-bar">
+        <span class="search-icon">🔍</span>
+        <input type="search" placeholder="Rechercher un exercice (nom, groupe…)" data-search="medial">
+      </div>
+    </div>
+
+    <div class="ex-grid" data-grid="medial">
+      <article class="card" data-diff="intermediaire" data-tags="rowing barre penche bent over row rowing-barre">
+        <div class="card-image-details">
+          <img src="img/gif/dos/rowing-barre-pendlay.gif"
+               alt="Illustration d’un rowing barre"
+               style="object-position:center 60%;" />
+        </div>
+        <div class="card-body">
+          <h2 class="card-title-2">Rowing barre buste penché</h2>
+          <div class="tag-line card-tags">
+            <span class="badge badge-diff-mid">Intermédiaire</span>
+            <span class="badge">Barre libre</span>
+          </div>
+          <a href="Dos/ChefMedial/RowingBarreBustePenche.html" class="btn-cta-full">
+            <span class="icon">⟶</span> Voir la fiche
+          </a>
+        </div>
+      </article>
+
+      <article class="card" data-diff="facile" data-tags="rowing machine assis tirage horizontal low row rowing-machine-assis">
+        <div class="card-image-details">
+          <img src="img/gif/dos/rowing-machine-assis.gif"
+               alt="Illustration d’un tirage horizontal à la machine"
+               style="object-position:center 30%;" />
+        </div>
+        <div class="card-body">
+          <h2 class="card-title-2">Tirage horizontal machine</h2>
+          <div class="tag-line card-tags">
+            <span class="badge badge-diff-easy">Facile</span>
+            <span class="badge">Machine</span>
+          </div>
+          <a href="Dos/ChefMedial/TirageHorizontalMachine.html" class="btn-cta-full">
+            <span class="icon">⟶</span> Voir la fiche
+          </a>
+        </div>
+      </article>
+
+      <article class="card" data-diff="facile" data-tags="face pull poulie arriere epaules facepull">
+        <div class="card-image-details">
+          <img src="img/gif/dos/face-pull-poulie.gif"
+               alt="Illustration d’un face pull"
+               style="object-position:center 20%;" />
+        </div>
+        <div class="card-body">
+          <h2 class="card-title-2">Face pull à la poulie</h2>
+          <div class="tag-line card-tags">
+            <span class="badge badge-diff-easy">Facile</span>
+            <span class="badge">Poulie</span>
+          </div>
+          <a href="Dos/ChefMedial/FacePullPoulie.html" class="btn-cta-full">
+            <span class="icon">⟶</span> Voir la fiche
+          </a>
+        </div>
+      </article>
+
+      <article class="card" data-diff="intermediaire" data-tags="oiseau halteres rear delt fly oiseau-buste-penche">
+        <div class="card-image-details">
+          <img src="img/gif/dos/oiseau-haltere-buste-penche.gif"
+               alt="Illustration d’un oiseau haltères buste penché"
+               style="object-position:center 40%;" />
+        </div>
+        <div class="card-body">
+          <h2 class="card-title-2">Oiseau haltères buste penché</h2>
+          <div class="tag-line card-tags">
+            <span class="badge badge-diff-mid">Intermédiaire</span>
+            <span class="badge">Haltères</span>
+          </div>
+          <a href="Dos/ChefMedial/OiseauHaltereBustePenche.html" class="btn-cta-full">
+            <span class="icon">⟶</span> Voir la fiche
+          </a>
+        </div>
+      </article>
+    </div>
+  </section>
+</main>
+
+<footer>
+  <div class="footer-inner">
+    <div>
+      <div class="footer-logo">BodyAtlas · Learn. Move. Evolve.</div>
+      <div class="footer-links" aria-label="Liens secondaires">
+        <a href="#">Centre d’aide</a>
+        <a href="#">Contact</a>
+        <a href="#">Mentions légales</a>
+        <a href="#">Confidentialité</a>
+      </div>
+    </div>
+    <div class="footer-meta">
+      <div>© <span id="year"></span> BodyAtlas. Tous droits réservés.</div>
+    </div>
+  </div>
+</footer>
+
+</body>
+</html>
